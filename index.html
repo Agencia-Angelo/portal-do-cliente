@@ -310,6 +310,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="ani" onclick="aNav('a-calendario',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/></svg><span>Calendário</span></div>
 <div class="ani" onclick="aNav('a-campanhas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Campanhas</span></div>
 <div class="ani" onclick="aNav('a-metas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/></svg><span>Metas</span></div>
+<div class="ani" onclick="aNav('a-producao',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span>Produção Interna</span></div>
 <div class="ani" onclick="aNav('a-agencia',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg><span>Agência</span></div>
 <div class="ani" onclick="aNav('a-alertas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>Alertas</span></div>
 <div class="ani" onclick="aNav('a-upload',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload</span></div>
@@ -343,6 +344,57 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="asec" id="a-calendario"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Calendário Editorial</div><button onclick="openCalModal()" class="btn-add">+ Novo Evento</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fCalCliente" onchange="renderACalendar()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fCalFrom" onchange="renderACalendar()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fCalTo" onchange="renderACalendar()" style="min-width:150px"/><button onclick="document.getElementById('fCalFrom').value='';document.getElementById('fCalTo').value='';renderACalendar()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div><span id="aCalMonthLabel"></span></div><div style="display:flex;gap:6px"><button onclick="changeACalMonth(-1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">‹</button><button onclick="changeACalMonth(1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">›</button></div></div><div class="cal-header"><div class="cal-hd">Dom</div><div class="cal-hd">Seg</div><div class="cal-hd">Ter</div><div class="cal-hd">Qua</div><div class="cal-hd">Qui</div><div class="cal-hd">Sex</div><div class="cal-hd">Sáb</div></div><div class="cal-grid" id="aCalGrid"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Eventos do Mês</div></div><div id="aCalEventList"></div></div></div>
 <div class="asec" id="a-campanhas"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Campanhas</div><button onclick="openCampModal()" class="btn-add">+ Nova</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fCampCliente" onchange="renderACampanhas()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fCampFrom" onchange="renderACampanhas()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fCampTo" onchange="renderACampanhas()" style="min-width:150px"/><button onclick="document.getElementById('fCampFrom').value='';document.getElementById('fCampTo').value='';renderACampanhas()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div id="a-camp-list"></div></div>
 <div class="asec" id="a-metas"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Metas</div><button onclick="openMetaModal()" class="btn-add">+ Nova</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fMetaCliente" onchange="renderAMetas()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fMetaFrom" onchange="renderAMetas()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fMetaTo" onchange="renderAMetas()" style="min-width:150px"/><button onclick="document.getElementById('fMetaFrom').value='';document.getElementById('fMetaTo').value='';renderAMetas()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div class="card"><div id="a-metas-list"></div></div></div>
+<div class="asec" id="a-producao">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+    <div style="font-size:14px;color:var(--muted)">Gerencie o fluxo de produção — crie cards no Trello com um clique</div>
+    <button onclick="openProdModal()" class="btn-add">+ Nova produção</button>
+  </div>
+  <div class="filter-bar">
+    <label>Cliente:</label>
+    <select class="filter-sel" id="fProdCliente" onchange="renderProducao()"><option value="">Todos os clientes</option></select>
+    <label style="margin-left:8px">Status:</label>
+    <select class="filter-sel" id="fProdStatus" onchange="renderProducao()"><option value="">Todos</option><option>Triagem</option><option>Aprovado</option><option>Em produção</option><option>Aguardando aprovação</option><option>Concluído</option></select>
+    <label style="margin-left:8px">Responsável:</label>
+    <select class="filter-sel" id="fProdResp" onchange="renderProducao()"><option value="">Todos</option><option>Designer</option><option>Filmmaker</option><option>Editor</option></select>
+  </div>
+  <div class="kpi-grid" id="prod-kpis"></div>
+  <div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas em produção</div></div><div id="prod-list"></div></div>
+</div>
+
+<div class="modal-bg" id="prodModal">
+  <div class="modal">
+    <h3 id="prodModalTitle">Enviar para produção</h3>
+    <input type="hidden" id="prodEditId" value="">
+    <div class="section-sep">Dados da demanda</div>
+    <div class="fr">
+      <div class="fg2"><label>Cliente</label><select id="prodCliente" class="client-select" onchange="onProdClienteChange()"></select></div>
+      <div class="fg2"><label>Responsável</label><select id="prodResp" onchange="onProdClienteChange()"><option value="Designer">Designer</option><option value="Filmmaker">Filmmaker</option><option value="Editor">Editor</option></select></div>
+    </div>
+    <div class="fr">
+      <div class="fg2"><label>Título da demanda</label><input id="prodTitulo" placeholder="ex: Carrossel Dia das Mães"/></div>
+      <div class="fg2"><label>Prazo</label><input id="prodPrazo" type="date"/></div>
+    </div>
+    <div class="section-sep">Conteúdo do card</div>
+    <div class="fg2"><label>Copy / Roteiro / Orientações</label><textarea id="prodCopy" rows="6" placeholder="Cole aqui a copy gerada, roteiro ou orientações para a equipe..."></textarea></div>
+    <div id="prodRoteiroWrap" style="display:none">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <label style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px">Tem roteiro para o editor?</label>
+        <div class="toggle" id="prodToggleRoteiro" onclick="toggleProdRoteiro()"></div>
+        <span id="prodToggleLabel" style="font-size:12px;color:var(--muted)">Não</span>
+      </div>
+      <div id="prodRoteiroField" style="display:none">
+        <div class="fg2"><label>Roteiro de edição</label><textarea id="prodRoteiro" rows="5" placeholder="Cole o roteiro completo para o editor..."></textarea></div>
+      </div>
+    </div>
+    <div class="section-sep">Referências visuais (do briefing)</div>
+    <div id="prodBriefingPreview" style="background:var(--card2);border-radius:9px;padding:12px;border:1px solid var(--border);font-size:12px;color:var(--muted);margin-bottom:12px">Selecione um cliente para carregar as referências do briefing automaticamente.</div>
+    <div class="fg2"><label>Observações adicionais (opcional)</label><textarea id="prodObs" rows="2" placeholder="Qualquer detalhe extra..."></textarea></div>
+    <div class="modal-btns">
+      <button class="btn-save" onclick="enviarProducaoTrello()">Criar card no Trello</button>
+      <button class="btn-cancel" onclick="closeModal('prodModal')">Cancelar</button>
+    </div>
+  </div>
+</div>
 <div class="asec" id="a-agencia"><div style="margin-bottom:14px;font-size:14px;color:var(--muted)">Painel de produtividade da agência — acompanhe a produção de conteúdo</div>
 <div class="filter-bar"><label>Mês de referência:</label><input type="month" class="filter-sel" id="agenciaMesRef" onchange="renderAgencia()" style="min-width:160px"/><button onclick="setAgenciaMesAtual()" class="btn-cancel" style="padding:6px 10px">Mês atual</button></div>
 <div class="kpi-grid" id="a-agencia-kpis"></div>
@@ -3105,6 +3157,137 @@ async function deleteAgenciaMeta(){
 function renderCActivitiesKanban(){ /* aba removida */ }
 function renderAActivities(){ /* aba removida */ }
 
+aTitles['a-producao'] = 'Produção Interna';
+
+function populateProdSelects(){
+  const opts = '<option value="">Todos os clientes</option>' + DB.clients.map(c=>`<option>${c.nome}</option>`).join('');
+  const fEl = document.getElementById('fProdCliente');
+  if(fEl) fEl.innerHTML = opts;
+  const mEl = document.getElementById('prodCliente');
+  if(mEl) mEl.innerHTML = '<option value="">-- Selecione --</option>' + DB.clients.map(c=>`<option>${c.nome}</option>`).join('');
+}
+
+function toggleProdRoteiro(){
+  const toggle = document.getElementById('prodToggleRoteiro');
+  const label = document.getElementById('prodToggleLabel');
+  const field = document.getElementById('prodRoteiroField');
+  const isOn = toggle.classList.toggle('on');
+  label.textContent = isOn ? 'Sim' : 'Não';
+  field.style.display = isOn ? 'block' : 'none';
+}
+
+async function onProdClienteChange(){
+  const nome = document.getElementById('prodCliente').value;
+  const resp = document.getElementById('prodResp').value;
+  const preview = document.getElementById('prodBriefingPreview');
+  document.getElementById('prodRoteiroWrap').style.display = resp === 'Editor' ? 'block' : 'none';
+  if(!nome){ preview.textContent = 'Selecione um cliente para carregar as referências do briefing automaticamente.'; return; }
+  const cli = DB.clients.find(c=>c.nome===nome);
+  if(!cli){ preview.textContent = 'Cliente não encontrado.'; return; }
+  preview.textContent = 'Carregando briefing...';
+  try {
+    const r = await sheetsPost({action:'loadBriefing', clienteId: cli.id});
+    if(r.ok && r.briefing && r.briefing.identidade){
+      const b = r.briefing;
+      const linhas = [];
+      if(b.identidade?.tomDeVoz) linhas.push('Tom de voz: ' + b.identidade.tomDeVoz);
+      if(b.identidade?.corPrimaria) linhas.push('Cor primária: ' + b.identidade.corPrimaria);
+      if(b.identidade?.fontes) linhas.push('Fontes: ' + b.identidade.fontes);
+      if(b.comunicacao?.palavrasEvitar) linhas.push('Evitar: ' + b.comunicacao.palavrasEvitar);
+      if(b.comunicacao?.hashtagsPadrao) linhas.push('Hashtags: ' + b.comunicacao.hashtagsPadrao);
+      if(b.gostos?.gostosOdeia) linhas.push('Nunca usar: ' + b.gostos.gostosOdeia);
+      preview.textContent = linhas.length ? linhas.join('\n') : 'Briefing cadastrado mas sem referências visuais preenchidas.';
+    } else {
+      preview.textContent = 'Briefing não preenchido para este cliente.';
+    }
+  } catch(e){ preview.textContent = 'Erro ao carregar briefing: ' + e.message; }
+}
+
+function openProdModal(){
+  populateProdSelects();
+  document.getElementById('prodEditId').value = '';
+  document.getElementById('prodCliente').value = '';
+  document.getElementById('prodResp').value = 'Designer';
+  document.getElementById('prodTitulo').value = '';
+  document.getElementById('prodPrazo').value = '';
+  document.getElementById('prodCopy').value = '';
+  document.getElementById('prodObs').value = '';
+  document.getElementById('prodRoteiro').value = '';
+  document.getElementById('prodRoteiroWrap').style.display = 'none';
+  document.getElementById('prodRoteiroField').style.display = 'none';
+  document.getElementById('prodToggleRoteiro').classList.remove('on');
+  document.getElementById('prodToggleLabel').textContent = 'Não';
+  document.getElementById('prodBriefingPreview').textContent = 'Selecione um cliente para carregar as referências do briefing automaticamente.';
+  document.getElementById('prodModalTitle').textContent = 'Enviar para produção';
+  document.getElementById('prodModal').classList.add('show');
+}
+
+async function enviarProducaoTrello(){
+  const cliente  = document.getElementById('prodCliente').value;
+  const resp     = document.getElementById('prodResp').value;
+  const titulo   = document.getElementById('prodTitulo').value.trim();
+  const prazo    = document.getElementById('prodPrazo').value;
+  const copy     = document.getElementById('prodCopy').value.trim();
+  const obs      = document.getElementById('prodObs').value.trim();
+  const roteiro  = document.getElementById('prodRoteiro').value.trim();
+  const temRot   = document.getElementById('prodToggleRoteiro').classList.contains('on');
+  if(!cliente || !titulo || !resp){ showToast('⚠️ Preencha cliente, responsável e título.','var(--red)'); return; }
+  showLoading('Criando card no Trello...');
+  try {
+    const r = await sheetsPost({
+      action: 'criarCardProducao',
+      cliente, responsavel: resp, titulo, prazo,
+      copy, briefingVisual: document.getElementById('prodBriefingPreview').textContent,
+      obs, roteiro: temRot ? roteiro : '', temRoteiro: temRot
+    });
+    hideLoading();
+    if(!r.ok){ showToast('❌ ' + (r.msg || 'Erro ao criar card'), 'var(--red)'); return; }
+    await sheetsSave('Producao_Interna', {
+      id: nid(), cliente, responsavel: resp, titulo, prazo,
+      trelloCardId: r.cardId || '', trelloListAtual: r.lista || '',
+      temRoteiro: temRot ? 'TRUE' : 'FALSE',
+      status: 'Enviado', dataEnvio: new Date().toISOString()
+    }, 'admin');
+    closeModal('prodModal');
+    renderProducao();
+    showToast('✅ Card criado no Trello!');
+  } catch(e){
+    hideLoading();
+    showToast('❌ ' + e.message, 'var(--red)');
+  }
+}
+
+async function renderProducao(){
+  populateProdSelects();
+  const fCliente = document.getElementById('fProdCliente')?.value || '';
+  const fStatus  = document.getElementById('fProdStatus')?.value || '';
+  const fResp    = document.getElementById('fProdResp')?.value || '';
+  let list = [];
+  try {
+    const r = await sheetsPost({action:'loadProducaoInterna'});
+    if(r.ok) list = r.data || [];
+  } catch(e){ list = []; }
+  if(fCliente) list = list.filter(p=>p.cliente===fCliente);
+  if(fStatus)  list = list.filter(p=>p.trelloListAtual===fStatus||p.status===fStatus);
+  if(fResp)    list = list.filter(p=>p.responsavel===fResp);
+  const total      = list.length;
+  const emProd     = list.filter(p=>p.status==='Em produção'||p.trelloListAtual==='Em andamento').length;
+  const aguardando = list.filter(p=>String(p.trelloListAtual||'').includes('Aguard')).length;
+  const concluidos = list.filter(p=>p.trelloListAtual==='Concluído'||p.status==='Concluído').length;
+  document.getElementById('prod-kpis').innerHTML = `
+    <div class="kcard"><div class="kl">Total em produção</div><div class="kv" style="color:var(--orange)">${total}</div></div>
+    <div class="kcard"><div class="kl">Em andamento</div><div class="kv" style="color:var(--blue)">${emProd}</div></div>
+    <div class="kcard"><div class="kl">Aguardando</div><div class="kv" style="color:var(--yellow)">${aguardando}</div></div>
+    <div class="kcard"><div class="kl">Concluídos</div><div class="kv" style="color:var(--green)">${concluidos}</div></div>`;
+  const statusColor = s => { if(!s)return 'bpu'; if(s.includes('Concluí'))return 'bgr'; if(s.includes('Aguard'))return 'bye'; if(s.includes('andamento')||s.includes('Editando')||s.includes('Gravando'))return 'bor'; return 'bbl'; };
+  const respIcon = r => r==='Designer'?'🎨':r==='Filmmaker'?'🎬':r==='Editor'?'✂️':'👤';
+  document.getElementById('prod-list').innerHTML = list.length ? list.map(p=>`
+    <div class="di" style="border-left-color:var(--purple)">
+      <div class="dh"><div style="font-size:13px;font-weight:700">${respIcon(p.responsavel)} ${p.titulo||'—'}</div><span class="b ${statusColor(p.trelloListAtual||p.status)}">${p.trelloListAtual||p.status||'—'}</span></div>
+      <div class="dd">${p.cliente||'—'} · Prazo: ${fmtDate(p.prazo)}</div>
+      <div class="df"><span>${respIcon(p.responsavel)} ${p.responsavel||'—'}</span><span>📅 Enviado: ${fmtDate(p.dataEnvio)}</span>${p.trelloCardId?`<span style="color:var(--blue);cursor:pointer" onclick="window.open('https://trello.com/c/${p.trelloCardId}','_blank')">🔗 Ver no Trello</span>`:''}</div>
+    </div>`).join('') : '<div style="color:var(--muted);padding:20px;text-align:center;font-size:12px">Nenhuma produção ainda. Clique em "+ Nova produção" para começar.</div>';
+}
 console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notificações');
 </script>
 </body>
