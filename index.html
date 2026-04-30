@@ -1235,6 +1235,14 @@ function splitDemandasPorTrilha(lista) {
   };
 }
 
+function columnsForPortal(columns) {
+  // Cliente não vê a coluna Orientações
+  if (currentUser && currentUser.role !== 'admin') {
+    return columns.filter(c => c.key !== 'Orientações');
+  }
+  return columns;
+}
+
 function renderDemandasTrilhas(containerId, lista, itemType) {
   const wrap = document.getElementById(containerId);
   if (!wrap) return;
@@ -1242,25 +1250,34 @@ function renderDemandasTrilhas(containerId, lista, itemType) {
   const grupos = splitDemandasPorTrilha(lista);
 
   wrap.innerHTML = `
-    <div class="card">
-      <div class="ct"><div class="ct-left"><div class="ctd"></div>Gestão</div></div>
-      <div id="${containerId}-gestao"></div>
-    </div>
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(3, minmax(360px, 1fr));
+      gap:18px;
+      align-items:start;
+      overflow-x:auto;
+      padding-bottom:10px;
+    ">
+      <div class="card" style="min-width:360px">
+        <div class="ct"><div class="ct-left"><div class="ctd"></div>Gestão</div></div>
+        <div id="${containerId}-gestao"></div>
+      </div>
 
-    <div class="card">
-      <div class="ct"><div class="ct-left"><div class="ctd"></div>Design</div></div>
-      <div id="${containerId}-designer"></div>
-    </div>
+      <div class="card" style="min-width:360px">
+        <div class="ct"><div class="ct-left"><div class="ctd"></div>Design</div></div>
+        <div id="${containerId}-designer"></div>
+      </div>
 
-    <div class="card">
-      <div class="ct"><div class="ct-left"><div class="ctd"></div>Audiovisual</div></div>
-      <div id="${containerId}-audiovisual"></div>
+      <div class="card" style="min-width:360px">
+        <div class="ct"><div class="ct-left"><div class="ctd"></div>Audiovisual</div></div>
+        <div id="${containerId}-audiovisual"></div>
+      </div>
     </div>
   `;
 
-  renderKanbanBoard(`${containerId}-gestao`, grupos.gestao, GESTAO_COLUMNS, itemType);
-  renderKanbanBoard(`${containerId}-designer`, grupos.designer, DESIGN_COLUMNS, itemType);
-  renderKanbanBoard(`${containerId}-audiovisual`, grupos.audiovisual, AUDIOVISUAL_COLUMNS, itemType);
+  renderKanbanBoard(`${containerId}-gestao`, grupos.gestao, columnsForPortal(GESTAO_COLUMNS), itemType);
+  renderKanbanBoard(`${containerId}-designer`, grupos.designer, columnsForPortal(DESIGN_COLUMNS), itemType);
+  renderKanbanBoard(`${containerId}-audiovisual`, grupos.audiovisual, columnsForPortal(AUDIOVISUAL_COLUMNS), itemType);
 }
 /* ═══════════════════════════════════════════════════
    DETAIL PANEL
