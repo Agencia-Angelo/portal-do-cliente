@@ -989,10 +989,21 @@ function renderClientFiles(){
    KANBAN — drag and drop
 ═══════════════════════════════════════════════════ */
 const DEMAND_COLUMNS = [
-  {key:'Novo',           label:'Novo',           cls:'col-novo',        color:'var(--purple)'},
-  {key:'Em andamento',   label:'Em Andamento',   cls:'col-andamento',   color:'var(--orange)'},
-  {key:'Revisão',        label:'Revisão',        cls:'col-revisao',     color:'var(--blue)'},
-  {key:'Concluído',      label:'Concluído',      cls:'col-concluido',   color:'var(--green)'}
+  {key:'Orientações', label:'Orientações', cls:'col-novo', color:'var(--purple)'},
+  {key:'Triagem', label:'Triagem', cls:'col-novo', color:'var(--purple)'},
+  {key:'Aguardando Info', label:'Aguardando Info', cls:'col-revisao', color:'var(--yellow)'},
+  {key:'Aprovado (DS/FM/ED)', label:'Aprovado (DS/FM/ED)', cls:'col-andamento', color:'var(--blue)'},
+  {key:'A fazer', label:'A fazer', cls:'col-novo', color:'var(--purple)'},
+  {key:'A fazer Filmmaker', label:'A fazer Filmmaker', cls:'col-novo', color:'var(--purple)'},
+  {key:'Gravando', label:'Gravando', cls:'col-andamento', color:'var(--orange)'},
+  {key:'Aguardando edição', label:'Aguardando edição', cls:'col-revisao', color:'var(--yellow)'},
+  {key:'A fazer Editor', label:'A fazer Editor', cls:'col-novo', color:'var(--purple)'},
+  {key:'Em andamento', label:'Em andamento', cls:'col-andamento', color:'var(--orange)'},
+  {key:'Em produção', label:'Em produção', cls:'col-andamento', color:'var(--orange)'},
+  {key:'Editando', label:'Editando', cls:'col-andamento', color:'var(--orange)'},
+  {key:'Aguardando aprovação', label:'Aguardando aprovação', cls:'col-revisao', color:'var(--blue)'},
+  {key:'Aguardando cliente', label:'Aguardando cliente', cls:'col-revisao', color:'var(--blue)'},
+  {key:'Concluído', label:'Concluído', cls:'col-concluido', color:'var(--green)'}
 ];
 const ACTIVITY_COLUMNS = [
   {key:'Planejamento',   label:'Planejamento',   cls:'col-planejamento',color:'var(--purple)'},
@@ -1029,7 +1040,7 @@ function canDrop(item, targetStatus, itemType){
 
 // Escolhe o status efetivo do item (usa default da 1ª coluna se vazio)
 function effectiveStatus(item, columns){
-  const s = String(item.status||'').trim();
+  const s = String(item.lista_trello||'').trim();
   if(!s) return columns[0].key;
   // Normaliza pra ignorar case diferenças
   const match = columns.find(c => c.key.toLowerCase() === s.toLowerCase());
@@ -1040,7 +1051,13 @@ function renderKanbanBoard(containerId, items, columns, itemType){
   const wrap = document.getElementById(containerId);
   if(!wrap) return;
   wrap.innerHTML = columns.map(col=>{
-    const colItems = items.filter(it => effectiveStatus(it, columns) === col.key);
+    const colItems = items.filter(it => {
+  const colunaAtual = itemType === 'demand'
+    ? (it.lista_trello || it.status || 'Triagem')
+    : effectiveStatus(it, columns);
+
+  return String(colunaAtual).toLowerCase() === String(col.key).toLowerCase();
+});
     const cards = colItems.map(it => renderKanbanCard(it, itemType)).join('') ||
       '<div class="kanban-col-empty">Nenhum item</div>';
     return `<div class="kanban-col ${col.cls}" data-status="${col.key}" data-itemtype="${itemType}">
@@ -1140,9 +1157,11 @@ function wireKanbanDragHandlers(wrap, items, itemType){
         showToast('⚠️ Movimento não permitido pra essa coluna.','var(--red)');
         return;
       }
-      if(String(item.status||'').toLowerCase() === String(newStatus).toLowerCase()) return;
-      const oldStatus = item.status;
-      item.status = newStatus;
+      if(String(item.lista_trello || item.status || '').toLowerCase() === String(newStatus).toLowerCase()) return;
+const oldStatus = item.status;
+const oldListaTrello = item.lista_trello;
+item.status = newStatus;
+item.lista_trello = newStatus;
       // Re-render otimista
       if(itemType==='demand'){
         if(currentUser.role==='admin') renderADemands();
@@ -1171,7 +1190,8 @@ if (itemType === 'demand' && currentUser.role === 'admin' && item.trello_card_id
 hideLoading();
 
 if((r && !r.ok) || (trelloResult && !trelloResult.ok)){
-  item.status = oldStatus; // rollback
+  item.status = oldStatus;
+  item.lista_trello = oldListaTrello; // rollback
   if(itemType==='demand'){currentUser.role==='admin'?renderADemands():renderCDemandsKanban();}
   else {currentUser.role==='admin'?renderAActivities():renderCActivitiesKanban();}
   showToast('❌ '+((r && r.msg) || (trelloResult && trelloResult.msg) || 'Falha ao mover'),'var(--red)');
