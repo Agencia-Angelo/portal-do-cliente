@@ -988,23 +988,35 @@ function renderClientFiles(){
 /* ═══════════════════════════════════════════════════
    KANBAN — drag and drop
 ═══════════════════════════════════════════════════ */
-const DEMAND_COLUMNS = [
-  {key:'Orientações', label:'Orientações', cls:'col-novo', color:'var(--purple)'},
+const GESTAO_COLUMNS = [
   {key:'Triagem', label:'Triagem', cls:'col-novo', color:'var(--purple)'},
   {key:'Aguardando Info', label:'Aguardando Info', cls:'col-revisao', color:'var(--yellow)'},
   {key:'Aprovado (DS/FM/ED)', label:'Aprovado (DS/FM/ED)', cls:'col-andamento', color:'var(--blue)'},
+  {key:'Em produção', label:'Em produção', cls:'col-andamento', color:'var(--orange)'},
+  {key:'Aguardando cliente', label:'Aguardando cliente', cls:'col-revisao', color:'var(--blue)'},
+  {key:'Concluído', label:'Concluído', cls:'col-concluido', color:'var(--green)'}
+];
+
+const DESIGN_COLUMNS = [
+  {key:'Orientações', label:'Orientações', cls:'col-novo', color:'var(--purple)'},
   {key:'A fazer', label:'A fazer', cls:'col-novo', color:'var(--purple)'},
+  {key:'Em andamento', label:'Em andamento', cls:'col-andamento', color:'var(--orange)'},
+  {key:'Aguardando aprovação', label:'Aguardando aprovação', cls:'col-revisao', color:'var(--blue)'},
+  {key:'Concluído', label:'Concluído', cls:'col-concluido', color:'var(--green)'}
+];
+
+const AUDIOVISUAL_COLUMNS = [
+  {key:'Orientações', label:'Orientações', cls:'col-novo', color:'var(--purple)'},
   {key:'A fazer Filmmaker', label:'A fazer Filmmaker', cls:'col-novo', color:'var(--purple)'},
   {key:'Gravando', label:'Gravando', cls:'col-andamento', color:'var(--orange)'},
   {key:'Aguardando edição', label:'Aguardando edição', cls:'col-revisao', color:'var(--yellow)'},
   {key:'A fazer Editor', label:'A fazer Editor', cls:'col-novo', color:'var(--purple)'},
-  {key:'Em andamento', label:'Em andamento', cls:'col-andamento', color:'var(--orange)'},
-  {key:'Em produção', label:'Em produção', cls:'col-andamento', color:'var(--orange)'},
   {key:'Editando', label:'Editando', cls:'col-andamento', color:'var(--orange)'},
   {key:'Aguardando aprovação', label:'Aguardando aprovação', cls:'col-revisao', color:'var(--blue)'},
-  {key:'Aguardando cliente', label:'Aguardando cliente', cls:'col-revisao', color:'var(--blue)'},
   {key:'Concluído', label:'Concluído', cls:'col-concluido', color:'var(--green)'}
 ];
+
+const DEMAND_COLUMNS = GESTAO_COLUMNS;
 const ACTIVITY_COLUMNS = [
   {key:'Planejamento',   label:'Planejamento',   cls:'col-planejamento',color:'var(--purple)'},
   {key:'Em andamento',   label:'Em Andamento',   cls:'col-andamento',   color:'var(--orange)'},
@@ -1208,6 +1220,47 @@ function getTrilhaDemanda(tipo) {
   if (tipo === 'Arte / Design') return 'designer';
   if (tipo === 'Vídeo / Reels' || tipo === 'Gravação') return 'audiovisual';
   return 'gestao';
+}
+function getColumnsByTrilha(trilha) {
+  if (trilha === 'designer') return DESIGN_COLUMNS;
+  if (trilha === 'audiovisual') return AUDIOVISUAL_COLUMNS;
+  return GESTAO_COLUMNS;
+}
+
+function splitDemandasPorTrilha(lista) {
+  return {
+    gestao: lista.filter(d => getTrilhaDemanda(d.tipo) === 'gestao'),
+    designer: lista.filter(d => getTrilhaDemanda(d.tipo) === 'designer'),
+    audiovisual: lista.filter(d => getTrilhaDemanda(d.tipo) === 'audiovisual')
+  };
+}
+
+function renderDemandasTrilhas(containerId, lista, itemType) {
+  const wrap = document.getElementById(containerId);
+  if (!wrap) return;
+
+  const grupos = splitDemandasPorTrilha(lista);
+
+  wrap.innerHTML = `
+    <div class="card">
+      <div class="ct"><div class="ct-left"><div class="ctd"></div>Gestão</div></div>
+      <div id="${containerId}-gestao"></div>
+    </div>
+
+    <div class="card">
+      <div class="ct"><div class="ct-left"><div class="ctd"></div>Design</div></div>
+      <div id="${containerId}-designer"></div>
+    </div>
+
+    <div class="card">
+      <div class="ct"><div class="ct-left"><div class="ctd"></div>Audiovisual</div></div>
+      <div id="${containerId}-audiovisual"></div>
+    </div>
+  `;
+
+  renderKanbanBoard(`${containerId}-gestao`, grupos.gestao, GESTAO_COLUMNS, itemType);
+  renderKanbanBoard(`${containerId}-designer`, grupos.designer, DESIGN_COLUMNS, itemType);
+  renderKanbanBoard(`${containerId}-audiovisual`, grupos.audiovisual, AUDIOVISUAL_COLUMNS, itemType);
 }
 /* ═══════════════════════════════════════════════════
    DETAIL PANEL
@@ -1618,7 +1671,7 @@ function renderCDemandsKanban(){
   const mine = [...DB.demands, ...DB.clientDemands].filter(d => d.cliente===cn || d.cliente==='Todos');
   const sel = document.getElementById('actSel');
   if(sel) sel.innerHTML = DB.activities.filter(a=>a.cliente===cn).map(a=>`<option>${a.titulo}</option>`).join('')||'<option value="">Nenhuma</option>';
-  renderKanbanBoard('c-dem-kanban', mine, DEMAND_COLUMNS, 'demand');
+  renderDemandasTrilhas('c-dem-kanban', mine, 'demand');
 }
 function renderCActivitiesKanban(){
   const cn = myClientName();
@@ -1952,7 +2005,7 @@ function renderADemands(){
   const df = getDateFilters('Dem');
   let list=[...DB.demands,...DB.clientDemands].filter(d=>!f||d.cliente===f);
   list = filterByDate(list, ['prazo'], df);
-  renderKanbanBoard('a-dem-kanban', list, DEMAND_COLUMNS, 'demand');
+  renderDemandasTrilhas('a-dem-kanban', list, 'demand');
 }
 function renderAActivities(){
   const f=getFilter('fActCliente');
