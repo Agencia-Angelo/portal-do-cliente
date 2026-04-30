@@ -1155,6 +1155,22 @@ function wireKanbanDragHandlers(wrap, items, itemType){
       showLoading('Movendo…');
       const aba = itemType==='demand' ? 'Demandas' : 'Atividades';
       const r = await sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
+      // Após: const r = await sheetsSave(...)
+// Adicionar:
+if (currentUser.role === 'admin' && item.trello_card_id) {
+  const trilha = getTrilhaDemanda(item.tipo);
+  await sheetsPost({
+    action: 'moverCardTrello',
+    cardId: item.trello_card_id,
+    novoStatus: newStatus,
+    trilha: trilha
+  });
+}
+      function getTrilhaDemanda(tipo) {
+  if (tipo === 'Arte / Design') return 'designer';
+  if (tipo === 'Vídeo / Reels' || tipo === 'Gravação') return 'audiovisual';
+  return 'gestao';
+}
       hideLoading();
       if(r && !r.ok){
         item.status = oldStatus; // rollback
