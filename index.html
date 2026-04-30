@@ -2213,10 +2213,9 @@ function openADemandModal(id){
   document.getElementById('aDemTip').selectedIndex=0;
   document.getElementById('aDemPri').selectedIndex=0;
   document.getElementById('aDemStatus').selectedIndex=0;
+  document.getElementById('aDemLink').value='';
+  document.getElementById('aDemWpp').checked=false;
   document.getElementById('btnDeleteADemand').style.display='none';
-  aDemAnexoTemp=null;
-  document.getElementById('aDemUpList').innerHTML='';
-  document.getElementById('aDemFileIn').value='';
   if(id){
     const d=[...DB.demands,...DB.clientDemands].find(x=>x.id===id);
     if(d){
@@ -2227,10 +2226,16 @@ function openADemandModal(id){
       document.getElementById('aDemPri').value=d.prioridade||'Normal';
       document.getElementById('aDemStatus').value=d.status||'Novo';
       document.getElementById('aDemDesc').value=d.desc||'';
+      document.getElementById('aDemLink').value=d.materialLink||'';
+      document.getElementById('aDemWpp').checked=d.materialWpp==='SIM';
+      const respEl=document.getElementById('aDemResp');
+      if(respEl) respEl.value=d.responsavel||getDemResponsavel(d.tipo);
       document.getElementById('btnDeleteADemand').style.display='inline-block';
       document.getElementById('aDemandModalTitle').textContent='Editar Demanda';
     }
-  } else { document.getElementById('aDemandModalTitle').textContent='Nova Demanda'; }
+  } else {
+    document.getElementById('aDemandModalTitle').textContent='Nova Demanda';
+  }
   document.getElementById('aDemandModal').classList.add('show');
 }
 async function saveADemand(){
