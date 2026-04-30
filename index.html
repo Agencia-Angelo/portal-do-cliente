@@ -1152,23 +1152,43 @@ function wireKanbanDragHandlers(wrap, items, itemType){
         else renderCActivitiesKanban();
       }
       // Persiste
-      showLoading('Movendo…');
-      const aba = itemType==='demand' ? 'Demandas' : 'Atividades';
-      const r = await sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
-      hideLoading();
-      if(r && !r.ok){
-        item.status = oldStatus; // rollback
-        if(itemType==='demand'){currentUser.role==='admin'?renderADemands():renderCDemandsKanban();}
-        else {currentUser.role==='admin'?renderAActivities():renderCActivitiesKanban();}
-        showToast('❌ '+(r.msg||'Falha ao mover'),'var(--red)');
-      } else {
-        showToast('✅ Movido!');
-      }
+      // Persiste
+showLoading('Movendo…');
+const aba = itemType==='demand' ? 'Demandas' : 'Atividades';
+const r = await sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
+
+let trelloResult = { ok: true };
+
+if (itemType === 'demand' && currentUser.role === 'admin' && item.trello_card_id) {
+  trelloResult = await sheetsPost({
+    action: 'moverCardTrello',
+    cardId: item.trello_card_id,
+    novoStatus: newStatus,
+    trilha: getTrilhaDemanda(item.tipo)
+  });
+}
+
+hideLoading();
+
+if((r && !r.ok) || (trelloResult && !trelloResult.ok)){
+  item.status = oldStatus; // rollback
+  if(itemType==='demand'){currentUser.role==='admin'?renderADemands():renderCDemandsKanban();}
+  else {currentUser.role==='admin'?renderAActivities():renderCActivitiesKanban();}
+  showToast('❌ '+((r && r.msg) || (trelloResult && trelloResult.msg) || 'Falha ao mover'),'var(--red)');
+} else {
+  showToast('✅ Movido!');
+}
     });
   });
 }
 </script>
 <script>
+
+function getTrilhaDemanda(tipo) {
+  if (tipo === 'Arte / Design') return 'designer';
+  if (tipo === 'Vídeo / Reels' || tipo === 'Gravação') return 'audiovisual';
+  return 'gestao';
+}
 /* ═══════════════════════════════════════════════════
    DETAIL PANEL
 ═══════════════════════════════════════════════════ */
