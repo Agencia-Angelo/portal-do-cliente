@@ -1079,7 +1079,6 @@ function renderKanbanBoard(containerId, items, columns, itemType){
   // Mapeamento de status legados para colunas novas
   const LEGACY_STATUS_MAP = {
     'novo': 'Aguardando Info',
-    'em andamento': 'Em produção',
     'revisão': 'Aguardando aprovação',
     'revisao': 'Aguardando aprovação',
     'planejamento': 'Aguardando Info',
@@ -1199,8 +1198,12 @@ function wireKanbanDragHandlers(wrap, items, itemType){
       if(String(item.lista_trello || item.status || '').toLowerCase() === String(newStatus).toLowerCase()) return;
 const oldStatus = item.status;
 const oldListaTrello = item.lista_trello;
+const oldStatusProducao = item.status_producao;
 item.status = newStatus;
 item.lista_trello = newStatus;
+if(itemType === 'demand'){
+  item.status_producao = newStatus;
+}
       // Re-render otimista
       if(itemType==='demand'){
         if(currentUser.role==='admin') renderADemands();
@@ -1230,7 +1233,10 @@ hideLoading();
 
 if((r && !r.ok) || (trelloResult && !trelloResult.ok)){
   item.status = oldStatus;
-  item.lista_trello = oldListaTrello; // rollback
+  item.lista_trello = oldListaTrello;
+  if(itemType === 'demand'){
+    item.status_producao = oldStatusProducao;
+  }
   if(itemType==='demand'){currentUser.role==='admin'?renderADemands():renderCDemandsKanban();}
   else {currentUser.role==='admin'?renderAActivities():renderCActivitiesKanban();}
   showToast('❌ '+((r && r.msg) || (trelloResult && trelloResult.msg) || 'Falha ao mover'),'var(--red)');
@@ -2431,7 +2437,7 @@ function openADemandModal(id){
       document.getElementById('aDemTip').value=d.tipo||'Arte / Design';
       document.getElementById('aDemPra').value=d.prazo||'';
       document.getElementById('aDemPri').value=d.prioridade||'Normal';
-      document.getElementById('aDemStatus').value=d.status||'Novo';
+      document.getElementById('aDemStatus').value=d.lista_trello||d.status_producao||d.status||'Aguardando Info';
       document.getElementById('aDemDesc').value=d.desc||'';
       document.getElementById('aDemLink').value=d.materialLink||'';
       document.getElementById('aDemWpp').checked=d.materialWpp==='SIM';
@@ -3369,7 +3375,7 @@ async function enviarDemandaParaTrello(row){
       tipo: row.tipo,
       prazo: row.prazo,
       prioridade: row.prioridade,
-      status: row.lista_trello || row.status || '',
+      status: row.lista_trello || row.status || row.status_producao || '',
       desc: row.desc,
       materialLink: row.materialLink || '',
       materialWpp: row.materialWpp || '',
