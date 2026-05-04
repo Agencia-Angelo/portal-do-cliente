@@ -3414,7 +3414,7 @@ async function enviarDemandaParaTrello(row){
       tipo: row.tipo,
       prazo: row.prazo,
       prioridade: row.prioridade,
-      status: row.lista_trello || row.status_producao || row.status || '',
+      status: row.status || row.lista_trello || row.status_producao || '',
       desc: row.desc,
       materialLink: row.materialLink || '',
       materialWpp: row.materialWpp || '',
