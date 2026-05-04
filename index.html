@@ -360,7 +360,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </div>
 <div class="modal-bg" id="urlModal"><div class="modal"><h3>⚙️ Configurar Apps Script</h3><div class="info-box">Cole a URL do Apps Script publicado como App da Web.</div><div class="fg2"><label>URL</label><input id="urlInput" placeholder="https://script.google.com/macros/s/.../exec"/></div><div id="urlStatus" style="font-size:12px;margin-bottom:8px"></div><div class="modal-btns"><button class="btn-save" onclick="salvarUrl()">Salvar</button><button class="btn-cancel" onclick="closeModal('urlModal')">Cancelar</button><button class="btn-danger" onclick="removerUrl()">Remover</button></div></div></div>
 <div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><div class="fr"><div class="fg2"><label>Plano</label><select id="mPlano"><option>Marketing 360°</option><option>Digital</option><option>Conteúdo</option><option>Offline</option></select></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
-<div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Gravação</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
+<div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip" onchange="onADemTipoChange(this.value)"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Gravação</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
   <option>Aguardando Info</option>
   <option>Aprovado (DS/FM/ED)</option>
   <option>Em produção</option>
@@ -1760,11 +1760,7 @@ async function salvarDemanda(){
 
   const cn=myClientName();
   const resp=getDemResponsavel(tip);
-  const statusInicial = tip === 'Arte / Design'
-    ? 'A fazer'
-    : (tip === 'Vídeo / Reels' || tip === 'Gravação')
-      ? 'A fazer Filmmaker'
-      : 'Aguardando Info';
+  const statusInicial = getDefaultDemandStatusByTipo(tip);
 
   const antiga = DB.clientDemands.find(x=>String(x.id)===editId);
 
@@ -2425,19 +2421,22 @@ function openADemandModal(id){
   ['aDemTit','aDemPra','aDemDesc'].forEach(i=>document.getElementById(i).value='');
   document.getElementById('aDemTip').selectedIndex=0;
   document.getElementById('aDemPri').selectedIndex=0;
-  document.getElementById('aDemStatus').selectedIndex=0;
   document.getElementById('aDemLink').value='';
   document.getElementById('aDemWpp').checked=false;
   document.getElementById('btnDeleteADemand').style.display='none';
+
+  const statusEl = document.getElementById('aDemStatus');
+
   if(id){
     const d=[...DB.demands,...DB.clientDemands].find(x=>x.id===id);
     if(d){
+      const tipo = d.tipo || 'Arte / Design';
       document.getElementById('aDemCliente').value=d.cliente;
       document.getElementById('aDemTit').value=d.titulo;
-      document.getElementById('aDemTip').value=d.tipo||'Arte / Design';
+      document.getElementById('aDemTip').value=tipo;
       document.getElementById('aDemPra').value=d.prazo||'';
       document.getElementById('aDemPri').value=d.prioridade||'Normal';
-      document.getElementById('aDemStatus').value=d.lista_trello||d.status_producao||d.status||'Aguardando Info';
+      fillDemandStatusSelect(statusEl, tipo, d.lista_trello || d.status_producao || d.status || '');
       document.getElementById('aDemDesc').value=d.desc||'';
       document.getElementById('aDemLink').value=d.materialLink||'';
       document.getElementById('aDemWpp').checked=d.materialWpp==='SIM';
@@ -2447,6 +2446,8 @@ function openADemandModal(id){
       document.getElementById('aDemandModalTitle').textContent='Editar Demanda';
     }
   } else {
+    const tipo = document.getElementById('aDemTip').value || 'Arte / Design';
+    fillDemandStatusSelect(statusEl, tipo);
     document.getElementById('aDemandModalTitle').textContent='Nova Demanda';
   }
   document.getElementById('aDemandModal').classList.add('show');
@@ -2457,7 +2458,7 @@ async function saveADemand(){
   const wpp=document.getElementById('aDemWpp')?.checked||false;
   const tip=document.getElementById('aDemTip').value;
   const resp=getDemResponsavel(tip);
-  const statusSelecionado = document.getElementById('aDemStatus').value;
+  const statusSelecionado = getValidDemandStatusForTipo(tip, document.getElementById('aDemStatus').value);
 
   const antiga = [...DB.demands, ...DB.clientDemands].find(x=>String(x.id)===String(editId));
 
@@ -3346,6 +3347,44 @@ async function deleteAgenciaMeta(){
 function renderCActivitiesKanban(){ /* aba removida */ }
 function renderAActivities(){ /* aba removida */ }
 
+const DEMAND_STATUS_BY_TIPO = {
+  'Arte / Design': ['A fazer','Em andamento','Aguardando aprovação','Concluído'],
+  'Vídeo / Reels': ['A fazer Filmmaker','Gravando','Aguardando edição','A fazer Editor','Editando','Aguardando aprovação','Concluído'],
+  'Gravação': ['A fazer Filmmaker','Gravando','Aguardando edição'],
+  'Estratégia': ['Aguardando Info','Aprovado (DS/FM/ED)','Em produção','Aguardando cliente','Concluído'],
+  'Relatório': ['Aguardando Info','Aprovado (DS/FM/ED)','Em produção','Aguardando cliente','Concluído'],
+  'Ideia': ['Aguardando Info','Aprovado (DS/FM/ED)','Em produção','Aguardando cliente','Concluído'],
+  'Outro': ['Aguardando Info','Aprovado (DS/FM/ED)','Em produção','Aguardando cliente','Concluído']
+};
+
+function getDemandStatusOptionsByTipo(tipo){
+  return DEMAND_STATUS_BY_TIPO[tipo] || DEMAND_STATUS_BY_TIPO['Outro'];
+}
+
+function getDefaultDemandStatusByTipo(tipo){
+  const opts = getDemandStatusOptionsByTipo(tipo);
+  return opts[0] || 'Aguardando Info';
+}
+
+function getValidDemandStatusForTipo(tipo, status){
+  const opts = getDemandStatusOptionsByTipo(tipo);
+  return opts.includes(status) ? status : getDefaultDemandStatusByTipo(tipo);
+}
+
+function fillDemandStatusSelect(selectEl, tipo, selected){
+  if(!selectEl) return;
+  const opts = getDemandStatusOptionsByTipo(tipo);
+  const value = selected && opts.includes(selected) ? selected : getDefaultDemandStatusByTipo(tipo);
+  selectEl.innerHTML = opts.map(op => `<option value="${op}">${op}</option>`).join('');
+  selectEl.value = value;
+}
+
+function onADemTipoChange(tipo){
+  fillDemandStatusSelect(document.getElementById('aDemStatus'), tipo);
+  const respEl = document.getElementById('aDemResp');
+  if(respEl) respEl.value = getDemResponsavel(tipo);
+}
+
 function onDemTipoChange(tipo){
   const resp = getDemResponsavel(tipo);
   const el = document.getElementById('dResp');
@@ -3375,7 +3414,7 @@ async function enviarDemandaParaTrello(row){
       tipo: row.tipo,
       prazo: row.prazo,
       prioridade: row.prioridade,
-      status: row.lista_trello || row.status || row.status_producao || '',
+      status: row.lista_trello || row.status_producao || row.status || '',
       desc: row.desc,
       materialLink: row.materialLink || '',
       materialWpp: row.materialWpp || '',
