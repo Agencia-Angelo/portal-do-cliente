@@ -3281,8 +3281,6 @@ function getDemResponsavel(tipo){
 
 async function enviarDemandaParaTrello(row){
   try {
-    console.log('ENVIANDO ID DEMANDA:', row.id);
-
     const r = await sheetsPost({
       action: 'criarCardDemanda',
       idDemanda: String(row.id).trim(),
@@ -3299,14 +3297,7 @@ async function enviarDemandaParaTrello(row){
       clientUser: row.clientUser || ''
     });
 
-    if(r && r.ok){
-      row.trello_card_id = r.cardId || '';
-      row.enviado_trello = 'TRUE';
-      row.status_producao = r.lista || row.status || row.lista_trello || '';
-      console.log('✅ Card Trello criado:', r.cardId, '→ demanda', row.id);
-    } else {
-      console.warn('Trello não retornou OK:', r);
-    }
+    console.log('RETORNO TRELLO:', r);
 
     return r;
   } catch(e){
