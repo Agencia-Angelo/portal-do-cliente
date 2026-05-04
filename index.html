@@ -1741,8 +1741,8 @@ async function salvarDemanda(){
   const row={
     id:editId?+editId:nid(),
     cliente:cn, titulo:tit, tipo:tip, prazo:pra, prioridade:pri,
-    status:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.status||'Triagem'):'Triagem',
-    lista_trello:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.lista_trello||'Triagem'):'Triagem',
+    status:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.status||'A fazer'):'A fazer',
+lista_trello:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.lista_trello||'A fazer'):'A fazer',
     desc:des, clientUser:currentUser.user,
     materialLink:link, materialWpp:wpp?'SIM':'',
     responsavel:resp
