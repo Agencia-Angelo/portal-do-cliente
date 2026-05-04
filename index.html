@@ -1043,9 +1043,7 @@ function canDrop(item, targetStatus, itemType){
   if(!currentUser) return false;
   if(currentUser.role==='admin') return true;
   if(currentUser.role==='viewer') return false;
-  if(itemType==='demand' && String(item.clientUser||'') === String(currentUser.user||'')){
-    const allowed = ['Novo','Em andamento'];
-    return allowed.includes(targetStatus);
+  if(itemType==='demand' && String(item.clientUser||'') === String(currentUser.user||'')){ // Cliente só pode mover de volta para Triagem // O restante do fluxo é gerenciado pelo admin / Trello const allowed = ['Triagem']; return allowed.includes(targetStatus); 
   }
   return false;
 }
@@ -1062,14 +1060,8 @@ function effectiveStatus(item, columns){
 function renderKanbanBoard(containerId, items, columns, itemType){
   const wrap = document.getElementById(containerId);
   if(!wrap) return;
-  wrap.innerHTML = columns.map(col=>{
-    const colItems = items.filter(it => {
-  const colunaAtual = itemType === 'demand'
-    ? (it.lista_trello || it.status || 'Triagem')
-    : effectiveStatus(it, columns);
-
-  return String(colunaAtual).toLowerCase() === String(col.key).toLowerCase();
-});
+  Mapeamento de status legados para colunas novas const LEGACY_STATUS_MAP = { 'novo': 'Triagem', 'em andamento': 'Em produção', 'revisão': 'Aguardando aprovação', 'revisao': 'Aguardando aprovação', 'planejamento': 'Triagem', 'a fazer - filmmaker': 'A fazer Filmmaker' }; wrap.innerHTML = columns.map(col=>{ const colItems = items.filter(it => { let colunaAtual; if(itemType === 'demand'){ // Normaliza status legados antes de comparar const raw = String(it.lista_trello || it.status || 'Triagem').trim(); colunaAtual = LEGACY_STATUS_MAP[raw.toLowerCase()] || raw; } else { colunaAtual = effectiveStatus(it, columns); } return String(colunaAtual).toLowerCase() === String(col.key).toLowerCase(); 
+  });
     const cards = colItems.map(it => renderKanbanCard(it, itemType)).join('') ||
       '<div class="kanban-col-empty">Nenhum item</div>';
     return `<div class="kanban-col ${col.cls}" data-status="${col.key}" data-itemtype="${itemType}">
@@ -1712,8 +1704,7 @@ async function salvarDemanda(){
   const row={
     id:editId?+editId:nid(),
     cliente:cn, titulo:tit, tipo:tip, prazo:pra, prioridade:pri,
-    status:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.status||'Novo'):'Novo',
-    desc:des, clientUser:currentUser.user,
+    status:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.status||'Triagem'):'Triagem', lista_trello:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.lista_trello||'Triagem'):'Triagem', desc:des, clientUser:currentUser.user,
     materialLink:link, materialWpp:wpp?'SIM':'',
     responsavel:resp
   };
@@ -2367,17 +2358,7 @@ async function saveADemand(){
   const wpp=document.getElementById('aDemWpp')?.checked||false;
   const tip=document.getElementById('aDemTip').value;
   const resp=getDemResponsavel(tip);
-  const row={
-    id:editId||nid(),
-    cliente:document.getElementById('aDemCliente').value,
-    titulo:document.getElementById('aDemTit').value.trim(),
-    tipo:tip, prazo:document.getElementById('aDemPra').value,
-    prioridade:document.getElementById('aDemPri').value,
-    status:document.getElementById('aDemStatus').value,
-    desc:document.getElementById('aDemDesc').value,
-    clientUser:'', materialLink:link, materialWpp:wpp?'SIM':'',
-    responsavel:resp
-  };
+  const statusSelecionado = document.getElementById('aDemStatus').value; const row={ id:editId||nid(), cliente:document.getElementById('aDemCliente').value, titulo:document.getElementById('aDemTit').value.trim(), tipo:tip, prazo:document.getElementById('aDemPra').value, prioridade:document.getElementById('aDemPri').value, status:statusSelecionado, lista_trello:statusSelecionado, desc:document.getElementById('aDemDesc').value, clientUser:'', materialLink:link, materialWpp:wpp?'SIM':'', responsavel:resp };
   if(!row.titulo){showToast('⚠️ Título obrigatório.','var(--red)');return;}
   showLoading('Salvando…');
   if(editId){
@@ -3241,24 +3222,7 @@ function getDemResponsavel(tipo){
   return map[tipo] || '';
 }
 
-async function enviarDemandaParaTrello(row){
-  try {
-    const r = await sheetsPost({
-      action: 'criarCardDemanda',
-      cliente: row.cliente,
-      titulo: row.titulo,
-      tipo: row.tipo,
-      prazo: row.prazo,
-      prioridade: row.prioridade,
-      desc: row.desc,
-      materialLink: row.materialLink||'',
-      materialWpp: row.materialWpp||'',
-      responsavel: row.responsavel||'',
-      clientUser: row.clientUser||''
-    });
-    if(r.ok) Logger.log && Logger.log('Card Trello criado: ' + r.cardId);
-  } catch(e){ console.warn('Trello:', e.message); }
-}
+async function enviarDemandaParaTrello(row){ try { const r = await sheetsPost({ action: 'criarCardDemanda', idDemanda: String(row.id), cliente: row.cliente, titulo: row.titulo, tipo: row.tipo, prazo: row.prazo, prioridade: row.prioridade, desc: row.desc, materialLink: row.materialLink||'', materialWpp: row.materialWpp||'', responsavel: row.responsavel||'', clientUser: row.clientUser||'' }); if(r.ok) console.log('✅ Card Trello criado:', r.cardId, '→ demanda', row.id); } catch(e){ console.warn('Trello:', e.message); } }
 console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notificações');
 </script>
 </body>
