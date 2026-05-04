@@ -361,7 +361,6 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="modal-bg" id="urlModal"><div class="modal"><h3>⚙️ Configurar Apps Script</h3><div class="info-box">Cole a URL do Apps Script publicado como App da Web.</div><div class="fg2"><label>URL</label><input id="urlInput" placeholder="https://script.google.com/macros/s/.../exec"/></div><div id="urlStatus" style="font-size:12px;margin-bottom:8px"></div><div class="modal-btns"><button class="btn-save" onclick="salvarUrl()">Salvar</button><button class="btn-cancel" onclick="closeModal('urlModal')">Cancelar</button><button class="btn-danger" onclick="removerUrl()">Remover</button></div></div></div>
 <div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><div class="fr"><div class="fg2"><label>Plano</label><select id="mPlano"><option>Marketing 360°</option><option>Digital</option><option>Conteúdo</option><option>Offline</option></select></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
 <div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Gravação</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
-  <option>Triagem</option>
   <option>Aguardando Info</option>
   <option>Aprovado (DS/FM/ED)</option>
   <option>Em produção</option>
@@ -1003,7 +1002,6 @@ function renderClientFiles(){
    KANBAN — drag and drop
 ═══════════════════════════════════════════════════ */
 const GESTAO_COLUMNS = [
-  {key:'Triagem', label:'Triagem', cls:'col-novo', color:'var(--purple)'},
   {key:'Aguardando Info', label:'Aguardando Info', cls:'col-revisao', color:'var(--yellow)'},
   {key:'Aprovado (DS/FM/ED)', label:'Aprovado (DS/FM/ED)', cls:'col-andamento', color:'var(--blue)'},
   {key:'Em produção', label:'Em produção', cls:'col-andamento', color:'var(--orange)'},
@@ -1057,12 +1055,12 @@ function canDrop(item, targetStatus, itemType){
   if(!currentUser) return false;
   if(currentUser.role==='admin') return true;
   if(currentUser.role==='viewer') return false;
-  if(itemType==='demand' && String(item.clientUser||'') === String(currentUser.user||'')){
-    // Cliente só pode mover de volta para Triagem
-    // O restante do fluxo é gerenciado pelo admin / Trello
-    const allowed = ['Triagem'];
-    return allowed.includes(targetStatus);
-  }
+
+  // Sem Triagem: para evitar divergência entre Portal e Trello,
+  // o cliente não move demandas manualmente no Kanban.
+  // O fluxo operacional é controlado pelo admin e sincronizado pelo Trello.
+  if(itemType==='demand') return false;
+
   return false;
 }
 
@@ -1080,11 +1078,11 @@ function renderKanbanBoard(containerId, items, columns, itemType){
   if(!wrap) return;
   // Mapeamento de status legados para colunas novas
   const LEGACY_STATUS_MAP = {
-    'novo': 'Triagem',
+    'novo': 'Aguardando Info',
     'em andamento': 'Em produção',
     'revisão': 'Aguardando aprovação',
     'revisao': 'Aguardando aprovação',
-    'planejamento': 'Triagem',
+    'planejamento': 'Aguardando Info',
     'a fazer - filmmaker': 'A fazer Filmmaker'
   };
   wrap.innerHTML = columns.map(col=>{
@@ -1092,7 +1090,7 @@ function renderKanbanBoard(containerId, items, columns, itemType){
       let colunaAtual;
       if(itemType === 'demand'){
         // Normaliza status legados antes de comparar
-        const raw = String(it.lista_trello || it.status || 'Triagem').trim();
+        const raw = String(it.lista_trello || it.status || 'Aguardando Info').trim();
         colunaAtual = LEGACY_STATUS_MAP[raw.toLowerCase()] || raw;
       } else {
         colunaAtual = effectiveStatus(it, columns);
@@ -1224,7 +1222,7 @@ if (itemType === 'demand' && currentUser.role === 'admin' && item.trello_card_id
     action: 'moverCardTrello',
     cardId: item.trello_card_id,
     novoStatus: newStatus,
-    trilha: getTrilhaDemanda(item.tipo)
+    trilha: getTrilhaDemanda(item)
   });
 }
 
@@ -1245,7 +1243,23 @@ if((r && !r.ok) || (trelloResult && !trelloResult.ok)){
 </script>
 <script>
 
-function getTrilhaDemanda(tipo) {
+function getTrilhaDemanda(demandaOuTipo, statusOpcional) {
+  const isObj = demandaOuTipo && typeof demandaOuTipo === 'object';
+  const tipo = isObj ? String(demandaOuTipo.tipo || '') : String(demandaOuTipo || '');
+  const status = isObj
+    ? String(demandaOuTipo.lista_trello || demandaOuTipo.status || '')
+    : String(statusOpcional || '');
+
+  const s = status.trim().toLowerCase();
+
+  const gestao = ['aguardando info','aprovado (ds/fm/ed)','em produção','em producao','aguardando cliente'];
+  const designer = ['a fazer','em andamento','aguardando aprovação','aguardando aprovacao'];
+  const audiovisual = ['a fazer filmmaker','gravando','aguardando edição','aguardando edicao','a fazer editor','editando'];
+
+  if(gestao.includes(s)) return 'gestao';
+  if(designer.includes(s)) return 'designer';
+  if(audiovisual.includes(s)) return 'audiovisual';
+
   if (tipo === 'Arte / Design') return 'designer';
   if (tipo === 'Vídeo / Reels' || tipo === 'Gravação') return 'audiovisual';
   return 'gestao';
@@ -1258,9 +1272,9 @@ function getColumnsByTrilha(trilha) {
 
 function splitDemandasPorTrilha(lista) {
   return {
-    gestao: lista.filter(d => getTrilhaDemanda(d.tipo) === 'gestao'),
-    designer: lista.filter(d => getTrilhaDemanda(d.tipo) === 'designer'),
-    audiovisual: lista.filter(d => getTrilhaDemanda(d.tipo) === 'audiovisual')
+    gestao: lista.filter(d => getTrilhaDemanda(d) === 'gestao'),
+    designer: lista.filter(d => getTrilhaDemanda(d) === 'designer'),
+    audiovisual: lista.filter(d => getTrilhaDemanda(d) === 'audiovisual')
   };
 }
 
@@ -1734,33 +1748,67 @@ async function salvarDemanda(){
   const link=document.getElementById('dLink').value.trim();
   const wpp=document.getElementById('dWpp').checked;
   const editId=document.getElementById('demEditId').value;
+
   if(!tit||!tip){showToast('⚠️ Preencha título e tipo.','var(--red)');return;}
   if(currentUser.role==='viewer'){showToast('⚠️ Viewer não pode criar demandas.','var(--red)');return;}
+
   const cn=myClientName();
   const resp=getDemResponsavel(tip);
-const statusInicial = tip === 'Arte / Design'
-  ? 'A fazer'
-  : (tip === 'Vídeo / Reels' || tip === 'Gravação')
-    ? 'A fazer Filmmaker'
-    : 'Aguardando Info';
+  const statusInicial = tip === 'Arte / Design'
+    ? 'A fazer'
+    : (tip === 'Vídeo / Reels' || tip === 'Gravação')
+      ? 'A fazer Filmmaker'
+      : 'Aguardando Info';
 
-const row={
+  const antiga = DB.clientDemands.find(x=>String(x.id)===editId);
+
+  const row={
     id:editId?+editId:nid(),
-    cliente:cn, titulo:tit, tipo:tip, prazo:pra, prioridade:pri,
-    status:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.status||statusInicial):statusInicial,
-lista_trello:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.lista_trello||statusInicial):statusInicial,
-    desc:des, clientUser:currentUser.user,
-    materialLink:link, materialWpp:wpp?'SIM':'',
+    cliente:cn,
+    titulo:tit,
+    tipo:tip,
+    prazo:pra,
+    prioridade:pri,
+    status:editId?(antiga?.status||statusInicial):statusInicial,
+    lista_trello:editId?(antiga?.lista_trello||statusInicial):statusInicial,
+    status_producao:editId?(antiga?.status_producao||antiga?.lista_trello||antiga?.status||statusInicial):statusInicial,
+    trello_card_id:editId?(antiga?.trello_card_id||''):'',
+    enviado_trello:editId?(antiga?.enviado_trello||''):'',
+    desc:des,
+    clientUser:currentUser.user,
+    materialLink:link,
+    materialWpp:wpp?'SIM':'',
     responsavel:resp
   };
+
   showLoading(editId?'Atualizando demanda…':'Criando demanda…');
-  if(editId){const ix=DB.clientDemands.findIndex(x=>String(x.id)===editId);if(ix>=0)DB.clientDemands[ix]=row;}
-  else DB.clientDemands.push(row);
+
+  if(editId){
+    const ix=DB.clientDemands.findIndex(x=>String(x.id)===editId);
+    if(ix>=0) DB.clientDemands[ix]=row;
+  } else {
+    DB.clientDemands.push(row);
+  }
+
   await sheetsSave('Demandas',row,'cliente');
-  if(!editId) await enviarDemandaParaTrello(row);
+
+  if(!editId){
+    const tr = await enviarDemandaParaTrello(row);
+    if(tr && tr.ok){
+      row.trello_card_id = tr.cardId || row.trello_card_id || '';
+      row.enviado_trello = 'TRUE';
+      row.status = tr.lista || row.status;
+      row.lista_trello = tr.lista || row.lista_trello;
+      row.status_producao = tr.lista || row.status_producao || row.lista_trello || row.status;
+      await sheetsSave('Demandas',row,'cliente');
+      await syncAll(true);
+    }
+  }
+
   hideLoading();
   resetDemForm();
-  renderCDemandsKanban();renderCOverview();
+  renderCDemandsKanban();
+  renderCOverview();
   showToast(editId?'✅ Demanda atualizada!':'✅ Demanda enviada!');
 }
 function editClientDemand(id){
@@ -2404,30 +2452,62 @@ async function saveADemand(){
   const tip=document.getElementById('aDemTip').value;
   const resp=getDemResponsavel(tip);
   const statusSelecionado = document.getElementById('aDemStatus').value;
+
+  const antiga = [...DB.demands, ...DB.clientDemands].find(x=>String(x.id)===String(editId));
+
   const row={
     id:editId||nid(),
     cliente:document.getElementById('aDemCliente').value,
     titulo:document.getElementById('aDemTit').value.trim(),
-    tipo:tip, prazo:document.getElementById('aDemPra').value,
+    tipo:tip,
+    prazo:document.getElementById('aDemPra').value,
     prioridade:document.getElementById('aDemPri').value,
     status:statusSelecionado,
     lista_trello:statusSelecionado,
+    status_producao:statusSelecionado,
+    trello_card_id: antiga?.trello_card_id || '',
+    enviado_trello: antiga?.enviado_trello || '',
     desc:document.getElementById('aDemDesc').value,
-    clientUser:'', materialLink:link, materialWpp:wpp?'SIM':'',
+    clientUser: antiga?.clientUser || '',
+    materialLink:link,
+    materialWpp:wpp?'SIM':'',
     responsavel:resp
   };
+
   if(!row.titulo){showToast('⚠️ Título obrigatório.','var(--red)');return;}
+
   showLoading('Salvando…');
+
   if(editId){
     let ix=DB.demands.findIndex(x=>x.id===editId);
     if(ix>=0)DB.demands[ix]=row;
-    else{ix=DB.clientDemands.findIndex(x=>x.id===editId);if(ix>=0){row.clientUser=DB.clientDemands[ix].clientUser;DB.clientDemands[ix]=row;}}
-  } else DB.demands.push(row);
+    else{
+      ix=DB.clientDemands.findIndex(x=>x.id===editId);
+      if(ix>=0)DB.clientDemands[ix]=row;
+    }
+  } else {
+    DB.demands.push(row);
+  }
+
   await sheetsSave('Demandas',row,'admin');
-  if(!editId) await enviarDemandaParaTrello(row);
+
+  if(!editId){
+    const tr = await enviarDemandaParaTrello(row);
+    if(tr && tr.ok){
+      row.trello_card_id = tr.cardId || row.trello_card_id || '';
+      row.enviado_trello = 'TRUE';
+      row.status = tr.lista || row.status;
+      row.lista_trello = tr.lista || row.lista_trello;
+      row.status_producao = tr.lista || row.status_producao || row.lista_trello || row.status;
+      await sheetsSave('Demandas',row,'admin');
+      await syncAll(true);
+    }
+  }
+
   hideLoading();
   closeModal('aDemandModal');
-  renderADemands();renderDashAdmin();
+  renderADemands();
+  renderDashAdmin();
   showToast('✅ Salvo!');
 }
 async function deleteADemand(){const id=+document.getElementById('aDemEditId').value;if(id)await deleteADemandById(id);closeModal('aDemandModal');}
@@ -3298,6 +3378,14 @@ async function enviarDemandaParaTrello(row){
     });
 
     console.log('RETORNO TRELLO:', r);
+
+    if(r && r.ok){
+      row.trello_card_id = r.cardId || row.trello_card_id || '';
+      row.enviado_trello = 'TRUE';
+      row.status = r.lista || row.status || '';
+      row.lista_trello = r.lista || row.lista_trello || row.status || '';
+      row.status_producao = r.lista || row.status_producao || row.lista_trello || row.status || '';
+    }
 
     return r;
   } catch(e){
