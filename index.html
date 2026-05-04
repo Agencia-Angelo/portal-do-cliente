@@ -3406,7 +3406,6 @@ function getDemResponsavel(tipo){
 
 async function enviarDemandaParaTrello(row){
   try {
-    console.log('STATUS ENVIADO:', row.status, '| LISTA:', row.lista_trello, '| TIPO:', row.tipo);
     const r = await sheetsPost({
       action: 'criarCardDemanda',
       idDemanda: String(row.id).trim(),
