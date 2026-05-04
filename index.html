@@ -1738,11 +1738,17 @@ async function salvarDemanda(){
   if(currentUser.role==='viewer'){showToast('⚠️ Viewer não pode criar demandas.','var(--red)');return;}
   const cn=myClientName();
   const resp=getDemResponsavel(tip);
-  const row={
+const statusInicial = tip === 'Arte / Design'
+  ? 'A fazer'
+  : (tip === 'Vídeo / Reels' || tip === 'Gravação')
+    ? 'A fazer Filmmaker'
+    : 'Aguardando Info';
+
+const row={
     id:editId?+editId:nid(),
     cliente:cn, titulo:tit, tipo:tip, prazo:pra, prioridade:pri,
-    status:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.status||'A fazer'):'A fazer',
-lista_trello:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.lista_trello||'A fazer'):'A fazer',
+    status:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.status||statusInicial):statusInicial,
+lista_trello:editId?(DB.clientDemands.find(x=>String(x.id)===editId)?.lista_trello||statusInicial):statusInicial,
     desc:des, clientUser:currentUser.user,
     materialLink:link, materialWpp:wpp?'SIM':'',
     responsavel:resp
@@ -3275,14 +3281,17 @@ function getDemResponsavel(tipo){
 
 async function enviarDemandaParaTrello(row){
   try {
+    console.log('ENVIANDO ID DEMANDA:', row.id);
+
     const r = await sheetsPost({
       action: 'criarCardDemanda',
-      idDemanda: String(row.id),
+      idDemanda: String(row.id).trim(),
       cliente: row.cliente,
       titulo: row.titulo,
       tipo: row.tipo,
       prazo: row.prazo,
       prioridade: row.prioridade,
+      status: row.lista_trello || row.status || '',
       desc: row.desc,
       materialLink: row.materialLink || '',
       materialWpp: row.materialWpp || '',
@@ -3293,16 +3302,15 @@ async function enviarDemandaParaTrello(row){
     if(r && r.ok){
       row.trello_card_id = r.cardId || '';
       row.enviado_trello = 'TRUE';
+      row.status_producao = r.lista || row.status || row.lista_trello || '';
       console.log('✅ Card Trello criado:', r.cardId, '→ demanda', row.id);
     } else {
       console.warn('Trello não retornou OK:', r);
-      showToast('⚠️ Card criado? Verifique retorno do Trello.', 'var(--yellow)');
     }
 
     return r;
   } catch(e){
     console.warn('Trello:', e.message);
-    showToast('⚠️ Demanda salva, mas houve erro ao vincular Trello.', 'var(--yellow)');
     return { ok:false, msg:e.message };
   }
 }
