@@ -3284,13 +3284,27 @@ async function enviarDemandaParaTrello(row){
       prazo: row.prazo,
       prioridade: row.prioridade,
       desc: row.desc,
-      materialLink: row.materialLink||'',
-      materialWpp: row.materialWpp||'',
-      responsavel: row.responsavel||'',
-      clientUser: row.clientUser||''
+      materialLink: row.materialLink || '',
+      materialWpp: row.materialWpp || '',
+      responsavel: row.responsavel || '',
+      clientUser: row.clientUser || ''
     });
-    if(r.ok) console.log('✅ Card Trello criado:', r.cardId, '→ demanda', row.id);
-  } catch(e){ console.warn('Trello:', e.message); }
+
+    if(r && r.ok){
+      row.trello_card_id = r.cardId || '';
+      row.enviado_trello = 'TRUE';
+      console.log('✅ Card Trello criado:', r.cardId, '→ demanda', row.id);
+    } else {
+      console.warn('Trello não retornou OK:', r);
+      showToast('⚠️ Card criado? Verifique retorno do Trello.', 'var(--yellow)');
+    }
+
+    return r;
+  } catch(e){
+    console.warn('Trello:', e.message);
+    showToast('⚠️ Demanda salva, mas houve erro ao vincular Trello.', 'var(--yellow)');
+    return { ok:false, msg:e.message };
+  }
 }
 console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notificações');
 </script>
