@@ -370,7 +370,6 @@ tr:hover td{background:rgba(255,255,255,.015)}
   <option>Aguardando aprovação</option>
   <option>A fazer Filmmaker</option>
   <option>Gravando</option>
-  <option>Aguardando edição</option>
   <option>Editando</option>
   <option>Concluído</option>
 </select></div><div class="fg2"><label>Descrição</label><textarea id="aDemDesc"></textarea></div><div class="fg2"><label>Material de base</label><input id="aDemLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="aDemWpp" style="width:16px;height:16px;cursor:pointer"/>
@@ -1021,8 +1020,7 @@ const AUDIOVISUAL_COLUMNS = [
   {key:'Orientações', label:'Orientações', cls:'col-novo', color:'var(--purple)'},
   {key:'A fazer Filmmaker', label:'A fazer Filmmaker', cls:'col-novo', color:'var(--purple)'},
   {key:'Gravando', label:'Gravando', cls:'col-andamento', color:'var(--orange)'},
-  {key:'Aguardando edição', label:'Aguardando edição', cls:'col-revisao', color:'var(--yellow)'},
-  {key:'A fazer Editor', label:'A fazer Editor', cls:'col-novo', color:'var(--purple)'},
+  {key:'A fazer - Editor', label:'A fazer - Editor', cls:'col-novo', color:'var(--purple)'},
   {key:'Editando', label:'Editando', cls:'col-andamento', color:'var(--orange)'},
   {key:'Aguardando aprovação', label:'Aguardando aprovação', cls:'col-revisao', color:'var(--blue)'},
   {key:'Concluído', label:'Concluído', cls:'col-concluido', color:'var(--green)'}
@@ -3349,8 +3347,8 @@ function renderAActivities(){ /* aba removida */ }
 
 const DEMAND_STATUS_BY_TIPO = {
   'Arte / Design': ['A fazer','Em andamento','Aguardando aprovação','Concluído'],
-  'Vídeo / Reels': ['A fazer Filmmaker','Gravando','Aguardando edição','A fazer Editor','Editando','Aguardando aprovação','Concluído'],
-  'Gravação': ['A fazer Filmmaker','Gravando','Aguardando edição'],
+  'Vídeo / Reels': ['A fazer Filmmaker','Gravando','A fazer - Editor','Editando','Aguardando aprovação','Concluído'],
+  'Gravação': ['A fazer Filmmaker','Gravando','A fazer - Editor'],
   'Estratégia': ['Aguardando Info','Aprovado (DS/FM/ED)','Em produção','Aguardando cliente','Concluído'],
   'Relatório': ['Aguardando Info','Aprovado (DS/FM/ED)','Em produção','Aguardando cliente','Concluído'],
   'Ideia': ['Aguardando Info','Aprovado (DS/FM/ED)','Em produção','Aguardando cliente','Concluído'],
