@@ -271,7 +271,6 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="ni" onclick="cNav('campanhas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span class="nl">Campanhas</span></div>
 <div class="ni" onclick="cNav('drive',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg><span class="nl">Arquivos</span></div>
 <div class="ni" onclick="cNav('briefing',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="nl">Briefing</span></div>
-<div class="ni" onclick="cNav('preferencias',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/></svg><span class="nl">Preferências</span></div>
 <div class="ni" onclick="cNav('support',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="nl">Suporte</span></div>
 </nav>
 <div class="sb-foot" onclick="doLogout()"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="fl">Sair</span></div>
@@ -297,7 +296,6 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="section" id="c-campanhas"><div class="readonly-notice">🔒 Campanhas gerenciadas pela Agência Ângelo.</div><div id="c-camp-list"></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Campanhas</div></div><div id="c-camp-metas"></div></div></div>
 <div class="section" id="c-drive"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Enviar Arquivo</div></div><div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)"><p>Arraste ou <strong>clique para selecionar</strong></p><p style="font-size:11px;margin-top:4px;color:var(--muted)">PDF, JPG, PNG, MP4, ZIP — suporte a arquivos grandes (upload chunked)</p></div><input type="file" id="fileInput" class="file-hidden" multiple onchange="handleFileSelect(this.files)"/><ul class="up-file-list" id="upList"></ul></div><div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:11px;background:var(--card2);border-radius:9px;border:1px solid var(--border);font-size:12px"><span style="color:var(--muted)">Pasta Drive:</span><span style="color:var(--blue);cursor:pointer;font-weight:600" id="driveFolderLabel" onclick="openClientDriveFolder()">Abrir minha pasta →</span></div><div class="tabs"><div class="tab active" onclick="filterFiles('all',this)">Todos</div><div class="tab" onclick="filterFiles('arte',this)">Artes</div><div class="tab" onclick="filterFiles('video',this)">Vídeos</div><div class="tab" onclick="filterFiles('doc',this)">Docs</div></div><div class="fg-grid" id="filesGrid"></div></div></div>
 <div class="section" id="c-briefing"><div class="info-card" id="briefingInfoCard">📋 Este é o <strong>Briefing da sua Marca</strong>. As informações aqui ajudam a agência a criar conteúdo alinhado com sua identidade. <span id="briefingReadonlyNote" style="display:none;color:var(--purple)">🔒 Você tem acesso somente leitura — peça ao owner para editar.</span></div><div id="briefingContainer"></div><div style="display:flex;gap:10px;margin-top:16px" id="briefingBtns"><button onclick="salvarBriefing()" class="btn-save" id="btnSaveBriefing">💾 Salvar Briefing</button><span id="briefingMeta" style="font-size:11px;color:var(--muted);align-self:center"></span></div></div>
-<div class="section" id="c-preferencias"><div class="pref-section"><div class="pref-title">🔔 Notificações</div><div class="toggle-row"><span>E-mail ao receber novo arquivo</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div><div class="toggle-row"><span>Alertas de prazo próximo</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div><div class="toggle-row"><span>Resumo semanal</span><div class="toggle" onclick="this.classList.toggle('on')"></div></div></div><div class="pref-section"><div class="pref-title">👤 Dados de Contato</div><div class="fr"><div class="fg2"><label>Nome</label><input id="prefNome"/></div><div class="fg2"><label>E-mail</label><input id="prefEmail"/></div></div><div class="fr"><div class="fg2"><label>WhatsApp</label><input id="prefWpp"/></div><div class="fg2"><label>Instagram</label><input id="prefInsta"/></div></div><button onclick="showToast('✅ Preferências salvas!')" class="btn-save">Salvar</button></div><div class="card" id="c-contrato-info"></div></div>
 <div class="section" id="c-support"><div class="g2"><div><div style="background:linear-gradient(135deg,var(--card2),var(--card));border-radius:13px;padding:22px;border:1px solid var(--border);text-align:center;margin-bottom:18px"><div style="width:60px;height:60px;background:linear-gradient(135deg,var(--orange),#9b1e6b);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 10px">A</div><div style="font-size:15px;font-weight:800;margin-bottom:3px">Adson Ângelo</div><div style="font-size:12px;color:var(--muted);margin-bottom:14px">Consultor de Marketing</div><div style="display:flex;gap:8px;justify-content:center"><button onclick="window.open('https://wa.me/5584991236489','_blank')" class="btn-save" style="width:auto;padding:9px 18px">WhatsApp</button><button onclick="showToast('contato@agenciaangelo.com')" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:9px 18px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer">Email</button></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Mensagem</div></div><textarea placeholder="Sua dúvida..." style="width:100%;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-size:12px;resize:vertical;min-height:80px;margin-bottom:10px;font-family:inherit;outline:none"></textarea><button onclick="showToast('Mensagem enviada!')" class="btn-save" style="width:auto;padding:9px 20px;font-size:12px">Enviar</button></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>FAQ</div></div><div id="c-faq-list"></div></div></div></div>
 </div>
 </main>
@@ -386,7 +384,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </div>
 </div>
 <div class="modal-bg" id="urlModal"><div class="modal"><h3>⚙️ Configurar Apps Script</h3><div class="info-box">Cole a URL do Apps Script publicado como App da Web.</div><div class="fg2"><label>URL</label><input id="urlInput" placeholder="https://script.google.com/macros/s/.../exec"/></div><div id="urlStatus" style="font-size:12px;margin-bottom:8px"></div><div class="modal-btns"><button class="btn-save" onclick="salvarUrl()">Salvar</button><button class="btn-cancel" onclick="closeModal('urlModal')">Cancelar</button><button class="btn-danger" onclick="removerUrl()">Remover</button></div></div></div>
-<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><div class="fr"><div class="fg2"><label>Plano</label><select id="mPlano"><option>Marketing 360°</option><option>Digital</option><option>Conteúdo</option><option>Offline</option></select></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
+<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><div class="fr"><div class="fg2"><label>Plano</label><select id="mPlano"><option>Marketing 360°</option><option>Digital</option><option>Conteúdo</option><option>Offline</option></select></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
 <div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip" onchange="onADemTipoChange(this.value)"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Gravação</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
   <option>Aguardando Info</option>
   <option>Aprovado (DS/FM/ED)</option>
@@ -510,10 +508,10 @@ tr:hover td{background:rgba(255,255,255,.015)}
   <div class="modal">
     <h3 id="agenciaMetaModalTitle">Definir Meta de Produção</h3>
     <input type="hidden" id="agenciaMetaEditId" value="">
-    <div class="info-box">Defina a meta de posts a serem produzidos no mês para um cliente específico (ou para a agência como um todo, escolhendo "Geral da Agência").</div>
+    <div class="info-box">Defina a meta de posts a serem produzidos no mês para um cliente específico.</div>
     <div class="fr">
       <div class="fg2"><label>Mês</label><input type="month" id="agenciaMetaMes"/></div>
-      <div class="fg2"><label>Cliente</label><select id="agenciaMetaCliente" class="client-select"><option value="0">📊 Geral da Agência</option></select></div>
+      <div class="fg2"><label>Cliente</label><select id="agenciaMetaCliente" class="client-select"></select></div>
     </div>
     <div class="fg2"><label>Meta de posts no mês</label><input id="agenciaMetaPosts" type="number" min="0" placeholder="ex: 12"/></div>
     <div class="modal-btns">
@@ -800,16 +798,9 @@ function enterAdmin(){
   hideLoading();
 }
 function applyRolePermissions(){
-  // Para role operacional/viewer, esconder aba Preferências (contrato/valor)
   const role = currentUser.role;
-  const hide = (role==='operacional' || role==='viewer');
-  // Sidebar agora: 0=overview, 1=demands, 2=ind, 3=rel, 4=merc, 5=est, 6=cal, 7=camp, 8=drive, 9=briefing, 10=preferencias, 11=support
-  const prefNav = document.querySelectorAll('#clientApp .ni')[10];
-  if(prefNav){ prefNav.style.display = hide ? 'none':''; }
-  // Viewer não pode criar demandas
   const demForm = document.getElementById('demFormWrap');
   if(demForm) demForm.style.display = (role==='viewer') ? 'none' : 'block';
-  // Viewer e operacional não podem adicionar indicadores próprios
   const btnAddInd = document.querySelector('#c-indicadores .btn-add');
   if(btnAddInd) btnAddInd.style.display = (role==='owner') ? 'inline-flex' : 'none';
 }
@@ -848,7 +839,7 @@ async function restoreSession(){
 /* ═══════════════════════════════════════════════════
    NAV (cliente e admin)
 ═══════════════════════════════════════════════════ */
-const cTitles={overview:'Visão Geral',demands:'Demandas',indicadores:'Indicadores',relatorios:'Relatórios',mercado:'Mercado',estrategias:'Estratégias',calendario:'Calendário',campanhas:'Campanhas',drive:'Arquivos',briefing:'Briefing da Marca',preferencias:'Preferências',support:'Suporte'};
+const cTitles={overview:'Visão Geral',demands:'Demandas',indicadores:'Indicadores',relatorios:'Relatórios',mercado:'Mercado',estrategias:'Estratégias',calendario:'Calendário',campanhas:'Campanhas',drive:'Arquivos',briefing:'Briefing da Marca',support:'Suporte'};
 function cNav(id,el){
   document.querySelectorAll('#clientApp .section').forEach(s=>s.classList.remove('active'));
   const target = document.getElementById('c-'+id);
@@ -1064,7 +1055,7 @@ function filterFiles(type,el){currentFileFilter=type;document.querySelectorAll('
 function renderClientFiles(){
   const grid=document.getElementById('filesGrid');if(!grid)return;
   const cn=myClientName();
-  const mine=DB.arquivos.filter(a=>a.cliente===cn||a.clientUser===currentUser?.user);
+  const mine=DB.arquivos.filter(a=>String(a.clientUser||'')===String(currentUser?.user||''));
   const tMatch={arte:f=>(f.mimeType||'').startsWith('image/')||/arte|design/i.test(f.tipo||''),video:f=>(f.mimeType||'').startsWith('video/')||/video|reel|grava/i.test(f.tipo||''),doc:f=>/pdf|doc|word|sheet|xls/i.test(f.mimeType||'')||/documento|relat/i.test(f.tipo||'')};
   const list=mine.filter(f=>currentFileFilter==='all'?true:(tMatch[currentFileFilter]?.(f)));
   if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--muted);font-size:12px">Nenhum arquivo ainda.</div>';return;}
@@ -1456,11 +1447,12 @@ function detailDemanda(id){
   ) + dGrid(dField('Tipo',d.tipo),dField('Prazo',fmtDate(d.prazo)))
     + dField('Cliente',d.cliente)
     + (d.clientUser?dField('Criado por',d.clientUser):'')
-    + dDesc(d.desc);
+    + ((currentUser?.role==='admin' || String(d.descricaoLiberada||'').toUpperCase()==='SIM') ? dDesc(d.desc) : '<div class="detail-desc-box">Descrição ainda não liberada pela agência.</div>');
 
   let footer='';
   if(currentUser?.role==='admin'){
     footer = dBtn('✏️ Editar','primary',`closeDetail();openADemandModal(${d.id})`) +
+             (String(d.descricaoLiberada||'').toUpperCase()==='SIM' ? '' : dBtn('🔓 Liberar descrição para o cliente','secondary',`liberarDescricaoDemanda('${d.id}')`)) +
              dBtn('💬 Avisar no WhatsApp','secondary',`closeDetail();avisarWhatsApp('demanda',${d.id})`);
     if(remocao){
       footer += dBtn('✅ Cancelar solicitação de remoção','secondary',`cancelarRemocaoDem('${d.id}')`);
@@ -1476,6 +1468,24 @@ function detailDemanda(id){
   }
   openDetail('📌',d.titulo,`Demanda • ${d.cliente}`,body,footer);
 }
+
+async function liberarDescricaoDemanda(id){
+  const d=[...DB.demands,...DB.clientDemands].find(x=>String(x.id)===String(id));
+  if(!d)return;
+  d.descricaoLiberada='SIM';
+  showLoading('Liberando descrição…');
+  const r=await sheetsPost({action:'liberarDescricaoDemanda', id});
+  hideLoading();
+  if(r && r.ok){
+    showToast('✅ Descrição liberada para o cliente!');
+    closeDetail();
+    if(currentUser?.role==='admin') renderADemands(); else renderCDemandsKanban();
+  } else {
+    d.descricaoLiberada='';
+    showToast('❌ '+((r&&r.msg)||'Erro ao liberar descrição'),'var(--red)');
+  }
+}
+
 async function removeDemandAdmin(id){
   if(!confirm('Remover esta demanda permanentemente? Esta ação não pode ser desfeita.'))return;
   closeDetail();
@@ -1758,7 +1768,6 @@ function renderClientSections(){
   renderCEstrategias();
   calYear=new Date().getFullYear();calMonth=new Date().getMonth();renderCalendar();
   renderCCampanhas();
-  renderCPreferencias();
   renderCFaq();
   renderClientFiles();
   updateClientDriveLabel();
@@ -1798,8 +1807,15 @@ function renderCOverview(){
       <div style="flex:1"><div style="font-size:13px;font-weight:600">${d.titulo}</div>
       <div style="font-size:11px;color:var(--muted)">${d.tipo||'—'} • ${fmtDate(d.prazo)}</div></div>
       <span class="b bor">${d.prioridade||'Normal'}</span></div>`).join('')||'<div style="color:var(--muted);font-size:12px;padding:10px">Nenhuma demanda em andamento.</div>';
-  document.getElementById('c-score-ring').style.background='conic-gradient(var(--orange) 0% 78%,var(--border) 78%)';
-  document.getElementById('c-score-rows').innerHTML=['Respostas/92%','Aprovações/85%','Briefings/70%','Reuniões/100%'].map(r=>{const[l,v]=r.split('/');return `<div class="si2"><span>${l}</span><span style="font-weight:700;color:var(--orange)">${v}</span></div>`;}).join('');
+  const cliScore = DB.clients.find(c=>String(c.nome)===String(cn)) || currentUser.clientData || {};
+  const scoreGeral = Math.max(0, Math.min(100, +(cliScore.scoreGeral || 0)));
+  const scoreRespostas = Math.max(0, Math.min(100, +(cliScore.scoreRespostas || 0)));
+  const scoreAprovacoes = Math.max(0, Math.min(100, +(cliScore.scoreAprovacoes || 0)));
+  const scoreReunioes = Math.max(0, Math.min(100, +(cliScore.scoreReunioes || 0)));
+  const ring=document.getElementById('c-score-ring');
+  ring.style.background=`conic-gradient(var(--orange) 0% ${scoreGeral}%,var(--border) ${scoreGeral}%)`;
+  const ringNum=ring.querySelector('div'); if(ringNum) ringNum.textContent=scoreGeral;
+  document.getElementById('c-score-rows').innerHTML=[['Respostas',scoreRespostas],['Aprovações',scoreAprovacoes],['Reuniões',scoreReunioes]].map(([l,v])=>`<div class="si2"><span>${l}</span><span style="font-weight:700;color:var(--orange)">${v}%</span></div>`).join('');
   document.getElementById('c-metas-list').innerHTML=myMetas.length?myMetas.map(metaBarHTML).join(''):'<div style="color:var(--muted);font-size:12px;padding:10px">Sem metas cadastradas.</div>';
 }
 function metaBarHTML(m){
@@ -1859,6 +1875,7 @@ async function salvarDemanda(){
     status_producao:editId?(antiga?.status_producao||antiga?.lista_trello||antiga?.status||statusInicial):statusInicial,
     dataConclusao: (()=>{ const s=editId?(antiga?.status||statusInicial):statusInicial; return isConcluido(s)?(antiga?.dataConclusao||new Date().toISOString().slice(0,10)):''; })(),
     trello_card_id:editId?(antiga?.trello_card_id||''):'',
+    descricaoLiberada: editId?(antiga?.descricaoLiberada||''):'',
     enviado_trello:editId?(antiga?.enviado_trello||''):'',
     desc:des,
     clientUser:currentUser.user,
@@ -2031,10 +2048,11 @@ function renderCPreferencias(){
 }
 function renderCFaq(){
   const faqs=[
-    ['Como envio uma demanda?','Na aba Demandas, preencha título, tipo, prazo e descrição. Pode anexar arquivos de referência.'],
-    ['Quantos dias para resposta?','Respostas em até 24h úteis. Demandas urgentes em até 4h.'],
-    ['Onde vejo os relatórios?','Na aba Relatórios.'],
-    ['Como acesso minha pasta do Drive?','Aba Arquivos → "Abrir minha pasta".']
+    ['Como eu crio uma nova demanda?','Acesse a aba Demandas, clique em Nova Demanda e preencha título, tipo, prazo, prioridade e uma descrição objetiva do que precisa ser produzido. Quanto mais contexto você enviar, melhor será a entrega.'],
+    ['Como envio o material de base?','Você pode colar um link no campo Material de base ou marcar que o material foi enviado pelo WhatsApp. Use esse espaço para referências, fotos, vídeos, textos, orientações ou exemplos.'],
+    ['Como funcionam os prazos?','Informe o prazo desejado na criação da demanda. A equipe avalia o volume e a complexidade do pedido e acompanha a evolução pelo próprio portal. Demandas urgentes devem ser sinalizadas como prioridade alta ou urgente.'],
+    ['Como aprovo ou peço ajustes?','Quando a demanda avançar para etapa de aprovação, revise o material enviado pela equipe e responda com aprovação ou ajustes necessários. Procure concentrar as alterações em uma resposta clara para agilizar o processo.'],
+    ['Onde acompanho minhas demandas?','Na aba Demandas você acompanha o status de cada solicitação, visualiza prazos e confere o andamento da produção.']
   ];
   document.getElementById('c-faq-list').innerHTML=faqs.map((f,i)=>`
     <div class="c-row-wrap">
@@ -2347,7 +2365,7 @@ function closeModal(id){document.getElementById(id).classList.remove('show');}
 /* CLIENT */
 function openClientModal(){
   document.getElementById('editClientIdx').value=-1;
-  ['mNome','mUser','mPass','mEmp','mDrive','mContratoIni','mContratoFim','mRenovacao','mValor','mAnivEmp','mFundacao','mColabs'].forEach(id=>document.getElementById(id).value='');
+  ['mNome','mUser','mPass','mEmp','mDrive','mContratoIni','mContratoFim','mRenovacao','mValor','mAnivEmp','mFundacao','mColabs','mScoreGeral','mScoreRespostas','mScoreAprovacoes','mScoreReunioes'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('mPlano').selectedIndex=0;
   document.getElementById('mStatus').selectedIndex=0;
   document.getElementById('clientModalTitle').textContent='Novo Cliente';
@@ -2364,7 +2382,7 @@ function editClientModal(id){
   const set=(i,v)=>{const el=document.getElementById(i);if(el)el.value=v||'';};
   set('mNome',c.nome);set('mUser',c.user);set('mPass','');set('mEmp',c.emp);set('mDrive',c.drive);
   set('mContratoIni',c.contratoIni);set('mContratoFim',c.contratoFim);set('mRenovacao',c.renovacao);set('mValor',c.valor);
-  set('mAnivEmp',c.anivEmp);set('mFundacao',c.fundacao);set('mColabs',c.colabs);
+  set('mAnivEmp',c.anivEmp);set('mFundacao',c.fundacao);set('mColabs',c.colabs);set('mScoreGeral',c.scoreGeral);set('mScoreRespostas',c.scoreRespostas);set('mScoreAprovacoes',c.scoreAprovacoes);set('mScoreReunioes',c.scoreReunioes);
   document.getElementById('mPlano').value=c.plano||'Marketing 360°';
   document.getElementById('mStatus').value=c.status||'Ativo';
   document.getElementById('clientModalTitle').textContent='Editar Cliente';
@@ -2394,7 +2412,11 @@ async function saveClient(){
     anivEmp: document.getElementById('mAnivEmp').value,
     fundacao: document.getElementById('mFundacao').value,
     colabs: document.getElementById('mColabs').value,
-    contratoArq: contratoTemp?.name||''
+    contratoArq: contratoTemp?.name||'',
+    scoreGeral: Math.max(0, Math.min(100, +document.getElementById('mScoreGeral').value || 0)),
+    scoreRespostas: Math.max(0, Math.min(100, +document.getElementById('mScoreRespostas').value || 0)),
+    scoreAprovacoes: Math.max(0, Math.min(100, +document.getElementById('mScoreAprovacoes').value || 0)),
+    scoreReunioes: Math.max(0, Math.min(100, +document.getElementById('mScoreReunioes').value || 0))
   };
   if(!row.nome||!row.user){showToast('⚠️ Preencha nome e usuário.','var(--red)');return;}
   showLoading('Salvando cliente…');
@@ -2592,6 +2614,7 @@ async function saveADemand(){
       ? (antiga?.dataConclusao || new Date().toISOString().slice(0,10))
       : '',
     trello_card_id: antiga?.trello_card_id || '',
+    descricaoLiberada: antiga?.descricaoLiberada || '',
     enviado_trello: antiga?.enviado_trello || '',
     desc:document.getElementById('aDemDesc').value,
     clientUser: antiga?.clientUser || '',
@@ -3532,7 +3555,7 @@ async function reloadMetasAgencia(){
 function openAgenciaMetaModal(clienteId){
   document.getElementById('agenciaMetaEditId').value = '';
   const sel = document.getElementById('agenciaMetaCliente');
-  sel.innerHTML = '<option value="0">📊 Geral da Agência</option>' + DB.clients.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('');
+  sel.innerHTML = DB.clients.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('');
   const mesRef = document.getElementById('agenciaMesRef').value || (() => {
     const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;
   })();
