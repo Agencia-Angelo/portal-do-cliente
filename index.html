@@ -277,8 +277,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <main class="main">
 <div class="topbar"><div class="page-title" id="cTitle">Visão Geral</div><div class="tbr"><div class="notif" onclick="syncAll(true)" title="Sincronizar dados"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 5.36A9 9 0 0020.49 15"/></svg></div><div class="notif" id="cNotifBell" onclick="openNotifPanel()" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><div class="notif-badge" id="cNotifBadge" style="display:none">0</div></div><div class="uchip"><div class="uav" id="cTAv">A</div><span id="cTName" style="font-size:13px;font-weight:600">Cliente</span></div></div></div>
 <div class="content">
-<div class="section active" id="c-overview"><div class="kpi-grid" id="c-kpi-overview"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Atividades Recentes</div></div><div id="c-ov-act-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Score do Cliente</div></div><div class="sw" id="c-score-ring"><div style="width:68px;height:68px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">78</div></div><div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px">Colaboração excelente</div><div id="c-score-rows"></div></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas do Mês</div></div><div id="c-metas-list"></div></div></div>
-<div class="section" id="c-activities" style="display:none"><!-- Aba removida: tudo agora é Demandas --></div>
+<div class="section active" id="c-overview"><div class="kpi-grid" id="c-kpi-overview"></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Score do Cliente</div></div><div class="sw" id="c-score-ring"><div style="width:68px;height:68px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">78</div></div><div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px">Colaboração excelente</div><div id="c-score-rows"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas do Mês</div></div><div id="c-metas-list"></div></div></div>
 <div class="section" id="c-demands"><div class="dem-form" id="demFormWrap"><h3 style="font-size:15px;font-weight:800;margin-bottom:4px" id="demFormTitle">➕ Nova Demanda</h3><input type="hidden" id="demEditId" value=""><div class="fr"><div class="fg2"><label>Título</label><input id="dTit"/></div><div class="fg2"><label>Tipo</label><select id="dTip" onchange="onDemTipoChange(this.value)"><option value="">Selecione...</option><option>Arte / Design</option><option>Vídeo / Reels</option><option>Gravação</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="dPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="dPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Responsável</label><input id="dResp" readonly style="background:var(--card2);color:var(--muted);cursor:not-allowed" placeholder="Definido pelo tipo"/></div><div class="fg2"><label>Descrição</label><textarea id="dDes" placeholder="Detalhe cores, referências, medidas..."></textarea></div><div class="fg2"><label>Material de base</label><input id="dLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="dWpp" style="width:16px;height:16px;cursor:pointer"/><label for="dWpp" style="font-size:13px;color:var(--muted);cursor:pointer">Material enviado pelo WhatsApp</label></div></div><div style="display:flex;gap:10px;margin-top:8px">
   <button onclick="salvarDemanda()" class="btn-save" id="demBtnSave">Enviar Demanda</button>
   <button onclick="cancelarEditDemanda()" class="btn-cancel" id="demBtnCancel" style="display:none">Cancelar edição</button>
@@ -331,7 +330,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="admin-content">
 <div class="asec active" id="a-dash">
 <div class="kpi-grid" id="a-dash-kpis"></div>
-<div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Atividades Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
+<div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div>
 <div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas</div></div><div id="a-dash-metas"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📅 Próximos Eventos</div></div><div id="a-dash-events"></div></div></div>
 </div>
 <div class="asec" id="a-clients"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div style="font-size:14px;color:var(--muted)">Gerenciar clientes</div><button onclick="openClientModal()" class="btn-add">+ Novo Cliente</button></div><div class="card"><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Nome</th><th>Usuário</th><th>Contrato</th><th>Aniversários</th><th>Renovação</th><th>Drive</th><th>Ações</th></tr></thead><tbody id="clientTable"></tbody></table></div></div></div>
@@ -339,7 +338,6 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="tabs" id="aDemViewTabs" style="margin-bottom:14px"><div class="tab active" onclick="setADemView('kanban',this)">📋 Kanban</div><div class="tab" onclick="setADemView('calendar',this)">📅 Calendário</div></div>
 <div id="a-dem-kanban-view"><div class="kanban-wrap" id="a-dem-kanban"></div></div>
 <div id="a-dem-cal-view" style="display:none"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div><span id="aDemCalLabel"></span></div><div style="display:flex;gap:6px"><button onclick="changeADemCalMonth(-1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">‹</button><button onclick="changeADemCalMonth(1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">›</button></div></div><div class="cal-header"><div class="cal-hd">Dom</div><div class="cal-hd">Seg</div><div class="cal-hd">Ter</div><div class="cal-hd">Qua</div><div class="cal-hd">Qui</div><div class="cal-hd">Sex</div><div class="cal-hd">Sáb</div></div><div class="cal-grid" id="aDemCalGrid"></div></div></div></div>
-<div class="asec" id="a-activities" style="display:none"><!-- Aba removida: tudo agora é Demandas --></div>
 <div class="asec" id="a-indicadores"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Indicadores</div><button onclick="openIndModal()" class="btn-add">+ Novo</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fIndCliente" onchange="renderAIndicadores()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fIndFrom" onchange="renderAIndicadores()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fIndTo" onchange="renderAIndicadores()" style="min-width:150px"/><button onclick="document.getElementById('fIndFrom').value='';document.getElementById('fIndTo').value='';renderAIndicadores()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div class="kpi-grid" id="a-ind-kpis"></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Por Plataforma</div><button onclick="openPlatModal()" class="btn-add" style="font-size:11px;padding:5px 12px">+ Plataforma</button></div><div id="a-ind-chart"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Top Conteúdos</div><button onclick="openTopModal()" class="btn-add" style="font-size:11px;padding:5px 12px">+ Conteúdo</button></div><div id="a-ind-top"></div></div></div>
 <div class="asec" id="a-relatorios"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Relatórios</div><button onclick="openRelModal()" class="btn-add">+ Novo</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fRelCliente" onchange="renderARelatorios()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fRelFrom" onchange="renderARelatorios()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fRelTo" onchange="renderARelatorios()" style="min-width:150px"/><button onclick="document.getElementById('fRelFrom').value='';document.getElementById('fRelTo').value='';renderARelatorios()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div class="card"><div class="tbl-wrap"><table><thead><tr><th>Título</th><th>Cliente</th><th>Data</th><th>Ações</th></tr></thead><tbody id="a-rel-table"></tbody></table></div></div></div>
 <div class="asec" id="a-mercado"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Mercado</div><button onclick="openMercModal()" class="btn-add">+ Adicionar</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fMercCliente" onchange="renderAMercado()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fMercFrom" onchange="renderAMercado()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fMercTo" onchange="renderAMercado()" style="min-width:150px"/><button onclick="document.getElementById('fMercFrom').value='';document.getElementById('fMercTo').value='';renderAMercado()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Tendências</div></div><div id="a-merc-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Concorrentes</div></div><div id="a-conc-list"></div></div></div>
@@ -581,45 +579,27 @@ async function sheetsGet(params){
 }
 async function sheetsSave(aba, row, source='cliente'){
   try{
-    const r = await sheetsPost({action:'saveRow', aba, row, source});
-    if(!r || r.ok === false){
-      throw new Error((r && r.msg) || 'Falha ao salvar no Sheets');
-    }
-    return r;
+    return await sheetsPost({action:'saveRow', aba, row, source});
   } catch(e){
     console.warn('sheetsSave error:', e);
     showBanner('⚠️ Falha ao salvar: '+e.message,'err');
-    return { ok:false, msg:e.message };
   }
 }
 async function sheetsDelete(aba, id){
   try{
-    const r = await sheetsPost({action:'deleteRow', aba, id:String(id)});
-    if(!r || r.ok === false){
-      throw new Error((r && r.msg) || 'Falha ao remover no Sheets');
-    }
-    return r;
+    return await sheetsPost({action:'deleteRow', aba, id:String(id)});
   } catch(e){
     console.warn('sheetsDelete error:', e);
     showBanner('⚠️ Falha ao remover: '+e.message,'err');
-    return { ok:false, msg:e.message };
   }
 }
 async function arquivarCardTrello(cardId){
-  if(!cardId) return { ok:false, msg:'Demanda sem card vinculado no Trello.' };
+  if(!cardId) return;
   try{
-    const r = await sheetsPost({action:"arquivarCardTrello", cardId: String(cardId)});
-    if(!r || r.ok === false){
-      throw new Error((r && r.msg) || 'Falha ao arquivar card no Trello');
-    }
-    return r;
+    await sheetsPost({action:"arquivarCardTrello", cardId: String(cardId)});
   } catch(e){
     console.warn("arquivarCardTrello error:", e);
-    return { ok:false, msg:e.message };
   }
-}
-function integrationErrorMessage(r, fallback){
-  return (r && r.msg) ? r.msg : (fallback || 'Falha na integração.');
 }
 async function loadAllFromSheets(){
   const json = await sheetsGet({action:'loadAll'});
@@ -1242,24 +1222,17 @@ if(itemType === 'demand'){
       // Persiste
 showLoading('Movendo…');
 const aba = itemType==='demand' ? 'Demandas' : 'Atividades';
+const r = await sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
+
 let trelloResult = { ok: true };
-let r = { ok: true };
 
-if (itemType === 'demand') {
-  if(!item.trello_card_id){
-    trelloResult = { ok:false, msg:'Esta demanda não possui card vinculado no Trello. Movimento cancelado.' };
-  } else {
-    trelloResult = await sheetsPost({
-      action: 'moverCardTrello',
-      cardId: item.trello_card_id,
-      novoStatus: newStatus,
-      trilha: getTrilhaDemanda(item)
-    });
-  }
-}
-
-if(trelloResult && trelloResult.ok !== false){
-  r = await sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
+if (itemType === 'demand' && currentUser.role === 'admin' && item.trello_card_id) {
+  trelloResult = await sheetsPost({
+    action: 'moverCardTrello',
+    cardId: item.trello_card_id,
+    novoStatus: newStatus,
+    trilha: getTrilhaDemanda(item)
+  });
 }
 
 hideLoading();
@@ -1641,8 +1614,7 @@ function navegarParaDestinoNotif(type, id){
       setTimeout(()=>detailDemanda(id), 300);
       break;
     case 'activity':
-      if(isAdmin) aGoTo('a-activities'); else cGoTo('activities');
-      setTimeout(()=>detailAtividade(id), 300);
+      if(isAdmin) aGoTo('a-demands'); else cGoTo('demands');
       break;
     case 'indicador':
       if(isAdmin) aGoTo('a-indicadores'); else cGoTo('indicadores');
@@ -1744,13 +1716,6 @@ function renderCOverview(){
       <div class="kl">Campanhas</div><div class="kv" style="color:var(--orange)">${myCamps.length}</div>
       <div class="kc">${myCamps.filter(c=>c.status==='Ativa').length} ativas</div>
     </div>`;
-  // Lista de "Demandas em andamento" (substitui antigo "Atividades recentes")
-  document.getElementById('c-ov-act-list').innerHTML=myDemsAndamento.slice(0,4).map(d=>`
-    <div class="ai" style="cursor:pointer" onclick="detailDemanda('${d.id}')">
-      <div class="aic" style="background:rgba(232,84,26,.12)">⏳</div>
-      <div style="flex:1"><div style="font-size:13px;font-weight:600">${d.titulo}</div>
-      <div style="font-size:11px;color:var(--muted)">${d.tipo||'—'} • ${fmtDate(d.prazo)}</div></div>
-      <span class="b bor">${d.prioridade||'Normal'}</span></div>`).join('')||'<div style="color:var(--muted);font-size:12px;padding:10px">Nenhuma demanda em andamento.</div>';
   document.getElementById('c-score-ring').style.background='conic-gradient(var(--orange) 0% 78%,var(--border) 78%)';
   document.getElementById('c-score-rows').innerHTML=['Respostas/92%','Aprovações/85%','Briefings/70%','Reuniões/100%'].map(r=>{const[l,v]=r.split('/');return `<div class="si2"><span>${l}</span><span style="font-weight:700;color:var(--orange)">${v}</span></div>`;}).join('');
   document.getElementById('c-metas-list').innerHTML=myMetas.length?myMetas.map(metaBarHTML).join(''):'<div style="color:var(--muted);font-size:12px;padding:10px">Sem metas cadastradas.</div>';
@@ -1797,6 +1762,7 @@ async function salvarDemanda(){
   const cn=myClientName();
   const resp=getDemResponsavel(tip);
   const statusInicial = getDefaultDemandStatusByTipo(tip);
+
   const antiga = DB.clientDemands.find(x=>String(x.id)===editId);
 
   const row={
@@ -1820,51 +1786,33 @@ async function salvarDemanda(){
 
   showLoading(editId?'Atualizando demanda…':'Criando demanda…');
 
-  try{
-    if(editId){
-      if(row.trello_card_id){
-        const tr = await atualizarDemandaNoTrello(row);
-        if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao atualizar card no Trello.'));
-        if(tr.lista){
-          row.status = tr.lista;
-          row.lista_trello = tr.lista;
-          row.status_producao = tr.lista;
-        }
-      } else {
-        throw new Error('Esta demanda não possui card vinculado no Trello. A edição foi cancelada para evitar divergência.');
-      }
+  if(editId){
+    const ix=DB.clientDemands.findIndex(x=>String(x.id)===editId);
+    if(ix>=0) DB.clientDemands[ix]=row;
+  } else {
+    DB.clientDemands.push(row);
+  }
 
-      const sr = await sheetsSave('Demandas',row,'cliente');
-      if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao salvar no Sheets.'));
+  await sheetsSave('Demandas',row,'cliente');
 
-      const ix=DB.clientDemands.findIndex(x=>String(x.id)===editId);
-      if(ix>=0) DB.clientDemands[ix]=row;
-    } else {
-      const tr = await enviarDemandaParaTrello(row);
-      if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao criar card no Trello.'));
-
+  if(!editId){
+    const tr = await enviarDemandaParaTrello(row);
+    if(tr && tr.ok){
       row.trello_card_id = tr.cardId || row.trello_card_id || '';
       row.enviado_trello = 'TRUE';
       row.status = tr.lista || row.status;
       row.lista_trello = tr.lista || row.lista_trello;
       row.status_producao = tr.lista || row.status_producao || row.lista_trello || row.status;
-
-      const sr = await sheetsSave('Demandas',row,'cliente');
-      if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao salvar no Sheets.'));
-
-      DB.clientDemands.push(row);
+      await sheetsSave('Demandas',row,'cliente');
+      await syncAll(true);
     }
-
-    await syncAll(true);
-    hideLoading();
-    resetDemForm();
-    renderCDemandsKanban();
-    renderCOverview();
-    showToast(editId?'✅ Demanda atualizada!':'✅ Demanda enviada!');
-  } catch(e){
-    hideLoading();
-    showToast('❌ '+e.message,'var(--red)');
   }
+
+  hideLoading();
+  resetDemForm();
+  renderCDemandsKanban();
+  renderCOverview();
+  showToast(editId?'✅ Demanda atualizada!':'✅ Demanda enviada!');
 }
 function editClientDemand(id){
   const d=DB.clientDemands.find(x=>String(x.id)===String(id));if(!d)return;
@@ -1883,27 +1831,13 @@ function editClientDemand(id){
 async function removeClientDemand(id){
   if(!confirm('Remover essa demanda?'))return;
   showLoading('Removendo…');
-  try{
-    const dem = DB.clientDemands.find(x=>String(x.id)===String(id));
-    if(!dem) throw new Error('Demanda não encontrada no portal.');
-    if(dem.trello_card_id){
-      const tr = await arquivarCardTrello(dem.trello_card_id);
-      if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao arquivar no Trello.'));
-    } else {
-      throw new Error('Esta demanda não possui card vinculado no Trello. A remoção foi cancelada para evitar divergência.');
-    }
-
-    const sr = await sheetsDelete('Demandas',id);
-    if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao remover no Sheets.'));
-
-    DB.clientDemands=DB.clientDemands.filter(x=>String(x.id)!==String(id));
-    hideLoading();
-    renderCDemandsKanban();renderCOverview();
-    showToast('✅ Removida!');
-  } catch(e){
-    hideLoading();
-    showToast('❌ '+e.message,'var(--red)');
-  }
+  const dem = DB.clientDemands.find(x=>String(x.id)===String(id));
+  if(dem?.trello_card_id) await arquivarCardTrello(dem.trello_card_id);
+  DB.clientDemands=DB.clientDemands.filter(x=>String(x.id)!==String(id));
+  await sheetsDelete('Demandas',id);
+  hideLoading();
+  renderCDemandsKanban();renderCOverview();
+  showToast('✅ Removida!');
 }
 function cancelarEditDemanda(){resetDemForm();}
 function resetDemForm(){
@@ -2150,12 +2084,6 @@ function _renderDashAdminInterna(){
     <div class="dash-row-item" onclick="detailDemanda(${d.id})"><div style="width:7px;height:7px;background:var(--orange);border-radius:50%"></div>
     <div style="flex:1"><div style="font-size:12px;font-weight:700">${d.titulo}</div><div style="font-size:10px;color:var(--muted)">${d.cliente} • ${fmtDate(d.prazo)}</div></div>
     <span class="b ${statusColor(d.status)}">${d.status}</span></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Sem demandas.</div>';
-  // Card "Atividades Recentes" agora vira "Demandas Concluídas Recentes"
-  const concluidasRecentes = allDem.filter(d=>String(d.status).toLowerCase().includes('conclu')).slice(-4).reverse();
-  document.getElementById('a-dash-acts').innerHTML=concluidasRecentes.map(d=>`
-    <div class="dash-row-item" onclick="detailDemanda(${d.id})"><div style="width:7px;height:7px;background:var(--green);border-radius:50%"></div>
-    <div style="flex:1"><div style="font-size:12px;font-weight:700">${d.titulo}</div><div style="font-size:10px;color:var(--muted)">${d.cliente} • ${fmtDate(d.prazo)}</div></div>
-    <span class="b bgr">Concluído</span></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Sem demandas concluídas.</div>';
   document.getElementById('a-dash-metas').innerHTML=DB.metas.slice(0,4).map(metaBarHTML).join('')||'<div style="color:var(--muted);font-size:12px">Sem metas.</div>';
   const upc=DB.calEvents.filter(e=>new Date(String(e.date).split('T')[0])>=new Date(new Date().toDateString())).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
   document.getElementById('a-dash-events').innerHTML=upc.map(e=>`
@@ -2559,84 +2487,51 @@ async function saveADemand(){
 
   showLoading('Salvando…');
 
-  try{
-    if(editId){
-      if(row.trello_card_id){
-        const tr = await atualizarDemandaNoTrello(row);
-        if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao atualizar card no Trello.'));
-        if(tr.lista){
-          row.status = tr.lista;
-          row.lista_trello = tr.lista;
-          row.status_producao = tr.lista;
-        }
-      } else {
-        throw new Error('Esta demanda não possui card vinculado no Trello. A edição foi cancelada para evitar divergência.');
-      }
+  if(editId){
+    let ix=DB.demands.findIndex(x=>x.id===editId);
+    if(ix>=0)DB.demands[ix]=row;
+    else{
+      ix=DB.clientDemands.findIndex(x=>x.id===editId);
+      if(ix>=0)DB.clientDemands[ix]=row;
+    }
+  } else {
+    DB.demands.push(row);
+  }
 
-      const sr = await sheetsSave('Demandas',row,'admin');
-      if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao salvar no Sheets.'));
+  await sheetsSave('Demandas',row,'admin');
 
-      let ix=DB.demands.findIndex(x=>x.id===editId);
-      if(ix>=0)DB.demands[ix]=row;
-      else{
-        ix=DB.clientDemands.findIndex(x=>x.id===editId);
-        if(ix>=0)DB.clientDemands[ix]=row;
-      }
-    } else {
-      const tr = await enviarDemandaParaTrello(row);
-      if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao criar card no Trello.'));
-
+  if(!editId){
+    const tr = await enviarDemandaParaTrello(row);
+    if(tr && tr.ok){
       row.trello_card_id = tr.cardId || row.trello_card_id || '';
       row.enviado_trello = 'TRUE';
       row.status = tr.lista || row.status;
       row.lista_trello = tr.lista || row.lista_trello;
       row.status_producao = tr.lista || row.status_producao || row.lista_trello || row.status;
-
-      const sr = await sheetsSave('Demandas',row,'admin');
-      if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao salvar no Sheets.'));
-
-      DB.demands.push(row);
+      await sheetsSave('Demandas',row,'admin');
+      await syncAll(true);
     }
-
-    await syncAll(true);
-    hideLoading();
-    closeModal('aDemandModal');
-    renderADemands();
-    renderDashAdmin();
-    showToast('✅ Salvo!');
-  } catch(e){
-    hideLoading();
-    showToast('❌ '+e.message,'var(--red)');
   }
+
+  hideLoading();
+  closeModal('aDemandModal');
+  renderADemands();
+  renderDashAdmin();
+  showToast('✅ Salvo!');
 }
 async function deleteADemand(){const id=+document.getElementById('aDemEditId').value;if(id)await deleteADemandById(id);closeModal('aDemandModal');}
 async function deleteADemandById(id){
   if(!confirm('Remover?'))return;
   showLoading('Removendo…');
-  try{
-    const dem = [...DB.demands,...DB.clientDemands].find(d=>String(d.id)===String(id));
-    if(!dem) throw new Error('Demanda não encontrada no portal.');
-    if(dem.trello_card_id){
-      const tr = await arquivarCardTrello(dem.trello_card_id);
-      if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao arquivar no Trello.'));
-    } else {
-      throw new Error('Esta demanda não possui card vinculado no Trello. A remoção foi cancelada para evitar divergência.');
-    }
-
-    const sr = await sheetsDelete('Demandas',id);
-    if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao remover no Sheets.'));
-
-    DB.demands=DB.demands.filter(d=>String(d.id)!==String(id));
-    DB.clientDemands=DB.clientDemands.filter(d=>String(d.id)!==String(id));
-    hideLoading();
-    renderADemands();renderDashAdmin();
-    showToast('✅ Removida!');
-  } catch(e){
-    hideLoading();
-    showToast('❌ '+e.message,'var(--red)');
-  }
+  const dem = [...DB.demands,...DB.clientDemands].find(d=>String(d.id)===String(id));
+  if(dem?.trello_card_id) await arquivarCardTrello(dem.trello_card_id);
+  DB.demands=DB.demands.filter(d=>d.id!==id);
+  DB.clientDemands=DB.clientDemands.filter(d=>d.id!==id);
+  await sheetsDelete('Demandas',id);
+  hideLoading();
+  renderADemands();renderDashAdmin();
+  showToast('✅ Removida!');
 }
-
 
 /* ACTIVITY */
 function openActModal(id){
@@ -3560,38 +3455,6 @@ async function enviarDemandaParaTrello(row){
     return { ok:false, msg:e.message };
   }
 }
-
-async function atualizarDemandaNoTrello(row){
-  if(!row || !row.trello_card_id){
-    return { ok:false, msg:'Demanda sem card vinculado no Trello.' };
-  }
-  try{
-    const r = await sheetsPost({
-      action: 'atualizarCardDemandaTrello',
-      cardId: String(row.trello_card_id),
-      idDemanda: String(row.id).trim(),
-      cliente: row.cliente,
-      titulo: row.titulo,
-      tipo: row.tipo,
-      prazo: row.prazo,
-      prioridade: row.prioridade,
-      status: row.status || row.lista_trello || row.status_producao || '',
-      lista_trello: row.lista_trello || row.status || row.status_producao || '',
-      status_producao: row.status_producao || row.lista_trello || row.status || '',
-      desc: row.desc,
-      materialLink: row.materialLink || '',
-      materialWpp: row.materialWpp || '',
-      responsavel: row.responsavel || '',
-      clientUser: row.clientUser || ''
-    });
-    console.log('RETORNO ATUALIZAR TRELLO:', r);
-    return r;
-  } catch(e){
-    console.warn('Atualizar Trello:', e.message);
-    return { ok:false, msg:e.message };
-  }
-}
-
 console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notificações');
 </script>
 </body>
