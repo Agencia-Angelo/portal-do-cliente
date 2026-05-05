@@ -581,27 +581,45 @@ async function sheetsGet(params){
 }
 async function sheetsSave(aba, row, source='cliente'){
   try{
-    return await sheetsPost({action:'saveRow', aba, row, source});
+    const r = await sheetsPost({action:'saveRow', aba, row, source});
+    if(!r || r.ok === false){
+      throw new Error((r && r.msg) || 'Falha ao salvar no Sheets');
+    }
+    return r;
   } catch(e){
     console.warn('sheetsSave error:', e);
     showBanner('⚠️ Falha ao salvar: '+e.message,'err');
+    return { ok:false, msg:e.message };
   }
 }
 async function sheetsDelete(aba, id){
   try{
-    return await sheetsPost({action:'deleteRow', aba, id:String(id)});
+    const r = await sheetsPost({action:'deleteRow', aba, id:String(id)});
+    if(!r || r.ok === false){
+      throw new Error((r && r.msg) || 'Falha ao remover no Sheets');
+    }
+    return r;
   } catch(e){
     console.warn('sheetsDelete error:', e);
     showBanner('⚠️ Falha ao remover: '+e.message,'err');
+    return { ok:false, msg:e.message };
   }
 }
 async function arquivarCardTrello(cardId){
-  if(!cardId) return;
+  if(!cardId) return { ok:false, msg:'Demanda sem card vinculado no Trello.' };
   try{
-    await sheetsPost({action:"arquivarCardTrello", cardId: String(cardId)});
+    const r = await sheetsPost({action:"arquivarCardTrello", cardId: String(cardId)});
+    if(!r || r.ok === false){
+      throw new Error((r && r.msg) || 'Falha ao arquivar card no Trello');
+    }
+    return r;
   } catch(e){
     console.warn("arquivarCardTrello error:", e);
+    return { ok:false, msg:e.message };
   }
+}
+function integrationErrorMessage(r, fallback){
+  return (r && r.msg) ? r.msg : (fallback || 'Falha na integração.');
 }
 async function loadAllFromSheets(){
   const json = await sheetsGet({action:'loadAll'});
@@ -1224,17 +1242,24 @@ if(itemType === 'demand'){
       // Persiste
 showLoading('Movendo…');
 const aba = itemType==='demand' ? 'Demandas' : 'Atividades';
-const r = await sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
-
 let trelloResult = { ok: true };
+let r = { ok: true };
 
-if (itemType === 'demand' && currentUser.role === 'admin' && item.trello_card_id) {
-  trelloResult = await sheetsPost({
-    action: 'moverCardTrello',
-    cardId: item.trello_card_id,
-    novoStatus: newStatus,
-    trilha: getTrilhaDemanda(item)
-  });
+if (itemType === 'demand') {
+  if(!item.trello_card_id){
+    trelloResult = { ok:false, msg:'Esta demanda não possui card vinculado no Trello. Movimento cancelado.' };
+  } else {
+    trelloResult = await sheetsPost({
+      action: 'moverCardTrello',
+      cardId: item.trello_card_id,
+      novoStatus: newStatus,
+      trilha: getTrilhaDemanda(item)
+    });
+  }
+}
+
+if(trelloResult && trelloResult.ok !== false){
+  r = await sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
 }
 
 hideLoading();
@@ -1772,7 +1797,6 @@ async function salvarDemanda(){
   const cn=myClientName();
   const resp=getDemResponsavel(tip);
   const statusInicial = getDefaultDemandStatusByTipo(tip);
-
   const antiga = DB.clientDemands.find(x=>String(x.id)===editId);
 
   const row={
@@ -1796,33 +1820,51 @@ async function salvarDemanda(){
 
   showLoading(editId?'Atualizando demanda…':'Criando demanda…');
 
-  if(editId){
-    const ix=DB.clientDemands.findIndex(x=>String(x.id)===editId);
-    if(ix>=0) DB.clientDemands[ix]=row;
-  } else {
-    DB.clientDemands.push(row);
-  }
+  try{
+    if(editId){
+      if(row.trello_card_id){
+        const tr = await atualizarDemandaNoTrello(row);
+        if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao atualizar card no Trello.'));
+        if(tr.lista){
+          row.status = tr.lista;
+          row.lista_trello = tr.lista;
+          row.status_producao = tr.lista;
+        }
+      } else {
+        throw new Error('Esta demanda não possui card vinculado no Trello. A edição foi cancelada para evitar divergência.');
+      }
 
-  await sheetsSave('Demandas',row,'cliente');
+      const sr = await sheetsSave('Demandas',row,'cliente');
+      if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao salvar no Sheets.'));
 
-  if(!editId){
-    const tr = await enviarDemandaParaTrello(row);
-    if(tr && tr.ok){
+      const ix=DB.clientDemands.findIndex(x=>String(x.id)===editId);
+      if(ix>=0) DB.clientDemands[ix]=row;
+    } else {
+      const tr = await enviarDemandaParaTrello(row);
+      if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao criar card no Trello.'));
+
       row.trello_card_id = tr.cardId || row.trello_card_id || '';
       row.enviado_trello = 'TRUE';
       row.status = tr.lista || row.status;
       row.lista_trello = tr.lista || row.lista_trello;
       row.status_producao = tr.lista || row.status_producao || row.lista_trello || row.status;
-      await sheetsSave('Demandas',row,'cliente');
-      await syncAll(true);
-    }
-  }
 
-  hideLoading();
-  resetDemForm();
-  renderCDemandsKanban();
-  renderCOverview();
-  showToast(editId?'✅ Demanda atualizada!':'✅ Demanda enviada!');
+      const sr = await sheetsSave('Demandas',row,'cliente');
+      if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao salvar no Sheets.'));
+
+      DB.clientDemands.push(row);
+    }
+
+    await syncAll(true);
+    hideLoading();
+    resetDemForm();
+    renderCDemandsKanban();
+    renderCOverview();
+    showToast(editId?'✅ Demanda atualizada!':'✅ Demanda enviada!');
+  } catch(e){
+    hideLoading();
+    showToast('❌ '+e.message,'var(--red)');
+  }
 }
 function editClientDemand(id){
   const d=DB.clientDemands.find(x=>String(x.id)===String(id));if(!d)return;
@@ -1841,13 +1883,27 @@ function editClientDemand(id){
 async function removeClientDemand(id){
   if(!confirm('Remover essa demanda?'))return;
   showLoading('Removendo…');
-  const dem = DB.clientDemands.find(x=>String(x.id)===String(id));
-  if(dem?.trello_card_id) await arquivarCardTrello(dem.trello_card_id);
-  DB.clientDemands=DB.clientDemands.filter(x=>String(x.id)!==String(id));
-  await sheetsDelete('Demandas',id);
-  hideLoading();
-  renderCDemandsKanban();renderCOverview();
-  showToast('✅ Removida!');
+  try{
+    const dem = DB.clientDemands.find(x=>String(x.id)===String(id));
+    if(!dem) throw new Error('Demanda não encontrada no portal.');
+    if(dem.trello_card_id){
+      const tr = await arquivarCardTrello(dem.trello_card_id);
+      if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao arquivar no Trello.'));
+    } else {
+      throw new Error('Esta demanda não possui card vinculado no Trello. A remoção foi cancelada para evitar divergência.');
+    }
+
+    const sr = await sheetsDelete('Demandas',id);
+    if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao remover no Sheets.'));
+
+    DB.clientDemands=DB.clientDemands.filter(x=>String(x.id)!==String(id));
+    hideLoading();
+    renderCDemandsKanban();renderCOverview();
+    showToast('✅ Removida!');
+  } catch(e){
+    hideLoading();
+    showToast('❌ '+e.message,'var(--red)');
+  }
 }
 function cancelarEditDemanda(){resetDemForm();}
 function resetDemForm(){
@@ -2503,51 +2559,84 @@ async function saveADemand(){
 
   showLoading('Salvando…');
 
-  if(editId){
-    let ix=DB.demands.findIndex(x=>x.id===editId);
-    if(ix>=0)DB.demands[ix]=row;
-    else{
-      ix=DB.clientDemands.findIndex(x=>x.id===editId);
-      if(ix>=0)DB.clientDemands[ix]=row;
-    }
-  } else {
-    DB.demands.push(row);
-  }
+  try{
+    if(editId){
+      if(row.trello_card_id){
+        const tr = await atualizarDemandaNoTrello(row);
+        if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao atualizar card no Trello.'));
+        if(tr.lista){
+          row.status = tr.lista;
+          row.lista_trello = tr.lista;
+          row.status_producao = tr.lista;
+        }
+      } else {
+        throw new Error('Esta demanda não possui card vinculado no Trello. A edição foi cancelada para evitar divergência.');
+      }
 
-  await sheetsSave('Demandas',row,'admin');
+      const sr = await sheetsSave('Demandas',row,'admin');
+      if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao salvar no Sheets.'));
 
-  if(!editId){
-    const tr = await enviarDemandaParaTrello(row);
-    if(tr && tr.ok){
+      let ix=DB.demands.findIndex(x=>x.id===editId);
+      if(ix>=0)DB.demands[ix]=row;
+      else{
+        ix=DB.clientDemands.findIndex(x=>x.id===editId);
+        if(ix>=0)DB.clientDemands[ix]=row;
+      }
+    } else {
+      const tr = await enviarDemandaParaTrello(row);
+      if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao criar card no Trello.'));
+
       row.trello_card_id = tr.cardId || row.trello_card_id || '';
       row.enviado_trello = 'TRUE';
       row.status = tr.lista || row.status;
       row.lista_trello = tr.lista || row.lista_trello;
       row.status_producao = tr.lista || row.status_producao || row.lista_trello || row.status;
-      await sheetsSave('Demandas',row,'admin');
-      await syncAll(true);
-    }
-  }
 
-  hideLoading();
-  closeModal('aDemandModal');
-  renderADemands();
-  renderDashAdmin();
-  showToast('✅ Salvo!');
+      const sr = await sheetsSave('Demandas',row,'admin');
+      if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao salvar no Sheets.'));
+
+      DB.demands.push(row);
+    }
+
+    await syncAll(true);
+    hideLoading();
+    closeModal('aDemandModal');
+    renderADemands();
+    renderDashAdmin();
+    showToast('✅ Salvo!');
+  } catch(e){
+    hideLoading();
+    showToast('❌ '+e.message,'var(--red)');
+  }
 }
 async function deleteADemand(){const id=+document.getElementById('aDemEditId').value;if(id)await deleteADemandById(id);closeModal('aDemandModal');}
 async function deleteADemandById(id){
   if(!confirm('Remover?'))return;
   showLoading('Removendo…');
-  const dem = [...DB.demands,...DB.clientDemands].find(d=>String(d.id)===String(id));
-  if(dem?.trello_card_id) await arquivarCardTrello(dem.trello_card_id);
-  DB.demands=DB.demands.filter(d=>d.id!==id);
-  DB.clientDemands=DB.clientDemands.filter(d=>d.id!==id);
-  await sheetsDelete('Demandas',id);
-  hideLoading();
-  renderADemands();renderDashAdmin();
-  showToast('✅ Removida!');
+  try{
+    const dem = [...DB.demands,...DB.clientDemands].find(d=>String(d.id)===String(id));
+    if(!dem) throw new Error('Demanda não encontrada no portal.');
+    if(dem.trello_card_id){
+      const tr = await arquivarCardTrello(dem.trello_card_id);
+      if(!tr || tr.ok === false) throw new Error(integrationErrorMessage(tr,'Falha ao arquivar no Trello.'));
+    } else {
+      throw new Error('Esta demanda não possui card vinculado no Trello. A remoção foi cancelada para evitar divergência.');
+    }
+
+    const sr = await sheetsDelete('Demandas',id);
+    if(!sr || sr.ok === false) throw new Error(integrationErrorMessage(sr,'Falha ao remover no Sheets.'));
+
+    DB.demands=DB.demands.filter(d=>String(d.id)!==String(id));
+    DB.clientDemands=DB.clientDemands.filter(d=>String(d.id)!==String(id));
+    hideLoading();
+    renderADemands();renderDashAdmin();
+    showToast('✅ Removida!');
+  } catch(e){
+    hideLoading();
+    showToast('❌ '+e.message,'var(--red)');
+  }
 }
+
 
 /* ACTIVITY */
 function openActModal(id){
@@ -3471,6 +3560,38 @@ async function enviarDemandaParaTrello(row){
     return { ok:false, msg:e.message };
   }
 }
+
+async function atualizarDemandaNoTrello(row){
+  if(!row || !row.trello_card_id){
+    return { ok:false, msg:'Demanda sem card vinculado no Trello.' };
+  }
+  try{
+    const r = await sheetsPost({
+      action: 'atualizarCardDemandaTrello',
+      cardId: String(row.trello_card_id),
+      idDemanda: String(row.id).trim(),
+      cliente: row.cliente,
+      titulo: row.titulo,
+      tipo: row.tipo,
+      prazo: row.prazo,
+      prioridade: row.prioridade,
+      status: row.status || row.lista_trello || row.status_producao || '',
+      lista_trello: row.lista_trello || row.status || row.status_producao || '',
+      status_producao: row.status_producao || row.lista_trello || row.status || '',
+      desc: row.desc,
+      materialLink: row.materialLink || '',
+      materialWpp: row.materialWpp || '',
+      responsavel: row.responsavel || '',
+      clientUser: row.clientUser || ''
+    });
+    console.log('RETORNO ATUALIZAR TRELLO:', r);
+    return r;
+  } catch(e){
+    console.warn('Atualizar Trello:', e.message);
+    return { ok:false, msg:e.message };
+  }
+}
+
 console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notificações');
 </script>
 </body>
