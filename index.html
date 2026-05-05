@@ -317,6 +317,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="ani" onclick="aNav('a-campanhas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Campanhas</span></div>
 <div class="ani" onclick="aNav('a-metas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/></svg><span>Metas</span></div>
 <div class="ani" onclick="aNav('a-agencia',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg><span>Agência</span></div>
+<div class="ani" onclick="aNav('a-briefings',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Briefings</span></div>
 <div class="ani" onclick="aNav('a-alertas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>Alertas</span></div>
 <div class="ani" onclick="aNav('a-upload',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload</span></div>
 </nav>
@@ -336,13 +337,20 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Atividades Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
 <div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas</div></div><div id="a-dash-metas"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📅 Próximos Eventos</div></div><div id="a-dash-events"></div></div></div>
 </div>
-<div class="asec" id="a-clients"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div style="font-size:14px;color:var(--muted)">Gerenciar clientes</div><button onclick="openClientModal()" class="btn-add">+ Novo Cliente</button></div><div class="card"><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Nome</th><th>Usuário</th><th>Contrato</th><th>Aniversários</th><th>Renovação</th><th>Drive</th><th>Ações</th></tr></thead><tbody id="clientTable"></tbody></table></div></div></div>
+<div class="asec" id="a-clients">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+    <div style="font-size:14px;color:var(--muted)">Gerenciar clientes</div>
+    <button onclick="openClientModal()" class="btn-add">+ Novo Cliente</button>
+  </div>
+  <div class="kpi-grid" id="a-clients-kpis" style="margin-bottom:18px"></div>
+  <div class="card"><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Nome</th><th>Usuário</th><th>Contrato</th><th>Aniversários</th><th>Renovação</th><th>Drive</th><th>Ações</th></tr></thead><tbody id="clientTable"></tbody></table></div></div>
+</div>
 <div class="asec" id="a-demands"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Demandas — kanban com drag & drop, ou visualização em calendário</div><button onclick="openADemandModal()" class="btn-add">+ Nova Demanda</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fDemCliente" onchange="renderADemands()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fDemFrom" onchange="renderADemands()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fDemTo" onchange="renderADemands()" style="min-width:150px"/><button onclick="document.getElementById('fDemFrom').value='';document.getElementById('fDemTo').value='';renderADemands()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div>
 <div class="tabs" id="aDemViewTabs" style="margin-bottom:14px"><div class="tab active" onclick="setADemView('kanban',this)">📋 Kanban</div><div class="tab" onclick="setADemView('calendar',this)">📅 Calendário</div></div>
 <div id="a-dem-kanban-view"><div class="kanban-wrap" id="a-dem-kanban"></div></div>
 <div id="a-dem-cal-view" style="display:none"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div><span id="aDemCalLabel"></span></div><div style="display:flex;gap:6px"><button onclick="changeADemCalMonth(-1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">‹</button><button onclick="changeADemCalMonth(1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">›</button></div></div><div class="cal-header"><div class="cal-hd">Dom</div><div class="cal-hd">Seg</div><div class="cal-hd">Ter</div><div class="cal-hd">Qua</div><div class="cal-hd">Qui</div><div class="cal-hd">Sex</div><div class="cal-hd">Sáb</div></div><div class="cal-grid" id="aDemCalGrid"></div></div></div></div>
 <div class="asec" id="a-activities" style="display:none"><!-- Aba removida: tudo agora é Demandas --></div>
-<div class="asec" id="a-indicadores"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Indicadores</div><button onclick="openIndModal()" class="btn-add">+ Novo</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fIndCliente" onchange="renderAIndicadores()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fIndFrom" onchange="renderAIndicadores()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fIndTo" onchange="renderAIndicadores()" style="min-width:150px"/><button onclick="document.getElementById('fIndFrom').value='';document.getElementById('fIndTo').value='';renderAIndicadores()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div class="kpi-grid" id="a-ind-kpis"></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Por Plataforma</div><button onclick="openPlatModal()" class="btn-add" style="font-size:11px;padding:5px 12px">+ Plataforma</button></div><div id="a-ind-chart"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Top Conteúdos</div><button onclick="openTopModal()" class="btn-add" style="font-size:11px;padding:5px 12px">+ Conteúdo</button></div><div id="a-ind-top"></div></div></div>
+<div class="asec" id="a-indicadores"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Indicadores</div><button onclick="openIndModal()" class="btn-add">+ Novo</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fIndCliente" onchange="renderAIndicadores()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fIndFrom" onchange="renderAIndicadores()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fIndTo" onchange="renderAIndicadores()" style="min-width:150px"/><button onclick="document.getElementById('fIndFrom').value='';document.getElementById('fIndTo').value='';renderAIndicadores()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div class="kpi-grid" id="a-ind-kpis"></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Top Conteúdos</div><button onclick="openTopModal()" class="btn-add" style="font-size:11px;padding:5px 12px">+ Conteúdo</button></div><div id="a-ind-top"></div></div></div>
 <div class="asec" id="a-relatorios"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Relatórios</div><button onclick="openRelModal()" class="btn-add">+ Novo</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fRelCliente" onchange="renderARelatorios()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fRelFrom" onchange="renderARelatorios()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fRelTo" onchange="renderARelatorios()" style="min-width:150px"/><button onclick="document.getElementById('fRelFrom').value='';document.getElementById('fRelTo').value='';renderARelatorios()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div class="card"><div class="tbl-wrap"><table><thead><tr><th>Título</th><th>Cliente</th><th>Data</th><th>Ações</th></tr></thead><tbody id="a-rel-table"></tbody></table></div></div></div>
 <div class="asec" id="a-mercado"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Mercado</div><button onclick="openMercModal()" class="btn-add">+ Adicionar</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fMercCliente" onchange="renderAMercado()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fMercFrom" onchange="renderAMercado()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fMercTo" onchange="renderAMercado()" style="min-width:150px"/><button onclick="document.getElementById('fMercFrom').value='';document.getElementById('fMercTo').value='';renderAMercado()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Tendências</div></div><div id="a-merc-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Concorrentes</div></div><div id="a-conc-list"></div></div></div>
 <div class="asec" id="a-estrategias"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Estratégias</div><button onclick="openEstModal()" class="btn-add">+ Nova</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fEstCliente" onchange="renderAEstrategias()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fEstFrom" onchange="renderAEstrategias()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fEstTo" onchange="renderAEstrategias()" style="min-width:150px"/><button onclick="document.getElementById('fEstFrom').value='';document.getElementById('fEstTo').value='';renderAEstrategias()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div><div class="card"><div id="a-est-list"></div></div></div>
@@ -354,7 +362,24 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="kpi-grid" id="a-agencia-kpis"></div>
 <div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📊 Produção por Cliente — Mês selecionado</div><button onclick="openAgenciaMetaModal()" class="btn-add">+ Definir Meta</button></div><div id="a-agencia-clientes"></div></div>
 <div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📈 Histórico Mensal (últimos 12 meses)</div></div><div id="a-agencia-historico"></div></div>
-</div><div class="asec" id="a-alertas"><div style="margin-bottom:18px;font-size:14px;color:var(--muted)">Aniversários, renovações e vencimentos</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎂 Aniversários da Empresa</div></div><div id="a-alerta-aniv"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>👥 Colaboradores</div></div><div id="a-alerta-colabs"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🔄 Renovações</div></div><div id="a-alerta-renov"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📋 Vencimentos</div></div><div id="a-alerta-venc"></div></div></div>
+</div><div class="asec" id="a-briefings">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+    <div style="font-size:14px;color:var(--muted)">Briefings dos clientes</div>
+  </div>
+  <div id="a-briefing-lista"></div>
+  <div id="a-briefing-editor" style="display:none">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+      <button onclick="fecharBriefingAdmin()" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:7px 14px;border-radius:8px;font-size:12px;cursor:pointer">← Voltar</button>
+      <div style="font-size:15px;font-weight:800" id="a-briefing-client-nome"></div>
+    </div>
+    <div id="a-briefing-container"></div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button onclick="salvarBriefingAdmin()" class="btn-save">💾 Salvar Briefing</button>
+      <span id="a-briefing-meta" style="font-size:11px;color:var(--muted);align-self:center"></span>
+    </div>
+  </div>
+</div>
+<div class="asec" id="a-alertas"><div style="margin-bottom:18px;font-size:14px;color:var(--muted)">Aniversários, renovações e vencimentos</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎂 Aniversários da Empresa</div></div><div id="a-alerta-aniv"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>👥 Colaboradores</div></div><div id="a-alerta-colabs"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🔄 Renovações</div></div><div id="a-alerta-renov"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📋 Vencimentos</div></div><div id="a-alerta-venc"></div></div></div>
 </div>
 <div class="asec" id="a-upload"><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Upload para Cliente</div></div><div id="scriptStatusBar" style="margin-bottom:14px;padding:10px 13px;border-radius:9px;font-size:12px"></div><div class="fg2"><label>Cliente</label><select class="client-select" id="upClientSel" onchange="onUpClientChange()"></select></div><div class="fg2"><label>Tipo</label><select class="client-select" id="upTypeSel"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Gravação</option><option>Documento</option><option>Relatório</option></select></div><div class="upload-zone" id="adminDropZone" onclick="document.getElementById('adminFileInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleAdminDrop(event)"><p>Arraste ou <strong>clique</strong></p><p style="font-size:11px;margin-top:4px;color:var(--muted)">Suporte a arquivos grandes via chunked upload</p></div><input type="file" id="adminFileInput" class="file-hidden" multiple onchange="handleAdminFiles(this.files)"/><ul class="up-file-list" id="adminUpList"></ul><div id="openFolderBtn" style="display:none;margin-top:10px"><button onclick="openSelectedClientFolder()" style="background:var(--card2);border:1px solid var(--border);color:var(--blue);padding:8px 16px;border-radius:8px;font-size:12px;cursor:pointer;font-weight:600;width:100%">📂 Abrir pasta no Drive</button></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🧪 Diagnóstico</div></div><button onclick="testarBackend()" class="btn-save" style="width:100%">Testar conexão com Apps Script</button><div id="backendTestResult" style="margin-top:10px;font-size:11px;color:var(--muted);max-height:250px;overflow:auto;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:monospace;white-space:pre-wrap;word-break:break-all"></div></div></div></div>
 </div>
@@ -649,7 +674,7 @@ async function loadAllFromSheets(){
   DB.topContents  = (d.TopContents ||[]).map(r=>({...r, id:toInt(r.id)||r.id}));
   DB.arquivos     = (d.Arquivos    ||[]).map(r=>({...r, id:toInt(r.id)||r.id}));
   DB.notifications= (d.Notifications||[]).map(r=>({...r, id:r.id}));
-  DB.metasAgencia = (d.MetasAgencia ||[]).map(r=>({...r, metaPosts: toInt(r.metaPosts)}));
+  DB.metasAgencia = (d.MetasAgencia ||[]).map(r=>({...r, metaPosts: toInt(r.metaPosts), mes: String(r.mes||'').slice(0,7)}));
   const all=[...DB.clients,...DB.demands,...DB.clientDemands,...DB.activities,...DB.indicadores,...DB.relatorios,...DB.mercado,...DB.estrategias,...DB.calEvents,...DB.campanhas,...DB.metas,...DB.platData,...DB.topContents,...DB.arquivos,...DB.notifications].map(x=>toInt(x.id));
   if(all.length) DB.nextId=Math.max(...all, DB.nextId)+1;
 }
@@ -835,7 +860,7 @@ function cNav(id,el){
   if(id==='demands') renderCDemandsKanban();
   if(id==='briefing') renderCBriefing();
 }
-const aTitles={'a-dash':'Dashboard','a-clients':'Clientes','a-demands':'Demandas','a-indicadores':'Indicadores','a-relatorios':'Relatórios','a-mercado':'Mercado','a-estrategias':'Estratégias','a-calendario':'Calendário','a-campanhas':'Campanhas','a-metas':'Metas','a-agencia':'Agência','a-alertas':'Alertas','a-upload':'Upload'};
+const aTitles={'a-dash':'Dashboard','a-clients':'Clientes','a-demands':'Demandas','a-indicadores':'Indicadores','a-relatorios':'Relatórios','a-mercado':'Mercado','a-estrategias':'Estratégias','a-calendario':'Calendário','a-campanhas':'Campanhas','a-metas':'Metas','a-agencia':'Agência','a-briefings':'Briefings','a-alertas':'Alertas','a-upload':'Upload'};
 function aNav(id,el){
   document.querySelectorAll('.asec').forEach(s=>s.classList.remove('active'));
   const target = document.getElementById(id);
@@ -847,12 +872,13 @@ function aNav(id,el){
   if(id==='a-calendario') renderACalendar();
   if(id==='a-demands') renderADemands();
   if(id==='a-agencia') renderAgencia();
+  if(id==='a-briefings') renderBriefingListaAdmin();
 }
 /* Navegar para aba pelo ID (usado nos KPI clicáveis do admin) */
 function aGoTo(id){
   const navItems = document.querySelectorAll('.ani');
   // Sidebar admin agora: dash, clients, demands, indicadores, relatorios, mercado, estrategias, calendario, campanhas, metas, agencia, alertas, upload
-  const map = {'a-dash':0,'a-clients':1,'a-demands':2,'a-indicadores':3,'a-relatorios':4,'a-mercado':5,'a-estrategias':6,'a-calendario':7,'a-campanhas':8,'a-metas':9,'a-agencia':10,'a-alertas':11,'a-upload':12};
+  const map = {'a-dash':0,'a-clients':1,'a-demands':2,'a-indicadores':3,'a-relatorios':4,'a-mercado':5,'a-estrategias':6,'a-calendario':7,'a-campanhas':8,'a-metas':9,'a-agencia':10,'a-briefings':11,'a-alertas':12,'a-upload':13};
   const el = navItems[map[id]];
   aNav(id, el);
 }
@@ -1612,16 +1638,16 @@ function updateNotifBadge(){
   });
 }
 function openNotifPanel(){
-  const list = getMyNotifications().sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
+  const list = getMyNotifications()
+    .filter(n => isUnread(n))
+    .sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
   const body = document.getElementById('notifBody');
   if(!list.length){
-    body.innerHTML = '<div class="notif-empty">🔔<br><br>Nenhuma notificação ainda.<br><br><span style="font-size:11px">Avisos sobre novas demandas, arquivos e atualizações aparecem aqui.</span></div>';
+    body.innerHTML = '<div class="notif-empty">🔔<br><br>Nenhuma notificação nova.<br><br><span style="font-size:11px">Todas as notificações já foram lidas.</span></div>';
   } else {
     body.innerHTML = list.map(n=>{
       const ts = n.data ? new Date(n.data).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
-      const unreadCls = isUnread(n) ? 'unread' : '';
-      // Escapa id pro onclick — IDs de notif são strings curtas
-      return `<div class="notif-item ${unreadCls}" onclick="onNotifClick('${String(n.id).replace(/'/g,"\\'")}')">
+      return `<div class="notif-item unread" onclick="onNotifClick('${String(n.id).replace(/'/g,"\\'")}')">
         <div class="notif-item-title">${n.titulo||'Notificação'}</div>
         <div class="notif-item-desc">${n.descricao||''}</div>
         <div class="notif-item-time">${ts}</div>
@@ -2150,6 +2176,40 @@ function _renderDashAdminInterna(){
       <div style="flex:1"><div style="font-size:12px;font-weight:700">${calEvIcons[e.tipo]||'📅'} ${e.titulo}</div><div style="font-size:10px;color:var(--muted)">${e.cliente} • ${fmtDate(e.date)}</div></div></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Nenhum evento futuro.</div>';
 }
 function renderClientTable(){
+  // KPIs resumo de clientes
+  const now = new Date();
+  const mesRef = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const allDem = [...DB.demands, ...DB.clientDemands];
+  const ativos = DB.clients.filter(c=>c.status==='Ativo').length;
+  const demandasAbertas = allDem.filter(d=>!String(d.status||'').toLowerCase().includes('conclu')).length;
+  const concluidosMes = allDem.filter(d=>{
+    if(!String(d.status||'').toLowerCase().includes('conclu')) return false;
+    const dataRef = String(d.dataConclusao||'').slice(0,7) || String(d.prazo||'').slice(0,7);
+    return dataRef === mesRef;
+  }).length;
+  const renovacoes = DB.clients.filter(c=>{if(!c.renovacao)return false;const d=daysUntil(c.renovacao);return d>=0&&d<=30;}).length;
+  const kpisEl = document.getElementById('a-clients-kpis');
+  if(kpisEl) kpisEl.innerHTML = `
+    <div class="kcard">
+      <div class="kl">Clientes Ativos</div>
+      <div class="kv" style="color:var(--orange)">${ativos}</div>
+      <div class="kc">de ${DB.clients.length} total</div>
+    </div>
+    <div class="kcard">
+      <div class="kl">Demandas Abertas</div>
+      <div class="kv" style="color:var(--blue)">${demandasAbertas}</div>
+      <div class="kc">em andamento</div>
+    </div>
+    <div class="kcard">
+      <div class="kl">Posts Concluídos</div>
+      <div class="kv" style="color:var(--green)">${concluidosMes}</div>
+      <div class="kc">no mês atual</div>
+    </div>
+    <div class="kcard">
+      <div class="kl">Renovações em 30d</div>
+      <div class="kv" style="color:${renovacoes>0?'var(--red)':'var(--muted)'}">${renovacoes}</div>
+      <div class="kc">contratos próximos</div>
+    </div>`;
   document.getElementById('clientTable').innerHTML=DB.clients.map((c,i)=>{
     const dRen=daysUntil(c.renovacao);
     const renBadge=dRen<=30?`<span class="b ${dRen<=7?'bred':'bor'}">${dRen}d</span>`:`<span class="b bgr">${fmtDate(c.renovacao)}</span>`;
@@ -2188,12 +2248,7 @@ function renderAIndicadores(){
       <div class="pb" style="margin-top:8px"><div class="pf" style="width:${i.pct}%;background:${i.cor}"></div></div>
       <div style="display:flex;gap:6px;margin-top:8px"><button onclick="event.stopPropagation();openIndModal(${i.id})" class="btn-edit">Editar</button><button onclick="event.stopPropagation();deleteIndicadorById(${i.id})" class="btn-rm">Remover</button></div>
     </div>`).join('')||'<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--muted);font-size:12px">Sem indicadores.</div>';
-  document.getElementById('a-ind-chart').innerHTML=DB.platData.filter(p=>!f||!p.cliente||p.cliente===f||p.cliente==='Todos').map(p=>`
-    <div class="chart-bar-row"><div class="chart-bar-label">${p.nome}</div>
-    <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${p.pct}%;background:${p.cor}"></div></div>
-    <div class="chart-bar-val">${p.pct}%</div>
-    <button onclick="openPlatModal(${p.id})" class="btn-edit" style="padding:3px 8px">✏️</button>
-    <button onclick="deletePlatById(${p.id})" class="btn-rm" style="padding:3px 8px">×</button></div>`).join('')||'<div style="color:var(--muted);font-size:12px">—</div>';
+
   document.getElementById('a-ind-top').innerHTML=DB.topContents.filter(t=>!f||!t.cliente||t.cliente===f||t.cliente==='Todos').map(t=>`
     <div class="si2"><span>${t.titulo}</span><span style="font-weight:700;color:var(--orange)">${t.metrica}</span>${t.link?`<a href="${t.link}" target="_blank" style="color:var(--blue);font-size:11px;margin-left:6px">🔗</a>`:''}
     <button onclick="openTopModal(${t.id})" class="btn-edit" style="padding:3px 8px;margin-left:6px">✏️</button>
@@ -3165,6 +3220,104 @@ async function salvarBriefing(){
   }
 }
 
+// ═══════════════════════════════════════════════════════════════════
+//   BRIEFING ADMIN — lista e editor
+// ═══════════════════════════════════════════════════════════════════
+let adminBriefingClienteId = null;
+let adminBriefingAtual = {};
+
+function renderBriefingListaAdmin(){
+  const lista = document.getElementById('a-briefing-lista');
+  const editor = document.getElementById('a-briefing-editor');
+  if(!lista || !editor) return;
+  editor.style.display = 'none';
+  lista.style.display = 'block';
+  lista.innerHTML = DB.clients.map(c => `
+    <div class="dash-row-item" style="cursor:pointer" onclick="abrirBriefingAdminCliente(${c.id})">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--orange),#9b1e6b);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">${(c.nome[0]||'?').toUpperCase()}</div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:700">${c.nome}</div>
+        <div style="font-size:11px;color:var(--muted)">${c.plano||'—'} • ${c.status||'—'}</div>
+      </div>
+      <div style="font-size:12px;color:var(--blue)">Ver briefing →</div>
+    </div>`).join('') || '<div style="color:var(--muted);font-size:12px;padding:20px">Nenhum cliente cadastrado.</div>';
+}
+
+async function abrirBriefingAdminCliente(clienteId){
+  const lista = document.getElementById('a-briefing-lista');
+  const editor = document.getElementById('a-briefing-editor');
+  const cli = DB.clients.find(c => +c.id === +clienteId);
+  if(!cli) return;
+  adminBriefingClienteId = clienteId;
+  document.getElementById('a-briefing-client-nome').textContent = cli.nome;
+  lista.style.display = 'none';
+  editor.style.display = 'block';
+
+  const container = document.getElementById('a-briefing-container');
+  container.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:20px">Carregando briefing…</div>';
+
+  try {
+    const r = await sheetsPost({action:'loadBriefing', clienteId});
+    adminBriefingAtual = r.ok ? (r.briefing || {}) : {};
+    const meta = r.ok ? {updatedAt: r.updatedAt, updatedBy: r.updatedBy} : {};
+    container.innerHTML = BRIEFING_SCHEMA.map(section => {
+      const fieldsHTML = section.fields.map(f => renderBriefingField(section.id, f, false)).join('');
+      return `<div class="c-row-wrap">
+        <div class="c-row" onclick="toggleAccordion(this)"><span class="c-row-arrow">▸</span><span style="font-size:13px;font-weight:700;flex:1">${section.title}</span></div>
+        <div class="accordion-body">${fieldsHTML}</div>
+      </div>`;
+    }).join('');
+    // Preencher valores
+    BRIEFING_SCHEMA.forEach(section => {
+      section.fields.forEach(f => {
+        if(f.type === 'upload') return;
+        const el = document.getElementById(`bf_${section.id}_${f.id}`);
+        const val = (adminBriefingAtual[section.id]||{})[f.id] || '';
+        if(el) el.value = val;
+      });
+    });
+    const metaEl = document.getElementById('a-briefing-meta');
+    if(metaEl && meta.updatedAt){
+      const when = new Date(meta.updatedAt).toLocaleString('pt-BR');
+      metaEl.textContent = `Atualizado em ${when}${meta.updatedBy?' por @'+meta.updatedBy:''}`;
+    }
+  } catch(e){
+    container.innerHTML = `<div style="color:var(--red);font-size:12px;padding:20px">Erro ao carregar: ${e.message}</div>`;
+  }
+}
+
+function fecharBriefingAdmin(){
+  document.getElementById('a-briefing-lista').style.display = 'block';
+  document.getElementById('a-briefing-editor').style.display = 'none';
+  adminBriefingClienteId = null;
+}
+
+async function salvarBriefingAdmin(){
+  if(!adminBriefingClienteId){ showToast('⚠️ Nenhum cliente selecionado.','var(--red)'); return; }
+  const data = {};
+  BRIEFING_SCHEMA.forEach(section => {
+    data[section.id] = {};
+    section.fields.forEach(f => {
+      if(f.type === 'upload') return;
+      const el = document.getElementById(`bf_${section.id}_${f.id}`);
+      if(el) data[section.id][f.id] = el.value;
+    });
+  });
+  showLoading('Salvando briefing…');
+  try {
+    const r = await sheetsPost({action:'saveBriefing', clienteId: adminBriefingClienteId, briefing: data});
+    hideLoading();
+    if(!r.ok){ showToast('❌ '+(r.msg||'Erro'),'var(--red)'); return; }
+    adminBriefingAtual = data;
+    const metaEl = document.getElementById('a-briefing-meta');
+    if(metaEl) metaEl.textContent = `Atualizado agora por @${currentUser.user}`;
+    showToast('✅ Briefing salvo!');
+  } catch(e){
+    hideLoading();
+    showToast('❌ '+e.message,'var(--red)');
+  }
+}
+
 // Versão do admin: abre o briefing de um cliente específico dentro do modal
 async function abrirBriefingAdmin(clienteId){
   // TODO: no modal de edição do cliente adicionar uma aba/seção de briefing.
@@ -3373,7 +3526,7 @@ function _renderAgenciaInterna(){
 async function reloadMetasAgencia(){
   try {
     const r = await sheetsPost({action:'loadMetasAgencia'});
-    if(r.ok) DB.metasAgencia = (r.metas||[]).map(m=>({...m, metaPosts: +m.metaPosts||0}));
+    if(r.ok) DB.metasAgencia = (r.metas||[]).map(m=>({...m, metaPosts: +m.metaPosts||0, mes: String(m.mes||'').slice(0,7)}));
   } catch(e){ console.warn('reloadMetasAgencia:', e); }
 }
 function openAgenciaMetaModal(clienteId){
