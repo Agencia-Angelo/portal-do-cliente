@@ -24,10 +24,12 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .spinner{width:44px;height:44px;border:4px solid var(--border);border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .loading-msg{font-size:14px;color:var(--muted)}
-#syncBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:200;padding:10px 20px;font-size:12px;font-weight:700;text-align:center}
-#syncBanner.warn{display:block;background:rgba(241,196,15,.15);border-bottom:1px solid rgba(241,196,15,.3);color:var(--yellow)}
-#syncBanner.ok{display:block;background:rgba(46,204,113,.15);border-bottom:1px solid rgba(46,204,113,.3);color:var(--green)}
-#syncBanner.err{display:block;background:rgba(231,76,60,.15);border-bottom:1px solid rgba(231,76,60,.3);color:var(--red)}
+#syncBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:200;padding:10px 20px;font-size:12px;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px}
+#syncBanner.warn{display:flex;background:rgba(241,196,15,.15);border-bottom:1px solid rgba(241,196,15,.3);color:var(--yellow)}
+#syncBanner.ok{display:flex;background:rgba(46,204,113,.15);border-bottom:1px solid rgba(46,204,113,.3);color:var(--green)}
+#syncBanner.err{display:flex;background:rgba(231,76,60,.15);border-bottom:1px solid rgba(231,76,60,.3);color:var(--red)}
+#syncBanner .banner-close{cursor:pointer;font-size:14px;opacity:.7;flex-shrink:0}
+#syncBanner .banner-close:hover{opacity:1}
 .detail-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:transparent;pointer-events:none}
 .detail-overlay.show{display:block;pointer-events:all}
 .detail-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
@@ -251,7 +253,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </style>
 </head>
 <body>
-<div id="syncBanner"></div>
+<div id="syncBanner"><span id="syncBannerMsg"></span><span class="banner-close" onclick="document.getElementById('syncBanner').className=''">✕</span></div>
 <div id="loadingOverlay"><div class="spinner"></div><div class="loading-msg" id="loadingMsg">Carregando dados...</div></div>
 <div class="detail-overlay" id="detailOverlay"><div class="detail-backdrop" onclick="closeDetail()"></div><div class="detail-panel" id="detailPanel"><div class="detail-header"><div class="detail-header-icon" id="detailIcon">📋</div><div class="detail-header-info"><div class="detail-header-title" id="detailTitle">Título</div><div class="detail-header-sub" id="detailSub">Subtítulo</div></div><button class="detail-close" onclick="closeDetail()">✕</button></div><div class="detail-body" id="detailBody"></div><div class="detail-footer" id="detailFooter"></div></div></div>
 <div id="loginScreen"><div class="login-box"><div class="login-brand">Agência Ângelo</div><div class="login-sub">Portal do Cliente</div><div class="field"><label>Usuário</label><input id="lu" type="text" placeholder="usuario ou admin"/></div><div class="field"><label>Senha</label><input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div><button class="btn-primary" onclick="doLogin()">Entrar</button><div class="err" id="lerr">Usuário ou senha incorretos.</div></div></div>
@@ -287,7 +289,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div>Minhas Demandas</div><div class="tabs" id="cDemViewTabs"><div class="tab active" onclick="setCDemView('kanban',this)">📋 Kanban</div><div class="tab" onclick="setCDemView('calendar',this)">📅 Calendário</div></div></div>
 <div id="c-dem-kanban-view"><div class="kanban-wrap" id="c-dem-kanban"></div></div>
 <div id="c-dem-cal-view" style="display:none"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div><span id="cDemCalLabel"></span></div><div style="display:flex;gap:6px"><button onclick="changeCDemCalMonth(-1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">‹</button><button onclick="changeCDemCalMonth(1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">›</button></div></div><div class="cal-header"><div class="cal-hd">Dom</div><div class="cal-hd">Seg</div><div class="cal-hd">Ter</div><div class="cal-hd">Qua</div><div class="cal-hd">Qui</div><div class="cal-hd">Sex</div><div class="cal-hd">Sáb</div></div><div class="cal-grid" id="cDemCalGrid"></div></div></div></div>
-<div class="section" id="c-indicadores"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div class="tabs" id="indPeriodTabs"><div class="tab active" onclick="setIndPeriod(7,this)">7 dias</div><div class="tab" onclick="setIndPeriod(30,this)">30 dias</div><div class="tab" onclick="setIndPeriod(90,this)">90 dias</div><div class="tab" onclick="setIndPeriod(180,this)">6 meses</div><div class="tab" onclick="setIndPeriod(365,this)">1 ano</div></div><button onclick="openClientIndModal()" class="btn-add" style="font-size:12px">+ Adicionar Indicador</button></div><div class="kpi-grid" id="c-ind-kpis"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Por Plataforma</div></div><div id="c-ind-chart"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Top Conteúdos</div></div><div id="c-ind-top"></div></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Indicadores</div></div><div id="c-ind-metas"></div></div></div>
+<div class="section" id="c-indicadores"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div class="tabs" id="indPeriodTabs"><div class="tab active" onclick="setIndPeriod(7,this)">7 dias</div><div class="tab" onclick="setIndPeriod(30,this)">30 dias</div><div class="tab" onclick="setIndPeriod(90,this)">90 dias</div><div class="tab" onclick="setIndPeriod(180,this)">6 meses</div><div class="tab" onclick="setIndPeriod(365,this)">1 ano</div></div><button onclick="openClientIndModal()" class="btn-add" style="font-size:12px">+ Adicionar Indicador</button></div><div class="kpi-grid" id="c-ind-kpis"></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Top Conteúdos</div></div><div id="c-ind-top"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Indicadores</div></div><div id="c-ind-metas"></div></div></div>
 <div class="section" id="c-relatorios"><div class="readonly-notice">🔒 Relatórios publicados pela Agência Ângelo.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Relatórios</div></div><div id="c-rel-list"></div></div></div>
 <div class="section" id="c-mercado"><div class="readonly-notice">🔒 Análise de mercado.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Tendências</div></div><div id="c-merc-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Concorrentes</div></div><div id="c-conc-list"></div></div></div>
 <div class="section" id="c-estrategias"><div class="readonly-notice">🔒 Estratégias definidas pela Agência Ângelo.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Estratégias Ativas</div></div><div id="c-est-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Estratégia</div></div><div id="c-est-metas"></div></div></div>
@@ -581,26 +583,51 @@ async function sheetsGet(params){
 }
 async function sheetsSave(aba, row, source='cliente'){
   try{
-    return await sheetsPost({action:'saveRow', aba, row, source});
+    const r = await sheetsPost({action:'saveRow', aba, row, source});
+    if(r && !r.ok) showIntegrationAlert('Google Sheets', r.msg||'erro ao salvar em '+aba);
+    return r;
   } catch(e){
     console.warn('sheetsSave error:', e);
-    showBanner('⚠️ Falha ao salvar: '+e.message,'err');
+    showIntegrationAlert('Google Sheets', e.message);
   }
 }
 async function sheetsDelete(aba, id){
   try{
-    return await sheetsPost({action:'deleteRow', aba, id:String(id)});
+    const r = await sheetsPost({action:'deleteRow', aba, id:String(id)});
+    if(r && !r.ok) showIntegrationAlert('Google Sheets', r.msg||'erro ao remover de '+aba);
+    return r;
   } catch(e){
     console.warn('sheetsDelete error:', e);
-    showBanner('⚠️ Falha ao remover: '+e.message,'err');
+    showIntegrationAlert('Google Sheets', e.message);
   }
 }
 async function arquivarCardTrello(cardId){
   if(!cardId) return;
   try{
-    await sheetsPost({action:"arquivarCardTrello", cardId: String(cardId)});
+    const r = await sheetsPost({action:"arquivarCardTrello", cardId: String(cardId)});
+    if(r && !r.ok) showIntegrationAlert('Trello', 'falha ao arquivar card: '+(r.msg||'erro desconhecido'));
   } catch(e){
     console.warn("arquivarCardTrello error:", e);
+    showIntegrationAlert('Trello', e.message);
+  }
+}
+async function atualizarCardTrello(row){
+  if(!row.trello_card_id) return {ok:true};
+  try{
+    return await sheetsPost({
+      action: 'atualizarCardTrello',
+      cardId: String(row.trello_card_id),
+      titulo: '['+row.cliente+'] '+row.titulo,
+      prazo: row.prazo||'',
+      desc: row.desc||'',
+      prioridade: row.prioridade||'Normal',
+      tipo: row.tipo||'',
+      materialLink: row.materialLink||'',
+      materialWpp: row.materialWpp||''
+    });
+  } catch(e){
+    console.warn("atualizarCardTrello error:", e);
+    return {ok:false, msg:e.message};
   }
 }
 async function loadAllFromSheets(){
@@ -634,16 +661,15 @@ function loadFallback(){
 async function syncAll(manual=false){
   showLoading('Sincronizando…');
   try {
-    // Esse endpoint foi removido no v3; recarregamos.
     await loadAllFromSheets();
     hideLoading();
-    showBanner('✅ Sincronizado!','ok');
+    showBanner('✅ Sincronizado!','ok',3000);
     if(manual) showToast('✅ Dados atualizados!');
     if(currentUser?.role==='admin') renderAllAdmin();
     else renderClientSections();
   } catch(e){
     hideLoading();
-    showBanner('❌ Erro: '+e.message,'err');
+    showIntegrationAlert('Google Sheets / Apps Script', e.message);
   }
 }
 async function testarBackend(){
@@ -673,7 +699,21 @@ async function testarBackend(){
 ═══════════════════════════════════════════════════ */
 function showLoading(m='Carregando…'){document.getElementById('loadingMsg').textContent=m;document.getElementById('loadingOverlay').classList.add('show');}
 function hideLoading(){document.getElementById('loadingOverlay').classList.remove('show');}
-function showBanner(msg,type){const b=document.getElementById('syncBanner');b.textContent=msg;b.className=type;setTimeout(()=>b.className='',4000);}
+function showBanner(msg,type,durMs=5000){
+  const b=document.getElementById('syncBanner');
+  const span=document.getElementById('syncBannerMsg');
+  if(span) span.innerHTML=msg; else b.innerHTML=msg;
+  b.className=type;
+  clearTimeout(b._timer);
+  if(durMs>0) b._timer=setTimeout(()=>b.className='',durMs);
+}
+function showIntegrationAlert(plataforma, erro){
+  const msg = `⚠️ <strong>Falha na integração com ${plataforma}</strong> — ${erro}. Verifique o Make.com e o Apps Script.`;
+  showBanner(msg, 'err', 0); // duração 0 = não some automaticamente
+  // Notifica também via toast
+  showToast('⚠️ Falha em '+plataforma+': '+erro, 'var(--red)');
+  console.error('[INTEGRAÇÃO] Falha em '+plataforma+':', erro);
+}
 function showToast(msg,color='var(--green)'){const t=document.getElementById('toast');t.textContent=msg;t.style.background=color;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),3500);}
 
 /* ═══════════════════════════════════════════════════
@@ -1211,6 +1251,11 @@ item.status = newStatus;
 item.lista_trello = newStatus;
 if(itemType === 'demand'){
   item.status_producao = newStatus;
+  if(isConcluido(newStatus) && !item.dataConclusao){
+    item.dataConclusao = new Date().toISOString().slice(0,10);
+  } else if(!isConcluido(newStatus)){
+    item.dataConclusao = '';
+  }
 }
       // Re-render otimista
       if(itemType==='demand'){
@@ -1785,6 +1830,7 @@ async function salvarDemanda(){
     status:editId?(antiga?.status||statusInicial):statusInicial,
     lista_trello:editId?(antiga?.lista_trello||statusInicial):statusInicial,
     status_producao:editId?(antiga?.status_producao||antiga?.lista_trello||antiga?.status||statusInicial):statusInicial,
+    dataConclusao: (()=>{ const s=editId?(antiga?.status||statusInicial):statusInicial; return isConcluido(s)?(antiga?.dataConclusao||new Date().toISOString().slice(0,10)):''; })(),
     trello_card_id:editId?(antiga?.trello_card_id||''):'',
     enviado_trello:editId?(antiga?.enviado_trello||''):'',
     desc:des,
@@ -1881,11 +1927,7 @@ function renderCIndicadores(){
       <div class="kc up">${i.variacao}</div>
       <div class="pb" style="margin-top:8px"><div class="pf" style="width:${i.pct}%;background:${i.cor}"></div></div>
     </div>`).join(''):'<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--muted);font-size:12px">Ainda não há indicadores para você.</div>';
-  const platFiltrado = DB.platData.filter(p=>!p.cliente||p.cliente===cn||p.cliente==='Todos');
-  document.getElementById('c-ind-chart').innerHTML=platFiltrado.map(p=>`
-    <div class="chart-bar-row"><div class="chart-bar-label">${p.nome}</div>
-    <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${p.pct}%;background:${p.cor}"></div></div>
-    <div class="chart-bar-val">${p.pct}%</div></div>`).join('')||'<div style="color:var(--muted);font-size:12px">—</div>';
+
   const topFiltrado = DB.topContents.filter(t=>!t.cliente||t.cliente===cn||t.cliente==='Todos');
   document.getElementById('c-ind-top').innerHTML=topFiltrado.map(t=>`
     <div class="si2"><span>${t.titulo}</span><span style="font-weight:700;color:var(--orange)">${t.metrica}</span>${t.link?`<a href="${t.link}" target="_blank" style="color:var(--blue);font-size:11px;margin-left:6px">🔗 Ver</a>`:''}</div>`).join('')||'<div style="color:var(--muted);font-size:12px">—</div>';
@@ -2055,9 +2097,9 @@ function _renderDashAdminInterna(){
   const mm = String(now.getMonth()+1).padStart(2,'0');
   const mesRef = `${yyyy}-${mm}`;
   const concluidosNoMes = allDem.filter(d=>{
-    if(String(d.status||'').toLowerCase() !== 'concluído'.toLowerCase() && String(d.status||'').toLowerCase() !== 'concluido') return false;
-    const prazo = String(d.prazo||'').slice(0,7);
-    return prazo === mesRef;
+    if(!String(d.status||'').toLowerCase().includes('conclu')) return false;
+    const dataRef = String(d.dataConclusao||'').slice(0,7) || String(d.prazo||'').slice(0,7);
+    return dataRef === mesRef;
   }).length;
   // Calcula meta total do mês (todos clientes + geral)
   const metasDoMes = (DB.metasAgencia||[]).filter(m=>String(m.mes||'')===mesRef);
@@ -2490,6 +2532,9 @@ async function saveADemand(){
     status:statusSelecionado,
     lista_trello:statusSelecionado,
     status_producao:statusSelecionado,
+    dataConclusao: isConcluido(statusSelecionado)
+      ? (antiga?.dataConclusao || new Date().toISOString().slice(0,10))
+      : '',
     trello_card_id: antiga?.trello_card_id || '',
     enviado_trello: antiga?.enviado_trello || '',
     desc:document.getElementById('aDemDesc').value,
@@ -2517,6 +2562,7 @@ async function saveADemand(){
   await sheetsSave('Demandas',row,'admin');
 
   if(!editId){
+    // Nova demanda: criar card no Trello
     const tr = await enviarDemandaParaTrello(row);
     if(tr && tr.ok){
       row.trello_card_id = tr.cardId || row.trello_card_id || '';
@@ -2526,6 +2572,14 @@ async function saveADemand(){
       row.status_producao = tr.lista || row.status_producao || row.lista_trello || row.status;
       await sheetsSave('Demandas',row,'admin');
       await syncAll(true);
+    } else if(tr && !tr.ok){
+      showBanner('⚠️ Demanda salva, mas falha ao criar card no Trello: '+(tr.msg||'erro desconhecido'),'err');
+    }
+  } else if(row.trello_card_id){
+    // Demanda editada: atualizar card no Trello
+    const trUpd = await atualizarCardTrello(row);
+    if(trUpd && !trUpd.ok){
+      showBanner('⚠️ Demanda salva, mas falha ao atualizar card no Trello: '+(trUpd.msg||'erro desconhecido'),'err');
     }
   }
 
@@ -3221,11 +3275,13 @@ function _renderAgenciaInterna(){
   const allDem = [...DB.demands, ...DB.clientDemands];
   const concluidasNoMes = allDem.filter(d=>{
     if(!String(d.status||'').toLowerCase().includes('conclu')) return false;
-    return String(d.prazo||'').slice(0,7) === mesRef;
+    // Usa dataConclusao se disponível, senão cai para prazo (retrocompatibilidade)
+    const dataRef = String(d.dataConclusao||'').slice(0,7) || String(d.prazo||'').slice(0,7);
+    return dataRef === mesRef;
   });
   const metasDoMes = (DB.metasAgencia||[]).filter(m=>String(m.mes||'')===mesRef);
-  const metaGeral = metasDoMes.find(m => String(m.clienteId)==='0');
-  const metaTotalAtomica = metasDoMes.filter(m => String(m.clienteId)!=='0').reduce((acc,m)=>acc+(+m.metaPosts||0), 0);
+  const metaGeral = metasDoMes.find(m => String(m.clienteId)==='0' || +m.clienteId===0);
+  const metaTotalAtomica = metasDoMes.filter(m => String(m.clienteId)!=='0' && +m.clienteId!==0).reduce((acc,m)=>acc+(+m.metaPosts||0), 0);
   const metaGeralValor = metaGeral ? +metaGeral.metaPosts : metaTotalAtomica;
   const total = concluidasNoMes.length;
   const pctGeral = metaGeralValor>0 ? Math.round((total/metaGeralValor)*100) : 0;
@@ -3250,7 +3306,7 @@ function _renderAgenciaInterna(){
       <div class="kc">${nivelAlerta==='err'?'⚠️ Abaixo de 75% no dia 25+':nivelAlerta==='warn'?'⚠️ Abaixo de 50% no dia 20+':'No ritmo'}</div>
     </div>
     <div class="kcard"><div class="kl">Clientes com meta</div>
-      <div class="kv" style="color:var(--blue)">${metasDoMes.filter(m=>String(m.clienteId)!=='0').length}</div>
+      <div class="kv" style="color:var(--blue)">${metasDoMes.filter(m=>String(m.clienteId)!=='0'&&+m.clienteId!==0).length}</div>
       <div class="kc">de ${DB.clients.length} total</div>
     </div>
     <div class="kcard"><div class="kl">Pendentes</div>
@@ -3259,7 +3315,7 @@ function _renderAgenciaInterna(){
     </div>`;
 
   const rows = DB.clients.map(c=>{
-    const meta = metasDoMes.find(m => String(m.clienteId)===String(c.id));
+    const meta = metasDoMes.find(m => +m.clienteId===+c.id);
     const metaPosts = meta ? +meta.metaPosts : 0;
     const concluidas = concluidasNoMes.filter(d=>d.cliente===c.nome).length;
     const pct = metaPosts>0 ? Math.round((concluidas/metaPosts)*100) : 0;
@@ -3289,8 +3345,12 @@ function _renderAgenciaInterna(){
   for(let i=11; i>=0; i--){
     const d = new Date(hoje.getFullYear(), hoje.getMonth()-i, 1);
     const ymStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-    const concl = allDem.filter(de => String(de.status||'').toLowerCase().includes('conclu') && String(de.prazo||'').slice(0,7)===ymStr).length;
-    const metaH = (DB.metasAgencia||[]).filter(mt=>String(mt.mes)===ymStr && String(mt.clienteId)==='0').reduce((acc,mt)=>acc+(+mt.metaPosts||0), 0)
+    const concl = allDem.filter(de => {
+      if(!String(de.status||'').toLowerCase().includes('conclu')) return false;
+      const dataRef = String(de.dataConclusao||'').slice(0,7) || String(de.prazo||'').slice(0,7);
+      return dataRef === ymStr;
+    }).length;
+    const metaH = (DB.metasAgencia||[]).filter(mt=>String(mt.mes)===ymStr && (String(mt.clienteId)==='0'||+mt.clienteId===0)).reduce((acc,mt)=>acc+(+mt.metaPosts||0), 0)
                   || (DB.metasAgencia||[]).filter(mt=>String(mt.mes)===ymStr).reduce((acc,mt)=>acc+(+mt.metaPosts||0), 0);
     hist.push({mes: ymStr, label: calMonthNames[d.getMonth()].slice(0,3) + '/' + String(d.getFullYear()).slice(2), concl, meta: metaH});
   }
@@ -3436,6 +3496,14 @@ function getDemResponsavel(tipo){
   };
   return map[tipo] || '';
 }
+function getDataConclusao(item){
+  // Retorna dataConclusao existente ou hoje se está concluindo agora
+  return item.dataConclusao || new Date().toISOString().slice(0,10);
+}
+function isConcluido(status){
+  return String(status||'').toLowerCase().includes('conclu');
+}
+
 
 async function enviarDemandaParaTrello(row){
   try {
@@ -3463,6 +3531,8 @@ async function enviarDemandaParaTrello(row){
       row.status = r.lista || row.status || '';
       row.lista_trello = r.lista || row.lista_trello || row.status || '';
       row.status_producao = r.lista || row.status_producao || row.lista_trello || row.status || '';
+    } else if(r && !r.ok){
+      console.warn('Trello retornou erro:', r.msg);
     }
 
     return r;
