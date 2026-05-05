@@ -595,6 +595,14 @@ async function sheetsDelete(aba, id){
     showBanner('⚠️ Falha ao remover: '+e.message,'err');
   }
 }
+async function arquivarCardTrello(cardId){
+  if(!cardId) return;
+  try{
+    await sheetsPost({action:"arquivarCardTrello", cardId: String(cardId)});
+  } catch(e){
+    console.warn("arquivarCardTrello error:", e);
+  }
+}
 async function loadAllFromSheets(){
   const json = await sheetsGet({action:'loadAll'});
   if(!json.ok) throw new Error(json.msg||'Erro no Sheets');
@@ -700,8 +708,8 @@ async function doLogin(){
 }
 async function loadAndEnter(){
   showLoading('Carregando dados…');
-  try { await loadAllFromSheets(); hideLoading(); }
-  catch(e){ hideLoading(); loadFallback(); showBanner('⚠️ Dados locais — Sheets indisponível.','warn'); }
+  try { await loadAllFromSheets(); }
+  catch(e){ loadFallback(); showBanner('⚠️ Dados locais — Sheets indisponível.','warn'); }
   if(currentUser.role==='admin') enterAdmin();
   else enterClient();
 }
@@ -716,12 +724,14 @@ function enterClient(){
   applyRolePermissions();
   renderClientSections();
   updateNotifBadge();
+  hideLoading();
 }
 function enterAdmin(){
   document.getElementById('loginScreen').style.display='none';
   document.getElementById('adminApp').classList.add('show');
   renderAllAdmin();
   updateNotifBadge();
+  hideLoading();
 }
 function applyRolePermissions(){
   // Para role operacional/viewer, esconder aba Preferências (contrato/valor)
@@ -1398,6 +1408,8 @@ async function removeDemandAdmin(id){
   if(!confirm('Remover esta demanda permanentemente? Esta ação não pode ser desfeita.'))return;
   closeDetail();
   showLoading('Removendo…');
+  const dem = [...DB.demands,...DB.clientDemands].find(d=>String(d.id)===String(id));
+  if(dem?.trello_card_id) await arquivarCardTrello(dem.trello_card_id);
   DB.demands=DB.demands.filter(d=>String(d.id)!==String(id));
   DB.clientDemands=DB.clientDemands.filter(d=>String(d.id)!==String(id));
   await sheetsDelete('Demandas', id);
@@ -1829,6 +1841,8 @@ function editClientDemand(id){
 async function removeClientDemand(id){
   if(!confirm('Remover essa demanda?'))return;
   showLoading('Removendo…');
+  const dem = DB.clientDemands.find(x=>String(x.id)===String(id));
+  if(dem?.trello_card_id) await arquivarCardTrello(dem.trello_card_id);
   DB.clientDemands=DB.clientDemands.filter(x=>String(x.id)!==String(id));
   await sheetsDelete('Demandas',id);
   hideLoading();
@@ -2525,6 +2539,8 @@ async function deleteADemand(){const id=+document.getElementById('aDemEditId').v
 async function deleteADemandById(id){
   if(!confirm('Remover?'))return;
   showLoading('Removendo…');
+  const dem = [...DB.demands,...DB.clientDemands].find(d=>String(d.id)===String(id));
+  if(dem?.trello_card_id) await arquivarCardTrello(dem.trello_card_id);
   DB.demands=DB.demands.filter(d=>d.id!==id);
   DB.clientDemands=DB.clientDemands.filter(d=>d.id!==id);
   await sheetsDelete('Demandas',id);
