@@ -287,7 +287,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div>Minhas Demandas</div><div class="tabs" id="cDemViewTabs"><div class="tab active" onclick="setCDemView('kanban',this)">📋 Kanban</div><div class="tab" onclick="setCDemView('calendar',this)">📅 Calendário</div></div></div>
 <div id="c-dem-kanban-view"><div class="kanban-wrap" id="c-dem-kanban"></div></div>
 <div id="c-dem-cal-view" style="display:none"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div><span id="cDemCalLabel"></span></div><div style="display:flex;gap:6px"><button onclick="changeCDemCalMonth(-1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">‹</button><button onclick="changeCDemCalMonth(1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">›</button></div></div><div class="cal-header"><div class="cal-hd">Dom</div><div class="cal-hd">Seg</div><div class="cal-hd">Ter</div><div class="cal-hd">Qua</div><div class="cal-hd">Qui</div><div class="cal-hd">Sex</div><div class="cal-hd">Sáb</div></div><div class="cal-grid" id="cDemCalGrid"></div></div></div></div>
-<div class="section" id="c-indicadores"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div class="tabs" id="indPeriodTabs"><div class="tab active" onclick="setIndPeriod(7,this)">7 dias</div><div class="tab" onclick="setIndPeriod(30,this)">30 dias</div><div class="tab" onclick="setIndPeriod(90,this)">90 dias</div><div class="tab" onclick="setIndPeriod(180,this)">6 meses</div><div class="tab" onclick="setIndPeriod(365,this)">1 ano</div></div><button onclick="openClientIndModal()" class="btn-add" style="font-size:12px">+ Adicionar Indicador</button></div><div class="kpi-grid" id="c-ind-kpis"></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Top Conteúdos</div></div><div id="c-ind-top"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Indicadores</div></div><div id="c-ind-metas"></div></div></div>
+<div class="section" id="c-indicadores"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div class="tabs" id="indPeriodTabs"><div class="tab active" onclick="setIndPeriod(7,this)">7 dias</div><div class="tab" onclick="setIndPeriod(30,this)">30 dias</div><div class="tab" onclick="setIndPeriod(90,this)">90 dias</div><div class="tab" onclick="setIndPeriod(180,this)">6 meses</div><div class="tab" onclick="setIndPeriod(365,this)">1 ano</div></div><button onclick="openClientIndModal()" class="btn-add" style="font-size:12px">+ Adicionar Indicador</button></div><div class="kpi-grid" id="c-ind-kpis"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Por Plataforma</div></div><div id="c-ind-chart"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Top Conteúdos</div></div><div id="c-ind-top"></div></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Indicadores</div></div><div id="c-ind-metas"></div></div></div>
 <div class="section" id="c-relatorios"><div class="readonly-notice">🔒 Relatórios publicados pela Agência Ângelo.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Relatórios</div></div><div id="c-rel-list"></div></div></div>
 <div class="section" id="c-mercado"><div class="readonly-notice">🔒 Análise de mercado.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Tendências</div></div><div id="c-merc-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Concorrentes</div></div><div id="c-conc-list"></div></div></div>
 <div class="section" id="c-estrategias"><div class="readonly-notice">🔒 Estratégias definidas pela Agência Ângelo.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Estratégias Ativas</div></div><div id="c-est-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Estratégia</div></div><div id="c-est-metas"></div></div></div>
@@ -798,36 +798,14 @@ const aTitles={'a-dash':'Dashboard','a-clients':'Clientes','a-demands':'Demandas
 function aNav(id,el){
   document.querySelectorAll('.asec').forEach(s=>s.classList.remove('active'));
   const target = document.getElementById(id);
-  if(target){
-    target.classList.add('active');
-  } else {
-    console.warn('Seção admin não encontrada:', id);
-    showToast('⚠️ Seção não encontrada no HTML: ' + id, 'var(--red)');
-  }
-
+  if(target) target.classList.add('active');
   document.querySelectorAll('.ani').forEach(n=>n.classList.remove('active'));
   if(el) el.classList.add('active');
   document.getElementById('aTitle').textContent=aTitles[id]||id;
-
-  // Renderização sob demanda para evitar páginas em branco ao navegar.
-  try {
-    if(id==='a-dash') renderDashAdmin();
-    else if(id==='a-clients') renderClientTable();
-    else if(id==='a-demands') renderADemands();
-    else if(id==='a-indicadores') renderAIndicadores();
-    else if(id==='a-relatorios') renderARelatorios();
-    else if(id==='a-mercado') renderAMercado();
-    else if(id==='a-estrategias') renderAEstrategias();
-    else if(id==='a-calendario') renderACalendar();
-    else if(id==='a-campanhas') renderACampanhas();
-    else if(id==='a-metas') renderAMetas();
-    else if(id==='a-agencia') renderAgencia();
-    else if(id==='a-alertas') renderAlertas();
-    else if(id==='a-upload') updateScriptStatusBar();
-  } catch(e) {
-    console.error('Erro ao renderizar seção ' + id + ':', e);
-    showToast('⚠️ Erro ao abrir esta página. Verifique o console.', 'var(--red)');
-  }
+  if(id==='a-alertas') renderAlertas();
+  if(id==='a-calendario') renderACalendar();
+  if(id==='a-demands') renderADemands();
+  if(id==='a-agencia') renderAgencia();
 }
 /* Navegar para aba pelo ID (usado nos KPI clicáveis do admin) */
 function aGoTo(id){
@@ -857,12 +835,9 @@ function daysUntilAnnual(ds){if(!ds)return 9999;const t=new Date();t.setHours(0,
 function fmtBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
 function populateAllSelects(){
   const optsAll='<option value="Todos">Todos</option>'+DB.clients.map(c=>`<option>${c.nome}</option>`).join('');
-  ['aDemCliente','relCliente','calEvClient','campCliente','metaCliente','mercCliente','estCliente','actCliente','indCliente','topCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=optsAll;});
+  ['aDemCliente','relCliente','calEvClient','campCliente','metaCliente','mercCliente','estCliente','actCliente','indCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=optsAll;});
   const el=document.getElementById('upClientSel');if(el)el.innerHTML='<option value="">-- Selecione --</option>'+DB.clients.map(c=>`<option>${c.nome}</option>`).join('');
   ['fDemCliente','fActCliente','fIndCliente','fRelCliente','fMercCliente','fEstCliente','fCalCliente','fCampCliente','fMetaCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<option value="">Todos os clientes</option>'+DB.clients.map(c=>`<option>${c.nome}</option>`).join('');});
-  // Popular select de metas da agência
-  const agMetaCli=document.getElementById('agenciaMetaCliente');
-  if(agMetaCli) agMetaCli.innerHTML='<option value="0">📊 Geral da Agência</option>'+DB.clients.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('');
 }
 function getFilter(id){return document.getElementById(id)?.value||'';}
 function getDateFilters(prefix){
@@ -1841,14 +1816,6 @@ async function salvarDemanda(){
       await sheetsSave('Demandas',row,'cliente');
       await syncAll(true);
     }
-  } else if(row.trello_card_id){
-    const trilha = getTrilhaDemanda(row);
-    await sheetsPost({
-      action: 'moverCardTrello',
-      cardId: row.trello_card_id,
-      novoStatus: row.status,
-      trilha: trilha
-    });
   }
 
   hideLoading();
@@ -2061,32 +2028,20 @@ function changeACalMonth(delta){aCalMonth+=delta;if(aCalMonth<0){aCalMonth=11;aC
 ═══════════════════════════════════════════════════ */
 async function renderAllAdmin(){
   populateAllSelects();
-  try {
-    // Carrega metas da agência antes de renderizar (necessário pro KPI do dashboard)
-    await reloadMetasAgencia();
-  } catch(e) {
-    console.warn('Falha ao carregar metas da agência:', e);
-  }
-
-  // Renderizações isoladas: uma falha não deve deixar as demais páginas em branco.
-  const renders = [
-    renderDashAdmin,
-    renderClientTable,
-    renderADemands,
-    renderAIndicadores,
-    renderARelatorios,
-    renderAMercado,
-    renderAEstrategias,
-    renderACampanhas,
-    renderAMetas,
-    renderAlertas
-  ];
-  renders.forEach(fn => {
-    try { fn(); } catch(e) { console.warn('Falha em ' + (fn.name || 'render') + ':', e); }
-  });
-
-  try { aCalYear=new Date().getFullYear(); aCalMonth=new Date().getMonth(); renderACalendar(); } catch(e) { console.warn('Falha em renderACalendar:', e); }
-  try { updateScriptStatusBar(); } catch(e) { console.warn('Falha em updateScriptStatusBar:', e); }
+  // Carrega metas da agência antes de renderizar (necessário pro KPI do dashboard)
+  await reloadMetasAgencia();
+  renderDashAdmin();
+  renderClientTable();
+  renderADemands();
+  renderAIndicadores();
+  renderARelatorios();
+  renderAMercado();
+  renderAEstrategias();
+  renderACampanhas();
+  renderAMetas();
+  renderAlertas();
+  aCalYear=new Date().getFullYear();aCalMonth=new Date().getMonth();renderACalendar();
+  updateScriptStatusBar();
 }
 function renderDashAdmin(){
   // Recarrega metas da agência para garantir KPI atualizado no dashboard
@@ -2100,9 +2055,9 @@ function _renderDashAdminInterna(){
   const mm = String(now.getMonth()+1).padStart(2,'0');
   const mesRef = `${yyyy}-${mm}`;
   const concluidosNoMes = allDem.filter(d=>{
-    if(!isConcluida(d)) return false;
-    if(!isConteudoProducao(d)) return false;
-    return getDataConclusao(d) === mesRef;
+    if(String(d.status||'').toLowerCase() !== 'concluído'.toLowerCase() && String(d.status||'').toLowerCase() !== 'concluido') return false;
+    const prazo = String(d.prazo||'').slice(0,7);
+    return prazo === mesRef;
   }).length;
   // Calcula meta total do mês (todos clientes + geral)
   const metasDoMes = (DB.metasAgencia||[]).filter(m=>String(m.mes||'')===mesRef);
@@ -2572,14 +2527,6 @@ async function saveADemand(){
       await sheetsSave('Demandas',row,'admin');
       await syncAll(true);
     }
-  } else if(row.trello_card_id){
-    const trilha = getTrilhaDemanda(row);
-    await sheetsPost({
-      action: 'moverCardTrello',
-      cardId: row.trello_card_id,
-      novoStatus: row.status,
-      trilha: trilha
-    });
   }
 
   hideLoading();
@@ -3251,25 +3198,6 @@ function changeADemCalMonth(delta){
   renderADemCalendar();
 }
 
-// Funções auxiliares para contagem correta das metas de produção de posts
-function isConteudoProducao(d){
-  const tipo = String(d.tipo||'').toLowerCase();
-  return tipo.includes('arte') || tipo.includes('design') || 
-         tipo.includes('vídeo') || tipo.includes('video') || 
-         tipo.includes('reels') || tipo.includes('gravação') || tipo.includes('gravacao');
-}
-
-function getDataConclusao(d){
-  // Usa concluido_em se disponível, senão prazo
-  if(d.concluido_em) return String(d.concluido_em).slice(0,7);
-  return String(d.prazo||'').slice(0,7);
-}
-
-function isConcluida(d){
-  const s = String(d.status||d.lista_trello||d.status_producao||'').toLowerCase();
-  return s.includes('conclu');
-}
-
 /* ═══════════════════════════════════════════════════
    ABA AGÊNCIA — Painel de produtividade
 ═══════════════════════════════════════════════════ */
@@ -3292,9 +3220,8 @@ function _renderAgenciaInterna(){
   const [y,m] = mesRef.split('-').map(Number);
   const allDem = [...DB.demands, ...DB.clientDemands];
   const concluidasNoMes = allDem.filter(d=>{
-    if(!isConcluida(d)) return false;
-    if(!isConteudoProducao(d)) return false;
-    return getDataConclusao(d) === mesRef;
+    if(!String(d.status||'').toLowerCase().includes('conclu')) return false;
+    return String(d.prazo||'').slice(0,7) === mesRef;
   });
   const metasDoMes = (DB.metasAgencia||[]).filter(m=>String(m.mes||'')===mesRef);
   const metaGeral = metasDoMes.find(m => String(m.clienteId)==='0');
@@ -3362,7 +3289,7 @@ function _renderAgenciaInterna(){
   for(let i=11; i>=0; i--){
     const d = new Date(hoje.getFullYear(), hoje.getMonth()-i, 1);
     const ymStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-    const concl = allDem.filter(de => isConcluida(de) && isConteudoProducao(de) && getDataConclusao(de)===ymStr).length;
+    const concl = allDem.filter(de => String(de.status||'').toLowerCase().includes('conclu') && String(de.prazo||'').slice(0,7)===ymStr).length;
     const metaH = (DB.metasAgencia||[]).filter(mt=>String(mt.mes)===ymStr && String(mt.clienteId)==='0').reduce((acc,mt)=>acc+(+mt.metaPosts||0), 0)
                   || (DB.metasAgencia||[]).filter(mt=>String(mt.mes)===ymStr).reduce((acc,mt)=>acc+(+mt.metaPosts||0), 0);
     hist.push({mes: ymStr, label: calMonthNames[d.getMonth()].slice(0,3) + '/' + String(d.getFullYear()).slice(2), concl, meta: metaH});
