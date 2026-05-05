@@ -24,7 +24,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .spinner{width:44px;height:44px;border:4px solid var(--border);border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .loading-msg{font-size:14px;color:var(--muted)}
-#syncBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:200;padding:10px 20px;font-size:12px;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px}
+#syncBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:200;padding:10px 20px;font-size:12px;font-weight:700;text-align:center;align-items:center;justify-content:center;gap:10px}
 #syncBanner.warn{display:flex;background:rgba(241,196,15,.15);border-bottom:1px solid rgba(241,196,15,.3);color:var(--yellow)}
 #syncBanner.ok{display:flex;background:rgba(46,204,113,.15);border-bottom:1px solid rgba(46,204,113,.3);color:var(--green)}
 #syncBanner.err{display:flex;background:rgba(231,76,60,.15);border-bottom:1px solid rgba(231,76,60,.3);color:var(--red)}
@@ -279,7 +279,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <main class="main">
 <div class="topbar"><div class="page-title" id="cTitle">Visão Geral</div><div class="tbr"><div class="notif" onclick="syncAll(true)" title="Sincronizar dados"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 5.36A9 9 0 0020.49 15"/></svg></div><div class="notif" id="cNotifBell" onclick="openNotifPanel()" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><div class="notif-badge" id="cNotifBadge" style="display:none">0</div></div><div class="uchip"><div class="uav" id="cTAv">A</div><span id="cTName" style="font-size:13px;font-weight:600">Cliente</span></div></div></div>
 <div class="content">
-<div class="section active" id="c-overview"><div class="kpi-grid" id="c-kpi-overview"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="c-ov-act-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Score do Cliente</div></div><div class="sw" id="c-score-ring"><div style="width:68px;height:68px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">78</div></div><div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px">Colaboração excelente</div><div id="c-score-rows"></div></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas do Mês</div></div><div id="c-metas-list"></div></div></div>
+<div class="section active" id="c-overview"><div class="kpi-grid" id="c-kpi-overview"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Atividades Recentes</div></div><div id="c-ov-act-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Score do Cliente</div></div><div class="sw" id="c-score-ring"><div style="width:68px;height:68px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">78</div></div><div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px">Colaboração excelente</div><div id="c-score-rows"></div></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas do Mês</div></div><div id="c-metas-list"></div></div></div>
 <div class="section" id="c-activities" style="display:none"><!-- Aba removida: tudo agora é Demandas --></div>
 <div class="section" id="c-demands"><div class="dem-form" id="demFormWrap"><h3 style="font-size:15px;font-weight:800;margin-bottom:4px" id="demFormTitle">➕ Nova Demanda</h3><input type="hidden" id="demEditId" value=""><div class="fr"><div class="fg2"><label>Título</label><input id="dTit"/></div><div class="fg2"><label>Tipo</label><select id="dTip" onchange="onDemTipoChange(this.value)"><option value="">Selecione...</option><option>Arte / Design</option><option>Vídeo / Reels</option><option>Gravação</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="dPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="dPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Responsável</label><input id="dResp" readonly style="background:var(--card2);color:var(--muted);cursor:not-allowed" placeholder="Definido pelo tipo"/></div><div class="fg2"><label>Descrição</label><textarea id="dDes" placeholder="Detalhe cores, referências, medidas..."></textarea></div><div class="fg2"><label>Material de base</label><input id="dLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="dWpp" style="width:16px;height:16px;cursor:pointer"/><label for="dWpp" style="font-size:13px;color:var(--muted);cursor:pointer">Material enviado pelo WhatsApp</label></div></div><div style="display:flex;gap:10px;margin-top:8px">
   <button onclick="salvarDemanda()" class="btn-save" id="demBtnSave">Enviar Demanda</button>
@@ -333,7 +333,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="admin-content">
 <div class="asec active" id="a-dash">
 <div class="kpi-grid" id="a-dash-kpis"></div>
-<div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
+<div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Atividades Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
 <div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas</div></div><div id="a-dash-metas"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📅 Próximos Eventos</div></div><div id="a-dash-events"></div></div></div>
 </div>
 <div class="asec" id="a-clients"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div style="font-size:14px;color:var(--muted)">Gerenciar clientes</div><button onclick="openClientModal()" class="btn-add">+ Novo Cliente</button></div><div class="card"><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Nome</th><th>Usuário</th><th>Contrato</th><th>Aniversários</th><th>Renovação</th><th>Drive</th><th>Ações</th></tr></thead><tbody id="clientTable"></tbody></table></div></div></div>
@@ -528,8 +528,6 @@ tr:hover td{background:rgba(255,255,255,.015)}
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
-
 <script>
 /* ═══════════════════════════════════════════════════
    CONFIG
@@ -584,11 +582,12 @@ async function sheetsGet(params){
 async function sheetsSave(aba, row, source='cliente'){
   try{
     const r = await sheetsPost({action:'saveRow', aba, row, source});
-    if(r && !r.ok) showIntegrationAlert('Google Sheets', r.msg||'erro ao salvar em '+aba);
+    if(r && !r.ok){ showIntegrationAlert('Google Sheets', r.msg||'erro ao salvar em '+aba); return null; }
     return r;
   } catch(e){
     console.warn('sheetsSave error:', e);
     showIntegrationAlert('Google Sheets', e.message);
+    return null;
   }
 }
 async function sheetsDelete(aba, id){
@@ -659,14 +658,16 @@ function loadFallback(){
   DB.nextId=2000;
 }
 async function syncAll(manual=false){
+  // Limpa banner anterior antes de sincronizar
+  document.getElementById('syncBanner').className='';
   showLoading('Sincronizando…');
   try {
     await loadAllFromSheets();
+    if(currentUser?.role==='admin') renderAllAdmin();
+    else renderClientSections();
     hideLoading();
     showBanner('✅ Sincronizado!','ok',3000);
     if(manual) showToast('✅ Dados atualizados!');
-    if(currentUser?.role==='admin') renderAllAdmin();
-    else renderClientSections();
   } catch(e){
     hideLoading();
     showIntegrationAlert('Google Sheets / Apps Script', e.message);
@@ -708,11 +709,11 @@ function showBanner(msg,type,durMs=5000){
   if(durMs>0) b._timer=setTimeout(()=>b.className='',durMs);
 }
 function showIntegrationAlert(plataforma, erro){
-  const msg = `⚠️ <strong>Falha na integração com ${plataforma}</strong> — ${erro}. Verifique o Make.com e o Apps Script.`;
-  showBanner(msg, 'err', 0); // duração 0 = não some automaticamente
-  // Notifica também via toast
-  showToast('⚠️ Falha em '+plataforma+': '+erro, 'var(--red)');
+  const msg = `❌ <strong>Falha na integração com ${plataforma}</strong> — ${erro}. A ação não foi concluída. Verifique o Make.com e o Apps Script e tente novamente.`;
+  showBanner(msg, 'err', 0); // duração 0 = não some automaticamente — usuário precisa fechar
+  showToast('❌ Falha em '+plataforma+'. Ação não concluída.', 'var(--red)');
   console.error('[INTEGRAÇÃO] Falha em '+plataforma+':', erro);
+  return false; // permite uso como: if(!r.ok){ showIntegrationAlert(...); return; }
 }
 function showToast(msg,color='var(--green)'){const t=document.getElementById('toast');t.textContent=msg;t.style.background=color;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),3500);}
 
@@ -875,7 +876,7 @@ function daysUntilAnnual(ds){if(!ds)return 9999;const t=new Date();t.setHours(0,
 function fmtBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
 function populateAllSelects(){
   const optsAll='<option value="Todos">Todos</option>'+DB.clients.map(c=>`<option>${c.nome}</option>`).join('');
-  ['aDemCliente','relCliente','calEvClient','campCliente','metaCliente','mercCliente','estCliente','actCliente','indCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=optsAll;});
+  ['aDemCliente','relCliente','calEvClient','campCliente','metaCliente','mercCliente','estCliente','actCliente','indCliente','topCliente','platCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=optsAll;});
   const el=document.getElementById('upClientSel');if(el)el.innerHTML='<option value="">-- Selecione --</option>'+DB.clients.map(c=>`<option>${c.nome}</option>`).join('');
   ['fDemCliente','fActCliente','fIndCliente','fRelCliente','fMercCliente','fEstCliente','fCalCliente','fCampCliente','fMetaCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<option value="">Todos os clientes</option>'+DB.clients.map(c=>`<option>${c.nome}</option>`).join('');});
 }
@@ -3405,11 +3406,13 @@ async function saveAgenciaMeta(){
   try {
     const r = await sheetsPost({action:'saveMetaAgencia', clienteId:cid, mes, metaPosts:posts});
     if(!r.ok){hideLoading();showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;}
+    // Reload único — evita race condition entre renderAgencia e renderDashAdmin
     await reloadMetasAgencia();
     hideLoading();
     closeModal('agenciaMetaModal');
-    renderAgencia();
-    renderDashAdmin();
+    // Chama renders internas diretamente (sem novo reload)
+    _renderAgenciaInterna();
+    _renderDashAdminInterna();
     showToast('✅ Meta salva!');
   } catch(e){
     hideLoading();
@@ -3427,8 +3430,8 @@ async function deleteAgenciaMeta(){
     await reloadMetasAgencia();
     hideLoading();
     closeModal('agenciaMetaModal');
-    renderAgencia();
-    renderDashAdmin();
+    _renderAgenciaInterna();
+    _renderDashAdminInterna();
     showToast('✅ Removida!');
   } catch(e){
     hideLoading();
