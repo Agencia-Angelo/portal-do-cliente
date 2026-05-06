@@ -257,6 +257,8 @@ tr:hover td{background:rgba(255,255,255,.015)}
 .mobile-menu-btn,.mobile-sidebar-backdrop{display:none}
 @media(max-width:768px){
   body.mobile-menu-open{overflow:hidden}
+  .mobile-hide{display:none!important}
+  #a-dash-kpis .kcard:first-child{display:none!important}
   .mobile-menu-btn{display:flex;width:38px;height:38px;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--text);align-items:center;justify-content:center;cursor:pointer;font-size:20px;font-weight:800;flex-shrink:0;margin-right:10px}
   .mobile-sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(2px);z-index:998}
   .mobile-sidebar-backdrop.show{display:block}
@@ -284,10 +286,10 @@ tr:hover td{background:rgba(255,255,255,.015)}
   .tabs{width:100%;overflow-x:auto;flex-wrap:nowrap}.tab{white-space:nowrap;flex-shrink:0}
 
   .kanban-wrap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 16px;margin-left:-2px;margin-right:-2px}
-  .kanban-col{min-width:86vw!important;max-width:86vw!important;scroll-snap-align:start;flex:0 0 86vw!important}
+  .kanban-col{min-width:86vw;max-width:86vw;scroll-snap-align:start;flex:0 0 86vw}
   .kanban-card{padding:14px}.kanban-card-title{font-size:14px}.kanban-card-meta{font-size:11px}
 
-  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:11px}table{min-width:760px!important}th,td{padding:10px 12px;white-space:nowrap}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:11px}table{min-width:760px}th,td{padding:10px 12px;white-space:nowrap}
 
   .modal-bg{align-items:flex-start;justify-content:center;padding:12px 0;overflow-y:auto}.modal{width:94vw;max-width:94vw;max-height:none;margin:0;padding:20px 18px;border-radius:14px}.modal-btns{gap:8px}.modal-btns button{min-height:42px;flex:1}.btn-danger{margin-left:0}
   .detail-panel,.notif-panel{width:100%;max-width:100%;border-left:none}.detail-header,.notif-header{padding:16px}.detail-body{padding:16px}.detail-footer{padding:14px 16px}.notif-body{padding:10px}
@@ -295,68 +297,8 @@ tr:hover td{background:rgba(255,255,255,.015)}
   .upload-zone{padding:20px 14px}.fc{min-height:84px}.chart-bar-row{gap:8px}.chart-bar-label{width:92px;font-size:11px}
 }
 @media(max-width:420px){
-  .content,.admin-content{padding:14px 10px 22px}.topbar,.admin-topbar{padding:9px 10px}.mobile-menu-btn{width:36px;height:36px}.page-title{font-size:15px}.kcard{padding:15px}.kv{font-size:24px}.kanban-col{min-width:90vw!important;max-width:90vw!important;flex-basis:90vw!important}.chart-bar-label{width:78px}.login-box{max-width:calc(100vw - 28px);padding:34px 24px}
+  .content,.admin-content{padding:14px 10px 22px}.topbar,.admin-topbar{padding:9px 10px}.mobile-menu-btn{width:36px;height:36px}.page-title{font-size:15px}.kcard{padding:15px}.kv{font-size:24px}.kanban-col{min-width:90vw;max-width:90vw;flex-basis:90vw}.chart-bar-label{width:78px}.login-box{max-width:calc(100vw - 28px);padding:34px 24px}
 }
-
-
-/* ═══════════════════════════════════════════════════
-   MOBILE APP — experiência tipo aplicativo
-   Mantém desktop intacto: regras restritas a até 768px
-═══════════════════════════════════════════════════ */
-.mobile-bottom-nav{display:none}
-@media(max-width:768px){
-  :root{--mobile-glass:rgba(19,17,31,.86)}
-  body{background:linear-gradient(180deg,#171426 0%,#10101a 100%);-webkit-tap-highlight-color:transparent}
-  #loginScreen{padding:18px;background:radial-gradient(circle at 50% 20%,rgba(232,84,26,.16),transparent 36%),linear-gradient(180deg,#171426,#10101a)}
-  .login-box{border-radius:28px;padding:34px 24px;box-shadow:0 22px 70px rgba(0,0,0,.42)}
-  .login-brand{font-size:24px}.field input{min-height:46px;border-radius:14px}.btn-primary{min-height:48px;border-radius:14px}
-
-  #clientApp.show,#adminApp.show{background:linear-gradient(180deg,#171426 0%,#11101b 52%,#0e0d17 100%)}
-  .main,.admin-main{padding-bottom:94px}
-  .topbar,.admin-topbar{background:var(--mobile-glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 12px 30px rgba(0,0,0,.22)}
-  .topbar::after,.admin-topbar::after{content:'';position:absolute;left:14px;right:14px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,84,26,.55),transparent)}
-  .page-title{letter-spacing:-.3px}.mobile-menu-btn{border-radius:14px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
-  .notif,.uchip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
-
-  .content,.admin-content{padding:18px 14px 104px}
-  .kcard,.card,.dem-form,.fc,.camp-card,.di,.c-row,.dash-row-item,.alert-card{border-radius:20px;border-color:rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(0,0,0,.18)}
-  .kcard{background:linear-gradient(145deg,rgba(37,34,64,.96),rgba(30,27,48,.96));min-height:112px}
-  .kv{font-size:28px;letter-spacing:-.6px}.kl{font-size:10px}.kc{font-size:11px}
-  .card{background:rgba(30,27,48,.94)}
-  .ct{font-size:14px}.ctd{width:9px;height:9px;box-shadow:0 0 0 4px rgba(232,84,26,.12)}
-
-  .mobile-hide,.mobile-client-advanced,.mobile-admin-advanced{display:none!important}
-  #c-indicadores,#c-relatorios,#c-mercado,#c-estrategias,#c-calendario,#c-campanhas,#a-indicadores,#a-relatorios,#a-mercado,#a-estrategias,#a-calendario,#a-campanhas,#a-metas,#a-agencia,#a-briefings,#a-alertas,#a-upload{display:none!important}
-  #clientApp .sidebar .mobile-client-advanced,#adminApp .admin-sidebar .mobile-admin-advanced{display:none!important}
-
-  .mobile-bottom-nav{display:grid;position:fixed;left:12px;right:12px;bottom:12px;z-index:950;background:rgba(14,12,26,.9);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 20px 60px rgba(0,0,0,.44);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);grid-template-columns:repeat(5,1fr);gap:4px}
-  .mobile-bottom-nav.admin{grid-template-columns:repeat(4,1fr)}
-  .mobile-nav-item{appearance:none;border:0;background:transparent;color:var(--muted);border-radius:18px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer;min-width:0}
-  .mobile-nav-item .mni-ico{font-size:18px;line-height:1}.mobile-nav-item .mni-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .mobile-nav-item.active{background:linear-gradient(135deg,rgba(232,84,26,.24),rgba(255,107,43,.12));color:#fff;box-shadow:inset 0 0 0 1px rgba(232,84,26,.28)}
-
-  .sidebar,.admin-sidebar{background:rgba(14,12,26,.97);backdrop-filter:blur(18px);border-right:1px solid rgba(255,255,255,.08)}
-  .ni,.ani{border-radius:15px;margin:4px 10px;padding:12px 14px}.ni.active,.ani.active{border-left:none;box-shadow:inset 0 0 0 1px rgba(232,84,26,.24)}
-
-  .dem-form{background:linear-gradient(145deg,rgba(37,34,64,.95),rgba(30,27,48,.95))}
-  .fg2 input,.fg2 select,.fg2 textarea,.filter-sel,.client-select{min-height:44px;border-radius:14px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);font-size:14px}
-  .fg2 textarea{min-height:96px}.btn-save,.btn-cancel,.btn-add,.btn-primary,.btn-sm,.btn-edit,.btn-rm{border-radius:14px;min-height:42px}
-
-  .kanban-wrap{padding-bottom:12px;scrollbar-width:none}.kanban-wrap::-webkit-scrollbar{display:none}
-  .kanban-col{border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);padding:12px!important}
-  .kanban-card,.dem-card,.file-card{border-radius:18px!important;box-shadow:0 12px 26px rgba(0,0,0,.2)}
-  #cDemViewTabs .tab:nth-child(2),#aDemViewTabs .tab:nth-child(2){display:none}
-
-  .tbl-wrap{border-radius:18px;border-color:rgba(255,255,255,.08)}
-  .modal{border-radius:26px;background:rgba(30,27,48,.98);box-shadow:0 24px 90px rgba(0,0,0,.6)}
-  .detail-panel{border-radius:26px 26px 0 0;top:auto;height:92vh;transform:translateY(110%);border-left:none;border-top:1px solid rgba(255,255,255,.1)}
-  .detail-overlay.show .detail-panel{transform:translateY(0)}
-  .detail-header{border-bottom-color:rgba(255,255,255,.08)}
-
-  .mobile-desktop-note{display:block;background:rgba(74,158,255,.08);border:1px solid rgba(74,158,255,.18);color:#d9eaff;border-radius:18px;padding:12px 14px;font-size:12px;line-height:1.55;margin-bottom:14px}
-}
-@media(min-width:769px){.mobile-desktop-note{display:none!important}}
-@media(max-width:380px){.mobile-nav-item{font-size:9px}.mobile-nav-item .mni-ico{font-size:17px}.mobile-bottom-nav{left:8px;right:8px;bottom:8px;border-radius:22px}.content,.admin-content{padding-left:10px;padding-right:10px}}
 
 </style>
 </head>
@@ -413,7 +355,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="admin-logo"><div style="font-size:14px;font-weight:900;color:var(--orange)">Agência Ângelo</div><div class="admin-badge" style="margin-left:auto">ADMIN</div></div>
 <nav class="admin-nav">
 <div class="ani active" onclick="aNav('a-dash',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Dashboard</span></div>
-<div class="ani" onclick="aNav('a-clients',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Clientes</span></div>
+<div class="ani mobile-hide" onclick="aNav('a-clients',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Clientes</span></div>
 <div class="ani" onclick="aNav('a-demands',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Demandas</span></div>
 <div class="ani" onclick="aNav('a-indicadores',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Indicadores</span></div>
 <div class="ani" onclick="aNav('a-relatorios',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg><span>Relatórios</span></div>
@@ -424,7 +366,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="ani" onclick="aNav('a-metas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/></svg><span>Metas</span></div>
 <div class="ani" onclick="aNav('a-agencia',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg><span>Agência</span></div>
 <div class="ani" onclick="aNav('a-briefings',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Briefings</span></div>
-<div class="ani" onclick="aNav('a-alertas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>Alertas</span></div>
+<div class="ani mobile-hide" onclick="aNav('a-alertas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>Alertas</span></div>
 <div class="ani" onclick="aNav('a-upload',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload</span></div>
 </nav>
 <div style="padding:14px 18px;border-top:1px solid var(--border)">
@@ -440,10 +382,10 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="admin-content">
 <div class="asec active" id="a-dash">
 <div class="kpi-grid" id="a-dash-kpis"></div>
-<div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
+<div class="g2"><div class="card mobile-hide"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
 <div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas</div></div><div id="a-dash-metas"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📅 Próximos Eventos</div></div><div id="a-dash-events"></div></div></div>
 </div>
-<div class="asec" id="a-clients">
+<div class="asec mobile-hide" id="a-clients">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
     <div style="font-size:14px;color:var(--muted)">Gerenciar clientes</div>
     <button onclick="openClientModal()" class="btn-add">+ Novo Cliente</button>
@@ -485,7 +427,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
     </div>
   </div>
 </div>
-<div class="asec" id="a-alertas"><div style="margin-bottom:18px;font-size:14px;color:var(--muted)">Aniversários, renovações e vencimentos</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎂 Aniversários da Empresa</div></div><div id="a-alerta-aniv"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>👥 Colaboradores</div></div><div id="a-alerta-colabs"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🔄 Renovações</div></div><div id="a-alerta-renov"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📋 Vencimentos</div></div><div id="a-alerta-venc"></div></div></div>
+<div class="asec mobile-hide" id="a-alertas"><div style="margin-bottom:18px;font-size:14px;color:var(--muted)">Aniversários, renovações e vencimentos</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎂 Aniversários da Empresa</div></div><div id="a-alerta-aniv"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>👥 Colaboradores</div></div><div id="a-alerta-colabs"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🔄 Renovações</div></div><div id="a-alerta-renov"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📋 Vencimentos</div></div><div id="a-alerta-venc"></div></div></div>
 </div>
 <div class="asec" id="a-upload"><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Upload para Cliente</div></div><div id="scriptStatusBar" style="margin-bottom:14px;padding:10px 13px;border-radius:9px;font-size:12px"></div><div class="fg2"><label>Cliente</label><select class="client-select" id="upClientSel" onchange="onUpClientChange()"></select></div><div class="fg2"><label>Tipo</label><select class="client-select" id="upTypeSel"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Gravação</option><option>Documento</option><option>Relatório</option></select></div><div class="upload-zone" id="adminDropZone" onclick="document.getElementById('adminFileInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleAdminDrop(event)"><p>Arraste ou <strong>clique</strong></p><p style="font-size:11px;margin-top:4px;color:var(--muted)">Suporte a arquivos grandes via chunked upload</p></div><input type="file" id="adminFileInput" class="file-hidden" multiple onchange="handleAdminFiles(this.files)"/><ul class="up-file-list" id="adminUpList"></ul><div id="openFolderBtn" style="display:none;margin-top:10px"><button onclick="openSelectedClientFolder()" style="background:var(--card2);border:1px solid var(--border);color:var(--blue);padding:8px 16px;border-radius:8px;font-size:12px;cursor:pointer;font-weight:600;width:100%">📂 Abrir pasta no Drive</button></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🧪 Diagnóstico</div></div><button onclick="testarBackend()" class="btn-save" style="width:100%">Testar conexão com Apps Script</button><div id="backendTestResult" style="margin-top:10px;font-size:11px;color:var(--muted);max-height:250px;overflow:auto;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:monospace;white-space:pre-wrap;word-break:break-all"></div></div></div></div>
 </div>
@@ -961,6 +903,11 @@ function cNav(id,el){
 }
 const aTitles={'a-dash':'Dashboard','a-clients':'Clientes','a-demands':'Demandas','a-indicadores':'Indicadores','a-relatorios':'Relatórios','a-mercado':'Mercado','a-estrategias':'Estratégias','a-calendario':'Calendário','a-campanhas':'Campanhas','a-metas':'Metas','a-agencia':'Agência','a-briefings':'Briefings','a-alertas':'Alertas','a-upload':'Upload'};
 function aNav(id,el){
+  if(window.innerWidth<=768 && (id==='a-clients' || id==='a-alertas')){
+    if(id==='a-alertas') openNotifPanel();
+    id='a-dash';
+    el=document.querySelector('.admin-nav .ani[onclick*="a-dash"]') || document.querySelector('.admin-nav .ani');
+  }
   document.querySelectorAll('.asec').forEach(s=>s.classList.remove('active'));
   const target = document.getElementById(id);
   if(target) target.classList.add('active');
@@ -3905,152 +3852,6 @@ const __originalANavMobile = typeof aNav === 'function' ? aNav : null;
 if(__originalANavMobile){
   aNav=function(id,el){
     __originalANavMobile(id,el);
-    if(isMobileViewport()) closeMobileMenus();
-  };
-}
-
-
-/* ═══════════════════════════════════════════════════
-   MOBILE APP NAV — navegação inferior e simplificação mobile
-═══════════════════════════════════════════════════ */
-const MOBILE_CLIENT_ALLOWED = ['overview','demands','drive','briefing','support'];
-const MOBILE_ADMIN_ALLOWED = ['a-dash','a-demands','a-clients','a-alertas'];
-const MOBILE_LABELS = {
-  overview:['⌂','Início'], demands:['＋','Demandas'], drive:['▣','Arquivos'], briefing:['◫','Briefing'], support:['?','Suporte'],
-  'a-dash':['⌂','Início'], 'a-demands':['＋','Demandas'], 'a-clients':['◉','Clientes'], 'a-alertas':['●','Alertas']
-};
-function markMobileMenuScope(){
-  document.querySelectorAll('#clientApp .sidebar .ni').forEach(item=>{
-    const m=(item.getAttribute('onclick')||'').match(/cNav\('([^']+)'/);
-    if(m && !MOBILE_CLIENT_ALLOWED.includes(m[1])) item.classList.add('mobile-client-advanced');
-  });
-  document.querySelectorAll('#adminApp .admin-sidebar .ani').forEach(item=>{
-    const m=(item.getAttribute('onclick')||'').match(/aNav\('([^']+)'/);
-    if(m && !MOBILE_ADMIN_ALLOWED.includes(m[1])) item.classList.add('mobile-admin-advanced');
-  });
-}
-function ensureMobileBottomNav(){
-  if(!document.getElementById('clientMobileBottomNav')){
-    const nav=document.createElement('nav');
-    nav.id='clientMobileBottomNav';
-    nav.className='mobile-bottom-nav client';
-    nav.setAttribute('aria-label','Navegação principal do cliente');
-    nav.innerHTML=MOBILE_CLIENT_ALLOWED.map(id=>{const l=MOBILE_LABELS[id];return `<button type="button" class="mobile-nav-item" data-target="${id}" onclick="mobileClientNav('${id}')"><span class="mni-ico">${l[0]}</span><span class="mni-label">${l[1]}</span></button>`}).join('');
-    document.body.appendChild(nav);
-  }
-  if(!document.getElementById('adminMobileBottomNav')){
-    const nav=document.createElement('nav');
-    nav.id='adminMobileBottomNav';
-    nav.className='mobile-bottom-nav admin';
-    nav.setAttribute('aria-label','Navegação principal do admin');
-    nav.innerHTML=MOBILE_ADMIN_ALLOWED.map(id=>{const l=MOBILE_LABELS[id];return `<button type="button" class="mobile-nav-item" data-target="${id}" onclick="mobileAdminNav('${id}')"><span class="mni-ico">${l[0]}</span><span class="mni-label">${l[1]}</span></button>`}).join('');
-    document.body.appendChild(nav);
-  }
-  updateMobileNavVisibility();
-  syncMobileBottomActive();
-}
-function updateMobileNavVisibility(){
-  const cNavEl=document.getElementById('clientMobileBottomNav');
-  const aNavEl=document.getElementById('adminMobileBottomNav');
-  const clientVisible=document.getElementById('clientApp')?.classList.contains('show');
-  const adminVisible=document.getElementById('adminApp')?.classList.contains('show');
-  if(cNavEl) cNavEl.style.display=(isMobileViewport()&&clientVisible)?'grid':'none';
-  if(aNavEl) aNavEl.style.display=(isMobileViewport()&&adminVisible)?'grid':'none';
-}
-function syncMobileBottomActive(){
-  const cActive=document.querySelector('#clientApp .section.active');
-  const cId=cActive ? cActive.id.replace(/^c-/,'') : 'overview';
-  document.querySelectorAll('#clientMobileBottomNav .mobile-nav-item').forEach(b=>b.classList.toggle('active',b.dataset.target===cId));
-  const aActive=document.querySelector('#adminApp .asec.active');
-  const aId=aActive ? aActive.id : 'a-dash';
-  document.querySelectorAll('#adminMobileBottomNav .mobile-nav-item').forEach(b=>b.classList.toggle('active',b.dataset.target===aId));
-}
-function mobileClientNav(id){
-  const sideItem=[...document.querySelectorAll('#clientApp .sidebar .ni')].find(item=>(item.getAttribute('onclick')||'').includes(`cNav('${id}'`));
-  if(typeof cNav==='function') cNav(id,sideItem||null);
-  closeMobileMenus();
-  syncMobileBottomActive();
-}
-function mobileAdminNav(id){
-  const sideItem=[...document.querySelectorAll('#adminApp .admin-sidebar .ani')].find(item=>(item.getAttribute('onclick')||'').includes(`aNav('${id}'`));
-  if(typeof aNav==='function') aNav(id,sideItem||null);
-  closeMobileMenus();
-  syncMobileBottomActive();
-}
-function addMobileDesktopNote(){
-  const clientTargets=['c-indicadores','c-relatorios','c-mercado','c-estrategias','c-calendario','c-campanhas'];
-  const adminTargets=['a-indicadores','a-relatorios','a-mercado','a-estrategias','a-calendario','a-campanhas','a-metas','a-agencia','a-briefings','a-upload'];
-  [...clientTargets,...adminTargets].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el && !el.querySelector('.mobile-desktop-note')){
-      el.insertAdjacentHTML('afterbegin','<div class="mobile-desktop-note">Esta área tem recursos avançados. Para uma experiência completa, acesse pelo computador.</div>');
-    }
-  });
-}
-function forceMobilePrimarySection(){
-  if(!isMobileViewport()) return;
-  const clientVisible=document.getElementById('clientApp')?.classList.contains('show');
-  const adminVisible=document.getElementById('adminApp')?.classList.contains('show');
-  const cActive=document.querySelector('#clientApp .section.active');
-  if(clientVisible && cActive){
-    const cid=cActive.id.replace(/^c-/,'');
-    if(!MOBILE_CLIENT_ALLOWED.includes(cid)) mobileClientNav('overview');
-  }
-  const aActive=document.querySelector('#adminApp .asec.active');
-  if(adminVisible && aActive && !MOBILE_ADMIN_ALLOWED.includes(aActive.id)) mobileAdminNav('a-dash');
-}
-(function bootMobileAppUi(){
-  const boot=function(){
-    markMobileMenuScope();
-    ensureMobileBottomNav();
-    addMobileDesktopNote();
-    forceMobilePrimarySection();
-  };
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
-  window.addEventListener('resize',function(){ensureMobileBottomNav();forceMobilePrimarySection();});
-  const originalDoLogin = typeof doLogin === 'function' ? doLogin : null;
-  if(originalDoLogin && !window.__mobileDoLoginWrapped){
-    window.__mobileDoLoginWrapped=true;
-    const old=doLogin;
-    doLogin=function(){const r=old.apply(this,arguments);setTimeout(()=>{ensureMobileBottomNav();forceMobilePrimarySection();syncMobileBottomActive();},450);return r;};
-  }
-})();
-
-(function observeMobileAppVisibility(){
-  const boot=function(){
-    ['clientApp','adminApp','loginScreen'].forEach(id=>{
-      const el=document.getElementById(id);
-      if(!el || el.__mobileObserved) return;
-      el.__mobileObserved=true;
-      new MutationObserver(()=>{updateMobileNavVisibility();syncMobileBottomActive();}).observe(el,{attributes:true,attributeFilter:['class','style']});
-    });
-  };
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
-  const originalLogout = typeof doLogout === 'function' ? doLogout : null;
-  if(originalLogout && !window.__mobileDoLogoutWrapped){
-    window.__mobileDoLogoutWrapped=true;
-    const old=doLogout;
-    doLogout=function(){const r=old.apply(this,arguments);setTimeout(()=>{closeMobileMenus();updateMobileNavVisibility();},120);return r;};
-  }
-})();
-
-const __mobileAppOriginalCNav = typeof cNav === 'function' ? cNav : null;
-if(__mobileAppOriginalCNav && !window.__mobileAppCNavWrapped){
-  window.__mobileAppCNavWrapped=true;
-  cNav=function(id,el){
-    if(isMobileViewport() && !MOBILE_CLIENT_ALLOWED.includes(id)){id='overview';el=document.querySelector('#clientApp .sidebar .ni');}
-    __mobileAppOriginalCNav(id,el);
-    updateMobileNavVisibility();syncMobileBottomActive();
-    if(isMobileViewport()) closeMobileMenus();
-  };
-}
-const __mobileAppOriginalANav = typeof aNav === 'function' ? aNav : null;
-if(__mobileAppOriginalANav && !window.__mobileAppANavWrapped){
-  window.__mobileAppANavWrapped=true;
-  aNav=function(id,el){
-    if(isMobileViewport() && !MOBILE_ADMIN_ALLOWED.includes(id)){id='a-dash';el=document.querySelector('#adminApp .admin-sidebar .ani');}
-    __mobileAppOriginalANav(id,el);
-    updateMobileNavVisibility();syncMobileBottomActive();
     if(isMobileViewport()) closeMobileMenus();
   };
 }
