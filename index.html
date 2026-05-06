@@ -62,7 +62,17 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 #clientApp.show,#adminApp.show{display:flex}
 .sidebar{width:68px;min-height:100vh;background:var(--sidebar);display:flex;flex-direction:column;align-items:center;border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;z-index:100;padding:14px 0;transition:width .25s}
 .sidebar:hover{width:220px}
-.sb-icon{width:40px;height:40px;background:var(--orange);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff;flex-shrink:0}
+.sb-icon{
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  flex-shrink:0;
+}
 .sb-brand{overflow:hidden;white-space:nowrap;max-width:0;opacity:0;transition:max-width .25s,opacity .2s;font-size:12px;font-weight:900;color:var(--orange)}
 .sidebar:hover .sb-brand{max-width:140px;opacity:1}
 .sb-top{display:flex;flex-direction:column;align-items:center;width:100%;padding:0 10px 12px;border-bottom:1px solid var(--border);gap:6px}
@@ -305,10 +315,28 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div id="syncBanner"><span id="syncBannerMsg"></span><span class="banner-close" onclick="document.getElementById('syncBanner').className=''">✕</span></div>
 <div id="loadingOverlay"><div class="spinner"></div><div class="loading-msg" id="loadingMsg">Carregando dados...</div></div>
 <div class="detail-overlay" id="detailOverlay"><div class="detail-backdrop" onclick="closeDetail()"></div><div class="detail-panel" id="detailPanel"><div class="detail-header"><div class="detail-header-icon" id="detailIcon">📋</div><div class="detail-header-info"><div class="detail-header-title" id="detailTitle">Título</div><div class="detail-header-sub" id="detailSub">Subtítulo</div></div><button class="detail-close" onclick="closeDetail()">✕</button></div><div class="detail-body" id="detailBody"></div><div class="detail-footer" id="detailFooter"></div></div></div>
-<div id="loginScreen"><div class="login-box"><div class="login-brand">Agência Ângelo</div><div class="login-sub">Portal do Cliente</div><div class="field"><label>Usuário</label><input id="lu" type="text" placeholder="usuario ou admin"/></div><div class="field"><label>Senha</label><input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div><button class="btn-primary" onclick="doLogin()">Entrar</button><div class="err" id="lerr">Usuário ou senha incorretos.</div></div></div>
+<div id="loginScreen"><div class="login-box"><div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+  <img src="https://drive.google.com/thumbnail?id=1Qq6HsayTVnmq_Cg9d5pue15Zk-T4QWQ1&sz=w180"
+       alt="Agência Ângelo"
+       style="width:42px;height:42px;object-fit:contain;border-radius:10px;">
+  <div class="login-brand" style="margin-bottom:0;">Agência Ângelo</div>
+</div>
+<div class="login-sub">Portal do Cliente</div><div class="field"><label>Usuário</label><input id="lu" type="text" placeholder="usuario ou admin"/></div><div class="field"><label>Senha</label><input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div><button class="btn-primary" onclick="doLogin()">Entrar</button><div class="err" id="lerr">Usuário ou senha incorretos.</div></div></div>
 <div id="clientApp">
 <aside class="sidebar">
-<div class="sb-top"><div class="sb-toprow"><div class="sb-icon">A</div><div class="sb-brand">Agência Ângelo</div></div><div class="cpill"><div class="av" id="cAv">A</div><div class="cn" id="cName">Cliente</div></div></div>
+<div class="sb-top"><div class="sb-toprow"><div class="sb-icon">
+  <img 
+    src="https://drive.google.com/thumbnail?id=1Qq6HsayTVnmq_Cg9d5pue15Zk-T4QWQ1&sz=w160"
+    alt="Agência Ângelo"
+    style="
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border-radius:10px;
+    "
+  >
+</div>
+<div class="sb-brand">Agência Ângelo</div></div><div class="cpill"><div class="av" id="cAv">A</div><div class="cn" id="cName">Cliente</div></div></div>
 <nav class="sb-nav">
 <div class="ni active" onclick="cNav('overview',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="nl">Visão Geral</span></div>
 <div class="ni" onclick="cNav('demands',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span class="nl">Demandas</span></div>
@@ -351,7 +379,13 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </div>
 <div id="adminApp">
 <aside class="admin-sidebar">
-<div class="admin-logo"><div style="font-size:14px;font-weight:900;color:var(--orange)">Agência Ângelo</div><div class="admin-badge" style="margin-left:auto">ADMIN</div></div>
+<div class="admin-logo"><div style="display:flex;align-items:center;gap:10px;">
+  <img src="https://drive.google.com/thumbnail?id=1Qq6HsayTVnmq_Cg9d5pue15Zk-T4QWQ1&sz=w180"
+       alt="Agência Ângelo"
+       style="width:34px;height:34px;object-fit:contain;border-radius:8px;">
+  <div style="font-size:14px;font-weight:900;color:var(--orange)">Agência Ângelo</div>
+</div>
+<div class="admin-badge" style="margin-left:auto">ADMIN</div></div>
 <nav class="admin-nav">
 <div class="ani active" onclick="aNav('a-dash',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Dashboard</span></div>
 <div class="ani" onclick="aNav('a-clients',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Clientes</span></div>
