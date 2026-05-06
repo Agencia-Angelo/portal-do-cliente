@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Portal — Agência Ângelo</title>
+<link rel="icon" id="dynamicFavicon" href="">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#13111f;--sidebar:#0e0c1a;--card:#1e1b30;--card2:#252240;--orange:#e8541a;--orange2:#ff6b2b;--text:#f0eeff;--muted:#8b87a8;--green:#2ecc71;--blue:#4a9eff;--purple:#9b59b6;--yellow:#f1c40f;--red:#e74c3c;--border:#2e2a48}
@@ -791,6 +792,25 @@ function showToast(msg,color='var(--green)'){const t=document.getElementById('to
 /* ═══════════════════════════════════════════════════
    AUTH
 ═══════════════════════════════════════════════════ */
+function setDynamicFavicon(url){
+  try{
+
+    let icon = document.getElementById('dynamicFavicon');
+
+    if(!icon){
+      icon = document.createElement('link');
+      icon.id = 'dynamicFavicon';
+      icon.rel = 'icon';
+
+      document.head.appendChild(icon);
+    }
+
+    icon.href = url + '?v=' + Date.now();
+
+  }catch(e){
+    console.error('Erro favicon:',e);
+  }
+}
 async function doLogin(){
   const u=document.getElementById('lu').value.trim().toLowerCase();
   const p=document.getElementById('lp').value.trim();
@@ -811,6 +831,9 @@ async function doLogin(){
     if(json.client) currentUser.clientData = json.client;
     sessionStorage.setItem('portalToken', sessionToken);
     sessionStorage.setItem('portalUser', JSON.stringify(currentUser));
+    setDynamicFavicon(
+  'https://drive.google.com/uc?export=view&id=1Qq6HsayTVnmq_Cg9d5pue15Zk-T4QWQ1'
+);
     await loadAndEnter();
   } catch(e){
     hideLoading();
