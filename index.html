@@ -250,6 +250,114 @@ tr:hover td{background:rgba(255,255,255,.015)}
 .toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:#fff;padding:12px 20px;border-radius:11px;font-weight:700;font-size:13px;z-index:9998;transform:translateY(60px);opacity:0;transition:.35s;pointer-events:none;max-width:340px}
 .toast.show{transform:translateY(0);opacity:1}
 @media(max-width:900px){.kpi-grid,.g2{grid-template-columns:repeat(2,1fr)}.fg-grid{grid-template-columns:repeat(2,1fr)}.fr{grid-template-columns:1fr}.admin-sidebar{width:56px}.admin-main{margin-left:56px}.detail-panel{width:100%}}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVO MOBILE — camada isolada, sem alterar desktop
+═══════════════════════════════════════════════════ */
+.mobile-menu-btn,.mobile-sidebar-backdrop{display:none}
+@media(max-width:768px){
+  body.mobile-menu-open{overflow:hidden}
+  .mobile-menu-btn{display:flex;width:38px;height:38px;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--text);align-items:center;justify-content:center;cursor:pointer;font-size:20px;font-weight:800;flex-shrink:0;margin-right:10px}
+  .mobile-sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(2px);z-index:998}
+  .mobile-sidebar-backdrop.show{display:block}
+
+  #clientApp.show,#adminApp.show{display:block;min-height:100vh}
+  .sidebar,.admin-sidebar{position:fixed;top:0;left:0;bottom:0;width:268px;min-height:100vh;z-index:1000;transform:translateX(-105%);transition:transform .28s cubic-bezier(.4,0,.2,1);box-shadow:18px 0 50px rgba(0,0,0,.42)}
+  .sidebar.mobile-open,.admin-sidebar.mobile-open{transform:translateX(0)}
+  .sidebar:hover{width:268px}
+  .sidebar .sb-brand,.sidebar:hover .sb-brand{max-width:160px;opacity:1}
+  .sidebar .cpill .cn,.sidebar:hover .cpill .cn{max-width:150px;opacity:1}
+  .sidebar .ni .nl,.sidebar:hover .ni .nl{opacity:1;max-width:190px}
+  .sidebar .sb-foot .fl,.sidebar:hover .sb-foot .fl{opacity:1;max-width:160px}
+  .sb-top{align-items:flex-start}.sb-toprow{justify-content:flex-start}
+  .admin-logo{padding:0 18px 16px}.admin-nav{padding-bottom:20px}
+
+  .main,.admin-main{margin-left:0;width:100%;min-height:100vh}
+  .topbar,.admin-topbar{position:sticky;top:0;z-index:50;padding:10px 14px;gap:8px}
+  .topbar .page-title,.admin-topbar .page-title{font-size:16px;line-height:1.2;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbr{gap:7px;flex-shrink:0}.tbr .uchip{padding:4px}.tbr .uchip span{display:none}.tbr .notif{width:36px;height:36px}
+  .content,.admin-content{padding:16px 14px 24px}
+
+  .kpi-grid,.g2,.fr,.fg-grid,.acc-grid,.detail-grid{grid-template-columns:1fr!important;gap:10px}
+  .card,.dem-form{padding:16px;margin-bottom:14px;border-radius:12px}
+  .ct{align-items:flex-start;gap:10px;flex-wrap:wrap}.filter-bar{align-items:stretch}.filter-sel,.client-select{width:100%;min-width:0}
+  .tabs{width:100%;overflow-x:auto;flex-wrap:nowrap}.tab{white-space:nowrap;flex-shrink:0}
+
+  .kanban-wrap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 16px;margin-left:-2px;margin-right:-2px}
+  .kanban-col{min-width:86vw!important;max-width:86vw!important;scroll-snap-align:start;flex:0 0 86vw!important}
+  .kanban-card{padding:14px}.kanban-card-title{font-size:14px}.kanban-card-meta{font-size:11px}
+
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:11px}table{min-width:760px!important}th,td{padding:10px 12px;white-space:nowrap}
+
+  .modal-bg{align-items:flex-start;justify-content:center;padding:12px 0;overflow-y:auto}.modal{width:94vw;max-width:94vw;max-height:none;margin:0;padding:20px 18px;border-radius:14px}.modal-btns{gap:8px}.modal-btns button{min-height:42px;flex:1}.btn-danger{margin-left:0}
+  .detail-panel,.notif-panel{width:100%;max-width:100%;border-left:none}.detail-header,.notif-header{padding:16px}.detail-body{padding:16px}.detail-footer{padding:14px 16px}.notif-body{padding:10px}
+  .toast{left:14px;right:14px;bottom:16px;max-width:none;text-align:center}
+  .upload-zone{padding:20px 14px}.fc{min-height:84px}.chart-bar-row{gap:8px}.chart-bar-label{width:92px;font-size:11px}
+}
+@media(max-width:420px){
+  .content,.admin-content{padding:14px 10px 22px}.topbar,.admin-topbar{padding:9px 10px}.mobile-menu-btn{width:36px;height:36px}.page-title{font-size:15px}.kcard{padding:15px}.kv{font-size:24px}.kanban-col{min-width:90vw!important;max-width:90vw!important;flex-basis:90vw!important}.chart-bar-label{width:78px}.login-box{max-width:calc(100vw - 28px);padding:34px 24px}
+}
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE APP — experiência tipo aplicativo
+   Mantém desktop intacto: regras restritas a até 768px
+═══════════════════════════════════════════════════ */
+.mobile-bottom-nav{display:none}
+@media(max-width:768px){
+  :root{--mobile-glass:rgba(19,17,31,.86)}
+  body{background:linear-gradient(180deg,#171426 0%,#10101a 100%);-webkit-tap-highlight-color:transparent}
+  #loginScreen{padding:18px;background:radial-gradient(circle at 50% 20%,rgba(232,84,26,.16),transparent 36%),linear-gradient(180deg,#171426,#10101a)}
+  .login-box{border-radius:28px;padding:34px 24px;box-shadow:0 22px 70px rgba(0,0,0,.42)}
+  .login-brand{font-size:24px}.field input{min-height:46px;border-radius:14px}.btn-primary{min-height:48px;border-radius:14px}
+
+  #clientApp.show,#adminApp.show{background:linear-gradient(180deg,#171426 0%,#11101b 52%,#0e0d17 100%)}
+  .main,.admin-main{padding-bottom:94px}
+  .topbar,.admin-topbar{background:var(--mobile-glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 12px 30px rgba(0,0,0,.22)}
+  .topbar::after,.admin-topbar::after{content:'';position:absolute;left:14px;right:14px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,84,26,.55),transparent)}
+  .page-title{letter-spacing:-.3px}.mobile-menu-btn{border-radius:14px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+  .notif,.uchip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+
+  .content,.admin-content{padding:18px 14px 104px}
+  .kcard,.card,.dem-form,.fc,.camp-card,.di,.c-row,.dash-row-item,.alert-card{border-radius:20px;border-color:rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(0,0,0,.18)}
+  .kcard{background:linear-gradient(145deg,rgba(37,34,64,.96),rgba(30,27,48,.96));min-height:112px}
+  .kv{font-size:28px;letter-spacing:-.6px}.kl{font-size:10px}.kc{font-size:11px}
+  .card{background:rgba(30,27,48,.94)}
+  .ct{font-size:14px}.ctd{width:9px;height:9px;box-shadow:0 0 0 4px rgba(232,84,26,.12)}
+
+  .mobile-hide,.mobile-client-advanced,.mobile-admin-advanced{display:none!important}
+  #c-indicadores,#c-relatorios,#c-mercado,#c-estrategias,#c-calendario,#c-campanhas,#a-indicadores,#a-relatorios,#a-mercado,#a-estrategias,#a-calendario,#a-campanhas,#a-metas,#a-agencia,#a-briefings,#a-alertas,#a-upload{display:none!important}
+  #clientApp .sidebar .mobile-client-advanced,#adminApp .admin-sidebar .mobile-admin-advanced{display:none!important}
+
+  .mobile-bottom-nav{display:grid;position:fixed;left:12px;right:12px;bottom:12px;z-index:950;background:rgba(14,12,26,.9);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 20px 60px rgba(0,0,0,.44);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);grid-template-columns:repeat(5,1fr);gap:4px}
+  .mobile-bottom-nav.admin{grid-template-columns:repeat(4,1fr)}
+  .mobile-nav-item{appearance:none;border:0;background:transparent;color:var(--muted);border-radius:18px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer;min-width:0}
+  .mobile-nav-item .mni-ico{font-size:18px;line-height:1}.mobile-nav-item .mni-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mobile-nav-item.active{background:linear-gradient(135deg,rgba(232,84,26,.24),rgba(255,107,43,.12));color:#fff;box-shadow:inset 0 0 0 1px rgba(232,84,26,.28)}
+
+  .sidebar,.admin-sidebar{background:rgba(14,12,26,.97);backdrop-filter:blur(18px);border-right:1px solid rgba(255,255,255,.08)}
+  .ni,.ani{border-radius:15px;margin:4px 10px;padding:12px 14px}.ni.active,.ani.active{border-left:none;box-shadow:inset 0 0 0 1px rgba(232,84,26,.24)}
+
+  .dem-form{background:linear-gradient(145deg,rgba(37,34,64,.95),rgba(30,27,48,.95))}
+  .fg2 input,.fg2 select,.fg2 textarea,.filter-sel,.client-select{min-height:44px;border-radius:14px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);font-size:14px}
+  .fg2 textarea{min-height:96px}.btn-save,.btn-cancel,.btn-add,.btn-primary,.btn-sm,.btn-edit,.btn-rm{border-radius:14px;min-height:42px}
+
+  .kanban-wrap{padding-bottom:12px;scrollbar-width:none}.kanban-wrap::-webkit-scrollbar{display:none}
+  .kanban-col{border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);padding:12px!important}
+  .kanban-card,.dem-card,.file-card{border-radius:18px!important;box-shadow:0 12px 26px rgba(0,0,0,.2)}
+  #cDemViewTabs .tab:nth-child(2),#aDemViewTabs .tab:nth-child(2){display:none}
+
+  .tbl-wrap{border-radius:18px;border-color:rgba(255,255,255,.08)}
+  .modal{border-radius:26px;background:rgba(30,27,48,.98);box-shadow:0 24px 90px rgba(0,0,0,.6)}
+  .detail-panel{border-radius:26px 26px 0 0;top:auto;height:92vh;transform:translateY(110%);border-left:none;border-top:1px solid rgba(255,255,255,.1)}
+  .detail-overlay.show .detail-panel{transform:translateY(0)}
+  .detail-header{border-bottom-color:rgba(255,255,255,.08)}
+
+  .mobile-desktop-note{display:block;background:rgba(74,158,255,.08);border:1px solid rgba(74,158,255,.18);color:#d9eaff;border-radius:18px;padding:12px 14px;font-size:12px;line-height:1.55;margin-bottom:14px}
+}
+@media(min-width:769px){.mobile-desktop-note{display:none!important}}
+@media(max-width:380px){.mobile-nav-item{font-size:9px}.mobile-nav-item .mni-ico{font-size:17px}.mobile-bottom-nav{left:8px;right:8px;bottom:8px;border-radius:22px}.content,.admin-content{padding-left:10px;padding-right:10px}}
+
 </style>
 </head>
 <body>
@@ -3720,6 +3828,233 @@ async function enviarDemandaParaTrello(row){
     return { ok:false, msg:e.message };
   }
 }
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE UI — menu lateral e fechamento automático
+═══════════════════════════════════════════════════ */
+function isMobileViewport(){return window.matchMedia && window.matchMedia('(max-width: 768px)').matches;}
+function ensureMobileShell(){
+  if(!document.getElementById('mobileSidebarBackdrop')){
+    const bd=document.createElement('div');
+    bd.id='mobileSidebarBackdrop';
+    bd.className='mobile-sidebar-backdrop';
+    bd.onclick=closeMobileMenus;
+    document.body.appendChild(bd);
+  }
+  const cTop=document.querySelector('#clientApp .topbar');
+  if(cTop && !document.getElementById('clientMobileMenuBtn')){
+    const btn=document.createElement('button');
+    btn.id='clientMobileMenuBtn';
+    btn.type='button';
+    btn.className='mobile-menu-btn';
+    btn.setAttribute('aria-label','Abrir menu');
+    btn.innerHTML='☰';
+    btn.onclick=function(e){e.stopPropagation();toggleMobileMenu('client');};
+    cTop.insertBefore(btn,cTop.firstChild);
+  }
+  const aTop=document.querySelector('#adminApp .admin-topbar');
+  if(aTop && !document.getElementById('adminMobileMenuBtn')){
+    const btn=document.createElement('button');
+    btn.id='adminMobileMenuBtn';
+    btn.type='button';
+    btn.className='mobile-menu-btn';
+    btn.setAttribute('aria-label','Abrir menu');
+    btn.innerHTML='☰';
+    btn.onclick=function(e){e.stopPropagation();toggleMobileMenu('admin');};
+    aTop.insertBefore(btn,aTop.firstChild);
+  }
+}
+function toggleMobileMenu(kind){
+  ensureMobileShell();
+  if(!isMobileViewport()) return;
+  const clientSide=document.querySelector('#clientApp .sidebar');
+  const adminSide=document.querySelector('#adminApp .admin-sidebar');
+  const backdrop=document.getElementById('mobileSidebarBackdrop');
+  const side=kind==='admin'?adminSide:clientSide;
+  if(!side) return;
+  const willOpen=!side.classList.contains('mobile-open');
+  if(clientSide) clientSide.classList.remove('mobile-open');
+  if(adminSide) adminSide.classList.remove('mobile-open');
+  if(willOpen){side.classList.add('mobile-open');backdrop&&backdrop.classList.add('show');document.body.classList.add('mobile-menu-open');}
+  else closeMobileMenus();
+}
+function closeMobileMenus(){
+  const clientSide=document.querySelector('#clientApp .sidebar');
+  const adminSide=document.querySelector('#adminApp .admin-sidebar');
+  const backdrop=document.getElementById('mobileSidebarBackdrop');
+  if(clientSide) clientSide.classList.remove('mobile-open');
+  if(adminSide) adminSide.classList.remove('mobile-open');
+  if(backdrop) backdrop.classList.remove('show');
+  document.body.classList.remove('mobile-menu-open');
+}
+(function bindMobileUi(){
+  const boot=function(){ensureMobileShell();};
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('resize',function(){if(!isMobileViewport()) closeMobileMenus();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') closeMobileMenus();});
+})();
+const __originalCNavMobile = typeof cNav === 'function' ? cNav : null;
+if(__originalCNavMobile){
+  cNav=function(id,el){
+    __originalCNavMobile(id,el);
+    if(isMobileViewport()) closeMobileMenus();
+  };
+}
+const __originalANavMobile = typeof aNav === 'function' ? aNav : null;
+if(__originalANavMobile){
+  aNav=function(id,el){
+    __originalANavMobile(id,el);
+    if(isMobileViewport()) closeMobileMenus();
+  };
+}
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE APP NAV — navegação inferior e simplificação mobile
+═══════════════════════════════════════════════════ */
+const MOBILE_CLIENT_ALLOWED = ['overview','demands','drive','briefing','support'];
+const MOBILE_ADMIN_ALLOWED = ['a-dash','a-demands','a-clients','a-alertas'];
+const MOBILE_LABELS = {
+  overview:['⌂','Início'], demands:['＋','Demandas'], drive:['▣','Arquivos'], briefing:['◫','Briefing'], support:['?','Suporte'],
+  'a-dash':['⌂','Início'], 'a-demands':['＋','Demandas'], 'a-clients':['◉','Clientes'], 'a-alertas':['●','Alertas']
+};
+function markMobileMenuScope(){
+  document.querySelectorAll('#clientApp .sidebar .ni').forEach(item=>{
+    const m=(item.getAttribute('onclick')||'').match(/cNav\('([^']+)'/);
+    if(m && !MOBILE_CLIENT_ALLOWED.includes(m[1])) item.classList.add('mobile-client-advanced');
+  });
+  document.querySelectorAll('#adminApp .admin-sidebar .ani').forEach(item=>{
+    const m=(item.getAttribute('onclick')||'').match(/aNav\('([^']+)'/);
+    if(m && !MOBILE_ADMIN_ALLOWED.includes(m[1])) item.classList.add('mobile-admin-advanced');
+  });
+}
+function ensureMobileBottomNav(){
+  if(!document.getElementById('clientMobileBottomNav')){
+    const nav=document.createElement('nav');
+    nav.id='clientMobileBottomNav';
+    nav.className='mobile-bottom-nav client';
+    nav.setAttribute('aria-label','Navegação principal do cliente');
+    nav.innerHTML=MOBILE_CLIENT_ALLOWED.map(id=>{const l=MOBILE_LABELS[id];return `<button type="button" class="mobile-nav-item" data-target="${id}" onclick="mobileClientNav('${id}')"><span class="mni-ico">${l[0]}</span><span class="mni-label">${l[1]}</span></button>`}).join('');
+    document.body.appendChild(nav);
+  }
+  if(!document.getElementById('adminMobileBottomNav')){
+    const nav=document.createElement('nav');
+    nav.id='adminMobileBottomNav';
+    nav.className='mobile-bottom-nav admin';
+    nav.setAttribute('aria-label','Navegação principal do admin');
+    nav.innerHTML=MOBILE_ADMIN_ALLOWED.map(id=>{const l=MOBILE_LABELS[id];return `<button type="button" class="mobile-nav-item" data-target="${id}" onclick="mobileAdminNav('${id}')"><span class="mni-ico">${l[0]}</span><span class="mni-label">${l[1]}</span></button>`}).join('');
+    document.body.appendChild(nav);
+  }
+  updateMobileNavVisibility();
+  syncMobileBottomActive();
+}
+function updateMobileNavVisibility(){
+  const cNavEl=document.getElementById('clientMobileBottomNav');
+  const aNavEl=document.getElementById('adminMobileBottomNav');
+  const clientVisible=document.getElementById('clientApp')?.classList.contains('show');
+  const adminVisible=document.getElementById('adminApp')?.classList.contains('show');
+  if(cNavEl) cNavEl.style.display=(isMobileViewport()&&clientVisible)?'grid':'none';
+  if(aNavEl) aNavEl.style.display=(isMobileViewport()&&adminVisible)?'grid':'none';
+}
+function syncMobileBottomActive(){
+  const cActive=document.querySelector('#clientApp .section.active');
+  const cId=cActive ? cActive.id.replace(/^c-/,'') : 'overview';
+  document.querySelectorAll('#clientMobileBottomNav .mobile-nav-item').forEach(b=>b.classList.toggle('active',b.dataset.target===cId));
+  const aActive=document.querySelector('#adminApp .asec.active');
+  const aId=aActive ? aActive.id : 'a-dash';
+  document.querySelectorAll('#adminMobileBottomNav .mobile-nav-item').forEach(b=>b.classList.toggle('active',b.dataset.target===aId));
+}
+function mobileClientNav(id){
+  const sideItem=[...document.querySelectorAll('#clientApp .sidebar .ni')].find(item=>(item.getAttribute('onclick')||'').includes(`cNav('${id}'`));
+  if(typeof cNav==='function') cNav(id,sideItem||null);
+  closeMobileMenus();
+  syncMobileBottomActive();
+}
+function mobileAdminNav(id){
+  const sideItem=[...document.querySelectorAll('#adminApp .admin-sidebar .ani')].find(item=>(item.getAttribute('onclick')||'').includes(`aNav('${id}'`));
+  if(typeof aNav==='function') aNav(id,sideItem||null);
+  closeMobileMenus();
+  syncMobileBottomActive();
+}
+function addMobileDesktopNote(){
+  const clientTargets=['c-indicadores','c-relatorios','c-mercado','c-estrategias','c-calendario','c-campanhas'];
+  const adminTargets=['a-indicadores','a-relatorios','a-mercado','a-estrategias','a-calendario','a-campanhas','a-metas','a-agencia','a-briefings','a-upload'];
+  [...clientTargets,...adminTargets].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && !el.querySelector('.mobile-desktop-note')){
+      el.insertAdjacentHTML('afterbegin','<div class="mobile-desktop-note">Esta área tem recursos avançados. Para uma experiência completa, acesse pelo computador.</div>');
+    }
+  });
+}
+function forceMobilePrimarySection(){
+  if(!isMobileViewport()) return;
+  const clientVisible=document.getElementById('clientApp')?.classList.contains('show');
+  const adminVisible=document.getElementById('adminApp')?.classList.contains('show');
+  const cActive=document.querySelector('#clientApp .section.active');
+  if(clientVisible && cActive){
+    const cid=cActive.id.replace(/^c-/,'');
+    if(!MOBILE_CLIENT_ALLOWED.includes(cid)) mobileClientNav('overview');
+  }
+  const aActive=document.querySelector('#adminApp .asec.active');
+  if(adminVisible && aActive && !MOBILE_ADMIN_ALLOWED.includes(aActive.id)) mobileAdminNav('a-dash');
+}
+(function bootMobileAppUi(){
+  const boot=function(){
+    markMobileMenuScope();
+    ensureMobileBottomNav();
+    addMobileDesktopNote();
+    forceMobilePrimarySection();
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('resize',function(){ensureMobileBottomNav();forceMobilePrimarySection();});
+  const originalDoLogin = typeof doLogin === 'function' ? doLogin : null;
+  if(originalDoLogin && !window.__mobileDoLoginWrapped){
+    window.__mobileDoLoginWrapped=true;
+    const old=doLogin;
+    doLogin=function(){const r=old.apply(this,arguments);setTimeout(()=>{ensureMobileBottomNav();forceMobilePrimarySection();syncMobileBottomActive();},450);return r;};
+  }
+})();
+
+(function observeMobileAppVisibility(){
+  const boot=function(){
+    ['clientApp','adminApp','loginScreen'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(!el || el.__mobileObserved) return;
+      el.__mobileObserved=true;
+      new MutationObserver(()=>{updateMobileNavVisibility();syncMobileBottomActive();}).observe(el,{attributes:true,attributeFilter:['class','style']});
+    });
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  const originalLogout = typeof doLogout === 'function' ? doLogout : null;
+  if(originalLogout && !window.__mobileDoLogoutWrapped){
+    window.__mobileDoLogoutWrapped=true;
+    const old=doLogout;
+    doLogout=function(){const r=old.apply(this,arguments);setTimeout(()=>{closeMobileMenus();updateMobileNavVisibility();},120);return r;};
+  }
+})();
+
+const __mobileAppOriginalCNav = typeof cNav === 'function' ? cNav : null;
+if(__mobileAppOriginalCNav && !window.__mobileAppCNavWrapped){
+  window.__mobileAppCNavWrapped=true;
+  cNav=function(id,el){
+    if(isMobileViewport() && !MOBILE_CLIENT_ALLOWED.includes(id)){id='overview';el=document.querySelector('#clientApp .sidebar .ni');}
+    __mobileAppOriginalCNav(id,el);
+    updateMobileNavVisibility();syncMobileBottomActive();
+    if(isMobileViewport()) closeMobileMenus();
+  };
+}
+const __mobileAppOriginalANav = typeof aNav === 'function' ? aNav : null;
+if(__mobileAppOriginalANav && !window.__mobileAppANavWrapped){
+  window.__mobileAppANavWrapped=true;
+  aNav=function(id,el){
+    if(isMobileViewport() && !MOBILE_ADMIN_ALLOWED.includes(id)){id='a-dash';el=document.querySelector('#adminApp .admin-sidebar .ani');}
+    __mobileAppOriginalANav(id,el);
+    updateMobileNavVisibility();syncMobileBottomActive();
+    if(isMobileViewport()) closeMobileMenus();
+  };
+}
+
 console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notificações');
 </script>
 </body>
