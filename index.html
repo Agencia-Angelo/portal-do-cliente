@@ -257,8 +257,6 @@ tr:hover td{background:rgba(255,255,255,.015)}
 .mobile-menu-btn,.mobile-sidebar-backdrop{display:none}
 @media(max-width:768px){
   body.mobile-menu-open{overflow:hidden}
-  .mobile-hide{display:none!important}
-  #a-dash-kpis .kcard:first-child{display:none!important}
   .mobile-menu-btn{display:flex;width:38px;height:38px;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--text);align-items:center;justify-content:center;cursor:pointer;font-size:20px;font-weight:800;flex-shrink:0;margin-right:10px}
   .mobile-sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(2px);z-index:998}
   .mobile-sidebar-backdrop.show{display:block}
@@ -355,7 +353,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="admin-logo"><div style="font-size:14px;font-weight:900;color:var(--orange)">Agência Ângelo</div><div class="admin-badge" style="margin-left:auto">ADMIN</div></div>
 <nav class="admin-nav">
 <div class="ani active" onclick="aNav('a-dash',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Dashboard</span></div>
-<div class="ani mobile-hide" onclick="aNav('a-clients',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Clientes</span></div>
+<div class="ani" onclick="aNav('a-clients',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Clientes</span></div>
 <div class="ani" onclick="aNav('a-demands',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Demandas</span></div>
 <div class="ani" onclick="aNav('a-indicadores',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Indicadores</span></div>
 <div class="ani" onclick="aNav('a-relatorios',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg><span>Relatórios</span></div>
@@ -366,7 +364,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="ani" onclick="aNav('a-metas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/></svg><span>Metas</span></div>
 <div class="ani" onclick="aNav('a-agencia',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg><span>Agência</span></div>
 <div class="ani" onclick="aNav('a-briefings',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Briefings</span></div>
-<div class="ani mobile-hide" onclick="aNav('a-alertas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>Alertas</span></div>
+<div class="ani" onclick="aNav('a-alertas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>Alertas</span></div>
 <div class="ani" onclick="aNav('a-upload',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload</span></div>
 </nav>
 <div style="padding:14px 18px;border-top:1px solid var(--border)">
@@ -382,10 +380,10 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="admin-content">
 <div class="asec active" id="a-dash">
 <div class="kpi-grid" id="a-dash-kpis"></div>
-<div class="g2"><div class="card mobile-hide"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
+<div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
 <div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas</div></div><div id="a-dash-metas"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📅 Próximos Eventos</div></div><div id="a-dash-events"></div></div></div>
 </div>
-<div class="asec mobile-hide" id="a-clients">
+<div class="asec" id="a-clients">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
     <div style="font-size:14px;color:var(--muted)">Gerenciar clientes</div>
     <button onclick="openClientModal()" class="btn-add">+ Novo Cliente</button>
@@ -427,7 +425,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
     </div>
   </div>
 </div>
-<div class="asec mobile-hide" id="a-alertas"><div style="margin-bottom:18px;font-size:14px;color:var(--muted)">Aniversários, renovações e vencimentos</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎂 Aniversários da Empresa</div></div><div id="a-alerta-aniv"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>👥 Colaboradores</div></div><div id="a-alerta-colabs"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🔄 Renovações</div></div><div id="a-alerta-renov"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📋 Vencimentos</div></div><div id="a-alerta-venc"></div></div></div>
+<div class="asec" id="a-alertas"><div style="margin-bottom:18px;font-size:14px;color:var(--muted)">Aniversários, renovações e vencimentos</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎂 Aniversários da Empresa</div></div><div id="a-alerta-aniv"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>👥 Colaboradores</div></div><div id="a-alerta-colabs"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🔄 Renovações</div></div><div id="a-alerta-renov"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📋 Vencimentos</div></div><div id="a-alerta-venc"></div></div></div>
 </div>
 <div class="asec" id="a-upload"><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Upload para Cliente</div></div><div id="scriptStatusBar" style="margin-bottom:14px;padding:10px 13px;border-radius:9px;font-size:12px"></div><div class="fg2"><label>Cliente</label><select class="client-select" id="upClientSel" onchange="onUpClientChange()"></select></div><div class="fg2"><label>Tipo</label><select class="client-select" id="upTypeSel"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Gravação</option><option>Documento</option><option>Relatório</option></select></div><div class="upload-zone" id="adminDropZone" onclick="document.getElementById('adminFileInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleAdminDrop(event)"><p>Arraste ou <strong>clique</strong></p><p style="font-size:11px;margin-top:4px;color:var(--muted)">Suporte a arquivos grandes via chunked upload</p></div><input type="file" id="adminFileInput" class="file-hidden" multiple onchange="handleAdminFiles(this.files)"/><ul class="up-file-list" id="adminUpList"></ul><div id="openFolderBtn" style="display:none;margin-top:10px"><button onclick="openSelectedClientFolder()" style="background:var(--card2);border:1px solid var(--border);color:var(--blue);padding:8px 16px;border-radius:8px;font-size:12px;cursor:pointer;font-weight:600;width:100%">📂 Abrir pasta no Drive</button></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🧪 Diagnóstico</div></div><button onclick="testarBackend()" class="btn-save" style="width:100%">Testar conexão com Apps Script</button><div id="backendTestResult" style="margin-top:10px;font-size:11px;color:var(--muted);max-height:250px;overflow:auto;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:monospace;white-space:pre-wrap;word-break:break-all"></div></div></div></div>
 </div>
@@ -903,11 +901,6 @@ function cNav(id,el){
 }
 const aTitles={'a-dash':'Dashboard','a-clients':'Clientes','a-demands':'Demandas','a-indicadores':'Indicadores','a-relatorios':'Relatórios','a-mercado':'Mercado','a-estrategias':'Estratégias','a-calendario':'Calendário','a-campanhas':'Campanhas','a-metas':'Metas','a-agencia':'Agência','a-briefings':'Briefings','a-alertas':'Alertas','a-upload':'Upload'};
 function aNav(id,el){
-  if(window.innerWidth<=768 && (id==='a-clients' || id==='a-alertas')){
-    if(id==='a-alertas') openNotifPanel();
-    id='a-dash';
-    el=document.querySelector('.admin-nav .ani[onclick*="a-dash"]') || document.querySelector('.admin-nav .ani');
-  }
   document.querySelectorAll('.asec').forEach(s=>s.classList.remove('active'));
   const target = document.getElementById(id);
   if(target) target.classList.add('active');
@@ -1050,7 +1043,7 @@ async function handleFileSelect(files){
   for(const file of files){
     const ui=createUploadListItem(ul,file);
     const r=await uploadFile(file,{folderId:cd.drive,cliente:cd.nome,clientUser:currentUser.user,tipo:'Envio do Cliente'},(p,s)=>ui.setProgress(p,s));
-    if(r.ok){ui.setOk(r.link);DB.arquivos.push({id:nid(),nome:file.name,cliente:cd.nome,link:r.link,fileId:r.fileId,tipo:'Envio do Cliente',data:new Date().toISOString(),clientUser:currentUser.user,mimeType:file.type});renderClientFiles();showToast('✅ Arquivo enviado!');}
+    if(r.ok){ui.setOk(r.link);DB.arquivos.push({id:nid(),nome:file.name,cliente:cd.nome,link:r.link,fileId:r.fileId,tipo:'Envio do Cliente',data:new Date().toISOString(),uploadedAt:new Date().toISOString(),clientUser:currentUser.user,mimeType:file.type,origemPortal:'SIM',visivelCliente:'SIM'});renderClientFiles();showToast('✅ Arquivo enviado!');}
     else {ui.setError(r.msg);showToast('❌ '+r.msg,'var(--red)');}
   }
   document.getElementById('fileInput').value='';
@@ -1067,7 +1060,7 @@ async function handleAdminFiles(files){
   for(const file of files){
     const ui=createUploadListItem(ul,file);
     const r=await uploadFile(file,{folderId:cli.drive,cliente:cli.nome,clientUser:cli.user,tipo},(p,s)=>ui.setProgress(p,s));
-    if(r.ok){ui.setOk(r.link);DB.arquivos.push({id:nid(),nome:file.name,cliente:cli.nome,link:r.link,fileId:r.fileId,tipo,data:new Date().toISOString(),clientUser:cli.user,mimeType:file.type});showToast('✅ Enviado!');}
+    if(r.ok){ui.setOk(r.link);DB.arquivos.push({id:nid(),nome:file.name,cliente:cli.nome,link:r.link,fileId:r.fileId,tipo,data:new Date().toISOString(),uploadedAt:new Date().toISOString(),clientUser:cli.user,mimeType:file.type,origemPortal:'SIM',visivelCliente:'SIM'});showToast('✅ Enviado!');}
     else {ui.setError(r.msg);showToast('❌ '+r.msg,'var(--red)');}
   }
   document.getElementById('adminFileInput').value='';
@@ -1109,11 +1102,16 @@ let currentFileFilter='all';
 function filterFiles(type,el){currentFileFilter=type;document.querySelectorAll('#c-drive .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderClientFiles();}
 function renderClientFiles(){
   const grid=document.getElementById('filesGrid');if(!grid)return;
-  const cn=myClientName();
-  const mine=DB.arquivos.filter(a=>String(a.clientUser||'')===String(currentUser?.user||''));
+  const userKey=String(currentUser?.user||'').trim();
+  const mine=DB.arquivos.filter(a=>{
+    const sameUser=String(a.clientUser||'').trim()===userKey;
+    const visivel=String(a.visivelCliente||'').trim().toUpperCase()==='SIM';
+    const origem=String(a.origemPortal||'').trim().toUpperCase()==='SIM';
+    return sameUser && visivel && origem;
+  });
   const tMatch={arte:f=>(f.mimeType||'').startsWith('image/')||/arte|design/i.test(f.tipo||''),video:f=>(f.mimeType||'').startsWith('video/')||/video|reel|grava/i.test(f.tipo||''),doc:f=>/pdf|doc|word|sheet|xls/i.test(f.mimeType||'')||/documento|relat/i.test(f.tipo||'')};
   const list=mine.filter(f=>currentFileFilter==='all'?true:(tMatch[currentFileFilter]?.(f)));
-  if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--muted);font-size:12px">Nenhum arquivo ainda.</div>';return;}
+  if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--muted);font-size:12px">Nenhum arquivo enviado pelo portal ainda.</div>';return;}
   grid.innerHTML=list.map(f=>{
     const icon=(f.mimeType||'').startsWith('image/')?'🖼️':(f.mimeType||'').startsWith('video/')?'🎬':(f.mimeType||'').includes('pdf')?'📄':'📁';
     return `<div class="fc" onclick="window.open('${f.link}','_blank')"><div style="font-size:22px">${icon}</div><div class="fn" title="${f.nome}">${f.nome}</div><div class="fm">${f.tipo||'—'}</div></div>`;
@@ -2479,7 +2477,7 @@ async function saveClient(){
   else DB.clients.push(row);
   if(contratoTemp && row.drive){
     const r=await uploadFile(contratoTemp,{folderId:row.drive,cliente:row.nome,clientUser:row.user,tipo:'Contrato'});
-    if(r.ok) DB.arquivos.push({id:nid(),nome:contratoTemp.name,cliente:row.nome,link:r.link,fileId:r.fileId,tipo:'Contrato',data:new Date().toISOString(),clientUser:row.user,mimeType:contratoTemp.type});
+    if(r.ok) DB.arquivos.push({id:nid(),nome:contratoTemp.name,cliente:row.nome,link:r.link,fileId:r.fileId,tipo:'Contrato',data:new Date().toISOString(),uploadedAt:new Date().toISOString(),clientUser:row.user,mimeType:contratoTemp.type,origemPortal:'SIM',visivelCliente:'SIM'});
   }
   await sheetsSave('Clientes',row,'admin');
   hideLoading();
@@ -3276,7 +3274,7 @@ async function salvarBriefing(){
       if(r.ok){
         data.identidade = data.identidade || {};
         data.identidade.logoLink = r.link;
-        DB.arquivos.push({id:nid(),nome:briefingLogoUpload.name,cliente:cli.nome,link:r.link,fileId:r.fileId,tipo:'Logo (Briefing)',data:new Date().toISOString(),clientUser:currentUser.user,mimeType:briefingLogoUpload.type});
+        DB.arquivos.push({id:nid(),nome:briefingLogoUpload.name,cliente:cli.nome,link:r.link,fileId:r.fileId,tipo:'Logo (Briefing)',data:new Date().toISOString(),uploadedAt:new Date().toISOString(),clientUser:currentUser.user,mimeType:briefingLogoUpload.type,origemPortal:'SIM',visivelCliente:'SIM'});
       }
     }
   }
