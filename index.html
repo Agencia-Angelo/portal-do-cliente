@@ -782,11 +782,15 @@ function loadFallback(){
 async function syncAll(manual=false){
   // Limpa banner anterior antes de sincronizar
   document.getElementById('syncBanner').className='';
-  showLoading('Sincronizando…');
+  showLoading('Sincronizando dados do portal…', { sync:true, progress:10, step:'Buscando atualizações' });
   try {
+    updateLoadingProgress(32, 'Lendo dados atualizados');
     await loadAllFromSheets();
+    updateLoadingProgress(72, 'Atualizando telas');
     if(currentUser?.role==='admin') renderAllAdmin();
     else renderClientSections();
+    updateLoadingProgress(100, 'Sincronização concluída');
+    await new Promise(resolve=>setTimeout(resolve, 280));
     hideLoading();
     showBanner('✅ Sincronizado!','ok',3000);
     if(manual) showToast('✅ Dados atualizados!');
@@ -859,22 +863,35 @@ function showLoading(m='Carregando…', opts={}){
   const overlay = document.getElementById('loadingOverlay');
   const msg = document.getElementById('loadingMsg');
   const quoteBox = document.getElementById('loadingQuote');
+  const quoteTitle = quoteBox ? quoteBox.querySelector('strong') : null;
   const progressWrap = document.getElementById('loadingProgressWrap');
   if(msg) msg.textContent=m;
   clearInterval(loadingQuoteTimer);
   clearInterval(loadingProgressTimer);
   loadingQuoteTimer = null;
   loadingProgressTimer = null;
-  const isDemandLoading = !!(opts && opts.demand);
-  if(progressWrap) progressWrap.style.display = isDemandLoading ? 'block' : 'none';
-  if(quoteBox) quoteBox.style.display = isDemandLoading ? 'block' : 'none';
-  if(isDemandLoading){
+
+  const premiumLoading = !!(opts && (opts.demand || opts.sync || opts.welcome || opts.premium));
+  const defaultStep = opts?.welcome
+    ? 'Preparando seu portal'
+    : opts?.sync
+      ? 'Atualizando informações'
+      : 'Preparando briefing';
+  const defaultProgress = opts?.welcome ? 12 : opts?.sync ? 10 : 8;
+
+  if(progressWrap) progressWrap.style.display = premiumLoading ? 'block' : 'none';
+  if(quoteBox) quoteBox.style.display = premiumLoading ? 'block' : 'none';
+  if(quoteTitle) quoteTitle.textContent = opts?.welcome ? 'Bem-vindo à Agência Ângelo' : 'Marketing estratégico';
+
+  if(premiumLoading){
     loadingQuoteIndex = Math.floor(Math.random() * MARKETING_LOADING_QUOTES.length);
     setLoadingQuote();
-    updateLoadingProgress(opts.progress || 8, opts.step || 'Preparando briefing');
+    updateLoadingProgress(opts.progress || defaultProgress, opts.step || defaultStep);
     loadingQuoteTimer = setInterval(setLoadingQuote, 3200);
     loadingProgressTimer = setInterval(function(){
-      if(loadingCurrentProgress < 88) updateLoadingProgress(loadingCurrentProgress + 1.5);
+      const limite = opts?.welcome ? 92 : opts?.sync ? 90 : 88;
+      const incremento = opts?.welcome ? 2 : opts?.sync ? 1.8 : 1.5;
+      if(loadingCurrentProgress < limite) updateLoadingProgress(loadingCurrentProgress + incremento);
     }, 850);
   }
   if(overlay) overlay.classList.add('show');
@@ -965,9 +982,13 @@ async function doLogin(){
   }
 }
 async function loadAndEnter(){
-  showLoading('Carregando dados…');
-  try { await loadAllFromSheets(); }
-  catch(e){ loadFallback(); showBanner('⚠️ Dados locais — Sheets indisponível.','warn'); }
+  showLoading('Bem-vindo ao portal da Agência Ângelo', { welcome:true, progress:12, step:'Preparando seu ambiente' });
+  try {
+    updateLoadingProgress(34, 'Conectando ao banco de dados');
+    await loadAllFromSheets();
+    updateLoadingProgress(76, 'Organizando informações');
+  }
+  catch(e){ loadFallback(); showBanner('⚠️ Dados locais — Sheets indisponível.','warn'); updateLoadingProgress(76, 'Usando dados locais'); }
   if(currentUser.role==='admin') enterAdmin();
   else enterClient();
 }
@@ -982,14 +1003,16 @@ function enterClient(){
   applyRolePermissions();
   renderClientSections();
   updateNotifBadge();
-  hideLoading();
+  updateLoadingProgress(100, 'Portal pronto');
+  setTimeout(hideLoading, 280);
 }
 function enterAdmin(){
   document.getElementById('loginScreen').style.display='none';
   document.getElementById('adminApp').classList.add('show');
   renderAllAdmin();
   updateNotifBadge();
-  hideLoading();
+  updateLoadingProgress(100, 'Portal pronto');
+  setTimeout(hideLoading, 280);
 }
 function applyRolePermissions(){
   const role = currentUser.role;
