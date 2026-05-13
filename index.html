@@ -2524,10 +2524,15 @@ function renderClientTable(){
     <td><button class="btn-edit" onclick="editClientModal(${c.id})">Editar</button></td></tr>`;
   }).join('');
 }
+function isDemandaArquivada(d){
+  return String(d?.arquivada || '').trim().toUpperCase() === 'SIM';
+}
+
 function renderADemands(){
   const f=getFilter('fDemCliente');
   const df = getDateFilters('Dem');
-  let list=[...DB.demands,...DB.clientDemands].filter(d=>!f||d.cliente===f);
+  let list=[...DB.demands,...DB.clientDemands].filter(d=>!isDemandaArquivada(d));
+  list = list.filter(d=>!f||d.cliente===f);
   list = filterByDate(list, ['prazo'], df);
   renderDemandasTrilhas('a-dem-kanban', list, 'demand');
 }
