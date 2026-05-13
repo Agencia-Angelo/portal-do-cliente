@@ -20,11 +20,18 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .btn-primary{width:100%;background:linear-gradient(135deg,var(--orange),var(--orange2));border:none;color:#fff;padding:13px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;transition:.2s}
 .btn-primary:hover{opacity:.9;transform:translateY(-1px)}
 .err{color:var(--red);font-size:12px;margin-top:10px;text-align:center;display:none}
-#loadingOverlay{display:none;position:fixed;inset:0;background:#13111fdd;z-index:500;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+#loadingOverlay{display:none;position:fixed;inset:0;background:#13111ff0;z-index:500;align-items:center;justify-content:center;flex-direction:column;gap:16px;backdrop-filter:blur(4px)}
 #loadingOverlay.show{display:flex}
-.spinner{width:44px;height:44px;border:4px solid var(--border);border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite}
+.loading-card{width:min(92vw,460px);background:linear-gradient(180deg,var(--card),var(--sidebar));border:1px solid var(--border);border-radius:20px;padding:28px 26px;box-shadow:0 24px 90px #00000080;text-align:center}
+.spinner{width:44px;height:44px;border:4px solid var(--border);border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.loading-msg{font-size:14px;color:var(--muted)}
+.loading-msg{font-size:15px;color:var(--text);font-weight:800;margin-bottom:12px}
+.loading-progress-wrap{display:none;margin:12px 0 14px}
+.loading-progress-track{height:8px;background:var(--border);border-radius:999px;overflow:hidden}
+.loading-progress-bar{width:0%;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:999px;transition:width .45s ease}
+.loading-progress-meta{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+.loading-quote{display:none;margin-top:14px;padding:13px 14px;background:rgba(232,84,26,.08);border:1px solid rgba(232,84,26,.22);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6;text-align:left}
+.loading-quote strong{display:block;color:var(--orange);font-size:10px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
 #syncBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:200;padding:10px 20px;font-size:12px;font-weight:700;text-align:center;align-items:center;justify-content:center;gap:10px}
 #syncBanner.warn{display:flex;background:rgba(241,196,15,.15);border-bottom:1px solid rgba(241,196,15,.3);color:var(--yellow)}
 #syncBanner.ok{display:flex;background:rgba(46,204,113,.15);border-bottom:1px solid rgba(46,204,113,.3);color:var(--green)}
@@ -313,7 +320,17 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </head>
 <body>
 <div id="syncBanner"><span id="syncBannerMsg"></span><span class="banner-close" onclick="document.getElementById('syncBanner').className=''">✕</span></div>
-<div id="loadingOverlay"><div class="spinner"></div><div class="loading-msg" id="loadingMsg">Carregando dados...</div></div>
+<div id="loadingOverlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <div class="loading-msg" id="loadingMsg">Carregando dados...</div>
+    <div class="loading-progress-wrap" id="loadingProgressWrap">
+      <div class="loading-progress-track"><div class="loading-progress-bar" id="loadingProgressBar"></div></div>
+      <div class="loading-progress-meta"><span id="loadingProgressStep">Preparando</span><span id="loadingProgressPct">0%</span></div>
+    </div>
+    <div class="loading-quote" id="loadingQuote"><strong>Marketing estratégico</strong><span id="loadingQuoteText"></span></div>
+  </div>
+</div>
 <div class="detail-overlay" id="detailOverlay"><div class="detail-backdrop" onclick="closeDetail()"></div><div class="detail-panel" id="detailPanel"><div class="detail-header"><div class="detail-header-icon" id="detailIcon">📋</div><div class="detail-header-info"><div class="detail-header-title" id="detailTitle">Título</div><div class="detail-header-sub" id="detailSub">Subtítulo</div></div><button class="detail-close" onclick="closeDetail()">✕</button></div><div class="detail-body" id="detailBody"></div><div class="detail-footer" id="detailFooter"></div></div></div>
 <div id="loginScreen"><div class="login-box"><div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
   <img src="https://drive.google.com/thumbnail?id=1Qq6HsayTVnmq_Cg9d5pue15Zk-T4QWQ1&sz=w180"
@@ -366,10 +383,10 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div id="c-dem-kanban-view"><div class="kanban-wrap" id="c-dem-kanban"></div></div>
 <div id="c-dem-cal-view" style="display:none"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div><span id="cDemCalLabel"></span></div><div style="display:flex;gap:6px"><button onclick="changeCDemCalMonth(-1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">‹</button><button onclick="changeCDemCalMonth(1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">›</button></div></div><div class="cal-header"><div class="cal-hd">Dom</div><div class="cal-hd">Seg</div><div class="cal-hd">Ter</div><div class="cal-hd">Qua</div><div class="cal-hd">Qui</div><div class="cal-hd">Sex</div><div class="cal-hd">Sáb</div></div><div class="cal-grid" id="cDemCalGrid"></div></div></div></div>
 <div class="section" id="c-indicadores"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div class="tabs" id="indPeriodTabs"><div class="tab active" onclick="setIndPeriod(7,this)">7 dias</div><div class="tab" onclick="setIndPeriod(30,this)">30 dias</div><div class="tab" onclick="setIndPeriod(90,this)">90 dias</div><div class="tab" onclick="setIndPeriod(180,this)">6 meses</div><div class="tab" onclick="setIndPeriod(365,this)">1 ano</div></div><button onclick="openClientIndModal()" class="btn-add" style="font-size:12px">+ Adicionar Indicador</button></div><div class="kpi-grid" id="c-ind-kpis"></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Top Conteúdos</div></div><div id="c-ind-top"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Indicadores</div></div><div id="c-ind-metas"></div></div></div>
-<div class="section" id="c-relatorios"><div class="readonly-notice">🔒 Relatórios publicados pela Agência Ângelo.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Relatórios</div></div><div id="c-rel-list"></div></div></div>
+<div class="section" id="c-relatorios"><div class="readonly-notice">📄 Você pode adicionar relatórios para a agência visualizar. Relatórios já publicados não podem ser editados ou removidos pelo cliente.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Relatórios</div><button onclick="openRelModal()" class="btn-add" style="font-size:11px;padding:5px 12px">+ Adicionar</button></div><div id="c-rel-list"></div></div></div>
 <div class="section" id="c-mercado"><div class="readonly-notice">🔒 Análise de mercado.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Tendências</div></div><div id="c-merc-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Concorrentes</div></div><div id="c-conc-list"></div></div></div>
-<div class="section" id="c-estrategias"><div class="readonly-notice">🔒 Estratégias definidas pela Agência Ângelo.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Estratégias Ativas</div></div><div id="c-est-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Estratégia</div></div><div id="c-est-metas"></div></div></div>
-<div class="section" id="c-calendario"><div class="readonly-notice">🔒 Calendário editorial gerenciado pela Agência Ângelo.</div><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div><span id="calMonthLabel"></span></div><div style="display:flex;gap:6px"><button onclick="changeCalMonth(-1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">‹</button><button onclick="changeCalMonth(1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">›</button></div></div><div class="cal-header"><div class="cal-hd">Dom</div><div class="cal-hd">Seg</div><div class="cal-hd">Ter</div><div class="cal-hd">Qua</div><div class="cal-hd">Qui</div><div class="cal-hd">Sex</div><div class="cal-hd">Sáb</div></div><div class="cal-grid" id="calGrid"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Eventos do Mês</div></div><div id="calEventList"></div></div></div>
+<div class="section" id="c-estrategias"><div class="readonly-notice">📐 Você pode sugerir ou adicionar estratégias para análise da agência. Estratégias já publicadas não podem ser editadas ou removidas pelo cliente.</div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Estratégias Ativas</div><button onclick="openEstModal()" class="btn-add" style="font-size:11px;padding:5px 12px">+ Adicionar</button></div><div id="c-est-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Estratégia</div></div><div id="c-est-metas"></div></div></div>
+<div class="section" id="c-calendario"><div class="readonly-notice">📅 Você pode adicionar eventos ou ideias ao calendário para a agência avaliar. Eventos já publicados não podem ser editados ou removidos pelo cliente.</div><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px;flex-wrap:wrap"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div><span id="calMonthLabel"></span></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button onclick="openCalModal()" class="btn-add" style="font-size:11px;padding:5px 12px">+ Evento/Ideia</button><button onclick="changeCalMonth(-1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">‹</button><button onclick="changeCalMonth(1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">›</button></div></div><div class="cal-header"><div class="cal-hd">Dom</div><div class="cal-hd">Seg</div><div class="cal-hd">Ter</div><div class="cal-hd">Qua</div><div class="cal-hd">Qui</div><div class="cal-hd">Sex</div><div class="cal-hd">Sáb</div></div><div class="cal-grid" id="calGrid"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Eventos do Mês</div></div><div id="calEventList"></div></div></div>
 <div class="section" id="c-campanhas"><div class="readonly-notice">🔒 Campanhas gerenciadas pela Agência Ângelo.</div><div id="c-camp-list"></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas de Campanhas</div></div><div id="c-camp-metas"></div></div></div>
 <div class="section" id="c-drive"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Enviar Arquivo</div></div><div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)"><p>Arraste ou <strong>clique para selecionar</strong></p><p style="font-size:11px;margin-top:4px;color:var(--muted)">PDF, JPG, PNG, MP4, ZIP — suporte a arquivos grandes (upload chunked)</p></div><input type="file" id="fileInput" class="file-hidden" multiple onchange="handleFileSelect(this.files)"/><ul class="up-file-list" id="upList"></ul></div><div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:11px;background:var(--card2);border-radius:9px;border:1px solid var(--border);font-size:12px"><span style="color:var(--muted)">Pasta Drive:</span><span style="color:var(--blue);cursor:pointer;font-weight:600" id="driveFolderLabel" onclick="openClientDriveFolder()">Abrir minha pasta →</span></div><div class="tabs"><div class="tab active" onclick="filterFiles('all',this)">Todos</div><div class="tab" onclick="filterFiles('arte',this)">Artes</div><div class="tab" onclick="filterFiles('video',this)">Vídeos</div><div class="tab" onclick="filterFiles('doc',this)">Docs</div></div><div class="fg-grid" id="filesGrid"></div></div></div>
 <div class="section" id="c-briefing"><div class="info-card" id="briefingInfoCard">📋 Este é o <strong>Briefing da sua Marca</strong>. As informações aqui ajudam a agência a criar conteúdo alinhado com sua identidade. <span id="briefingReadonlyNote" style="display:none;color:var(--purple)">🔒 Você tem acesso somente leitura — peça ao owner para editar.</span></div><div id="briefingContainer"></div><div style="display:flex;gap:10px;margin-top:16px" id="briefingBtns"><button onclick="salvarBriefing()" class="btn-save" id="btnSaveBriefing">💾 Salvar Briefing</button><span id="briefingMeta" style="font-size:11px;color:var(--muted);align-self:center"></span></div></div>
@@ -803,8 +820,74 @@ async function testarBackend(){
 /* ═══════════════════════════════════════════════════
    UI helpers: loading, toast, banner
 ═══════════════════════════════════════════════════ */
-function showLoading(m='Carregando…'){document.getElementById('loadingMsg').textContent=m;document.getElementById('loadingOverlay').classList.add('show');}
-function hideLoading(){document.getElementById('loadingOverlay').classList.remove('show');}
+const MARKETING_LOADING_QUOTES = [
+  'Marketing não começa no produto. Começa na compreensão real do cliente e do valor que ele precisa perceber.',
+  'Uma boa estratégia transforma necessidade em proposta de valor clara, relevante e bem comunicada.',
+  'Marcas fortes não disputam apenas atenção. Elas constroem confiança, preferência e relacionamento.',
+  'O cliente não compra apenas o que a empresa vende. Ele compra a solução que enxerga para o seu problema.',
+  'Comunicação eficiente conecta posicionamento, promessa e entrega com consistência.',
+  'Valor percebido nasce quando a experiência confirma aquilo que a marca prometeu.'
+];
+let loadingQuoteTimer = null;
+let loadingProgressTimer = null;
+let loadingQuoteIndex = 0;
+let loadingCurrentProgress = 0;
+
+function setLoadingQuote(){
+  const quoteBox = document.getElementById('loadingQuote');
+  const quoteText = document.getElementById('loadingQuoteText');
+  if(!quoteBox || !quoteText) return;
+  quoteText.textContent = MARKETING_LOADING_QUOTES[loadingQuoteIndex % MARKETING_LOADING_QUOTES.length];
+  loadingQuoteIndex++;
+}
+
+function updateLoadingProgress(percent, step){
+  const wrap = document.getElementById('loadingProgressWrap');
+  const bar = document.getElementById('loadingProgressBar');
+  const pct = document.getElementById('loadingProgressPct');
+  const stp = document.getElementById('loadingProgressStep');
+  if(!wrap || !bar || !pct || !stp) return;
+  const n = Math.max(0, Math.min(100, Number(percent)||0));
+  loadingCurrentProgress = n;
+  wrap.style.display = 'block';
+  bar.style.width = n + '%';
+  pct.textContent = Math.round(n) + '%';
+  if(step) stp.textContent = step;
+}
+
+function showLoading(m='Carregando…', opts={}){
+  const overlay = document.getElementById('loadingOverlay');
+  const msg = document.getElementById('loadingMsg');
+  const quoteBox = document.getElementById('loadingQuote');
+  const progressWrap = document.getElementById('loadingProgressWrap');
+  if(msg) msg.textContent=m;
+  clearInterval(loadingQuoteTimer);
+  clearInterval(loadingProgressTimer);
+  loadingQuoteTimer = null;
+  loadingProgressTimer = null;
+  const isDemandLoading = !!(opts && opts.demand);
+  if(progressWrap) progressWrap.style.display = isDemandLoading ? 'block' : 'none';
+  if(quoteBox) quoteBox.style.display = isDemandLoading ? 'block' : 'none';
+  if(isDemandLoading){
+    loadingQuoteIndex = Math.floor(Math.random() * MARKETING_LOADING_QUOTES.length);
+    setLoadingQuote();
+    updateLoadingProgress(opts.progress || 8, opts.step || 'Preparando briefing');
+    loadingQuoteTimer = setInterval(setLoadingQuote, 3200);
+    loadingProgressTimer = setInterval(function(){
+      if(loadingCurrentProgress < 88) updateLoadingProgress(loadingCurrentProgress + 1.5);
+    }, 850);
+  }
+  if(overlay) overlay.classList.add('show');
+}
+function hideLoading(){
+  clearInterval(loadingQuoteTimer);
+  clearInterval(loadingProgressTimer);
+  loadingQuoteTimer = null;
+  loadingProgressTimer = null;
+  const overlay = document.getElementById('loadingOverlay');
+  if(overlay) overlay.classList.remove('show');
+  updateLoadingProgress(0, 'Preparando');
+}
 function showBanner(msg,type,durMs=5000){
   const b=document.getElementById('syncBanner');
   const span=document.getElementById('syncBannerMsg');
@@ -2053,7 +2136,7 @@ async function salvarDemanda(){
     responsavel:resp
   };
 
-  showLoading(editId?'Atualizando demanda…':'Criando demanda…');
+  showLoading(editId?'Atualizando demanda…':'Criando demanda…', { demand:true, progress:8, step:'Preparando briefing' });
 
   if(editId){
     const ix=DB.clientDemands.findIndex(x=>String(x.id)===editId);
@@ -2062,9 +2145,11 @@ async function salvarDemanda(){
     DB.clientDemands.push(row);
   }
 
+  updateLoadingProgress(24, 'Salvando no portal');
   await sheetsSave('Demandas',row,'cliente');
 
   if(!editId){
+    updateLoadingProgress(48, 'Criando card no Trello');
     const tr = await enviarDemandaParaTrello(row);
     if(tr && tr.ok){
       row.trello_card_id = tr.cardId || row.trello_card_id || '';
@@ -2072,11 +2157,16 @@ async function salvarDemanda(){
       row.status = tr.lista || row.status;
       row.lista_trello = tr.lista || row.lista_trello;
       row.status_producao = tr.lista || row.status_producao || row.lista_trello || row.status;
+      updateLoadingProgress(72, 'Vinculando Trello ao portal');
       await sheetsSave('Demandas',row,'cliente');
+      updateLoadingProgress(90, 'Sincronizando dados');
       await syncAll(true);
     }
+  } else {
+    updateLoadingProgress(86, 'Aplicando alterações');
   }
 
+  updateLoadingProgress(100, 'Concluído');
   hideLoading();
   resetDemForm();
   renderCDemandsKanban();
@@ -2794,7 +2884,7 @@ async function saveADemand(){
 
   if(!row.titulo){showToast('⚠️ Título obrigatório.','var(--red)');return;}
 
-  showLoading('Salvando…');
+  showLoading(editId?'Atualizando demanda…':'Criando demanda…', { demand:true, progress:8, step:'Preparando briefing' });
 
   if(editId){
     let ix=DB.demands.findIndex(x=>x.id===editId);
@@ -2807,10 +2897,12 @@ async function saveADemand(){
     DB.demands.push(row);
   }
 
+  updateLoadingProgress(24, 'Salvando no portal');
   await sheetsSave('Demandas',row,'admin');
 
   if(!editId){
     // Nova demanda: criar card no Trello
+    updateLoadingProgress(48, 'Criando card no Trello');
     const tr = await enviarDemandaParaTrello(row);
     if(tr && tr.ok){
       row.trello_card_id = tr.cardId || row.trello_card_id || '';
@@ -2818,19 +2910,23 @@ async function saveADemand(){
       row.status = tr.lista || row.status;
       row.lista_trello = tr.lista || row.lista_trello;
       row.status_producao = tr.lista || row.status_producao || row.lista_trello || row.status;
+      updateLoadingProgress(72, 'Vinculando Trello ao portal');
       await sheetsSave('Demandas',row,'admin');
+      updateLoadingProgress(90, 'Sincronizando dados');
       await syncAll(true);
     } else if(tr && !tr.ok){
       showBanner('⚠️ Demanda salva, mas falha ao criar card no Trello: '+(tr.msg||'erro desconhecido'),'err');
     }
   } else if(row.trello_card_id){
     // Demanda editada: atualizar card no Trello
+    updateLoadingProgress(62, 'Atualizando card no Trello');
     const trUpd = await atualizarCardTrello(row);
     if(trUpd && !trUpd.ok){
       showBanner('⚠️ Demanda salva, mas falha ao atualizar card no Trello: '+(trUpd.msg||'erro desconhecido'),'err');
     }
   }
 
+  updateLoadingProgress(100, 'Concluído');
   hideLoading();
   closeModal('aDemandModal');
   renderADemands();
@@ -2989,25 +3085,48 @@ async function deleteTopContentById(id){if(!confirm('Remover?'))return;showLoadi
 
 /* RELATORIO */
 function openRelModal(id){
+  if(currentUser?.role!=='admin' && id){ showToast('⚠️ Cliente não pode editar relatórios.','var(--red)'); return; }
   populateAllSelects();
+  const isClient = currentUser?.role !== 'admin';
   document.getElementById('relEditId').value=id||'';
   ['relTitulo','relData','relLink'].forEach(i=>document.getElementById(i).value='');
   document.getElementById('btnDeleteRel').style.display='none';
-  if(id){const r=DB.relatorios.find(x=>x.id===id);if(r){document.getElementById('relTitulo').value=r.titulo;document.getElementById('relData').value=r.data||'';document.getElementById('relCliente').value=r.cliente;document.getElementById('relLink').value=r.link||'';document.getElementById('btnDeleteRel').style.display='inline-block';document.getElementById('relModalTitle').textContent='Editar Relatório';}}
-  else document.getElementById('relModalTitle').textContent='Novo Relatório';
+  document.getElementById('relCliente').disabled = false;
+  if(id){
+    const r=DB.relatorios.find(x=>x.id===id);
+    if(r){
+      document.getElementById('relTitulo').value=r.titulo;
+      document.getElementById('relData').value=r.data||'';
+      document.getElementById('relCliente').value=r.cliente;
+      document.getElementById('relLink').value=r.link||'';
+      if(currentUser?.role==='admin') document.getElementById('btnDeleteRel').style.display='inline-block';
+      document.getElementById('relModalTitle').textContent='Editar Relatório';
+    }
+  } else {
+    document.getElementById('relModalTitle').textContent=isClient?'Adicionar Relatório':'Novo Relatório';
+    if(isClient){
+      document.getElementById('relCliente').value=myClientName();
+      document.getElementById('relCliente').disabled=true;
+    }
+  }
   document.getElementById('relModal').classList.add('show');
 }
 async function saveRelatorio(){
   const editId=+document.getElementById('relEditId').value;
-  const row={id:editId||nid(),titulo:document.getElementById('relTitulo').value,data:document.getElementById('relData').value,cliente:document.getElementById('relCliente').value,link:document.getElementById('relLink').value};
+  if(currentUser?.role!=='admin' && editId){showToast('⚠️ Cliente não pode editar relatórios.','var(--red)');return;}
+  const row={id:editId||nid(),titulo:document.getElementById('relTitulo').value,data:document.getElementById('relData').value,cliente:currentUser?.role==='admin'?document.getElementById('relCliente').value:myClientName(),link:document.getElementById('relLink').value};
   if(!row.titulo){showToast('⚠️ Título obrigatório.','var(--red)');return;}
   showLoading('Salvando…');
+  const exists = DB.relatorios.some(x=>String(x.id)===String(row.id));
   if(editId){const ix=DB.relatorios.findIndex(x=>x.id===editId);if(ix>=0)DB.relatorios[ix]=row;}else DB.relatorios.push(row);
-  await sheetsSave('Relatorios',row,'admin');
-  hideLoading();closeModal('relModal');renderARelatorios();showToast('✅ Salvo!');
+  const saved = await sheetsSave('Relatorios',row,currentUser?.role==='admin'?'admin':'cliente');
+  if(!saved && !exists){ DB.relatorios=DB.relatorios.filter(r=>String(r.id)!==String(row.id)); }
+  hideLoading();closeModal('relModal');
+  if(currentUser?.role==='admin') renderARelatorios(); else renderCRelatorios();
+  showToast(saved?'✅ Salvo!':'⚠️ Não foi possível salvar.');
 }
-async function deleteRelatorio(){const id=+document.getElementById('relEditId').value;if(id)await deleteRelatorioById(id);closeModal('relModal');}
-async function deleteRelatorioById(id){if(!confirm('Remover?'))return;showLoading('Removendo…');DB.relatorios=DB.relatorios.filter(r=>r.id!==id);await sheetsDelete('Relatorios',id);hideLoading();renderARelatorios();showToast('✅ Removido!');}
+async function deleteRelatorio(){const id=+document.getElementById('relEditId').value;if(currentUser?.role!=='admin'){showToast('⚠️ Cliente não pode remover relatórios.','var(--red)');return;}if(id)await deleteRelatorioById(id);closeModal('relModal');}
+async function deleteRelatorioById(id){if(currentUser?.role!=='admin'){showToast('⚠️ Cliente não pode remover relatórios.','var(--red)');return;}if(!confirm('Remover?'))return;showLoading('Removendo…');DB.relatorios=DB.relatorios.filter(r=>r.id!==id);await sheetsDelete('Relatorios',id);hideLoading();renderARelatorios();showToast('✅ Removido!');}
 
 /* MERCADO */
 function openMercModal(id){
@@ -3033,58 +3152,102 @@ async function deleteMercadoById(id){if(!confirm('Remover?'))return;showLoading(
 
 /* ESTRATEGIA */
 function openEstModal(id){
+  if(currentUser?.role!=='admin' && id){ showToast('⚠️ Cliente não pode editar estratégias.','var(--red)'); return; }
   populateAllSelects();
+  const isClient = currentUser?.role !== 'admin';
   document.getElementById('estEditId').value=id||'';
   ['estTit','estDesc'].forEach(i=>document.getElementById(i).value='');
   document.getElementById('estCat').selectedIndex=0;document.getElementById('estStatus').selectedIndex=0;
   document.getElementById('btnDeleteEst').style.display='none';
-  if(id){const e=DB.estrategias.find(x=>x.id===id);if(e){document.getElementById('estCliente').value=e.cliente;document.getElementById('estTit').value=e.titulo;document.getElementById('estDesc').value=e.desc;document.getElementById('estCat').value=e.cat;document.getElementById('estStatus').value=e.status;document.getElementById('btnDeleteEst').style.display='inline-block';}}
+  document.getElementById('estCliente').disabled = false;
+  if(id){
+    const e=DB.estrategias.find(x=>x.id===id);
+    if(e){
+      document.getElementById('estCliente').value=e.cliente;
+      document.getElementById('estTit').value=e.titulo;
+      document.getElementById('estDesc').value=e.desc;
+      document.getElementById('estCat').value=e.cat;
+      document.getElementById('estStatus').value=e.status;
+      if(currentUser?.role==='admin') document.getElementById('btnDeleteEst').style.display='inline-block';
+    }
+  } else if(isClient){
+    document.getElementById('estCliente').value=myClientName();
+    document.getElementById('estCliente').disabled=true;
+    document.getElementById('estStatus').value='Planejamento';
+  }
+  document.getElementById('estModalTitle').textContent=id?'Editar Estratégia':(isClient?'Adicionar Estratégia':'Nova Estratégia');
   document.getElementById('estModal').classList.add('show');
 }
 async function saveEstrategia(){
   const editId=+document.getElementById('estEditId').value;
-  const row={id:editId||nid(),cliente:document.getElementById('estCliente').value,titulo:document.getElementById('estTit').value,desc:document.getElementById('estDesc').value,cat:document.getElementById('estCat').value,status:document.getElementById('estStatus').value};
+  if(currentUser?.role!=='admin' && editId){showToast('⚠️ Cliente não pode editar estratégias.','var(--red)');return;}
+  const row={id:editId||nid(),cliente:currentUser?.role==='admin'?document.getElementById('estCliente').value:myClientName(),titulo:document.getElementById('estTit').value,desc:document.getElementById('estDesc').value,cat:document.getElementById('estCat').value,status:document.getElementById('estStatus').value};
   if(!row.titulo){showToast('⚠️ Título obrigatório.','var(--red)');return;}
   showLoading('Salvando…');
+  const exists = DB.estrategias.some(x=>String(x.id)===String(row.id));
   if(editId){const ix=DB.estrategias.findIndex(x=>x.id===editId);if(ix>=0)DB.estrategias[ix]=row;}else DB.estrategias.push(row);
-  await sheetsSave('Estrategias',row,'admin');
-  hideLoading();closeModal('estModal');renderAEstrategias();showToast('✅ Salvo!');
+  const saved = await sheetsSave('Estrategias',row,currentUser?.role==='admin'?'admin':'cliente');
+  if(!saved && !exists){ DB.estrategias=DB.estrategias.filter(e=>String(e.id)!==String(row.id)); }
+  hideLoading();closeModal('estModal');
+  if(currentUser?.role==='admin') renderAEstrategias(); else renderCEstrategias();
+  showToast(saved?'✅ Salvo!':'⚠️ Não foi possível salvar.');
 }
-async function deleteEstrategia(){const id=+document.getElementById('estEditId').value;if(id)await deleteEstrategiaById(id);closeModal('estModal');}
-async function deleteEstrategiaById(id){if(!confirm('Remover?'))return;showLoading('Removendo…');DB.estrategias=DB.estrategias.filter(e=>e.id!==id);await sheetsDelete('Estrategias',id);hideLoading();renderAEstrategias();showToast('✅ Removida!');}
+async function deleteEstrategia(){const id=+document.getElementById('estEditId').value;if(currentUser?.role!=='admin'){showToast('⚠️ Cliente não pode remover estratégias.','var(--red)');return;}if(id)await deleteEstrategiaById(id);closeModal('estModal');}
+async function deleteEstrategiaById(id){if(currentUser?.role!=='admin'){showToast('⚠️ Cliente não pode remover estratégias.','var(--red)');return;}if(!confirm('Remover?'))return;showLoading('Removendo…');DB.estrategias=DB.estrategias.filter(e=>e.id!==id);await sheetsDelete('Estrategias',id);hideLoading();renderAEstrategias();showToast('✅ Removida!');}
 
 /* CALENDARIO */
 function openCalModal(id){
+  if(currentUser?.role!=='admin' && id){ showToast('⚠️ Cliente não pode editar eventos do calendário.','var(--red)'); return; }
   populateAllSelects();
+  const isClient = currentUser?.role !== 'admin';
   document.getElementById('calEditId').value=id||'';
   ['calEvTitle','calEvDate','calEvObs'].forEach(i=>document.getElementById(i).value='');
   document.getElementById('calEvType').selectedIndex=0;
   document.getElementById('btnDeleteCal').style.display='none';
-  if(id){const e=DB.calEvents.find(x=>x.id===id);if(e){document.getElementById('calEvTitle').value=e.titulo;document.getElementById('calEvDate').value=String(e.date).split('T')[0];document.getElementById('calEvType').value=e.tipo;document.getElementById('calEvClient').value=e.cliente;document.getElementById('calEvObs').value=e.obs||'';document.getElementById('btnDeleteCal').style.display='inline-block';}}
+  document.getElementById('calEvClient').disabled = false;
+  if(id){
+    const e=DB.calEvents.find(x=>x.id===id);
+    if(e){
+      document.getElementById('calEvTitle').value=e.titulo;
+      document.getElementById('calEvDate').value=String(e.date).split('T')[0];
+      document.getElementById('calEvType').value=e.tipo;
+      document.getElementById('calEvClient').value=e.cliente;
+      document.getElementById('calEvObs').value=e.obs||'';
+      if(currentUser?.role==='admin') document.getElementById('btnDeleteCal').style.display='inline-block';
+    }
+  } else if(isClient){
+    document.getElementById('calEvClient').value=myClientName();
+    document.getElementById('calEvClient').disabled=true;
+  }
+  document.getElementById('calModalTitle').textContent=id?'Editar Evento':(isClient?'Adicionar Evento/Ideia':'Novo Evento');
   document.getElementById('calModal').classList.add('show');
 }
 async function saveCalEvent(){
   const editId=+document.getElementById('calEditId').value;
+  if(currentUser?.role!=='admin' && editId){showToast('⚠️ Cliente não pode editar eventos do calendário.','var(--red)');return;}
   const row={
     id: editId||nid(),
     titulo: document.getElementById('calEvTitle').value,
     date: document.getElementById('calEvDate').value,
     tipo: document.getElementById('calEvType').value,
-    cliente: document.getElementById('calEvClient').value,
+    cliente: currentUser?.role==='admin'?document.getElementById('calEvClient').value:myClientName(),
     obs: document.getElementById('calEvObs').value
   };
   if(!row.titulo||!row.date){showToast('⚠️ Título e data obrigatórios.','var(--red)');return;}
   showLoading('Salvando…');
+  const exists = DB.calEvents.some(x=>String(x.id)===String(row.id));
   if(editId){const ix=DB.calEvents.findIndex(x=>x.id===editId);if(ix>=0)DB.calEvents[ix]=row;}else DB.calEvents.push(row);
-  await sheetsSave('Calendario',row,'admin');
+  const saved = await sheetsSave('Calendario',row,currentUser?.role==='admin'?'admin':'cliente');
+  if(!saved && !exists){ DB.calEvents=DB.calEvents.filter(e=>String(e.id)!==String(row.id)); }
   hideLoading();
   closeModal('calModal');
-  renderACalendar();
-  renderDashAdmin();
-  showToast('✅ Salvo!');
+  if(currentUser?.role==='admin') { renderACalendar(); renderDashAdmin(); }
+  else { renderCalendar(); renderCOverview(); }
+  showToast(saved?'✅ Salvo!':'⚠️ Não foi possível salvar.');
 }
-async function deleteCalEvent(){const id=+document.getElementById('calEditId').value;if(id)await deleteCalEventById(id);closeModal('calModal');}
+async function deleteCalEvent(){const id=+document.getElementById('calEditId').value;if(currentUser?.role!=='admin'){showToast('⚠️ Cliente não pode remover eventos do calendário.','var(--red)');return;}if(id)await deleteCalEventById(id);closeModal('calModal');}
 async function deleteCalEventById(id){
+  if(currentUser?.role!=='admin'){showToast('⚠️ Cliente não pode remover eventos do calendário.','var(--red)');return;}
   if(!confirm('Remover este evento?'))return;
   showLoading('Removendo…');
   DB.calEvents=DB.calEvents.filter(e=>String(e.id)!==String(id));
