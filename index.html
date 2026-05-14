@@ -1376,7 +1376,7 @@ function renderKanbanBoard(containerId, items, columns, itemType){
       let colunaAtual;
       if(itemType === 'demand'){
         // Normaliza status legados antes de comparar
-        const raw = String(it.lista_trello || it.status || 'Aguardando Info').trim();
+        const raw = String(it.lista_trello || it.status || 'Briefing').trim();
         colunaAtual = LEGACY_STATUS_MAP[raw.toLowerCase()] || raw;
       } else {
         colunaAtual = effectiveStatus(it, columns);
