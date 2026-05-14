@@ -1543,25 +1543,32 @@ if((r && !r.ok) || (trelloResult && !trelloResult.ok)){
 
 function getTrilhaDemanda(demandaOuTipo, statusOpcional) {
   const isObj = demandaOuTipo && typeof demandaOuTipo === 'object';
-  const tipo = isObj ? String(demandaOuTipo.tipo || '') : String(demandaOuTipo || '');
+  const tipo  = isObj ? String(demandaOuTipo.tipo || '') : String(demandaOuTipo || '');
+
+  // Prioridade 1 — tipo da demanda define a trilha
+  if (tipo === 'Arte / Design')    return 'designer';
+  if (tipo === 'Vídeo / Reels')    return 'audiovisual';
+  if (tipo === 'Edição de Vídeo')  return 'audiovisual';
+  if (tipo === 'Gravação')         return 'audiovisual';
+  if (tipo === 'Estratégia')       return 'gestao';
+  if (tipo === 'Relatório')        return 'gestao';
+  if (tipo === 'Ideia')            return 'gestao';
+  if (tipo === 'Outro')            return 'gestao';
+
+  // Prioridade 2 — fallback pelo status (para cards importados do Trello sem tipo)
   const status = isObj
     ? String(demandaOuTipo.lista_trello || demandaOuTipo.status || '')
     : String(statusOpcional || '');
-
   const s = status.trim().toLowerCase();
 
-  const gestao = ['briefing','aguardando info','em produção','em producao','aguardando cliente'];
-  const designer = ['briefing','a fazer','em andamento','aguardando aprovação','aguardando aprovacao'];
-  const audiovisual = ['briefing','a fazer filmmaker','gravando','aguardando edição','aguardando edicao','a fazer editor','a fazer - editor','editando'];
+  if (s === 'a fazer filmmaker' || s === 'gravando' || s === 'a fazer - editor' || s === 'editando') return 'audiovisual';
+  if (s === 'em andamento' || s === 'aguardando aprovação' || s === 'aguardando aprovacao') {
+    // ambíguo — usa tipo se disponível, senão gestao
+    return 'gestao';
+  }
 
-  if(gestao.includes(s)) return 'gestao';
-  if(designer.includes(s)) return 'designer';
-  if(audiovisual.includes(s)) return 'audiovisual';
-
-  if (tipo === 'Arte / Design') return 'designer';
-  if (tipo === 'Vídeo / Reels' || tipo === 'Gravação' || tipo === 'Edição de Vídeo') return 'audiovisual';
   return 'gestao';
-}
+  }
 function getColumnsByTrilha(trilha) {
   if (trilha === 'designer') return DESIGN_COLUMNS;
   if (trilha === 'audiovisual') return AUDIOVISUAL_COLUMNS;
