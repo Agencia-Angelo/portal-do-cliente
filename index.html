@@ -1840,7 +1840,7 @@ function detailDemanda(id){
     if(d.trello_card_id){
       footer += dBtn('🔗 Gerar aprovação','secondary',`closeDetail();abrirModalGerarAprovacao('${d.id}')`);
     }
-    footer += dBtn('🗑️ Remover demanda','secondary',`removeDemandAdmin('${d.id}')`);"
+    footer += dBtn('🗑️ Remover demanda','secondary',`removeDemandAdmin('${d.id}')`);
   } else if(String(d.clientUser||'')===String(currentUser?.user||'')){
     const listaAtual = String(d.lista_trello || d.status || '').trim().toLowerCase();
 const podeEditar = ['briefing','a fazer','a fazer - editor','a fazer editor',''].includes(listaAtual);
@@ -4406,8 +4406,7 @@ async function gerarLinkAprovacao() {
       titulo:          d?.titulo  || '',
       tipoPreview,
       perfilInstagram: perfilIg,
-      legenda:         legenda + (hashtags ? '
-' + hashtags : ''),
+      legenda:         legenda + (hashtags ? '\n' + hashtags : ''),
       hashtags,
       dataPrevista,
       obs,
