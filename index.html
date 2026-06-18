@@ -338,6 +338,10 @@ tr:hover td{background:rgba(255,255,255,.015)}
 .aprov-file-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--card2);border-radius:8px;margin-bottom:6px;border:1px solid var(--border);transition:.15s}
 .aprov-file-row:hover{border-color:var(--orange)}
 .aprov-file-thumb{width:38px;height:38px;border-radius:6px;object-fit:cover;flex-shrink:0;background:var(--card)}
+.service-card{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px}
+.service-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.service-title{font-size:14px;font-weight:800}.service-meta{font-size:11px;color:var(--muted);line-height:1.55}.payment-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}.payment-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:end}.payment-row input{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);font-size:12px}.service-progress{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:8px}.service-progress-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:99px}.mini-select-note{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.45}.pub-toggle{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:999px;padding:7px 10px;cursor:pointer;user-select:none;width:max-content}.pub-toggle input{width:15px;height:15px;accent-color:var(--orange)}.pub-toggle span{font-size:12px;color:var(--text);font-weight:700}.approval-actions-min{display:flex;gap:14px;align-items:center;padding:10px 13px}.approval-actions-min svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}.approval-actions-min .spacer{flex:1}.aprov-carousel{width:100%;position:relative}.aprov-carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.aprov-carousel-track::-webkit-scrollbar{display:none}.aprov-slide{min-width:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;background:var(--card2)}.aprov-car-btn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.28);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}.aprov-car-btn.left{left:8px}.aprov-car-btn.right{right:8px}.aprov-grid-preview{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:3px;overflow:hidden}.aprov-grid-cell{aspect-ratio:1;background:var(--card2);display:flex;align-items:center;justify-content:center;overflow:hidden}.aprov-grid-cell img,.aprov-grid-cell iframe{width:100%;height:100%;object-fit:cover;border:none}.approval-item-card{width:100%;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px}.approval-item-actions{display:flex;gap:8px;margin-top:12px}.approval-item-actions button{flex:1;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer}.approval-item-actions .ok{background:rgba(46,204,113,.14);border:1px solid rgba(46,204,113,.45);color:var(--green)}.approval-item-actions .alt{background:var(--card2);border:1px solid var(--border);color:var(--text)}.approval-item-status{font-size:11px;font-weight:800;border-radius:99px;padding:4px 9px}.approval-schedule-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:6px}.approval-schedule-row input{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);font-size:12px}
+
 </style>
 </head>
 <body>
@@ -465,6 +469,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <nav class="sb-nav">
 <div class="ni active" onclick="cNav('overview',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="nl">Visão Geral</span></div>
 <div class="ni" onclick="cNav('demands',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span class="nl">Demandas</span></div>
+<div class="ni" onclick="cNav('services',this)" data-extra="services"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></svg><span class="nl">Serviços</span></div>
 <div class="ni" onclick="cNav('indicadores',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nl">Indicadores</span></div>
 <div class="ni" onclick="cNav('relatorios',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="nl">Relatórios</span></div>
 <div class="ni" onclick="cNav('mercado',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg><span class="nl">Mercado</span></div>
@@ -481,8 +486,9 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="topbar"><div class="page-title" id="cTitle">Visão Geral</div><div class="tbr"><div class="notif" onclick="syncAll(true)" title="Sincronizar dados"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 5.36A9 9 0 0020.49 15"/></svg></div><div class="notif" id="cNotifBell" onclick="openNotifPanel()" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><div class="notif-badge" id="cNotifBadge" style="display:none">0</div></div><div class="uchip"><div class="uav" id="cTAv">A</div><span id="cTName" style="font-size:13px;font-weight:600">Cliente</span></div></div></div>
 <div class="content">
 <div class="section active" id="c-overview"><div class="kpi-grid" id="c-kpi-overview"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="c-ov-act-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Score do Cliente</div></div><div class="sw" id="c-score-ring"><div style="width:68px;height:68px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">78</div></div><div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px">Colaboração excelente</div><div id="c-score-rows"></div></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas do Mês</div></div><div id="c-metas-list"></div></div></div>
+<div class="section" id="c-services"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Serviços contratados</div></div><div id="c-services-list"></div></div></div>
 <div class="section" id="c-activities" style="display:none"><!-- Aba removida: tudo agora é Demandas --></div>
-<div class="section" id="c-demands"><div class="dem-form" id="demFormWrap"><h3 style="font-size:15px;font-weight:800;margin-bottom:4px" id="demFormTitle">➕ Nova Demanda</h3><input type="hidden" id="demEditId" value=""><div class="fr"><div class="fg2"><label>Título</label><input id="dTit"/></div><div class="fg2"><label>Tipo</label><select id="dTip" onchange="onDemTipoChange(this.value)"><option value="">Selecione...</option><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="dPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="dPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Responsável</label><input id="dResp" readonly style="background:var(--card2);color:var(--muted);cursor:not-allowed" placeholder="Definido pelo tipo"/></div><div class="fg2"><label>Descrição</label><textarea id="dDes" placeholder="Detalhe cores, referências, medidas..."></textarea></div><div class="fg2"><label>Material de base</label><input id="dLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="dWpp" style="width:16px;height:16px;cursor:pointer"/><label for="dWpp" style="font-size:13px;color:var(--muted);cursor:pointer">Material enviado pelo WhatsApp</label></div></div><div class="fg2"><label>Contagem de produção</label><div style="display:flex;align-items:flex-start;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px"><input type="checkbox" id="dPublicacao" checked style="width:16px;height:16px;cursor:pointer;margin-top:1px"/><label for="dPublicacao" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.45"><strong style="color:var(--text)">É uma publicação</strong><br><span style="font-size:11px">Conta na meta de posts da agência e do cliente.</span></label></div></div><div style="display:flex;gap:10px;margin-top:8px">
+<div class="section" id="c-demands"><div class="dem-form" id="demFormWrap"><h3 style="font-size:15px;font-weight:800;margin-bottom:4px" id="demFormTitle">➕ Nova Demanda</h3><input type="hidden" id="demEditId" value=""><div class="fr"><div class="fg2"><label>Título</label><input id="dTit"/></div><div class="fg2"><label>Tipo</label><select id="dTip" onchange="onDemTipoChange(this.value)"><option value="">Selecione...</option><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="dPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="dPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Responsável</label><input id="dResp" readonly style="background:var(--card2);color:var(--muted);cursor:not-allowed" placeholder="Definido pelo tipo"/></div><div class="fg2"><label>Descrição</label><textarea id="dDes" placeholder="Detalhe cores, referências, medidas..."></textarea></div><div class="fg2"><label>Material de base</label><input id="dLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="dWpp" style="width:16px;height:16px;cursor:pointer"/><label for="dWpp" style="font-size:13px;color:var(--muted);cursor:pointer">Material enviado pelo WhatsApp</label></div></div><div class="fg2"><label>Meta de posts</label><label class="pub-toggle" for="dPublicacao"><input type="checkbox" id="dPublicacao" checked/><span>Contar como publicação</span></label></div><div class="fg2" id="dServicosWrap" style="display:none"><label>Serviço vinculado</label><select id="dServicos" multiple size="3" class="client-select"></select><div class="mini-select-note">Obrigatório para clientes de outros serviços.</div></div><div style="display:flex;gap:10px;margin-top:8px">
   <button onclick="salvarDemanda()" class="btn-save" id="demBtnSave">Enviar Demanda</button>
   <button onclick="cancelarEditDemanda()" class="btn-cancel" id="demBtnCancel" style="display:none">Cancelar edição</button>
 </div>
@@ -514,6 +520,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <nav class="admin-nav">
 <div class="ani active" onclick="aNav('a-dash',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Dashboard</span></div>
 <div class="ani" onclick="aNav('a-clients',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Clientes</span></div>
+<div class="ani" onclick="aNav('a-servicos',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h7M7 16h5"/></svg><span>Serviços</span></div>
 <div class="ani" onclick="aNav('a-demands',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Demandas</span></div>
 <div class="ani" onclick="aNav('a-indicadores',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Indicadores</span></div>
 <div class="ani" onclick="aNav('a-relatorios',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg><span>Relatórios</span></div>
@@ -551,6 +558,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
   <div class="kpi-grid" id="a-clients-kpis" style="margin-bottom:18px"></div>
   <div class="card"><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Nome</th><th>Usuário</th><th>Contrato</th><th>Aniversários</th><th>Renovação</th><th>Drive</th><th>Ações</th></tr></thead><tbody id="clientTable"></tbody></table></div></div>
 </div>
+<div class="asec" id="a-servicos"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Serviços de clientes de outros serviços</div><button onclick="openServicoModal()" class="btn-add">+ Novo Serviço</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fSvcCliente" onchange="renderAServicos()"><option value="">Todos os clientes ativos</option></select></div><div id="a-servicos-list"></div></div>
 <div class="asec" id="a-demands"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Demandas — kanban com drag & drop, ou visualização em calendário</div><button onclick="openADemandModal()" class="btn-add">+ Nova Demanda</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fDemCliente" onchange="renderADemands()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fDemFrom" onchange="renderADemands()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fDemTo" onchange="renderADemands()" style="min-width:150px"/><button onclick="document.getElementById('fDemFrom').value='';document.getElementById('fDemTo').value='';renderADemands()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div>
 <div class="tabs" id="aDemViewTabs" style="margin-bottom:14px"><div class="tab active" onclick="setADemView('kanban',this)">📋 Kanban</div><div class="tab" onclick="setADemView('calendar',this)">📅 Calendário</div></div>
 <div id="a-dem-kanban-view"><div class="kanban-wrap" id="a-dem-kanban"></div></div>
@@ -592,8 +600,8 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </div>
 </div>
 <div class="modal-bg" id="urlModal"><div class="modal"><h3>⚙️ Configurar Apps Script</h3><div class="info-box">Cole a URL do Apps Script publicado como App da Web.</div><div class="fg2"><label>URL</label><input id="urlInput" placeholder="https://script.google.com/macros/s/.../exec"/></div><div id="urlStatus" style="font-size:12px;margin-bottom:8px"></div><div class="modal-btns"><button class="btn-save" onclick="salvarUrl()">Salvar</button><button class="btn-cancel" onclick="closeModal('urlModal')">Cancelar</button><button class="btn-danger" onclick="removerUrl()">Remover</button></div></div></div>
-<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><div class="fr"><div class="fg2"><label>Plano</label><select id="mPlano"><option>Marketing 360°</option><option>Digital</option><option>Conteúdo</option><option>Offline</option></select></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
-<div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip" onchange="onADemTipoChange(this.value)"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
+<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><div class="fr"><div class="fg2"><label>Plano</label><select id="mPlano"><option>Marketing 360°</option><option>Digital</option><option>Conteúdo</option><option>Offline</option></select></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fg2"><label>Serviços contratados</label><select id="mServicos" multiple size="5" class="client-select"></select><div class="mini-select-note">Use Ctrl/Cmd para selecionar mais de um. Clientes 360º incluem os demais serviços.</div></div><div class="fr"><div class="fg2"><label>Instagram / @ do cliente</label><input id="mInstagram" placeholder="@cliente"/></div><div class="fg2"><label>Data de pagamento mensal</label><input id="mDataPagamento" type="date"/></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
+<div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select" onchange="updateDemandServiceSelects()"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip" onchange="onADemTipoChange(this.value)"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
   <option>Aguardando Info</option>
   <option>Em produção</option>
   <option>Aguardando cliente</option>
@@ -607,7 +615,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </select></div><div class="fg2"><label>Descrição</label><textarea id="aDemDesc"></textarea></div><div class="fg2"><label>Material de base</label><input id="aDemLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="aDemWpp" style="width:16px;height:16px;cursor:pointer"/>
 <label for="aDemWpp" style="font-size:13px;color:var(--muted);cursor:pointer">Material enviado pelo WhatsApp</label>
 </div></div>
-<div class="fg2"><label>Contagem de produção</label><div style="display:flex;align-items:flex-start;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px"><input type="checkbox" id="aDemPublicacao" checked style="width:16px;height:16px;cursor:pointer;margin-top:1px"/><label for="aDemPublicacao" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.45"><strong style="color:var(--text)">É uma publicação</strong><br><span style="font-size:11px">Conta na meta de posts da agência e do cliente.</span></label></div></div>
+<div class="fg2"><label>Meta de posts</label><label class="pub-toggle" for="aDemPublicacao"><input type="checkbox" id="aDemPublicacao" checked/><span>Contar como publicação</span></label></div><div class="fg2" id="aDemServicosWrap" style="display:none"><label>Serviços vinculados</label><select id="aDemServicos" multiple size="3" class="client-select"></select><div class="mini-select-note">Obrigatório para clientes de outros serviços.</div></div>
 <div class="modal-btns">
 <button class="btn-save" onclick="saveADemand()">Salvar</button>
 <button class="btn-cancel" onclick="closeModal('aDemandModal')">Cancelar</button>
@@ -729,6 +737,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
     </div>
   </div>
 </div>
+<div class="modal-bg" id="servicoModal"><div class="modal" style="max-width:680px"><h3 id="servicoModalTitle">Novo Serviço</h3><input type="hidden" id="svcEditId" value=""><div class="fg2"><label>Cliente</label><select id="svcCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Nome do serviço</label><input id="svcNome"/></div><div class="fg2"><label>Status</label><select id="svcStatus"><option>Em andamento</option><option>Concluído</option><option>Pendente pagamento</option><option>Aguardando informações</option></select></div></div><div class="fg2"><label>Entregáveis</label><textarea id="svcEntregaveis" placeholder="Ex.: 10 edições de vídeos"></textarea></div><div class="fr"><div class="fg2"><label>Valor total (R$)</label><input id="svcValor" type="number"/></div><div class="fg2"><label>Início</label><input id="svcInicio" type="date"/></div></div><div class="fr"><div class="fg2"><label>Fim</label><input id="svcFim" type="date"/></div><div></div></div><div class="section-sep">Pagamentos previstos</div><div id="svcPagPrev" class="payment-list"></div><button type="button" class="btn-add" style="font-size:11px;margin-top:6px" onclick="addPagamentoRow('svcPagPrev')">+ Data de pagamento</button><div class="section-sep">Pagamentos realizados</div><div id="svcPagReal" class="payment-list"></div><button type="button" class="btn-add" style="font-size:11px;margin-top:6px" onclick="addPagamentoRow('svcPagReal')">+ Pagamento recebido</button><div class="modal-btns"><button class="btn-save" onclick="saveServico()">Salvar</button><button class="btn-cancel" onclick="closeModal('servicoModal')">Cancelar</button><button class="btn-danger" id="btnDeleteSvc" onclick="deleteServico(document.getElementById('svcEditId').value)" style="display:none">Remover</button></div></div></div>
 <div class="modal-bg" id="userModal">
   <div class="modal">
     <h3 id="userModalTitle">Novo Usuário</h3>
@@ -775,8 +784,8 @@ let sessionToken = null;
 let DB = {
   clients:[], demands:[], clientDemands:[], activities:[], indicadores:[],
   platData:[], topContents:[], relatorios:[], mercado:[], estrategias:[],
-  calEvents:[], campanhas:[], metas:[], arquivos:[], notifications:[], users:[],
-  metasAgencia:[],
+  calEvents:[], campanhas:[], metas:[], arquivos:[], notifications:[], users:[], servicos:[],
+  metasAgencia:[], servicos:[],
   nextId: 1000
 };
 const FALLBACK = {
@@ -786,6 +795,41 @@ const FALLBACK = {
   arquivos:[], notifications:[], users:[]
 };
 function nid(){ return ++DB.nextId; }
+
+const CLIENT_SERVICE_OPTIONS = ['Assessoria de Marketing 360º','Gravação de conteúdo','Consultoria','Produção de materiais gráficos','Edição de vídeo'];
+function normText(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function parseMaybeJsonArray(v){
+  if(Array.isArray(v)) return v.filter(Boolean);
+  const s=String(v||'').trim(); if(!s) return [];
+  try{const parsed=JSON.parse(s); if(Array.isArray(parsed)) return parsed.filter(Boolean);}catch(e){}
+  return s.split(/[,;|\n]/).map(x=>x.trim()).filter(Boolean);
+}
+function servicosClienteArray(c){
+  const arr=parseMaybeJsonArray(c?.servicos || c?.servicosContratados || c?.servicos_contratados);
+  if(arr.length) return arr;
+  const plano=String(c?.plano||'');
+  if(normText(plano).includes('marketing 360')) return ['Assessoria de Marketing 360º'];
+  return [];
+}
+function clienteIs360(c){ return servicosClienteArray(c).some(s=>normText(s).includes('assessoria de marketing 360')) || normText(c?.plano).includes('marketing 360'); }
+function clienteIs360ByName(nome){ const c=DB.clients.find(x=>String(x.nome)===String(nome)); return clienteIs360(c); }
+function clienteAtivo(c){ return normText(c?.status||'Ativo')==='ativo'; }
+function clientesAtivos(){ return DB.clients.filter(clienteAtivo); }
+function clienteByName(nome){ return DB.clients.find(c=>String(c.nome||'')===String(nome||'')); }
+function clientInstagram(c){ const v=String(c?.instagram || c?.perfilInstagram || c?.arroba || '').trim(); if(!v)return ''; return v.startsWith('@')?v:'@'+v; }
+function getMultiSelectValues(id){ const el=document.getElementById(id); return el ? Array.from(el.selectedOptions).map(o=>o.value).filter(Boolean) : []; }
+function setMultiSelectValues(id, values){ const el=document.getElementById(id); if(!el)return; const arr=parseMaybeJsonArray(values).map(String); Array.from(el.options).forEach(o=>o.selected=arr.includes(String(o.value))); }
+function servicoIdsArray(d){ return parseMaybeJsonArray(d?.servicoIds || d?.servicosIds || d?.servicosVinculados); }
+function servicosDoCliente(nome){ return (DB.servicos||[]).filter(s=>String(s.cliente||'')===String(nome||'')); }
+function servicoNomePorId(id){ const s=(DB.servicos||[]).find(x=>String(x.id)===String(id)); return s ? s.nome : ''; }
+function servicosNomesDaDemanda(d){ return servicoIdsArray(d).map(servicoNomePorId).filter(Boolean).join(', '); }
+function pagamentosServicoArray(s){ return parseMaybeJsonArray(s?.pagamentos).map(p=> typeof p==='object'?p:{}); }
+function pagamentosPrevistosArray(s){ return parseMaybeJsonArray(s?.pagamentosPrevistos || s?.vencimentos).map(p=> typeof p==='object'?p:{}); }
+function totalPagoServico(s){ return pagamentosServicoArray(s).reduce((acc,p)=>acc+(+p.valor||0),0); }
+function pctPagoServico(s){ const total=+(s?.valorTotal||s?.valor||0); return total>0 ? Math.min(100,Math.round((totalPagoServico(s)/total)*100)) : 0; }
+function fmtDateTimeBR(v){ if(!v)return '—'; const d=new Date(String(v).includes('T')?String(v):String(v)+'T12:00:00'); if(isNaN(d))return String(v); return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})+(String(v).includes('T')?' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''); }
+function isClienteOutrosServicos(){ return currentUser && currentUser.role!=='admin' && !clienteIs360(currentUser.clientData||{}); }
+
 
 /* ═══════════════════════════════════════════════════
    SHEETS API
@@ -881,7 +925,8 @@ async function loadAllFromSheets(){
   DB.arquivos     = (d.Arquivos    ||[]).map(r=>({...r, id:toInt(r.id)||r.id}));
   DB.notifications= (d.Notifications||[]).map(r=>({...r, id:r.id}));
   DB.metasAgencia = (d.MetasAgencia ||[]).map(r=>({...r, metaPosts: toInt(r.metaPosts), mes: String(r.mes||'').slice(0,7)}));
-  const all=[...DB.clients,...DB.demands,...DB.clientDemands,...DB.activities,...DB.indicadores,...DB.relatorios,...DB.mercado,...DB.estrategias,...DB.calEvents,...DB.campanhas,...DB.metas,...DB.platData,...DB.topContents,...DB.arquivos,...DB.notifications].map(x=>toInt(x.id));
+  DB.servicos     = (d.Servicos   ||[]).map(r=>({...r, id:toInt(r.id)||r.id, valor:toInt(r.valor), valorTotal:toInt(r.valorTotal||r.valor)}));
+  const all=[...DB.clients,...DB.demands,...DB.clientDemands,...DB.activities,...DB.indicadores,...DB.relatorios,...DB.mercado,...DB.estrategias,...DB.calEvents,...DB.campanhas,...DB.metas,...DB.platData,...DB.topContents,...DB.arquivos,...DB.notifications,...DB.servicos].map(x=>toInt(x.id));
   if(all.length) DB.nextId=Math.max(...all, DB.nextId)+1;
 }
 function loadFallback(){
@@ -1110,6 +1155,7 @@ function enterClient(){
   document.getElementById('cName').textContent=empName;
   document.getElementById('cTName').textContent=empName;
   applyRolePermissions();
+  applyClientServiceAccess();
   renderClientSections();
   updateNotifBadge();
   updateLoadingProgress(100, 'Portal pronto');
@@ -1130,6 +1176,25 @@ function applyRolePermissions(){
   const btnAddInd = document.querySelector('#c-indicadores .btn-add');
   if(btnAddInd) btnAddInd.style.display = (role==='owner') ? 'inline-flex' : 'none';
 }
+function applyClientServiceAccess(){
+  if(!currentUser || currentUser.role==='admin') return;
+  const is360=clienteIs360(currentUser.clientData||{});
+  document.querySelectorAll('#clientApp .ni').forEach(item=>{
+    const label=(item.querySelector('.nl')?.textContent||'').trim();
+    if(label==='Serviços') item.style.display = is360 ? 'none' : 'flex';
+    else if(!is360) item.style.display = ['Demandas','Arquivos','Briefing'].includes(label) ? 'flex' : 'none';
+    else item.style.display='flex';
+  });
+  if(!is360){
+    ['overview','indicadores','relatorios','mercado','estrategias','calendario','campanhas','support'].forEach(id=>{const el=document.getElementById('c-'+id); if(el)el.style.display='none';});
+    ['demands','drive','briefing','services'].forEach(id=>{const el=document.getElementById('c-'+id); if(el)el.style.display='';});
+    const first=document.querySelector('#clientApp .ni[onclick*="demands"]');
+    cNav('demands', first);
+  } else {
+    document.querySelectorAll('#clientApp .section').forEach(s=>s.style.display='');
+  }
+}
+
 async function doLogout(){
   if(sessionToken){
     try { await sheetsGet({action:'logout',token:sessionToken}); } catch(e){}
@@ -1165,7 +1230,7 @@ async function restoreSession(){
 /* ═══════════════════════════════════════════════════
    NAV (cliente e admin)
 ═══════════════════════════════════════════════════ */
-const cTitles={overview:'Visão Geral',demands:'Demandas',indicadores:'Indicadores',relatorios:'Relatórios',mercado:'Mercado',estrategias:'Estratégias',calendario:'Calendário',campanhas:'Campanhas',drive:'Arquivos',briefing:'Briefing da Marca',support:'Suporte'};
+const cTitles={overview:'Visão Geral',demands:'Demandas',services:'Serviços',indicadores:'Indicadores',relatorios:'Relatórios',mercado:'Mercado',estrategias:'Estratégias',calendario:'Calendário',campanhas:'Campanhas',drive:'Arquivos',briefing:'Briefing da Marca',support:'Suporte'};
 function cNav(id,el){
   document.querySelectorAll('#clientApp .section').forEach(s=>s.classList.remove('active'));
   const target = document.getElementById('c-'+id);
@@ -1175,9 +1240,10 @@ function cNav(id,el){
   document.getElementById('cTitle').textContent=cTitles[id]||id;
   if(id==='drive'){updateClientDriveLabel();renderClientFiles();}
   if(id==='demands') renderCDemandsKanban();
+  if(id==='services') renderCServicos();
   if(id==='briefing') renderCBriefing();
 }
-const aTitles={'a-dash':'Dashboard','a-clients':'Clientes','a-demands':'Demandas','a-indicadores':'Indicadores','a-relatorios':'Relatórios','a-mercado':'Mercado','a-estrategias':'Estratégias','a-calendario':'Calendário','a-campanhas':'Campanhas','a-metas':'Metas','a-agencia':'Agência','a-briefings':'Briefings','a-alertas':'Alertas','a-upload':'Upload'};
+const aTitles={'a-dash':'Dashboard','a-clients':'Clientes','a-servicos':'Serviços','a-demands':'Demandas','a-indicadores':'Indicadores','a-relatorios':'Relatórios','a-mercado':'Mercado','a-estrategias':'Estratégias','a-calendario':'Calendário','a-campanhas':'Campanhas','a-metas':'Metas','a-agencia':'Agência','a-briefings':'Briefings','a-alertas':'Alertas','a-upload':'Upload'};
 function aNav(id,el){
   document.querySelectorAll('.asec').forEach(s=>s.classList.remove('active'));
   const target = document.getElementById(id);
@@ -1188,6 +1254,7 @@ function aNav(id,el){
   if(id==='a-alertas') renderAlertas();
   if(id==='a-calendario') renderACalendar();
   if(id==='a-demands') renderADemands();
+  if(id==='a-servicos') renderAServicos();
   if(id==='a-agencia') renderAgencia();
   if(id==='a-briefings') renderBriefingListaAdmin();
 }
@@ -1218,10 +1285,13 @@ function daysUntil(ds){if(!ds)return 9999;const t=new Date();t.setHours(0,0,0,0)
 function daysUntilAnnual(ds){if(!ds)return 9999;const t=new Date();t.setHours(0,0,0,0);const p=String(ds).includes('T')?String(ds).split('T')[0]:String(ds);const pts=p.split('-');let d=new Date(t.getFullYear(),+pts[1]-1,+pts[2]);if(d<t)d=new Date(t.getFullYear()+1,+pts[1]-1,+pts[2]);return Math.round((d-t)/86400000);}
 function fmtBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
 function populateAllSelects(){
-  const optsAll='<option value="Todos">Todos</option>'+DB.clients.map(c=>`<option>${c.nome}</option>`).join('');
+  const ativos = clientesAtivos();
+  const optsAll='<option value="Todos">Todos</option>'+ativos.map(c=>`<option>${c.nome}</option>`).join('');
   ['aDemCliente','relCliente','calEvClient','campCliente','metaCliente','mercCliente','estCliente','actCliente','indCliente','topCliente','platCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=optsAll;});
-  const el=document.getElementById('upClientSel');if(el)el.innerHTML='<option value="">-- Selecione --</option>'+DB.clients.map(c=>`<option>${c.nome}</option>`).join('');
-  ['fDemCliente','fActCliente','fIndCliente','fRelCliente','fMercCliente','fEstCliente','fCalCliente','fCampCliente','fMetaCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<option value="">Todos os clientes</option>'+DB.clients.map(c=>`<option>${c.nome}</option>`).join('');});
+  const svcCliente=document.getElementById('svcCliente'); if(svcCliente) svcCliente.innerHTML=ativos.filter(c=>!clienteIs360(c)).map(c=>`<option>${c.nome}</option>`).join('');
+  const el=document.getElementById('upClientSel');if(el)el.innerHTML='<option value="">-- Selecione --</option>'+ativos.map(c=>`<option>${c.nome}</option>`).join('');
+  ['fDemCliente','fActCliente','fIndCliente','fRelCliente','fMercCliente','fEstCliente','fCalCliente','fCampCliente','fMetaCliente','fSvcCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<option value="">Todos os clientes ativos</option>'+ativos.map(c=>`<option>${c.nome}</option>`).join('');});
+  updateDemandServiceSelects();
 }
 function getFilter(id){return document.getElementById(id)?.value||'';}
 function getDateFilters(prefix){
@@ -1886,6 +1956,7 @@ function detailDemanda(id){
     remocao ? '<span class="b bred">🗑️ Remoção solicitada</span>' : ''
   ) + dGrid(dField('Tipo',d.tipo),dField('Prazo',fmtDate(d.prazo)))
     + dField('Cliente',d.cliente)
+    + (servicosNomesDaDemanda(d)?dField('Serviços vinculados', servicosNomesDaDemanda(d)):'')
     + dField('Meta de posts', isPublicacaoDemanda(d) ? 'Conta como publicação' : 'Não conta como publicação')
     + (d.clientUser?dField('Criado por',d.clientUser):'')
     + (() => {
@@ -2216,6 +2287,7 @@ const calMonthNames=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julh
 function renderClientSections(){
   renderCOverview();
   renderCDemandsKanban();
+  renderCServicos();
   renderCIndicadores();
   renderCRelatorios();
   renderCMercado();
@@ -2307,9 +2379,11 @@ async function salvarDemanda(){
   const link=document.getElementById('dLink').value.trim();
   const wpp=document.getElementById('dWpp').checked;
   const publicacao=getPublicacaoControl('dPublicacao');
+  const servicoIds=getMultiSelectValues('dServicos');
   const editId=document.getElementById('demEditId').value;
 
   if(!tit||!tip){showToast('⚠️ Preencha título e tipo.','var(--red)');return;}
+  if(!clienteIs360ByName(myClientName()) && !servicoIds.length){showToast('⚠️ Vincule a demanda a um serviço.','var(--red)');return;}
   if(currentUser.role==='viewer'){showToast('⚠️ Viewer não pode criar demandas.','var(--red)');return;}
 
   const cn=myClientName();
@@ -2318,7 +2392,6 @@ async function salvarDemanda(){
 
   const antiga = DB.clientDemands.find(x=>String(x.id)===editId);
   const statusAtual = editId?(antiga?.status||statusInicial):statusInicial;
-  const trilhaSalvaAtual = (antiga && String(antiga.tipo||'')===String(tip)) ? (antiga.trilha_producao || '') : '';
 
   const row={
     id:editId?+editId:nid(),
@@ -2330,8 +2403,10 @@ async function salvarDemanda(){
     status:statusAtual,
     lista_trello:editId?(antiga?.lista_trello||statusInicial):statusInicial,
     status_producao:editId?(antiga?.status_producao||antiga?.lista_trello||antiga?.status||statusInicial):statusInicial,
-    trilha_producao:getTrilhaDemanda({tipo:tip, status:statusAtual, trilha_producao: trilhaSalvaAtual}),
+    trilha_producao:getTrilhaDemanda({tipo:tip, status:statusAtual, trilha_producao: antiga?.trilha_producao || ''}),
     publicacao:publicacao,
+    servicoIds:JSON.stringify(servicoIds),
+    servicosVinculados:JSON.stringify(servicoIds),
     dataConclusao: (()=>{ const s=statusAtual; return isConcluido(s)?(antiga?.dataConclusao||new Date().toISOString().slice(0,10)):''; })(),
     trello_card_id:editId?(antiga?.trello_card_id||''):'',
     descricaoLiberada: editId?(antiga?.descricaoLiberada||''):'',
@@ -2389,6 +2464,7 @@ function editClientDemand(id){
   document.getElementById('dPri').value=d.prioridade||'Normal';
   document.getElementById('dDes').value=d.desc||'';
   setPublicacaoControl('dPublicacao', d.publicacao || 'SIM');
+  document.getElementById('dServicos').dataset.selected=d.servicoIds||d.servicosVinculados||''; updateDemandServiceSelects();
   document.getElementById('demFormTitle').textContent='✏️ Editar Demanda';
   document.getElementById('demBtnSave').textContent='Salvar alterações';
   document.getElementById('demBtnCancel').style.display='inline-block';
@@ -2414,6 +2490,7 @@ function resetDemForm(){
   document.getElementById('dPri').selectedIndex=0;
   document.getElementById('dWpp').checked=false;
   setPublicacaoControl('dPublicacao', 'SIM');
+  document.getElementById('dServicos').dataset.selected=''; updateDemandServiceSelects();
   document.getElementById('demFormTitle').textContent='➕ Nova Demanda';
   document.getElementById('demBtnSave').textContent='Enviar Demanda';
   document.getElementById('demBtnCancel').style.display='none';
@@ -2578,6 +2655,73 @@ function renderACalendar(){
 function changeACalMonth(delta){aCalMonth+=delta;if(aCalMonth<0){aCalMonth=11;aCalYear--;}else if(aCalMonth>11){aCalMonth=0;aCalYear++;}renderACalendar();}
 </script>
 <script>
+
+/* SERVIÇOS */
+function updateDemandServiceSelects(){
+  const fill=(selId,wrapId,clienteNome,selected)=>{
+    const sel=document.getElementById(selId), wrap=document.getElementById(wrapId); if(!sel||!wrap)return;
+    const cli=clienteByName(clienteNome); const is360=clienteIs360(cli);
+    const list=servicosDoCliente(clienteNome);
+    wrap.style.display = (!clienteNome || is360) ? 'none' : 'block';
+    sel.innerHTML=list.map(s=>`<option value="${s.id}">${escapeHtml(s.nome||'Serviço')}</option>`).join('');
+    if(selected) setMultiSelectValues(selId, selected);
+  };
+  fill('dServicos','dServicosWrap',myClientName(), document.getElementById('dServicos')?.dataset.selected || '');
+  fill('aDemServicos','aDemServicosWrap',document.getElementById('aDemCliente')?.value || '', document.getElementById('aDemServicos')?.dataset.selected || '');
+}
+function renderCServicos(){
+  const el=document.getElementById('c-services-list'); if(!el)return;
+  const cn=myClientName();
+  const list=servicosDoCliente(cn);
+  if(clienteIs360ByName(cn)){el.innerHTML='<div style="color:var(--muted);font-size:12px;padding:16px">A aba de serviços é usada para clientes de outros serviços.</div>';return;}
+  el.innerHTML=list.map(renderServicoCard).join('') || '<div style="color:var(--muted);font-size:12px;padding:16px;text-align:center">Nenhum serviço cadastrado ainda.</div>';
+}
+function renderServicoCard(s, admin=false){
+  const pct=pctPagoServico(s); const pago=totalPagoServico(s); const total=+(s.valorTotal||s.valor||0);
+  const prev=pagamentosPrevistosArray(s).map(p=>`<div style="font-size:11px;color:var(--muted)">• ${fmtDateTimeBR(p.data||p.vencimento)} — R$ ${(+p.valor||0).toLocaleString('pt-BR')}</div>`).join('');
+  const pagos=pagamentosServicoArray(s).map(p=>`<div style="font-size:11px;color:var(--muted)">• ${fmtDateTimeBR(p.dataHora||p.data)} — R$ ${(+p.valor||0).toLocaleString('pt-BR')}</div>`).join('');
+  return `<div class="service-card"><div class="service-card-head"><div><div class="service-title">${escapeHtml(s.nome||'Serviço')}</div><div class="service-meta">${escapeHtml(s.cliente||'')} • ${fmtDate(s.dataInicio)} → ${fmtDate(s.dataFim)}</div></div><span class="b ${statusColor(s.status||'Em andamento')}">${s.status||'Em andamento'}</span></div><div class="service-meta"><strong>Entregáveis:</strong> ${escapeHtml(s.entregaveis||'—')}</div><div class="service-meta"><strong>Valor:</strong> R$ ${total.toLocaleString('pt-BR')} • <strong>Pago:</strong> R$ ${pago.toLocaleString('pt-BR')}</div><div class="service-progress"><div class="service-progress-fill" style="width:${pct}%"></div></div><div class="service-meta" style="margin-top:4px">${pct}% pago</div>${prev?`<div style="margin-top:8px"><div class="detail-field-label">Pagamentos previstos</div>${prev}</div>`:''}${pagos?`<div style="margin-top:8px"><div class="detail-field-label">Pagamentos realizados</div>${pagos}</div>`:''}${admin?`<div style="display:flex;gap:6px;margin-top:10px"><button class="btn-edit" onclick="openServicoModal('${s.id}')">Editar</button><button class="btn-rm" onclick="deleteServico('${s.id}')">Remover</button></div>`:''}</div>`;
+}
+function renderAServicos(){
+  const el=document.getElementById('a-servicos-list'); if(!el)return;
+  const f=document.getElementById('fSvcCliente')?.value||'';
+  const list=(DB.servicos||[]).filter(s=>(!f||s.cliente===f));
+  el.innerHTML=list.map(s=>renderServicoCard(s,true)).join('') || '<div class="card" style="color:var(--muted);font-size:12px;text-align:center">Nenhum serviço cadastrado.</div>';
+}
+function openServicoModal(id){
+  populateAllSelects();
+  const s=(DB.servicos||[]).find(x=>String(x.id)===String(id));
+  document.getElementById('svcEditId').value=s?.id||'';
+  document.getElementById('svcCliente').value=s?.cliente||'';
+  document.getElementById('svcNome').value=s?.nome||'';
+  document.getElementById('svcEntregaveis').value=s?.entregaveis||'';
+  document.getElementById('svcValor').value=s?.valorTotal||s?.valor||'';
+  document.getElementById('svcStatus').value=s?.status||'Em andamento';
+  document.getElementById('svcInicio').value=s?.dataInicio||'';
+  document.getElementById('svcFim').value=s?.dataFim||'';
+  renderPagamentosEditor('svcPagPrev', pagamentosPrevistosArray(s), 'prev');
+  renderPagamentosEditor('svcPagReal', pagamentosServicoArray(s), 'real');
+  document.getElementById('btnDeleteSvc').style.display=s?'inline-block':'none';
+  document.getElementById('servicoModalTitle').textContent=s?'Editar Serviço':'Novo Serviço';
+  document.getElementById('servicoModal').classList.add('show');
+}
+function renderPagamentosEditor(id, arr, type){
+  const box=document.getElementById(id); if(!box)return;
+  if(!arr.length) arr=[{}];
+  box.innerHTML=arr.map((p,i)=>`<div class="payment-row"><input type="datetime-local" data-pay-date value="${String(p.dataHora||p.data||p.vencimento||'').slice(0,16)}"/><input type="number" data-pay-valor placeholder="Valor" value="${p.valor||''}"/><input placeholder="Observação" data-pay-obs value="${escapeHtml(p.obs||'')}"/><button class="btn-rm" onclick="this.closest('.payment-row').remove()" type="button">×</button></div>`).join('');
+}
+function addPagamentoRow(id){ const box=document.getElementById(id); if(!box)return; box.insertAdjacentHTML('beforeend', `<div class="payment-row"><input type="datetime-local" data-pay-date/><input type="number" data-pay-valor placeholder="Valor"/><input placeholder="Observação" data-pay-obs/><button class="btn-rm" onclick="this.closest('.payment-row').remove()" type="button">×</button></div>`); }
+function collectPagamentos(id){ return Array.from(document.querySelectorAll('#'+id+' .payment-row')).map(r=>({dataHora:r.querySelector('[data-pay-date]')?.value||'', valor:+(r.querySelector('[data-pay-valor]')?.value||0), obs:r.querySelector('[data-pay-obs]')?.value||''})).filter(p=>p.dataHora||p.valor||p.obs); }
+async function saveServico(){
+  const editId=document.getElementById('svcEditId').value;
+  const row={id:editId||nid(), cliente:document.getElementById('svcCliente').value, nome:document.getElementById('svcNome').value.trim(), entregaveis:document.getElementById('svcEntregaveis').value.trim(), valorTotal:+document.getElementById('svcValor').value||0, valor:+document.getElementById('svcValor').value||0, status:document.getElementById('svcStatus').value, dataInicio:document.getElementById('svcInicio').value, dataFim:document.getElementById('svcFim').value, pagamentosPrevistos:JSON.stringify(collectPagamentos('svcPagPrev')), pagamentos:JSON.stringify(collectPagamentos('svcPagReal'))};
+  if(!row.cliente||!row.nome){showToast('⚠️ Cliente e nome são obrigatórios.','var(--red)');return;}
+  showLoading('Salvando serviço…');
+  const ix=DB.servicos.findIndex(x=>String(x.id)===String(row.id)); if(ix>=0)DB.servicos[ix]=row; else DB.servicos.push(row);
+  await sheetsSave('Servicos',row,'admin'); hideLoading(); closeModal('servicoModal'); renderAServicos(); renderCServicos(); updateDemandServiceSelects(); showToast('✅ Serviço salvo!');
+}
+async function deleteServico(id){ if(!confirm('Remover serviço?'))return; showLoading('Removendo…'); DB.servicos=DB.servicos.filter(s=>String(s.id)!==String(id)); await sheetsDelete('Servicos',id); hideLoading(); renderAServicos(); updateDemandServiceSelects(); showToast('✅ Serviço removido!'); }
+
 /* ═══════════════════════════════════════════════════
    ADMIN RENDER
 ═══════════════════════════════════════════════════ */
@@ -2587,6 +2731,7 @@ async function renderAllAdmin(){
   await reloadMetasAgencia();
   renderDashAdmin();
   renderClientTable();
+  renderAServicos();
   renderADemands();
   renderAIndicadores();
   renderARelatorios();
@@ -2840,8 +2985,9 @@ function closeModal(id){document.getElementById(id).classList.remove('show');}
 /* CLIENT */
 function openClientModal(){
   document.getElementById('editClientIdx').value=-1;
-  ['mNome','mUser','mPass','mEmp','mDrive','mContratoIni','mContratoFim','mRenovacao','mValor','mAnivEmp','mFundacao','mColabs','mScoreGeral','mScoreRespostas','mScoreAprovacoes','mScoreReunioes'].forEach(id=>document.getElementById(id).value='');
+  ['mNome','mUser','mPass','mEmp','mDrive','mContratoIni','mContratoFim','mRenovacao','mValor','mDataPagamento','mInstagram','mAnivEmp','mFundacao','mColabs','mScoreGeral','mScoreRespostas','mScoreAprovacoes','mScoreReunioes'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('mPlano').selectedIndex=0;
+  const mServ=document.getElementById('mServicos'); if(mServ){mServ.innerHTML=CLIENT_SERVICE_OPTIONS.map(s=>`<option>${s}</option>`).join(''); setMultiSelectValues('mServicos',['Assessoria de Marketing 360º']);}
   document.getElementById('mStatus').selectedIndex=0;
   document.getElementById('clientModalTitle').textContent='Novo Cliente';
   document.getElementById('btnDeleteClient').style.display='none';
@@ -2855,7 +3001,8 @@ function editClientModal(id){
   const c=DB.clients.find(x=>x.id===id);if(!c)return;
   document.getElementById('editClientIdx').value=c.id;
   const set=(i,v)=>{const el=document.getElementById(i);if(el)el.value=v||'';};
-  set('mNome',c.nome);set('mUser',c.user);set('mPass','');set('mEmp',c.emp);set('mDrive',c.drive);
+  set('mNome',c.nome);set('mUser',c.user);set('mPass','');set('mEmp',c.emp);set('mDrive',c.drive);set('mInstagram',clientInstagram(c));set('mDataPagamento',c.dataPagamento);
+  const mServ=document.getElementById('mServicos'); if(mServ){mServ.innerHTML=CLIENT_SERVICE_OPTIONS.map(s=>`<option>${s}</option>`).join(''); setMultiSelectValues('mServicos',servicosClienteArray(c));}
   set('mContratoIni',c.contratoIni);set('mContratoFim',c.contratoFim);set('mRenovacao',c.renovacao);set('mValor',c.valor);
   set('mAnivEmp',c.anivEmp);set('mFundacao',c.fundacao);set('mColabs',c.colabs);set('mScoreGeral',c.scoreGeral);set('mScoreRespostas',c.scoreRespostas);set('mScoreAprovacoes',c.scoreAprovacoes);set('mScoreReunioes',c.scoreReunioes);
   document.getElementById('mPlano').value=c.plano||'Marketing 360°';
@@ -2884,6 +3031,9 @@ async function saveClient(){
     contratoFim: document.getElementById('mContratoFim').value,
     renovacao: document.getElementById('mRenovacao').value,
     valor: +document.getElementById('mValor').value||0,
+    dataPagamento: document.getElementById('mDataPagamento').value,
+    instagram: document.getElementById('mInstagram').value.trim(),
+    servicos: JSON.stringify(getMultiSelectValues('mServicos')),
     anivEmp: document.getElementById('mAnivEmp').value,
     fundacao: document.getElementById('mFundacao').value,
     colabs: document.getElementById('mColabs').value,
@@ -3037,6 +3187,7 @@ function openADemandModal(id){
   document.getElementById('aDemLink').value='';
   document.getElementById('aDemWpp').checked=false;
   setPublicacaoControl('aDemPublicacao', 'SIM');
+  document.getElementById('aDemServicos').dataset.selected=''; updateDemandServiceSelects();
   document.getElementById('btnDeleteADemand').style.display='none';
 
   const statusEl = document.getElementById('aDemStatus');
@@ -3055,6 +3206,7 @@ function openADemandModal(id){
       document.getElementById('aDemLink').value=d.materialLink||'';
       document.getElementById('aDemWpp').checked=d.materialWpp==='SIM';
       setPublicacaoControl('aDemPublicacao', d.publicacao || 'SIM');
+      document.getElementById('aDemServicos').dataset.selected=d.servicoIds||d.servicosVinculados||''; updateDemandServiceSelects();
       const respEl=document.getElementById('aDemResp');
       if(respEl) respEl.value=d.responsavel||getDemResponsavel(d.tipo);
       document.getElementById('btnDeleteADemand').style.display='inline-block';
@@ -3075,9 +3227,9 @@ async function saveADemand(){
   const resp=getDemResponsavel(tip);
   const statusSelecionado = getValidDemandStatusForTipo(tip, document.getElementById('aDemStatus').value);
   const publicacao=getPublicacaoControl('aDemPublicacao');
+  const servicoIds=getMultiSelectValues('aDemServicos');
 
   const antiga = [...DB.demands, ...DB.clientDemands].find(x=>String(x.id)===String(editId));
-  const trilhaSalvaAtual = (antiga && String(antiga.tipo||'')===String(tip)) ? (antiga.trilha_producao || '') : '';
 
   const row={
     id:editId||nid(),
@@ -3089,8 +3241,10 @@ async function saveADemand(){
     status:statusSelecionado,
     lista_trello:statusSelecionado,
     status_producao:statusSelecionado,
-    trilha_producao:getTrilhaDemanda({tipo:tip, status:statusSelecionado, trilha_producao: trilhaSalvaAtual}),
+    trilha_producao:getTrilhaDemanda({tipo:tip, status:statusSelecionado, trilha_producao: antiga?.trilha_producao || ''}),
     publicacao:publicacao,
+    servicoIds:JSON.stringify(servicoIds),
+    servicosVinculados:JSON.stringify(servicoIds),
     dataConclusao: isConcluido(statusSelecionado)
       ? (antiga?.dataConclusao || new Date().toISOString().slice(0,10))
       : '',
@@ -3105,6 +3259,7 @@ async function saveADemand(){
   };
 
   if(!row.titulo){showToast('⚠️ Título obrigatório.','var(--red)');return;}
+  if(!clienteIs360ByName(row.cliente) && !servicoIds.length){showToast('⚠️ Vincule a demanda a um serviço.','var(--red)');return;}
 
   showLoading(editId?'Atualizando demanda…':'Criando demanda…', { demand:true, progress:8, step:'Preparando briefing' });
 
@@ -4394,390 +4549,99 @@ if(__originalANavMobile){
 
 /* ─── ADMIN: abrir modal de geração ─────────────── */
 let _aprovArquivos = [];
+let _aprovItens = [];
+let _aprovTokenAtivo = null;
+let _aprovItemAtivo = null;
 
 async function abrirModalGerarAprovacao(demandaId) {
   const d = [...DB.demands, ...DB.clientDemands].find(x => String(x.id) === String(demandaId));
   if (!d) { showToast('Demanda não encontrada.', 'var(--red)'); return; }
-
-  // Pré-preenche
-  document.getElementById('aprovDemandaId').value      = demandaId;
-  document.getElementById('aprovCardIdHidden').value   = d.trello_card_id || '';
-  document.getElementById('aprovLegenda').value        = '';
-  document.getElementById('aprovHashtags').value       = '';
-  document.getElementById('aprovPerfil').value         = '';
-  document.getElementById('aprovObservacoes').value    = '';
-  document.getElementById('aprovDataPrevista').value   = d.prazo || '';
-  document.getElementById('aprovLinkManual').value     = '';
+  document.getElementById('aprovDemandaId').value = demandaId;
+  document.getElementById('aprovCardIdHidden').value = d.trello_card_id || '';
+  document.getElementById('aprovLegenda').value = '';
+  document.getElementById('aprovHashtags').value = '';
+  const cli=clienteByName(d.cliente);
+  document.getElementById('aprovPerfil').value = clientInstagram(cli);
+  document.getElementById('aprovObservacoes').value = '';
+  document.getElementById('aprovLinkManual').value = '';
   document.getElementById('aprovLinkGeradoBox').style.display = 'none';
-  document.getElementById('aprovListaArquivos').innerHTML    = '';
-  _aprovArquivos = [];
-
-  // Tipo de preview baseado no tipo da demanda
+  document.getElementById('aprovListaArquivos').innerHTML = '';
+  document.getElementById('aprovItensSelecionados').innerHTML = '';
+  _aprovArquivos = []; _aprovItens = [];
+  renderAprovAddDemandaSelect(d.cliente, demandaId);
+  renderAprovAgendamentos([d.prazo ? {dataHora:d.prazo+'T09:00'} : {}]);
   const tipo = (d.tipo || '').toLowerCase();
   const tipoPreviewSel = document.getElementById('aprovTipoPreview');
   if (tipo.includes('reels') || tipo.includes('vídeo') || tipo.includes('video')) tipoPreviewSel.value = 'reels';
   else if (tipo.includes('story')) tipoPreviewSel.value = 'story';
   else tipoPreviewSel.value = 'feed';
-
   document.getElementById('gerarAprovacaoModal').classList.add('show');
-
-  // Busca arquivos no Trello
-  if (d.trello_card_id) {
-    document.getElementById('aprovBuscandoArq').style.display = 'block';
-    try {
-      const r = await sheetsPost({ action: 'buscarArquivosTrello', cardId: d.trello_card_id });
-      document.getElementById('aprovBuscandoArq').style.display = 'none';
-      if (r.ok && r.arquivos && r.arquivos.length) {
-        _aprovArquivos = r.arquivos;
-        renderListaArquivosAprov(r.arquivos);
-      } else {
-        document.getElementById('aprovListaArquivos').innerHTML =
-          '<div style="font-size:12px;color:var(--muted);padding:8px 0">Nenhum link do Drive encontrado nos comentários do card. Use o campo manual abaixo.</div>';
-      }
-    } catch(e) {
-      document.getElementById('aprovBuscandoArq').style.display = 'none';
-      document.getElementById('aprovListaArquivos').innerHTML =
-        '<div style="font-size:12px;color:var(--red)">Erro ao buscar: ' + e.message + '</div>';
-    }
-  } else {
-    document.getElementById('aprovListaArquivos').innerHTML =
-      '<div style="font-size:12px;color:var(--muted);padding:8px 0">Demanda sem card Trello. Use o campo manual abaixo.</div>';
-  }
+  await carregarArquivosParaAprovacao(d);
 }
-
+function renderAprovAddDemandaSelect(cliente, currentId){
+  const sel=document.getElementById('aprovAddDemanda'); if(!sel)return;
+  const list=[...DB.demands,...DB.clientDemands].filter(d=>d.cliente===cliente && !isDemandaArquivada(d));
+  sel.innerHTML=list.map(d=>`<option value="${d.id}" ${String(d.id)===String(currentId)?'selected':''}>${escapeHtml(d.titulo||'Demanda')}</option>`).join('');
+}
+async function adicionarDemandaAprovacaoSelecionada(){
+  const id=document.getElementById('aprovAddDemanda').value;
+  const d=[...DB.demands,...DB.clientDemands].find(x=>String(x.id)===String(id));
+  if(d) await carregarArquivosParaAprovacao(d);
+}
+async function carregarArquivosParaAprovacao(d){
+  document.getElementById('aprovBuscandoArq').style.display = 'block';
+  try{
+    let arquivos=[];
+    if(d.trello_card_id){ const r=await sheetsPost({ action:'buscarArquivosTrello', cardId:d.trello_card_id }); if(r.ok) arquivos=r.arquivos||[]; }
+    if(!arquivos.length){
+      document.getElementById('aprovListaArquivos').innerHTML='<div style="font-size:12px;color:var(--muted);padding:8px 0">Nenhum link do Drive encontrado para esta demanda. Use o campo manual abaixo.</div>';
+    } else {
+      _aprovArquivos=arquivos.map(a=>({...a, demandaId:d.id, trelloCardId:d.trello_card_id||'', titulo:d.titulo||'', cliente:d.cliente||'', statusAnteriorAprovacao:d.lista_trello||d.status_producao||d.status||'', trilhaAnteriorAprovacao:d.trilha_producao||getTrilhaDemanda(d)}));
+      renderListaArquivosAprov(_aprovArquivos);
+    }
+  }catch(e){ document.getElementById('aprovListaArquivos').innerHTML='<div style="font-size:12px;color:var(--red)">Erro ao buscar: '+escapeHtml(e.message)+'</div>'; }
+  document.getElementById('aprovBuscandoArq').style.display = 'none';
+}
 function renderListaArquivosAprov(arquivos) {
   const list = document.getElementById('aprovListaArquivos');
   const icone = t => t === 'video' ? '🎬' : t === 'pdf' ? '📄' : t === 'documento' ? '📝' : '🖼️';
-  list.innerHTML = arquivos.map((a, i) => `
-    <div class="aprov-file-row">
-      <input type="checkbox" id="arqCk_${i}" class="arq-checkbox" checked style="width:15px;height:15px;cursor:pointer;flex-shrink:0"/>
-      ${a.tipo === 'imagem' && a.thumbUrl
-        ? `<img src="${a.thumbUrl}" class="aprov-file-thumb" onerror="this.style.display='none'"/>`
-        : `<div class="aprov-file-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px">${icone(a.tipo)}</div>`}
-      <div style="flex:1;min-width:0">
-        <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.nome}</div>
-        <div style="font-size:10px;color:var(--muted);margin-top:1px">${a.tipo}</div>
-      </div>
-    </div>`).join('');
+  list.innerHTML = arquivos.map((a, i) => `<div class="aprov-file-row"><input type="checkbox" id="arqCk_${i}" class="arq-checkbox" checked style="width:15px;height:15px;cursor:pointer;flex-shrink:0"/>${a.tipo==='imagem'&&a.thumbUrl?`<img src="${a.thumbUrl}" class="aprov-file-thumb" onerror="this.style.display='none'"/>`:`<div class="aprov-file-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px">${icone(a.tipo)}</div>`}<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.nome)}</div><div style="font-size:10px;color:var(--muted);margin-top:1px">${escapeHtml(a.titulo||'')} • ${a.tipo}</div></div></div>`).join('');
 }
-
+function renderAprovAgendamentos(arr){ const box=document.getElementById('aprovAgendamentos'); if(!box)return; if(!arr||!arr.length)arr=[{}]; box.innerHTML=arr.map(a=>`<div class="approval-schedule-row"><input type="datetime-local" data-ag-data value="${String(a.dataHora||'').slice(0,16)}"/><input placeholder="Observação" data-ag-obs value="${escapeHtml(a.obs||'')}"/><button type="button" class="btn-rm" onclick="this.closest('.approval-schedule-row').remove()">×</button></div>`).join(''); }
+function addAprovAgendamento(){ const box=document.getElementById('aprovAgendamentos'); if(box)box.insertAdjacentHTML('beforeend',`<div class="approval-schedule-row"><input type="datetime-local" data-ag-data/><input placeholder="Observação" data-ag-obs/><button type="button" class="btn-rm" onclick="this.closest('.approval-schedule-row').remove()">×</button></div>`); }
+function collectAprovAgendamentos(){ return Array.from(document.querySelectorAll('#aprovAgendamentos .approval-schedule-row')).map(r=>({dataHora:r.querySelector('[data-ag-data]')?.value||'', obs:r.querySelector('[data-ag-obs]')?.value||''})).filter(a=>a.dataHora||a.obs); }
 async function gerarLinkAprovacao() {
-  const demandaId     = document.getElementById('aprovDemandaId').value;
-  const cardId        = document.getElementById('aprovCardIdHidden').value;
-  const tipoPreview   = document.getElementById('aprovTipoPreview').value;
-  const perfilIg      = document.getElementById('aprovPerfil').value.trim();
-  const legenda       = document.getElementById('aprovLegenda').value.trim();
-  const hashtags      = document.getElementById('aprovHashtags').value.trim();
-  const dataPrevista  = document.getElementById('aprovDataPrevista').value;
-  const obs           = document.getElementById('aprovObservacoes').value.trim();
-  const linkManual    = document.getElementById('aprovLinkManual').value.trim();
-
-  // Coleta arquivos selecionados
-  const arquivosSel = _aprovArquivos.filter((_, i) => {
-    const el = document.getElementById('arqCk_' + i);
-    return el && el.checked;
-  });
-
-  // Adiciona link manual como arquivo se preenchido
-  if (linkManual) {
-    const idMatch = linkManual.match(/\/d\/([a-zA-Z0-9_-]+)/);
-    arquivosSel.push({
-      fileId:      idMatch ? idMatch[1] : '',
-      nome:        'Link manual',
-      tipo:        linkManual.match(/\.(mp4|mov|avi)/i) ? 'video' : 'outro',
-      thumbUrl:    idMatch ? 'https://drive.google.com/thumbnail?id=' + idMatch[1] + '&sz=w800' : '',
-      webViewLink: linkManual
-    });
-  }
-
-  if (!arquivosSel.length) {
-    showToast('⚠️ Selecione ao menos um arquivo ou adicione um link manual.', 'var(--red)');
-    return;
-  }
-
-  const d = [...DB.demands, ...DB.clientDemands].find(x => String(x.id) === String(demandaId));
-
-  showLoading('Gerando link de aprovação…');
-  try {
-    const r = await sheetsPost({
-      action:          'gerarLinkAprovacao',
-      demandaId,
-      trelloCardId:    cardId,
-      cliente:         d?.cliente || '',
-      titulo:          d?.titulo  || '',
-      tipoPreview,
-      perfilInstagram: perfilIg,
-      legenda:         legenda + (hashtags ? '\n' + hashtags : ''),
-      hashtags,
-      dataPrevista,
-      obs,
-      statusAnteriorAprovacao: d?.lista_trello || d?.status_producao || d?.status || '',
-      trilhaAnteriorAprovacao: d?.trilha_producao || getTrilhaDemanda(d),
-      arquivos:        arquivosSel
-    });
-    hideLoading();
-
-    if (!r.ok) { showToast('❌ ' + (r.msg || 'Erro'), 'var(--red)'); return; }
-
-    // Monta URL pública
-    const base = window.location.origin + window.location.pathname;
-    const url  = base + '?page=aprovacao&token=' + r.token;
-
-    document.getElementById('aprovUrlGerada').value          = url;
-    document.getElementById('aprovLinkGeradoBox').style.display = 'block';
-
-    // Atualiza DB local
-    await syncAll(false);
-    showToast('✅ Link gerado!');
-
-  } catch(e) {
-    hideLoading();
-    showToast('❌ ' + e.message, 'var(--red)');
-  }
+  const tipoPreview=document.getElementById('aprovTipoPreview').value;
+  const perfilIg=document.getElementById('aprovPerfil').value.trim();
+  const legenda=document.getElementById('aprovLegenda').value.trim();
+  const hashtags=document.getElementById('aprovHashtags').value.trim();
+  const obs=document.getElementById('aprovObservacoes').value.trim();
+  const linkManual=document.getElementById('aprovLinkManual').value.trim();
+  let arquivosSel=_aprovArquivos.filter((_,i)=>document.getElementById('arqCk_'+i)?.checked);
+  if(linkManual){ const idMatch=linkManual.match(/\/d\/([a-zA-Z0-9_-]+)/); const d=[...DB.demands,...DB.clientDemands].find(x=>String(x.id)===String(document.getElementById('aprovDemandaId').value)); arquivosSel.push({fileId:idMatch?idMatch[1]:'',nome:'Link manual',tipo:linkManual.match(/\.(mp4|mov|avi)/i)?'video':'outro',thumbUrl:idMatch?'https://drive.google.com/thumbnail?id='+idMatch[1]+'&sz=w800':'',webViewLink:linkManual,demandaId:d?.id||'',trelloCardId:d?.trello_card_id||'',titulo:d?.titulo||'',cliente:d?.cliente||'',statusAnteriorAprovacao:d?.lista_trello||d?.status_producao||d?.status||'',trilhaAnteriorAprovacao:d?.trilha_producao||getTrilhaDemanda(d)}); }
+  if(!arquivosSel.length){showToast('⚠️ Selecione ao menos um arquivo ou adicione um link manual.','var(--red)');return;}
+  const itens=arquivosSel.map((a,idx)=>({id:'ITEM_'+Date.now()+'_'+idx, demandaId:String(a.demandaId||document.getElementById('aprovDemandaId').value), trelloCardId:String(a.trelloCardId||document.getElementById('aprovCardIdHidden').value), titulo:a.titulo||a.nome||'Material', cliente:a.cliente||'', arquivo:a, status:'pendente', comentario:'', statusAnteriorAprovacao:a.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:a.trilhaAnteriorAprovacao||''}));
+  const first=itens[0]||{}; showLoading('Gerando link de aprovação…');
+  try{ const r=await sheetsPost({action:'gerarLinkAprovacao', demandaId:first.demandaId||'', trelloCardId:first.trelloCardId||'', cliente:first.cliente||'', titulo:itens.length>1?`${itens.length} materiais para aprovação`:(first.titulo||''), tipoPreview, perfilInstagram:perfilIg, legenda:legenda+(hashtags?'\n'+hashtags:''), hashtags, dataPrevista:(collectAprovAgendamentos()[0]?.dataHora||''), agendamentos:collectAprovAgendamentos(), obs, statusAnteriorAprovacao:first.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:first.trilhaAnteriorAprovacao||'', arquivos:arquivosSel, itens}); hideLoading(); if(!r.ok){showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;} const base=window.location.origin+window.location.pathname; document.getElementById('aprovUrlGerada').value=base+'?page=aprovacao&token='+r.token; document.getElementById('aprovLinkGeradoBox').style.display='block'; await syncAll(false); showToast('✅ Link gerado!'); }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
 }
-
-function copiarLinkAprovacao() {
-  const el = document.getElementById('aprovUrlGerada');
-  el.select();
-  try {
-    navigator.clipboard.writeText(el.value).then(() => showToast('✅ Link copiado!')).catch(() => {
-      document.execCommand('copy');
-      showToast('✅ Link copiado!');
-    });
-  } catch(e) {
-    document.execCommand('copy');
-    showToast('✅ Link copiado!');
-  }
-}
-
-/* ─── PÁGINA PÚBLICA ─────────────────────────────── */
-let _aprovTokenAtivo = null;
-
-async function iniciarPaginaAprovacao(token) {
-  document.getElementById('loginScreen').style.display = 'none';
-  const page = document.getElementById('aprovacaoPage');
-  page.style.display = 'flex';
-  _aprovTokenAtivo = token;
-
-  if (!token) { _mostrarErroAprov('Link inválido. Verifique o endereço.'); return; }
-
-  document.getElementById('aprovLoading').style.display = 'flex';
-
-  try {
-    const r = await sheetsGet({ action: 'loadAprovacaoPublica', token });
-    document.getElementById('aprovLoading').style.display = 'none';
-
-    if (!r.ok) { _mostrarErroAprov(r.msg || 'Link inválido ou expirado.'); return; }
-
-    const aprov = r.aprovacao;
-
-    if (aprov.status === 'aprovado') {
-      _mostrarConfAprov('aprovado', 'Este material já foi aprovado anteriormente. Obrigado!', ''); return;
-    }
-    if (aprov.status === 'alteracao') {
-      _mostrarConfAprov('alteracao', 'A solicitação de alteração já foi registrada. Aguarde o material revisado.', ''); return;
-    }
-
-    _renderAprovContent(aprov);
-
-  } catch(e) {
-    document.getElementById('aprovLoading').style.display = 'none';
-    _mostrarErroAprov('Erro ao carregar: ' + e.message);
-  }
-}
-
-function _renderAprovContent(aprov) {
-  document.getElementById('aprovNomeCliente').textContent  = aprov.cliente || '';
-  document.getElementById('aprovTituloMaterial').textContent = aprov.titulo  || 'Material para aprovação';
-
-  const vEl = document.getElementById('aprovVersaoLabel');
-  const v = parseInt(aprov.versao) || 1;
-  if (v > 1) { vEl.textContent = 'Versão ' + v; vEl.style.display = 'inline-block'; }
-
-  // Preview
-  const arquivos = Array.isArray(aprov.arquivos) ? aprov.arquivos : [];
-  const tipo     = String(aprov.tipoPreview || 'feed').toLowerCase();
-  const perfil   = aprov.perfilInstagram || '@agenciaangelo';
-  const legenda  = String(aprov.legenda   || '');
-  const container = document.getElementById('aprovPreviewContainer');
-
-  if (tipo === 'story')    container.innerHTML = _buildStoryHtml(arquivos[0], perfil, legenda);
-  else if (tipo === 'reels') container.innerHTML = _buildReelsHtml(arquivos[0], perfil, legenda);
-  else                     container.innerHTML = _buildFeedHtml(arquivos[0], perfil, legenda, tipo === 'carrossel' ? arquivos.length : 1);
-
-  // Legenda expandida (para feed/carrossel)
-  if (legenda && (tipo === 'feed' || tipo === 'carrossel')) {
-    const lb = document.getElementById('aprovLegendaBlock');
-    lb.textContent = legenda;
-    lb.style.display = 'block';
-  }
-
-  // Informações
-  document.getElementById('aprovInfoData').textContent = aprov.dataPrevista ? aprov.dataPrevista : '—';
-  const obs = String(aprov.obs || '').trim();
-  if (obs) {
-    document.getElementById('aprovInfoObs').textContent = obs;
-    document.getElementById('aprovObsRow').style.display = 'block';
-  }
-
-  document.getElementById('aprovContent').style.display   = 'flex';
-  document.getElementById('aprovBarAcoes').style.display  = 'flex';
-}
-
-function _buildMediaEl(arquivo, forceAspect) {
-  if (!arquivo) return '<div style="width:100%;height:100%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">🖼️</div>';
-  if (arquivo.tipo === 'video') {
-    var src = arquivo.fileId ? 'https://drive.google.com/file/d/' + arquivo.fileId + '/preview' : arquivo.webViewLink || '';
-    return '<iframe src="' + src + '" style="width:100%;height:100%;border:none" allowfullscreen></iframe>';
-  }
-  var src = arquivo.thumbUrl || (arquivo.fileId ? 'https://drive.google.com/thumbnail?id=' + arquivo.fileId + '&sz=w900' : '');
-  if (!src) return '<div style="width:100%;height:100%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">📎</div>';
-  return '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover"/>';
-}
-
-function _buildAvatarEl(perfil, size) {
-  const s = size || 32;
-  const letra = (perfil.replace('@', '')[0] || 'A').toUpperCase();
-  return `<div style="width:${s}px;height:${s}px;border-radius:50%;background:linear-gradient(135deg,#f09433,#cc2366);display:flex;align-items:center;justify-content:center;font-size:${Math.round(s*0.4)}px;font-weight:800;color:#fff;flex-shrink:0">${letra}</div>`;
-}
-
-function _buildFeedHtml(arquivo, perfil, legenda, numArquivos) {
-  const leg = legenda.length > 120 ? legenda.slice(0, 120) + '… <span style="color:var(--muted)">mais</span>' : legenda;
-  const dots = numArquivos > 1
-    ? '<div style="display:flex;gap:5px;justify-content:center;padding:6px 0">' +
-      Array.from({length: Math.min(numArquivos, 8)}, (_, i) =>
-        `<div style="width:${i===0?8:6}px;height:${i===0?8:6}px;border-radius:50%;background:${i===0?'#3897f0':'rgba(255,255,255,.25)'}"></div>`
-      ).join('') + '</div>'
-    : '';
-  return `<div class="ig-feed-mock">
-    <div class="ig-feed-header">
-      <div class="ig-feed-avatar">${_buildAvatarEl(perfil,30)}</div>
-      <div style="flex:1"><div style="font-size:13px;font-weight:700">${perfil}</div></div>
-      <div style="color:var(--muted);font-size:18px;letter-spacing:1px">•••</div>
-    </div>
-    <div class="ig-feed-media">${_buildMediaEl(arquivo)}</div>
-    ${dots}
-    <div class="ig-feed-actions">🤍 💬 📤 <div style="flex:1"></div> 🔖</div>
-    ${legenda ? `<div class="ig-feed-caption"><strong>${perfil}</strong> ${leg}</div>` : ''}
-  </div>`;
-}
-
-function _buildStoryHtml(arquivo, perfil, legenda) {
-  const mediaCss = arquivo && arquivo.tipo !== 'video' && arquivo.thumbUrl
-    ? `background:url('${arquivo.thumbUrl}') center/cover no-repeat;`
-    : 'background:linear-gradient(135deg,#252240,#1a1a3e);';
-  const videoEl = arquivo && arquivo.tipo === 'video'
-    ? `<iframe src="${arquivo.fileId ? 'https://drive.google.com/file/d/' + arquivo.fileId + '/preview' : ''}" style="position:absolute;inset:0;width:100%;height:100%;border:none;z-index:0" allowfullscreen></iframe>`
-    : '';
-  return `<div class="ig-story-mock">
-    <div style="${mediaCss}position:absolute;inset:0;z-index:0"></div>
-    ${videoEl}
-    <div class="ig-story-overlay"></div>
-    <div class="ig-story-progress"><div class="ig-story-progress-fill"></div></div>
-    <div class="ig-story-header">
-      ${_buildAvatarEl(perfil, 26)}
-      <div style="font-size:12px;font-weight:600;color:#fff">${perfil}</div>
-      <div style="font-size:10px;color:rgba(255,255,255,.6);margin-left:3px">Agora</div>
-    </div>
-    ${legenda ? `<div class="ig-story-caption">${legenda.slice(0,100)}</div>` : ''}
-  </div>`;
-}
-
-function _buildReelsHtml(arquivo, perfil, legenda) {
-  const mediaEl = arquivo && arquivo.tipo === 'video'
-    ? `<iframe src="${arquivo.fileId ? 'https://drive.google.com/file/d/' + arquivo.fileId + '/preview' : ''}" style="position:absolute;inset:0;width:100%;height:100%;border:none;z-index:0" allowfullscreen></iframe>`
-    : arquivo
-      ? `<img src="${arquivo.thumbUrl || ''}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0"/>`
-      : `<div style="position:absolute;inset:0;background:linear-gradient(135deg,#252240,#1a1a3e);display:flex;align-items:center;justify-content:center;font-size:40px">🎬</div>`;
-  return `<div class="ig-reels-mock">
-    ${mediaEl}
-    <div class="ig-reels-overlay"></div>
-    <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;align-items:center;z-index:2;font-size:20px">🤍 💬 📤 ⋯</div>
-    <div style="position:absolute;bottom:18px;left:10px;right:46px;z-index:2">
-      <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:3px">${perfil}</div>
-      ${legenda ? `<div style="font-size:11px;color:rgba(255,255,255,.85);line-height:1.4">${legenda.slice(0,80)}${legenda.length>80?'…':''}</div>` : ''}
-    </div>
-  </div>`;
-}
-
-function _mostrarErroAprov(msg) {
-  document.getElementById('aprovLoading').style.display = 'none';
-  document.getElementById('aprovError').style.display   = 'flex';
-  document.getElementById('aprovErrorMsg').textContent  = msg;
-}
-
-function _mostrarConfAprov(tipo, texto, comentario) {
-  document.getElementById('aprovContent').style.display  = 'none';
-  document.getElementById('aprovBarAcoes').style.display = 'none';
-  document.getElementById('aprovBarForm').style.display  = 'none';
-  document.getElementById('aprovLoading').style.display  = 'none';
-
-  const conf = document.getElementById('aprovConfirmacao');
-  conf.style.display = 'flex';
-  document.getElementById('aprovConfIcone').textContent  = tipo === 'aprovado' ? '✅' : '✏️';
-  document.getElementById('aprovConfTitulo').textContent = tipo === 'aprovado' ? 'Publicação aprovada!' : 'Solicitação enviada!';
-  document.getElementById('aprovConfTexto').textContent  = texto || (tipo === 'aprovado'
-    ? 'Ótimo! A equipe foi notificada e a publicação será agendada.'
-    : 'Suas observações foram registradas. A equipe vai revisar e enviar o material atualizado.');
-
-  if (comentario) {
-    const el = document.getElementById('aprovConfComent');
-    el.textContent   = '"' + comentario + '"';
-    el.style.display = 'block';
-  }
-}
-
-async function aprovarMaterial() {
-  if (!confirm('Confirma a aprovação desta publicação?')) return;
-  await _enviarDecisao('aprovado', '');
-}
-
-function mostrarFormAlteracao() {
-  document.getElementById('aprovBarAcoes').style.display = 'none';
-  document.getElementById('aprovBarForm').style.display  = 'flex';
-  setTimeout(() => document.getElementById('aprovComentario').focus(), 100);
-}
-
-function cancelarAlteracao() {
-  document.getElementById('aprovBarForm').style.display  = 'none';
-  document.getElementById('aprovBarAcoes').style.display = 'flex';
-  document.getElementById('aprovComentario').value = '';
-}
-
-async function enviarAlteracao() {
-  const comentario = document.getElementById('aprovComentario').value.trim();
-  if (!comentario) { alert('Por favor, descreva o que precisa ser ajustado.'); return; }
-  await _enviarDecisao('alteracao', comentario);
-}
-
-async function _enviarDecisao(decisao, comentario) {
-  document.getElementById('aprovBarAcoes').style.opacity       = '.5';
-  document.getElementById('aprovBarAcoes').style.pointerEvents = 'none';
-  document.getElementById('aprovBarForm').style.opacity        = '.5';
-  document.getElementById('aprovBarForm').style.pointerEvents  = 'none';
-
-  try {
-    const r = await sheetsPost({
-      action:          'processarDecisaoAprovacao',
-      token:           _aprovTokenAtivo,
-      decisao,
-      comentario,
-      nomeAprovador:   'cliente'
-    });
-    if (!r.ok) {
-      document.getElementById('aprovBarAcoes').style.opacity       = '';
-      document.getElementById('aprovBarAcoes').style.pointerEvents = '';
-      document.getElementById('aprovBarForm').style.opacity        = '';
-      document.getElementById('aprovBarForm').style.pointerEvents  = '';
-      alert('Erro: ' + (r.msg || 'Tente novamente.'));
-      return;
-    }
-    _mostrarConfAprov(decisao, null, comentario);
-  } catch(e) {
-    alert('Erro de conexão: ' + e.message);
-  }
-}
-
+function copiarLinkAprovacao(){ const el=document.getElementById('aprovUrlGerada'); el.select(); try{navigator.clipboard.writeText(el.value).then(()=>showToast('✅ Link copiado!')).catch(()=>{document.execCommand('copy');showToast('✅ Link copiado!')});}catch(e){document.execCommand('copy');showToast('✅ Link copiado!');}}
+async function iniciarPaginaAprovacao(token){ document.getElementById('loginScreen').style.display='none'; const page=document.getElementById('aprovacaoPage'); page.style.display='flex'; _aprovTokenAtivo=token; if(!token){_mostrarErroAprov('Link inválido. Verifique o endereço.');return;} document.getElementById('aprovLoading').style.display='flex'; try{ const r=await sheetsGet({action:'loadAprovacaoPublica',token}); document.getElementById('aprovLoading').style.display='none'; if(!r.ok){_mostrarErroAprov(r.msg||'Link inválido ou expirado.');return;} _renderAprovContent(r.aprovacao); }catch(e){document.getElementById('aprovLoading').style.display='none';_mostrarErroAprov('Erro ao carregar: '+e.message);} }
+function _renderAprovContent(aprov){ document.getElementById('aprovNomeCliente').textContent=aprov.cliente||''; document.getElementById('aprovTituloMaterial').textContent=aprov.titulo||'Material para aprovação'; const vEl=document.getElementById('aprovVersaoLabel'); const v=parseInt(aprov.versao)||1; if(v>1){vEl.textContent='Versão '+v;vEl.style.display='inline-block';} const itens=Array.isArray(aprov.itens)&&aprov.itens.length?aprov.itens:(Array.isArray(aprov.arquivos)?aprov.arquivos.map((a,i)=>({id:'legacy_'+i,arquivo:a,titulo:aprov.titulo,status:aprov.status||'pendente'})):[]); const tipo=String(aprov.tipoPreview||'feed').toLowerCase(); const perfil=aprov.perfilInstagram||'@agenciaangelo'; const legenda=String(aprov.legenda||''); const container=document.getElementById('aprovPreviewContainer'); const gridTopo = tipo==='grid' ? _buildGridHtml(itens.map(it=>it.arquivo||it),perfil) : ''; container.innerHTML=(gridTopo?'<div class="approval-item-card"><div style="font-size:13px;font-weight:800;margin-bottom:10px">Prévia do grid</div>'+gridTopo+'</div>':'') + (itens.map((it,i)=>_buildApprovalItemHtml(it,i,tipo==='grid'?'feed':tipo,perfil,legenda)).join('')||'<div style="color:var(--muted);font-size:12px">Nenhum arquivo neste link.</div>'); const lb=document.getElementById('aprovLegendaBlock'); if(legenda){lb.textContent=legenda;lb.style.display='block';} const ags=parseMaybeJsonArray(aprov.agendamentos); document.getElementById('aprovInfoData').textContent=ags.length?ags.map(a=>fmtDateTimeBR(a.dataHora||a.data)).join(' • '):(aprov.dataPrevista?fmtDateTimeBR(aprov.dataPrevista):'—'); const obs=String(aprov.obs||'').trim(); if(obs){document.getElementById('aprovInfoObs').textContent=obs;document.getElementById('aprovObsRow').style.display='block';} document.getElementById('aprovContent').style.display='flex'; document.getElementById('aprovBarAcoes').style.display='none'; }
+function _buildApprovalItemHtml(it,i,tipo,perfil,legenda){ const status=String(it.status||'pendente'); const arquivo=it.arquivo||it; const preview= tipo==='story'?_buildStoryHtml(arquivo,perfil,legenda):tipo==='reels'?_buildReelsHtml(arquivo,perfil,legenda):tipo==='grid'?_buildGridHtml([arquivo],perfil):_buildFeedHtml(arquivo,perfil,legenda,tipo==='carrossel'?2:1); const done=status!=='pendente'; return `<div class="approval-item-card" data-item-index="${i}"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div style="font-size:13px;font-weight:800">${escapeHtml(it.titulo||arquivo.nome||'Material')}</div><span class="approval-item-status" style="background:${status==='aprovado'?'rgba(46,204,113,.14)':status==='alteracao'?'rgba(232,84,26,.14)':'rgba(255,255,255,.06)'};color:${status==='aprovado'?'var(--green)':status==='alteracao'?'var(--orange)':'var(--muted)'}">${status==='aprovado'?'Aprovado':status==='alteracao'?'Alteração solicitada':'Pendente'}</span></div>${preview}${done?(it.comentario?`<div style="margin-top:10px;font-size:12px;color:var(--muted);white-space:pre-wrap">${escapeHtml(it.comentario)}</div>`:''):`<div class="approval-item-actions"><button class="ok" onclick="aprovarMaterial(${i})">Aprovar</button><button class="alt" onclick="mostrarFormAlteracao(${i})">Solicitar alteração</button></div>`}</div>`; }
+function _buildMediaEl(arquivo){ if(!arquivo)return '<div style="width:100%;min-height:220px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">🖼️</div>'; if(arquivo.tipo==='video'){ var src=arquivo.fileId?'https://drive.google.com/file/d/'+arquivo.fileId+'/preview':arquivo.webViewLink||''; return '<iframe src="'+src+'" style="width:100%;aspect-ratio:16/9;min-height:240px;border:none" allowfullscreen></iframe>'; } var src=arquivo.thumbUrl||(arquivo.fileId?'https://drive.google.com/thumbnail?id='+arquivo.fileId+'&sz=w1200':''); if(!src)return '<div style="width:100%;min-height:220px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">📎</div>'; return '<img src="'+src+'" style="max-width:100%;height:auto;display:block;object-fit:contain"/>'; }
+function _buildAvatarEl(perfil,size){ const s=size||32; const letra=(String(perfil).replace('@','')[0]||'A').toUpperCase(); return `<div style="width:${s}px;height:${s}px;border-radius:50%;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:${Math.round(s*.4)}px;font-weight:800;color:var(--text);flex-shrink:0">${letra}</div>`; }
+function _iconsHtml(){return `<div class="approval-actions-min"><svg viewBox="0 0 24 24"><path d="M20.8 4.6c-1.5-1.4-3.9-1.3-5.3.2L12 8.3 8.5 4.8C7.1 3.3 4.7 3.2 3.2 4.6c-1.6 1.5-1.6 4.1-.1 5.7L12 19l8.9-8.7c1.5-1.6 1.5-4.2-.1-5.7z"/></svg><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5A8.5 8.5 0 0121 11v.5z"/></svg><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="spacer"></span><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div>`;}
+function _buildFeedHtml(arquivo,perfil,legenda,numArquivos){ const leg=legenda.length>120?legenda.slice(0,120)+'…':legenda; return `<div class="ig-feed-mock"><div class="ig-feed-header">${_buildAvatarEl(perfil,30)}<div style="flex:1"><div style="font-size:13px;font-weight:700">${perfil}</div></div><div style="color:var(--muted);font-size:18px;letter-spacing:1px">•••</div></div><div class="ig-feed-media" style="aspect-ratio:auto;min-height:120px;overflow:visible">${_buildMediaEl(arquivo)}</div>${_iconsHtml()}${legenda?`<div class="ig-feed-caption"><strong>${perfil}</strong> ${escapeHtml(leg)}</div>`:''}</div>`;}
+function _buildStoryHtml(arquivo,perfil,legenda){ return `<div class="ig-story-mock" style="height:auto;aspect-ratio:auto;max-width:360px;background:var(--card)"><div style="padding:10px;display:flex;align-items:center;gap:8px">${_buildAvatarEl(perfil,26)}<strong>${perfil}</strong><span style="font-size:10px;color:var(--muted)">Agora</span></div><div style="display:flex;justify-content:center">${_buildMediaEl(arquivo)}</div>${legenda?`<div class="ig-story-caption" style="position:static;color:var(--text);text-shadow:none;padding:10px">${escapeHtml(legenda.slice(0,100))}</div>`:''}</div>`;}
+function _buildReelsHtml(arquivo,perfil,legenda){ return `<div class="ig-reels-mock" style="height:auto;aspect-ratio:auto;max-width:360px;background:var(--card)"><div style="display:flex;justify-content:center">${_buildMediaEl(arquivo)}</div>${_iconsHtml()}<div style="padding:0 13px 13px"><strong>${perfil}</strong>${legenda?` <span style="font-size:12px;color:var(--muted)">${escapeHtml(legenda.slice(0,80))}</span>`:''}</div></div>`;}
+function _buildGridHtml(arquivos,perfil){ return `<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="font-size:13px;font-weight:800">${perfil}</div><div class="aprov-grid-preview">${arquivos.map(a=>`<div class="aprov-grid-cell">${a.tipo==='video'?'<span style="font-size:24px">▶</span>':`<img src="${a.thumbUrl||(a.fileId?'https://drive.google.com/thumbnail?id='+a.fileId+'&sz=w600':'')}"/>`}</div>`).join('')}</div></div>`;}
+function _mostrarErroAprov(msg){document.getElementById('aprovLoading').style.display='none';document.getElementById('aprovError').style.display='flex';document.getElementById('aprovErrorMsg').textContent=msg;}
+function _mostrarConfAprov(tipo,texto,comentario){document.getElementById('aprovContent').style.display='none';document.getElementById('aprovBarAcoes').style.display='none';document.getElementById('aprovBarForm').style.display='none';document.getElementById('aprovLoading').style.display='none';const conf=document.getElementById('aprovConfirmacao');conf.style.display='flex';document.getElementById('aprovConfIcone').textContent=tipo==='aprovado'?'✅':'✏️';document.getElementById('aprovConfTitulo').textContent=tipo==='aprovado'?'Material aprovado!':'Solicitação enviada!';document.getElementById('aprovConfTexto').textContent=texto||(tipo==='aprovado'?'A equipe foi notificada.':'Suas observações foram registradas.');if(comentario){const el=document.getElementById('aprovConfComent');el.textContent='"'+comentario+'"';el.style.display='block';}}
+async function aprovarMaterial(itemIndex){ if(!confirm('Confirma a aprovação deste material?'))return; await _enviarDecisao('aprovado','',itemIndex); }
+function mostrarFormAlteracao(itemIndex){ _aprovItemAtivo=itemIndex; document.getElementById('aprovBarAcoes').style.display='none'; document.getElementById('aprovBarForm').style.display='flex'; setTimeout(()=>document.getElementById('aprovComentario').focus(),100); }
+function cancelarAlteracao(){document.getElementById('aprovBarForm').style.display='none';document.getElementById('aprovComentario').value='';}
+async function enviarAlteracao(){ const comentario=document.getElementById('aprovComentario').value.trim(); if(!comentario){alert('Por favor, descreva o que precisa ser ajustado.');return;} await _enviarDecisao('alteracao',comentario,_aprovItemAtivo); }
+async function _enviarDecisao(decisao,comentario,itemIndex){ try{ const r=await sheetsPost({action:'processarDecisaoAprovacao', token:_aprovTokenAtivo, decisao, comentario, itemIndex, nomeAprovador:'cliente'}); if(!r.ok){alert('Erro: '+(r.msg||'Tente novamente.'));return;} if(itemIndex!==undefined && itemIndex!==null){ alert(decisao==='aprovado'?'Material aprovado.':'Solicitação enviada.'); document.getElementById('aprovBarForm').style.display='none'; document.getElementById('aprovComentario').value=''; await iniciarPaginaAprovacao(_aprovTokenAtivo); return; } _mostrarConfAprov(decisao,null,comentario); }catch(e){alert('Erro de conexão: '+e.message);} }
 console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notificações');
 </script>
 
@@ -4789,6 +4653,7 @@ console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notific
     <h3>🔗 Gerar Link de Aprovação</h3>
     <input type="hidden" id="aprovDemandaId" value="">
     <input type="hidden" id="aprovCardIdHidden" value="">
+    <div class="section-sep">Materiais do link</div><div class="fr"><div class="fg2"><label>Adicionar outra demanda</label><select id="aprovAddDemanda" class="client-select"></select></div><div class="fg2" style="display:flex;align-items:end"><button type="button" class="btn-add" onclick="adicionarDemandaAprovacaoSelecionada()">+ Adicionar ao link</button></div></div><div id="aprovItensSelecionados" style="margin-bottom:10px"></div>
 
     <div class="section-sep">Preview para o cliente</div>
     <div class="fr">
@@ -4798,7 +4663,7 @@ console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notific
           <option value="feed">📸 Feed Instagram</option>
           <option value="story">📱 Story</option>
           <option value="carrossel">🎠 Carrossel</option>
-          <option value="reels">🎬 Reels / Vídeo</option>
+          <option value="reels">🎬 Reels / Vídeo</option><option value="grid">▦ Grid do Instagram</option>
         </select>
       </div>
       <div class="fg2">
@@ -4816,8 +4681,7 @@ console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notific
         <input id="aprovHashtags" placeholder="#hashtag1 #hashtag2"/>
       </div>
       <div class="fg2">
-        <label>Data prevista</label>
-        <input id="aprovDataPrevista" type="date"/>
+        <label>Data e horário</label><div id="aprovAgendamentos"></div><button type="button" class="btn-add" style="font-size:11px;margin-top:6px" onclick="addAprovAgendamento()">+ Adicionar data e horário</button>
       </div>
     </div>
     <div class="fg2">
