@@ -435,9 +435,11 @@ tr:hover td{background:rgba(255,255,255,.015)}
   </div>
 
   <!-- BARRA DE AÇÃO (fixa no rodapé) -->
-  <div id="aprovBarAcoes" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--sidebar);border-top:1px solid var(--border);padding:14px 16px;display:none;gap:10px;z-index:50">
-    <button onclick="aprovarMaterial()" style="flex:1;background:linear-gradient(135deg,var(--green),#27ae60);border:none;color:#fff;padding:13px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">✅ Aprovar publicação</button>
-    <button onclick="mostrarFormAlteracao()" style="flex:1;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:13px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer">✏️ Solicitar alteração</button>
+  <div id="aprovBarAcoes" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--sidebar);border-top:1px solid var(--border);padding:14px 16px;gap:10px;z-index:50">
+    <div class="approval-submit-bar">
+      <div class="approval-submit-info" id="aprovAnaliseResumo">Marque a decisão de cada material para concluir a análise.</div>
+      <button class="approval-submit-btn" id="btnEnviarAnaliseAprov" onclick="enviarAnaliseAprovacao()">Enviar análise</button>
+    </div>
   </div>
 
   <!-- FORMULÁRIO DE ALTERAÇÃO (fixa no rodapé) -->
@@ -446,7 +448,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
     <textarea id="aprovComentario" placeholder="Ex.: Alterar a cor do fundo, mudar o texto do título para..." style="width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-size:13px;resize:none;min-height:80px;font-family:inherit;outline:none"></textarea>
     <div style="display:flex;gap:8px">
       <button onclick="cancelarAlteracao()" style="flex:1;background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:11px;border-radius:9px;font-weight:700;cursor:pointer">Cancelar</button>
-      <button onclick="enviarAlteracao()" style="flex:2;background:linear-gradient(135deg,var(--orange),var(--orange2));border:none;color:#fff;padding:11px;border-radius:9px;font-weight:800;font-size:14px;cursor:pointer">Enviar solicitação</button>
+      <button onclick="enviarAlteracao()" style="flex:2;background:linear-gradient(135deg,var(--orange),var(--orange2));border:none;color:#fff;padding:11px;border-radius:9px;font-weight:800;font-size:14px;cursor:pointer">Salvar feedback</button>
     </div>
   </div>
 
@@ -547,7 +549,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="admin-content">
 <div class="asec active" id="a-dash">
 <div class="kpi-grid" id="a-dash-kpis"></div>
-<div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
+<div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Serviços</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
 <div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas</div></div><div id="a-dash-metas"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📅 Próximos Eventos</div></div><div id="a-dash-events"></div></div></div>
 </div>
 <div class="asec" id="a-clients">
@@ -556,6 +558,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
     <button onclick="openClientModal()" class="btn-add">+ Novo Cliente</button>
   </div>
   <div class="kpi-grid" id="a-clients-kpis" style="margin-bottom:18px"></div>
+  <div id="clientGroupsBox" style="margin-bottom:14px"></div>
   <div class="card"><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Nome</th><th>Usuário</th><th>Contrato</th><th>Aniversários</th><th>Renovação</th><th>Drive</th><th>Ações</th></tr></thead><tbody id="clientTable"></tbody></table></div></div>
 </div>
 <div class="asec" id="a-servicos"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Serviços de clientes de outros serviços</div><button onclick="openServicoModal()" class="btn-add">+ Novo Serviço</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fSvcCliente" onchange="renderAServicos()"><option value="">Todos os clientes ativos</option></select></div><div id="a-servicos-list"></div></div>
@@ -600,7 +603,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </div>
 </div>
 <div class="modal-bg" id="urlModal"><div class="modal"><h3>⚙️ Configurar Apps Script</h3><div class="info-box">Cole a URL do Apps Script publicado como App da Web.</div><div class="fg2"><label>URL</label><input id="urlInput" placeholder="https://script.google.com/macros/s/.../exec"/></div><div id="urlStatus" style="font-size:12px;margin-bottom:8px"></div><div class="modal-btns"><button class="btn-save" onclick="salvarUrl()">Salvar</button><button class="btn-cancel" onclick="closeModal('urlModal')">Cancelar</button><button class="btn-danger" onclick="removerUrl()">Remover</button></div></div></div>
-<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><div class="fr"><div class="fg2"><label>Plano</label><select id="mPlano"><option>Marketing 360°</option><option>Digital</option><option>Conteúdo</option><option>Offline</option></select></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fg2"><label>Serviços contratados</label><select id="mServicos" multiple size="5" class="client-select"></select><div class="mini-select-note">Use Ctrl/Cmd para selecionar mais de um. Clientes 360º incluem os demais serviços.</div></div><div class="fr"><div class="fg2"><label>Instagram / @ do cliente</label><input id="mInstagram" placeholder="@cliente"/></div><div class="fg2"><label>Data de pagamento mensal</label><input id="mDataPagamento" type="date"/></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
+<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><input type="hidden" id="mPlano" value=""><div class="fr"><div class="fg2"><label>Serviços contratados</label><select id="mServicos" multiple size="5" class="client-select service-multi" onchange="onClientServicesChange()"></select><div class="mini-select-note">Use Ctrl/Cmd para selecionar mais de um. Clientes 360º incluem todos os outros serviços.</div></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fr"><div class="fg2"><label>Instagram / @ do cliente</label><input id="mInstagram" placeholder="@cliente"/></div><div class="fg2"><label>Data de pagamento mensal</label><input id="mDataPagamento" type="date"/></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
 <div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select" onchange="updateDemandServiceSelects()"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip" onchange="onADemTipoChange(this.value)"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
   <option>Aguardando Info</option>
   <option>Em produção</option>
@@ -701,6 +704,32 @@ tr:hover td{background:rgba(255,255,255,.015)}
 
 /* Esconde itens quando role não permite */
 .role-hidden{display:none !important}
+
+.service-multi{min-height:118px}
+.client-group-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+.client-group-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.client-group-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.client-group-item{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;transition:.15s}
+.client-group-item:hover{border-color:var(--orange);transform:translateY(-1px)}
+.client-group-name{font-size:13px;font-weight:800;margin-bottom:4px}
+.client-group-meta{font-size:10px;color:var(--muted);line-height:1.4}
+.approval-carousel{width:100%;position:relative}
+.approval-carousel-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
+.approval-carousel-track::-webkit-scrollbar{height:4px}.approval-carousel-track::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px}
+.approval-carousel-slide{min-width:100%;scroll-snap-align:center;display:flex;justify-content:center}
+.approval-carousel-nav{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}
+.approval-carousel-nav button{width:34px;height:34px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:18px;line-height:1}
+.approval-submit-bar{display:flex;align-items:center;gap:12px;max-width:620px;margin:0 auto;width:100%}
+.approval-submit-info{flex:1;font-size:12px;color:var(--muted);line-height:1.4}
+.approval-submit-btn{background:linear-gradient(135deg,var(--orange),var(--orange2));border:none;color:#fff;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.approval-submit-btn:disabled{opacity:.45;cursor:not-allowed}
+.approval-local-note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+.approval-grid-review{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.approval-grid-review .approval-grid-review-cell{background:var(--card2);border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.approval-grid-review .approval-grid-media{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--bg);overflow:hidden}
+.approval-grid-review .approval-grid-media img{width:100%;height:100%;object-fit:contain}
+.approval-grid-review .approval-grid-actions{padding:6px;display:flex;flex-direction:column;gap:5px}
+
 </style>
 
 <!-- ═══════════════════════════════════════════════════
@@ -752,7 +781,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
       <div class="fg2"><label>Login</label><input id="userLogin" placeholder="ex: paula.alvaro"/></div>
       <div class="fg2"><label>Senha <span id="userPassLabel" style="color:var(--muted);font-weight:400">(nova)</span></label><input id="userPass" type="text" placeholder="deixe vazio para não alterar"/></div>
     </div>
-    <div class="fg2">
+    <div class="fg2" id="userRoleWrap">
       <label>Nível de acesso</label>
       <select id="userRoleSel">
         <option value="owner">👑 Owner — acesso total (vê contrato/valores)</option>
@@ -811,6 +840,17 @@ function servicosClienteArray(c){
   if(normText(plano).includes('marketing 360')) return ['Assessoria de Marketing 360º'];
   return [];
 }
+function servicosResumoCliente(c){
+  const arr=servicosClienteArray(c);
+  return arr.length ? arr.join(', ') : '—';
+}
+function planoDerivadoPorServicos(servs){
+  const arr=Array.isArray(servs)?servs:parseMaybeJsonArray(servs);
+  return arr.some(s=>normText(s).includes('assessoria de marketing 360')) ? 'Assessoria de Marketing 360º' : 'Outros serviços';
+}
+function clientServiceOptionsHtml(){ return CLIENT_SERVICE_OPTIONS.map(s=>`<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join(''); }
+function activeMarketingClients(){ return DB.clients.filter(c=>clienteAtivo(c)&&clienteIs360(c)); }
+function activeOtherClients(){ return DB.clients.filter(c=>clienteAtivo(c)&&!clienteIs360(c)); }
 function clienteIs360(c){ return servicosClienteArray(c).some(s=>normText(s).includes('assessoria de marketing 360')) || normText(c?.plano).includes('marketing 360'); }
 function clienteIs360ByName(nome){ const c=DB.clients.find(x=>String(x.nome)===String(nome)); return clienteIs360(c); }
 function clienteAtivo(c){ return normText(c?.status||'Ativo')==='ativo'; }
@@ -1281,6 +1321,25 @@ function statusColor(s){return s==='Concluído'?'bgr':s==='Revisão'?'bbl':(s===
 function prioColor(p){return p==='Urgente'?'bred':p==='Alta'?'bor':'bgr';}
 function catColor(c){return c==='Digital'?'bbl':c==='Conteúdo'?'bpu':c==='Offline'?'bgr':'bye';}
 function fmtDate(d){if(!d)return '—';const s=String(d);const clean=s.includes('T')?s.split('T')[0]:s;const p=clean.split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:clean;}
+function inputDateValue(v){
+  if(!v) return '';
+  const s=String(v).trim();
+  if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+  const br=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(br) return `${br[3]}-${String(br[2]).padStart(2,'0')}-${String(br[1]).padStart(2,'0')}`;
+  const d=new Date(s);
+  if(!isNaN(d.getTime())) return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  return '';
+}
+function inputDateTimeValue(v){
+  if(!v) return '';
+  const s=String(v).trim();
+  if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return s.slice(0,16);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s+'T09:00';
+  const d=new Date(s);
+  if(!isNaN(d.getTime())) return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  return '';
+}
 function daysUntil(ds){if(!ds)return 9999;const t=new Date();t.setHours(0,0,0,0);const p=String(ds).includes('T')?String(ds).split('T')[0]:String(ds);const pts=p.split('-');return Math.round((new Date(+pts[0],+pts[1]-1,+pts[2])-t)/86400000);}
 function daysUntilAnnual(ds){if(!ds)return 9999;const t=new Date();t.setHours(0,0,0,0);const p=String(ds).includes('T')?String(ds).split('T')[0]:String(ds);const pts=p.split('-');let d=new Date(t.getFullYear(),+pts[1]-1,+pts[2]);if(d<t)d=new Date(t.getFullYear()+1,+pts[1]-1,+pts[2]);return Math.round((d-t)/86400000);}
 function fmtBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
@@ -1288,9 +1347,11 @@ function populateAllSelects(){
   const ativos = clientesAtivos();
   const optsAll='<option value="Todos">Todos</option>'+ativos.map(c=>`<option>${c.nome}</option>`).join('');
   ['aDemCliente','relCliente','calEvClient','campCliente','metaCliente','mercCliente','estCliente','actCliente','indCliente','topCliente','platCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=optsAll;});
-  const svcCliente=document.getElementById('svcCliente'); if(svcCliente) svcCliente.innerHTML=ativos.filter(c=>!clienteIs360(c)).map(c=>`<option>${c.nome}</option>`).join('');
+  const outrosAtivos=activeOtherClients();
+  const svcEl=document.getElementById('svcCliente'); if(svcEl) svcEl.innerHTML='<option value="">-- Selecione --</option>'+outrosAtivos.map(c=>`<option>${c.nome}</option>`).join('');
   const el=document.getElementById('upClientSel');if(el)el.innerHTML='<option value="">-- Selecione --</option>'+ativos.map(c=>`<option>${c.nome}</option>`).join('');
-  ['fDemCliente','fActCliente','fIndCliente','fRelCliente','fMercCliente','fEstCliente','fCalCliente','fCampCliente','fMetaCliente','fSvcCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<option value="">Todos os clientes ativos</option>'+ativos.map(c=>`<option>${c.nome}</option>`).join('');});
+  ['fDemCliente','fActCliente','fIndCliente','fRelCliente','fMercCliente','fEstCliente','fCalCliente','fCampCliente','fMetaCliente'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<option value="">Todos os clientes ativos</option>'+ativos.map(c=>`<option>${c.nome}</option>`).join('');});
+  const fSvc=document.getElementById('fSvcCliente'); if(fSvc) fSvc.innerHTML='<option value="">Todos os clientes ativos</option>'+outrosAtivos.map(c=>`<option>${c.nome}</option>`).join('');
   updateDemandServiceSelects();
 }
 function getFilter(id){return document.getElementById(id)?.value||'';}
@@ -2460,7 +2521,7 @@ function editClientDemand(id){
   document.getElementById('demEditId').value=d.id;
   document.getElementById('dTit').value=d.titulo||'';
   document.getElementById('dTip').value=d.tipo||'';
-  document.getElementById('dPra').value=d.prazo||'';
+  document.getElementById('dPra').value=inputDateValue(d.prazo);
   document.getElementById('dPri').value=d.prioridade||'Normal';
   document.getElementById('dDes').value=d.desc||'';
   setPublicacaoControl('dPublicacao', d.publicacao || 'SIM');
@@ -2678,7 +2739,7 @@ function renderCServicos(){
 }
 function renderServicoCard(s, admin=false){
   const pct=pctPagoServico(s); const pago=totalPagoServico(s); const total=+(s.valorTotal||s.valor||0);
-  const prev=pagamentosPrevistosArray(s).map(p=>`<div style="font-size:11px;color:var(--muted)">• ${fmtDateTimeBR(p.data||p.vencimento)} — R$ ${(+p.valor||0).toLocaleString('pt-BR')}</div>`).join('');
+  const prev=pagamentosPrevistosArray(s).map(p=>`<div style="font-size:11px;color:var(--muted)">• ${fmtDateTimeBR(p.dataHora||p.data||p.vencimento)} — R$ ${(+p.valor||0).toLocaleString('pt-BR')}</div>`).join('');
   const pagos=pagamentosServicoArray(s).map(p=>`<div style="font-size:11px;color:var(--muted)">• ${fmtDateTimeBR(p.dataHora||p.data)} — R$ ${(+p.valor||0).toLocaleString('pt-BR')}</div>`).join('');
   return `<div class="service-card"><div class="service-card-head"><div><div class="service-title">${escapeHtml(s.nome||'Serviço')}</div><div class="service-meta">${escapeHtml(s.cliente||'')} • ${fmtDate(s.dataInicio)} → ${fmtDate(s.dataFim)}</div></div><span class="b ${statusColor(s.status||'Em andamento')}">${s.status||'Em andamento'}</span></div><div class="service-meta"><strong>Entregáveis:</strong> ${escapeHtml(s.entregaveis||'—')}</div><div class="service-meta"><strong>Valor:</strong> R$ ${total.toLocaleString('pt-BR')} • <strong>Pago:</strong> R$ ${pago.toLocaleString('pt-BR')}</div><div class="service-progress"><div class="service-progress-fill" style="width:${pct}%"></div></div><div class="service-meta" style="margin-top:4px">${pct}% pago</div>${prev?`<div style="margin-top:8px"><div class="detail-field-label">Pagamentos previstos</div>${prev}</div>`:''}${pagos?`<div style="margin-top:8px"><div class="detail-field-label">Pagamentos realizados</div>${pagos}</div>`:''}${admin?`<div style="display:flex;gap:6px;margin-top:10px"><button class="btn-edit" onclick="openServicoModal('${s.id}')">Editar</button><button class="btn-rm" onclick="deleteServico('${s.id}')">Remover</button></div>`:''}</div>`;
 }
@@ -2697,8 +2758,8 @@ function openServicoModal(id){
   document.getElementById('svcEntregaveis').value=s?.entregaveis||'';
   document.getElementById('svcValor').value=s?.valorTotal||s?.valor||'';
   document.getElementById('svcStatus').value=s?.status||'Em andamento';
-  document.getElementById('svcInicio').value=s?.dataInicio||'';
-  document.getElementById('svcFim').value=s?.dataFim||'';
+  document.getElementById('svcInicio').value=inputDateValue(s?.dataInicio);
+  document.getElementById('svcFim').value=inputDateValue(s?.dataFim);
   renderPagamentosEditor('svcPagPrev', pagamentosPrevistosArray(s), 'prev');
   renderPagamentosEditor('svcPagReal', pagamentosServicoArray(s), 'real');
   document.getElementById('btnDeleteSvc').style.display=s?'inline-block':'none';
@@ -2708,7 +2769,7 @@ function openServicoModal(id){
 function renderPagamentosEditor(id, arr, type){
   const box=document.getElementById(id); if(!box)return;
   if(!arr.length) arr=[{}];
-  box.innerHTML=arr.map((p,i)=>`<div class="payment-row"><input type="datetime-local" data-pay-date value="${String(p.dataHora||p.data||p.vencimento||'').slice(0,16)}"/><input type="number" data-pay-valor placeholder="Valor" value="${p.valor||''}"/><input placeholder="Observação" data-pay-obs value="${escapeHtml(p.obs||'')}"/><button class="btn-rm" onclick="this.closest('.payment-row').remove()" type="button">×</button></div>`).join('');
+  box.innerHTML=arr.map((p,i)=>`<div class="payment-row"><input type="datetime-local" data-pay-date value="${inputDateTimeValue(p.dataHora||p.data||p.vencimento)}"/><input type="number" data-pay-valor placeholder="Valor" value="${p.valor||''}"/><input placeholder="Observação" data-pay-obs value="${escapeHtml(p.obs||'')}"/><button class="btn-rm" onclick="this.closest('.payment-row').remove()" type="button">×</button></div>`).join('');
 }
 function addPagamentoRow(id){ const box=document.getElementById(id); if(!box)return; box.insertAdjacentHTML('beforeend', `<div class="payment-row"><input type="datetime-local" data-pay-date/><input type="number" data-pay-valor placeholder="Valor"/><input placeholder="Observação" data-pay-obs/><button class="btn-rm" onclick="this.closest('.payment-row').remove()" type="button">×</button></div>`); }
 function collectPagamentos(id){ return Array.from(document.querySelectorAll('#'+id+' .payment-row')).map(r=>({dataHora:r.querySelector('[data-pay-date]')?.value||'', valor:+(r.querySelector('[data-pay-valor]')?.value||0), obs:r.querySelector('[data-pay-obs]')?.value||''})).filter(p=>p.dataHora||p.valor||p.obs); }
@@ -2742,6 +2803,14 @@ async function renderAllAdmin(){
   renderAlertas();
   aCalYear=new Date().getFullYear();aCalMonth=new Date().getMonth();renderACalendar();
   updateScriptStatusBar();
+}
+function renderClientGroupCards(){
+  const section=(titulo,list)=>`<div class="client-group-card"><div class="client-group-title"><span>${titulo}</span><span>${list.length}</span></div><div class="client-group-list">${list.map(c=>`<div class="client-group-item" onclick="editClientModal(${c.id})"><div class="client-group-name">${escapeHtml(c.nome||'Cliente')}</div><div class="client-group-meta">${escapeHtml(servicosResumoCliente(c))}</div></div>`).join('')||'<div style="color:var(--muted);font-size:12px;padding:8px">Nenhum cliente ativo.</div>'}</div></div>`;
+  return section('Clientes de Marketing 360º', activeMarketingClients()) + section('Clientes de Outros Serviços', activeOtherClients());
+}
+function renderDashClientRows(){
+  const section=(titulo,list)=>`<tr><td colspan="4" style="background:var(--card2);font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800">${titulo} · ${list.length}</td></tr>` + (list.map(c=>`<tr><td><strong>${escapeHtml(c.nome||'')}</strong></td><td style="font-size:11px;color:var(--muted)">${escapeHtml(servicosResumoCliente(c))}</td><td><span class="b ${c.status==='Ativo'?'bgr':'bred'}">${c.status||'Ativo'}</span></td><td><button class="btn-sm btn-sm-or" onclick="editClientModal(${c.id})">Editar</button></td></tr>`).join('') || `<tr><td colspan="4" style="color:var(--muted);font-size:12px;padding:12px">Nenhum cliente ativo.</td></tr>`);
+  return section('Clientes de Marketing 360º', activeMarketingClients()) + section('Clientes de Outros Serviços', activeOtherClients());
 }
 function renderDashAdmin(){
   // Recarrega metas da agência para garantir KPI atualizado no dashboard
@@ -2786,11 +2855,8 @@ function _renderDashAdminInterna(){
       <div class="kv" style="color:var(--green)">${DB.campanhas.filter(c=>c.status==='Ativa').length}</div>
       <div class="kc">de ${DB.campanhas.length}</div>
     </div>`;
-  // Lista TODOS os clientes — bug corrigido
-  document.getElementById('dashClientTable').innerHTML=DB.clients.map(c=>`
-    <tr><td><strong>${c.nome}</strong></td><td>${c.plano}</td>
-    <td><span class="b ${c.status==='Ativo'?'bgr':'bred'}">${c.status}</span></td>
-    <td><button class="btn-sm btn-sm-or" onclick="editClientModal(${c.id})">Editar</button></td></tr>`).join('');
+  // Lista categorizada de clientes ativos no dashboard
+  document.getElementById('dashClientTable').innerHTML=renderDashClientRows();
   document.getElementById('a-dash-demands').innerHTML=allDem.slice(0,4).map(d=>`
     <div class="dash-row-item" onclick="detailDemanda(${d.id})"><div style="width:7px;height:7px;background:var(--orange);border-radius:50%"></div>
     <div style="flex:1"><div style="font-size:12px;font-weight:700">${d.titulo}</div><div style="font-size:10px;color:var(--muted)">${d.cliente} • ${fmtDate(d.prazo)}</div></div>
@@ -2843,12 +2909,14 @@ function renderClientTable(){
       <div class="kv" style="color:${renovacoes>0?'var(--red)':'var(--muted)'}">${renovacoes}</div>
       <div class="kc">contratos próximos</div>
     </div>`;
+  const groupsEl=document.getElementById('clientGroupsBox');
+  if(groupsEl) groupsEl.innerHTML=renderClientGroupCards();
   document.getElementById('clientTable').innerHTML=DB.clients.map((c,i)=>{
     const dRen=daysUntil(c.renovacao);
     const renBadge=dRen<=30?`<span class="b ${dRen<=7?'bred':'bor'}">${dRen}d</span>`:`<span class="b bgr">${fmtDate(c.renovacao)}</span>`;
     const anivBadge=c.anivEmp?(()=>{const d=daysUntilAnnual(c.anivEmp);return d<=30?`<span class="b bye">🎂 ${d}d</span>`:`<span class="b bbl">${fmtDate(c.anivEmp)}</span>`;})():'—';
     return `<tr><td>${i+1}</td>
-    <td><strong>${c.nome}</strong><div style="font-size:10px;color:var(--muted)">${c.emp||'—'}</div></td>
+    <td><strong>${c.nome}</strong><div style="font-size:10px;color:var(--muted)">${c.emp||'—'} · ${servicosResumoCliente(c)}</div></td>
     <td>${c.user||'—'}</td>
     <td>${fmtDate(c.contratoFim)}</td>
     <td>${anivBadge}</td>
@@ -2983,11 +3051,18 @@ function renderAlertas(){
 function closeModal(id){document.getElementById(id).classList.remove('show');}
 
 /* CLIENT */
+function onClientServicesChange(){
+  const servs=getMultiSelectValues('mServicos');
+  const plano=planoDerivadoPorServicos(servs);
+  const planoEl=document.getElementById('mPlano'); if(planoEl) planoEl.value=plano;
+}
+function isClientModal360(){ return getMultiSelectValues('mServicos').some(s=>normText(s).includes('assessoria de marketing 360')); }
+function clientById(id){ return DB.clients.find(c=>String(c.id)===String(id)); }
 function openClientModal(){
   document.getElementById('editClientIdx').value=-1;
   ['mNome','mUser','mPass','mEmp','mDrive','mContratoIni','mContratoFim','mRenovacao','mValor','mDataPagamento','mInstagram','mAnivEmp','mFundacao','mColabs','mScoreGeral','mScoreRespostas','mScoreAprovacoes','mScoreReunioes'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('mPlano').selectedIndex=0;
-  const mServ=document.getElementById('mServicos'); if(mServ){mServ.innerHTML=CLIENT_SERVICE_OPTIONS.map(s=>`<option>${s}</option>`).join(''); setMultiSelectValues('mServicos',['Assessoria de Marketing 360º']);}
+  document.getElementById('mPlano').value='Assessoria de Marketing 360º';
+  const mServ=document.getElementById('mServicos'); if(mServ){mServ.innerHTML=clientServiceOptionsHtml(); setMultiSelectValues('mServicos',['Assessoria de Marketing 360º']);}
   document.getElementById('mStatus').selectedIndex=0;
   document.getElementById('clientModalTitle').textContent='Novo Cliente';
   document.getElementById('btnDeleteClient').style.display='none';
@@ -3001,11 +3076,12 @@ function editClientModal(id){
   const c=DB.clients.find(x=>x.id===id);if(!c)return;
   document.getElementById('editClientIdx').value=c.id;
   const set=(i,v)=>{const el=document.getElementById(i);if(el)el.value=v||'';};
-  set('mNome',c.nome);set('mUser',c.user);set('mPass','');set('mEmp',c.emp);set('mDrive',c.drive);set('mInstagram',clientInstagram(c));set('mDataPagamento',c.dataPagamento);
-  const mServ=document.getElementById('mServicos'); if(mServ){mServ.innerHTML=CLIENT_SERVICE_OPTIONS.map(s=>`<option>${s}</option>`).join(''); setMultiSelectValues('mServicos',servicosClienteArray(c));}
-  set('mContratoIni',c.contratoIni);set('mContratoFim',c.contratoFim);set('mRenovacao',c.renovacao);set('mValor',c.valor);
-  set('mAnivEmp',c.anivEmp);set('mFundacao',c.fundacao);set('mColabs',c.colabs);set('mScoreGeral',c.scoreGeral);set('mScoreRespostas',c.scoreRespostas);set('mScoreAprovacoes',c.scoreAprovacoes);set('mScoreReunioes',c.scoreReunioes);
-  document.getElementById('mPlano').value=c.plano||'Marketing 360°';
+  set('mNome',c.nome);set('mUser',c.user);set('mPass','');set('mEmp',c.emp);set('mDrive',c.drive);set('mInstagram',clientInstagram(c));set('mDataPagamento',inputDateValue(c.dataPagamento));
+  const mServ=document.getElementById('mServicos'); if(mServ){mServ.innerHTML=clientServiceOptionsHtml(); setMultiSelectValues('mServicos',servicosClienteArray(c));}
+  set('mContratoIni',inputDateValue(c.contratoIni));set('mContratoFim',inputDateValue(c.contratoFim));set('mRenovacao',inputDateValue(c.renovacao));set('mValor',c.valor);
+  set('mAnivEmp',inputDateValue(c.anivEmp));set('mFundacao',c.fundacao);set('mColabs',c.colabs);set('mScoreGeral',c.scoreGeral);set('mScoreRespostas',c.scoreRespostas);set('mScoreAprovacoes',c.scoreAprovacoes);set('mScoreReunioes',c.scoreReunioes);
+  document.getElementById('mPlano').value=c.plano||planoDerivadoPorServicos(servicosClienteArray(c));
+  onClientServicesChange();
   document.getElementById('mStatus').value=c.status||'Ativo';
   document.getElementById('clientModalTitle').textContent='Editar Cliente';
   document.getElementById('btnDeleteClient').style.display='inline-block';
@@ -3017,6 +3093,7 @@ function editClientModal(id){
 }
 async function saveClient(){
   const editId=+document.getElementById('editClientIdx').value;
+  const servs=getMultiSelectValues('mServicos');
   const row={
     id: editId>0?editId:nid(),
     nome: document.getElementById('mNome').value.trim(),
@@ -3024,7 +3101,7 @@ async function saveClient(){
     user: document.getElementById('mUser').value.trim().toLowerCase(),
     pass: document.getElementById('mPass').value.trim(),
     emp: document.getElementById('mEmp').value.trim(),
-    plano: document.getElementById('mPlano').value,
+    plano: planoDerivadoPorServicos(servs),
     status: document.getElementById('mStatus').value,
     drive: document.getElementById('mDrive').value.trim(),
     contratoIni: document.getElementById('mContratoIni').value,
@@ -3033,7 +3110,7 @@ async function saveClient(){
     valor: +document.getElementById('mValor').value||0,
     dataPagamento: document.getElementById('mDataPagamento').value,
     instagram: document.getElementById('mInstagram').value.trim(),
-    servicos: JSON.stringify(getMultiSelectValues('mServicos')),
+    servicos: JSON.stringify(servs),
     anivEmp: document.getElementById('mAnivEmp').value,
     fundacao: document.getElementById('mFundacao').value,
     colabs: document.getElementById('mColabs').value,
@@ -3111,7 +3188,14 @@ function openUserModal(userId){
   document.getElementById('userClienteId').value = clienteId;
   document.getElementById('userEditId').value = userId || '';
   ['userNome','userEmail','userLogin','userPass'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('userRoleSel').value='operacional';
+  const clienteAtual=clientById(clienteId);
+  const cliente360=clienteIs360(clienteAtual||{});
+  const roleWrap=document.getElementById('userRoleWrap');
+  if(roleWrap) roleWrap.style.display = cliente360 ? 'block' : 'none';
+  document.getElementById('userRoleSel').value=cliente360?'operacional':'operacional';
+  document.getElementById('userModalInfo').textContent = cliente360
+    ? 'Cadastre um usuário adicional para este cliente (ex: secretária, social media).'
+    : 'Cliente de outros serviços: todos os usuários terão o mesmo acesso reduzido ao portal.';
   document.getElementById('btnDeleteUser').style.display='none';
   document.getElementById('userPassLabel').textContent='(obrigatória para novo usuário)';
   if(userId){
@@ -3140,7 +3224,7 @@ async function saveUserForm(){
     email: document.getElementById('userEmail').value.trim(),
     user: document.getElementById('userLogin').value.trim().toLowerCase(),
     pass: document.getElementById('userPass').value,
-    role: document.getElementById('userRoleSel').value,
+    role: (document.getElementById('userRoleWrap')?.style.display==='none') ? 'operacional' : document.getElementById('userRoleSel').value,
     ativo: 'SIM'
   };
   if(!user.nome || !user.user){showToast('⚠️ Nome e login obrigatórios.','var(--red)');return;}
@@ -3199,7 +3283,7 @@ function openADemandModal(id){
       document.getElementById('aDemCliente').value=d.cliente;
       document.getElementById('aDemTit').value=d.titulo;
       document.getElementById('aDemTip').value=tipo;
-      document.getElementById('aDemPra').value=d.prazo||'';
+      document.getElementById('aDemPra').value=inputDateValue(d.prazo);
       document.getElementById('aDemPri').value=d.prioridade||'Normal';
       fillDemandStatusSelect(statusEl, tipo, d.lista_trello || d.status_producao || d.status || '');
       document.getElementById('aDemDesc').value=d.desc||'';
@@ -4569,7 +4653,7 @@ async function abrirModalGerarAprovacao(demandaId) {
   document.getElementById('aprovItensSelecionados').innerHTML = '';
   _aprovArquivos = []; _aprovItens = [];
   renderAprovAddDemandaSelect(d.cliente, demandaId);
-  renderAprovAgendamentos([d.prazo ? {dataHora:d.prazo+'T09:00'} : {}]);
+  renderAprovAgendamentos([d.prazo ? {dataHora:inputDateValue(d.prazo)+'T09:00'} : {}]);
   const tipo = (d.tipo || '').toLowerCase();
   const tipoPreviewSel = document.getElementById('aprovTipoPreview');
   if (tipo.includes('reels') || tipo.includes('vídeo') || tipo.includes('video')) tipoPreviewSel.value = 'reels';
@@ -4586,28 +4670,40 @@ function renderAprovAddDemandaSelect(cliente, currentId){
 async function adicionarDemandaAprovacaoSelecionada(){
   const id=document.getElementById('aprovAddDemanda').value;
   const d=[...DB.demands,...DB.clientDemands].find(x=>String(x.id)===String(id));
-  if(d) await carregarArquivosParaAprovacao(d);
+  if(d) await carregarArquivosParaAprovacao(d, true);
 }
-async function carregarArquivosParaAprovacao(d){
+async function carregarArquivosParaAprovacao(d, append=false){
   document.getElementById('aprovBuscandoArq').style.display = 'block';
   try{
     let arquivos=[];
     if(d.trello_card_id){ const r=await sheetsPost({ action:'buscarArquivosTrello', cardId:d.trello_card_id }); if(r.ok) arquivos=r.arquivos||[]; }
-    if(!arquivos.length){
+    const novos=arquivos.map(a=>({...a, demandaId:d.id, trelloCardId:d.trello_card_id||'', titulo:d.titulo||'', cliente:d.cliente||'', statusAnteriorAprovacao:d.lista_trello||d.status_producao||d.status||'', trilhaAnteriorAprovacao:d.trilha_producao||getTrilhaDemanda(d)}));
+    if(append) _aprovArquivos=[..._aprovArquivos, ...novos];
+    else _aprovArquivos=novos;
+    if(!_aprovArquivos.length){
       document.getElementById('aprovListaArquivos').innerHTML='<div style="font-size:12px;color:var(--muted);padding:8px 0">Nenhum link do Drive encontrado para esta demanda. Use o campo manual abaixo.</div>';
     } else {
-      _aprovArquivos=arquivos.map(a=>({...a, demandaId:d.id, trelloCardId:d.trello_card_id||'', titulo:d.titulo||'', cliente:d.cliente||'', statusAnteriorAprovacao:d.lista_trello||d.status_producao||d.status||'', trilhaAnteriorAprovacao:d.trilha_producao||getTrilhaDemanda(d)}));
       renderListaArquivosAprov(_aprovArquivos);
     }
+    renderAprovItensSelecionados();
   }catch(e){ document.getElementById('aprovListaArquivos').innerHTML='<div style="font-size:12px;color:var(--red)">Erro ao buscar: '+escapeHtml(e.message)+'</div>'; }
   document.getElementById('aprovBuscandoArq').style.display = 'none';
 }
+function renderAprovItensSelecionados(){
+  const box=document.getElementById('aprovItensSelecionados'); if(!box)return;
+  if(!_aprovArquivos.length){box.innerHTML='';return;}
+  box.innerHTML=`<div style="font-size:11px;color:var(--muted);margin-bottom:6px">Materiais adicionados ao link. Use as setas para ajustar a ordem.</div>`+
+    _aprovArquivos.map((a,i)=>`<div class="aprov-file-row" style="padding:7px 9px"><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.nome||'Material')}</div><div style="font-size:10px;color:var(--muted)">${escapeHtml(a.titulo||'')} • ${escapeHtml(a.tipo||'')}</div></div><button type="button" class="btn-edit" onclick="moveAprovArquivo(${i},-1)">↑</button><button type="button" class="btn-edit" onclick="moveAprovArquivo(${i},1)">↓</button><button type="button" class="btn-rm" onclick="removeAprovArquivo(${i})">×</button></div>`).join('');
+}
+function moveAprovArquivo(i,dir){ const j=i+dir; if(j<0||j>=_aprovArquivos.length)return; [_aprovArquivos[i],_aprovArquivos[j]]=[_aprovArquivos[j],_aprovArquivos[i]]; renderListaArquivosAprov(_aprovArquivos); renderAprovItensSelecionados(); }
+function removeAprovArquivo(i){ _aprovArquivos.splice(i,1); renderListaArquivosAprov(_aprovArquivos); renderAprovItensSelecionados(); }
+
 function renderListaArquivosAprov(arquivos) {
   const list = document.getElementById('aprovListaArquivos');
   const icone = t => t === 'video' ? '🎬' : t === 'pdf' ? '📄' : t === 'documento' ? '📝' : '🖼️';
   list.innerHTML = arquivos.map((a, i) => `<div class="aprov-file-row"><input type="checkbox" id="arqCk_${i}" class="arq-checkbox" checked style="width:15px;height:15px;cursor:pointer;flex-shrink:0"/>${a.tipo==='imagem'&&a.thumbUrl?`<img src="${a.thumbUrl}" class="aprov-file-thumb" onerror="this.style.display='none'"/>`:`<div class="aprov-file-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px">${icone(a.tipo)}</div>`}<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.nome)}</div><div style="font-size:10px;color:var(--muted);margin-top:1px">${escapeHtml(a.titulo||'')} • ${a.tipo}</div></div></div>`).join('');
 }
-function renderAprovAgendamentos(arr){ const box=document.getElementById('aprovAgendamentos'); if(!box)return; if(!arr||!arr.length)arr=[{}]; box.innerHTML=arr.map(a=>`<div class="approval-schedule-row"><input type="datetime-local" data-ag-data value="${String(a.dataHora||'').slice(0,16)}"/><input placeholder="Observação" data-ag-obs value="${escapeHtml(a.obs||'')}"/><button type="button" class="btn-rm" onclick="this.closest('.approval-schedule-row').remove()">×</button></div>`).join(''); }
+function renderAprovAgendamentos(arr){ const box=document.getElementById('aprovAgendamentos'); if(!box)return; if(!arr||!arr.length)arr=[{}]; box.innerHTML=arr.map(a=>`<div class="approval-schedule-row"><input type="datetime-local" data-ag-data value="${inputDateTimeValue(a.dataHora)}"/><input placeholder="Observação" data-ag-obs value="${escapeHtml(a.obs||'')}"/><button type="button" class="btn-rm" onclick="this.closest('.approval-schedule-row').remove()">×</button></div>`).join(''); }
 function addAprovAgendamento(){ const box=document.getElementById('aprovAgendamentos'); if(box)box.insertAdjacentHTML('beforeend',`<div class="approval-schedule-row"><input type="datetime-local" data-ag-data/><input placeholder="Observação" data-ag-obs/><button type="button" class="btn-rm" onclick="this.closest('.approval-schedule-row').remove()">×</button></div>`); }
 function collectAprovAgendamentos(){ return Array.from(document.querySelectorAll('#aprovAgendamentos .approval-schedule-row')).map(r=>({dataHora:r.querySelector('[data-ag-data]')?.value||'', obs:r.querySelector('[data-ag-obs]')?.value||''})).filter(a=>a.dataHora||a.obs); }
 async function gerarLinkAprovacao() {
@@ -4625,23 +4721,55 @@ async function gerarLinkAprovacao() {
   try{ const r=await sheetsPost({action:'gerarLinkAprovacao', demandaId:first.demandaId||'', trelloCardId:first.trelloCardId||'', cliente:first.cliente||'', titulo:itens.length>1?`${itens.length} materiais para aprovação`:(first.titulo||''), tipoPreview, perfilInstagram:perfilIg, legenda:legenda+(hashtags?'\n'+hashtags:''), hashtags, dataPrevista:(collectAprovAgendamentos()[0]?.dataHora||''), agendamentos:collectAprovAgendamentos(), obs, statusAnteriorAprovacao:first.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:first.trilhaAnteriorAprovacao||'', arquivos:arquivosSel, itens}); hideLoading(); if(!r.ok){showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;} const base=window.location.origin+window.location.pathname; document.getElementById('aprovUrlGerada').value=base+'?page=aprovacao&token='+r.token; document.getElementById('aprovLinkGeradoBox').style.display='block'; await syncAll(false); showToast('✅ Link gerado!'); }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
 }
 function copiarLinkAprovacao(){ const el=document.getElementById('aprovUrlGerada'); el.select(); try{navigator.clipboard.writeText(el.value).then(()=>showToast('✅ Link copiado!')).catch(()=>{document.execCommand('copy');showToast('✅ Link copiado!')});}catch(e){document.execCommand('copy');showToast('✅ Link copiado!');}}
-async function iniciarPaginaAprovacao(token){ document.getElementById('loginScreen').style.display='none'; const page=document.getElementById('aprovacaoPage'); page.style.display='flex'; _aprovTokenAtivo=token; if(!token){_mostrarErroAprov('Link inválido. Verifique o endereço.');return;} document.getElementById('aprovLoading').style.display='flex'; try{ const r=await sheetsGet({action:'loadAprovacaoPublica',token}); document.getElementById('aprovLoading').style.display='none'; if(!r.ok){_mostrarErroAprov(r.msg||'Link inválido ou expirado.');return;} _renderAprovContent(r.aprovacao); }catch(e){document.getElementById('aprovLoading').style.display='none';_mostrarErroAprov('Erro ao carregar: '+e.message);} }
-function _renderAprovContent(aprov){ document.getElementById('aprovNomeCliente').textContent=aprov.cliente||''; document.getElementById('aprovTituloMaterial').textContent=aprov.titulo||'Material para aprovação'; const vEl=document.getElementById('aprovVersaoLabel'); const v=parseInt(aprov.versao)||1; if(v>1){vEl.textContent='Versão '+v;vEl.style.display='inline-block';} const itens=Array.isArray(aprov.itens)&&aprov.itens.length?aprov.itens:(Array.isArray(aprov.arquivos)?aprov.arquivos.map((a,i)=>({id:'legacy_'+i,arquivo:a,titulo:aprov.titulo,status:aprov.status||'pendente'})):[]); const tipo=String(aprov.tipoPreview||'feed').toLowerCase(); const perfil=aprov.perfilInstagram||'@agenciaangelo'; const legenda=String(aprov.legenda||''); const container=document.getElementById('aprovPreviewContainer'); const gridTopo = tipo==='grid' ? _buildGridHtml(itens.map(it=>it.arquivo||it),perfil) : ''; container.innerHTML=(gridTopo?'<div class="approval-item-card"><div style="font-size:13px;font-weight:800;margin-bottom:10px">Prévia do grid</div>'+gridTopo+'</div>':'') + (itens.map((it,i)=>_buildApprovalItemHtml(it,i,tipo==='grid'?'feed':tipo,perfil,legenda)).join('')||'<div style="color:var(--muted);font-size:12px">Nenhum arquivo neste link.</div>'); const lb=document.getElementById('aprovLegendaBlock'); if(legenda){lb.textContent=legenda;lb.style.display='block';} const ags=parseMaybeJsonArray(aprov.agendamentos); document.getElementById('aprovInfoData').textContent=ags.length?ags.map(a=>fmtDateTimeBR(a.dataHora||a.data)).join(' • '):(aprov.dataPrevista?fmtDateTimeBR(aprov.dataPrevista):'—'); const obs=String(aprov.obs||'').trim(); if(obs){document.getElementById('aprovInfoObs').textContent=obs;document.getElementById('aprovObsRow').style.display='block';} document.getElementById('aprovContent').style.display='flex'; document.getElementById('aprovBarAcoes').style.display='none'; }
-function _buildApprovalItemHtml(it,i,tipo,perfil,legenda){ const status=String(it.status||'pendente'); const arquivo=it.arquivo||it; const preview= tipo==='story'?_buildStoryHtml(arquivo,perfil,legenda):tipo==='reels'?_buildReelsHtml(arquivo,perfil,legenda):tipo==='grid'?_buildGridHtml([arquivo],perfil):_buildFeedHtml(arquivo,perfil,legenda,tipo==='carrossel'?2:1); const done=status!=='pendente'; return `<div class="approval-item-card" data-item-index="${i}"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div style="font-size:13px;font-weight:800">${escapeHtml(it.titulo||arquivo.nome||'Material')}</div><span class="approval-item-status" style="background:${status==='aprovado'?'rgba(46,204,113,.14)':status==='alteracao'?'rgba(232,84,26,.14)':'rgba(255,255,255,.06)'};color:${status==='aprovado'?'var(--green)':status==='alteracao'?'var(--orange)':'var(--muted)'}">${status==='aprovado'?'Aprovado':status==='alteracao'?'Alteração solicitada':'Pendente'}</span></div>${preview}${done?(it.comentario?`<div style="margin-top:10px;font-size:12px;color:var(--muted);white-space:pre-wrap">${escapeHtml(it.comentario)}</div>`:''):`<div class="approval-item-actions"><button class="ok" onclick="aprovarMaterial(${i})">Aprovar</button><button class="alt" onclick="mostrarFormAlteracao(${i})">Solicitar alteração</button></div>`}</div>`; }
+async function iniciarPaginaAprovacao(token){ document.getElementById('loginScreen').style.display='none'; const page=document.getElementById('aprovacaoPage'); page.style.display='flex'; _aprovTokenAtivo=token; _aprovDecisoesPendentes={}; _aprovDataAtiva=null; _aprovItensAtivos=[]; if(!token){_mostrarErroAprov('Link inválido. Verifique o endereço.');return;} document.getElementById('aprovLoading').style.display='flex'; try{ const r=await sheetsGet({action:'loadAprovacaoPublica',token}); document.getElementById('aprovLoading').style.display='none'; if(!r.ok){_mostrarErroAprov(r.msg||'Link inválido ou expirado.');return;} _renderAprovContent(r.aprovacao); }catch(e){document.getElementById('aprovLoading').style.display='none';_mostrarErroAprov('Erro ao carregar: '+e.message);} }
+let _aprovDataAtiva=null;
+let _aprovItensAtivos=[];
+let _aprovDecisoesPendentes={};
+function _renderAprovContent(aprov){
+  _aprovDataAtiva=aprov;
+  document.getElementById('aprovNomeCliente').textContent=aprov.cliente||'';
+  document.getElementById('aprovTituloMaterial').textContent=aprov.titulo||'Material para aprovação';
+  const vEl=document.getElementById('aprovVersaoLabel'); const v=parseInt(aprov.versao)||1;
+  if(v>1){vEl.textContent='Versão '+v;vEl.style.display='inline-block';} else vEl.style.display='none';
+  const itens=Array.isArray(aprov.itens)&&aprov.itens.length?aprov.itens:(Array.isArray(aprov.arquivos)?aprov.arquivos.map((a,i)=>({id:'legacy_'+i,arquivo:a,titulo:aprov.titulo,status:aprov.status||'pendente'})):[]);
+  _aprovItensAtivos=itens;
+  const tipo=String(aprov.tipoPreview||'feed').toLowerCase(); const perfil=aprov.perfilInstagram||'@agenciaangelo'; const legenda=String(aprov.legenda||'');
+  const container=document.getElementById('aprovPreviewContainer');
+  if(tipo==='carrossel') container.innerHTML=_buildCarouselApprovalHtml(itens,perfil,legenda);
+  else if(tipo==='grid') container.innerHTML=_buildGridApprovalHtml(itens,perfil);
+  else container.innerHTML=itens.map((it,i)=>_buildApprovalItemHtml(it,i,tipo,perfil,legenda)).join('')||'<div style="color:var(--muted);font-size:12px">Nenhum arquivo neste link.</div>';
+  const lb=document.getElementById('aprovLegendaBlock'); if(legenda){lb.textContent=legenda;lb.style.display='block';} else lb.style.display='none';
+  const ags=parseMaybeJsonArray(aprov.agendamentos); document.getElementById('aprovInfoData').textContent=ags.length?ags.map(a=>fmtDateTimeBR(a.dataHora||a.data)).join(' • '):(aprov.dataPrevista?fmtDateTimeBR(aprov.dataPrevista):'—');
+  const obs=String(aprov.obs||'').trim(); if(obs){document.getElementById('aprovInfoObs').textContent=obs;document.getElementById('aprovObsRow').style.display='block';} else document.getElementById('aprovObsRow').style.display='none';
+  document.getElementById('aprovContent').style.display='flex';
+  atualizarBarAnaliseAprovacao();
+}
+function _viewItem(it,i){ const p=_aprovDecisoesPendentes[i]; return p?{...it,status:p.decisao,comentario:p.comentario,_local:true}:it; }
+function _statusLabel(status,local){ return status==='aprovado'?(local?'Aprovado · não enviado':'Aprovado'):status==='alteracao'?(local?'Alteração · não enviada':'Alteração solicitada'):'Pendente'; }
+function _statusStyle(status){ return `background:${status==='aprovado'?'rgba(46,204,113,.14)':status==='alteracao'?'rgba(232,84,26,.14)':'rgba(255,255,255,.06)'};color:${status==='aprovado'?'var(--green)':status==='alteracao'?'var(--orange)':'var(--muted)'}`; }
+function _itemHeaderHtml(it,i){ const v=_viewItem(it,i); const status=String(v.status||'pendente'); return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div style="font-size:13px;font-weight:800">${escapeHtml(v.titulo||(v.arquivo&&v.arquivo.nome)||'Material')}</div><span class="approval-item-status" style="${_statusStyle(status)}">${_statusLabel(status,!!v._local)}</span></div>`; }
+function _itemActionsHtml(i){ const v=_viewItem(_aprovItensAtivos[i]||{},i); const status=String(v.status||'pendente'); if(status!=='pendente') return `${v.comentario?`<div style="margin-top:10px;font-size:12px;color:var(--muted);white-space:pre-wrap">${escapeHtml(v.comentario)}</div>`:''}${v._local?`<div class="approval-local-note">Este feedback ainda não foi enviado. Você pode alterar a resposta antes de concluir.</div><div class="approval-item-actions"><button class="ok" onclick="aprovarMaterial(${i})">Marcar aprovado</button><button class="alt" onclick="mostrarFormAlteracao(${i})">Alterar feedback</button></div>`:''}`; return `<div class="approval-item-actions"><button class="ok" onclick="aprovarMaterial(${i})">Aprovar</button><button class="alt" onclick="mostrarFormAlteracao(${i})">Solicitar alteração</button></div>`; }
+function _buildApprovalItemHtml(it,i,tipo,perfil,legenda){ const arquivo=it.arquivo||it; const preview= tipo==='story'?_buildStoryHtml(arquivo,perfil,legenda):tipo==='reels'?_buildReelsHtml(arquivo,perfil,legenda):_buildFeedHtml(arquivo,perfil,legenda,1); return `<div class="approval-item-card" data-item-index="${i}">${_itemHeaderHtml(it,i)}${preview}${_itemActionsHtml(i)}</div>`; }
+function _buildCarouselApprovalHtml(itens,perfil,legenda){ return `<div class="approval-carousel"><div class="approval-carousel-track" id="approvalCarouselTrack">${itens.map((it,i)=>`<div class="approval-carousel-slide"><div class="approval-item-card" data-item-index="${i}">${_itemHeaderHtml(it,i)}${_buildFeedHtml(it.arquivo||it,perfil,legenda,itens.length)}${_itemActionsHtml(i)}</div></div>`).join('')}</div><div class="approval-carousel-nav"><button onclick="moveApprovalCarousel(-1)">‹</button><button onclick="moveApprovalCarousel(1)">›</button></div><div style="text-align:center;font-size:11px;color:var(--muted)">Arraste para o lado para ver as páginas do carrossel.</div></div>`; }
+function moveApprovalCarousel(dir){ const tr=document.getElementById('approvalCarouselTrack'); if(!tr)return; tr.scrollBy({left:dir*tr.clientWidth,behavior:'smooth'}); }
+function _buildGridApprovalHtml(itens,perfil){ return `<div style="width:100%"><div style="font-size:13px;font-weight:800;text-align:center;margin-bottom:10px">${escapeHtml(perfil)}</div><div class="approval-grid-review">${itens.map((it,i)=>{const a=it.arquivo||it;const v=_viewItem(it,i);const src=a.thumbUrl||(a.fileId?'https://drive.google.com/thumbnail?id='+a.fileId+'&sz=w600':'');return `<div class="approval-grid-review-cell"><div class="approval-grid-media">${a.tipo==='video'?'<span style="font-size:22px">▶</span>':`<img src="${src}"/>`}</div><div class="approval-grid-actions"><span class="approval-item-status" style="${_statusStyle(String(v.status||'pendente'))};text-align:center">${_statusLabel(String(v.status||'pendente'),!!v._local)}</span>${String(v.status||'pendente')==='pendente'?`<button class="btn-save" style="font-size:10px;padding:6px" onclick="aprovarMaterial(${i})">Aprovar</button><button class="btn-cancel" style="font-size:10px;padding:6px" onclick="mostrarFormAlteracao(${i})">Alterar</button>`:`${v._local?`<button class="btn-edit" style="font-size:10px;padding:6px" onclick="mostrarFormAlteracao(${i})">Editar</button>`:''}`}</div></div>`;}).join('')}</div></div>`; }
 function _buildMediaEl(arquivo){ if(!arquivo)return '<div style="width:100%;min-height:220px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">🖼️</div>'; if(arquivo.tipo==='video'){ var src=arquivo.fileId?'https://drive.google.com/file/d/'+arquivo.fileId+'/preview':arquivo.webViewLink||''; return '<iframe src="'+src+'" style="width:100%;aspect-ratio:16/9;min-height:240px;border:none" allowfullscreen></iframe>'; } var src=arquivo.thumbUrl||(arquivo.fileId?'https://drive.google.com/thumbnail?id='+arquivo.fileId+'&sz=w1200':''); if(!src)return '<div style="width:100%;min-height:220px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">📎</div>'; return '<img src="'+src+'" style="max-width:100%;height:auto;display:block;object-fit:contain"/>'; }
 function _buildAvatarEl(perfil,size){ const s=size||32; const letra=(String(perfil).replace('@','')[0]||'A').toUpperCase(); return `<div style="width:${s}px;height:${s}px;border-radius:50%;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:${Math.round(s*.4)}px;font-weight:800;color:var(--text);flex-shrink:0">${letra}</div>`; }
 function _iconsHtml(){return `<div class="approval-actions-min"><svg viewBox="0 0 24 24"><path d="M20.8 4.6c-1.5-1.4-3.9-1.3-5.3.2L12 8.3 8.5 4.8C7.1 3.3 4.7 3.2 3.2 4.6c-1.6 1.5-1.6 4.1-.1 5.7L12 19l8.9-8.7c1.5-1.6 1.5-4.2-.1-5.7z"/></svg><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5A8.5 8.5 0 0121 11v.5z"/></svg><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="spacer"></span><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div>`;}
-function _buildFeedHtml(arquivo,perfil,legenda,numArquivos){ const leg=legenda.length>120?legenda.slice(0,120)+'…':legenda; return `<div class="ig-feed-mock"><div class="ig-feed-header">${_buildAvatarEl(perfil,30)}<div style="flex:1"><div style="font-size:13px;font-weight:700">${perfil}</div></div><div style="color:var(--muted);font-size:18px;letter-spacing:1px">•••</div></div><div class="ig-feed-media" style="aspect-ratio:auto;min-height:120px;overflow:visible">${_buildMediaEl(arquivo)}</div>${_iconsHtml()}${legenda?`<div class="ig-feed-caption"><strong>${perfil}</strong> ${escapeHtml(leg)}</div>`:''}</div>`;}
+function _buildFeedHtml(arquivo,perfil,legenda,numArquivos){ const leg=legenda.length>120?legenda.slice(0,120)+'…':legenda; return `<div class="ig-feed-mock"><div class="ig-feed-header">${_buildAvatarEl(perfil,30)}<div style="flex:1"><div style="font-size:13px;font-weight:700">${perfil}</div></div>${numArquivos>1?`<div style="font-size:11px;color:var(--muted)">${numArquivos} páginas</div>`:'<div style="color:var(--muted);font-size:18px;letter-spacing:1px">•••</div>'}</div><div class="ig-feed-media" style="aspect-ratio:auto;min-height:120px;overflow:visible">${_buildMediaEl(arquivo)}</div>${_iconsHtml()}${legenda?`<div class="ig-feed-caption"><strong>${perfil}</strong> ${escapeHtml(leg)}</div>`:''}</div>`;}
 function _buildStoryHtml(arquivo,perfil,legenda){ return `<div class="ig-story-mock" style="height:auto;aspect-ratio:auto;max-width:360px;background:var(--card)"><div style="padding:10px;display:flex;align-items:center;gap:8px">${_buildAvatarEl(perfil,26)}<strong>${perfil}</strong><span style="font-size:10px;color:var(--muted)">Agora</span></div><div style="display:flex;justify-content:center">${_buildMediaEl(arquivo)}</div>${legenda?`<div class="ig-story-caption" style="position:static;color:var(--text);text-shadow:none;padding:10px">${escapeHtml(legenda.slice(0,100))}</div>`:''}</div>`;}
 function _buildReelsHtml(arquivo,perfil,legenda){ return `<div class="ig-reels-mock" style="height:auto;aspect-ratio:auto;max-width:360px;background:var(--card)"><div style="display:flex;justify-content:center">${_buildMediaEl(arquivo)}</div>${_iconsHtml()}<div style="padding:0 13px 13px"><strong>${perfil}</strong>${legenda?` <span style="font-size:12px;color:var(--muted)">${escapeHtml(legenda.slice(0,80))}</span>`:''}</div></div>`;}
 function _buildGridHtml(arquivos,perfil){ return `<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="font-size:13px;font-weight:800">${perfil}</div><div class="aprov-grid-preview">${arquivos.map(a=>`<div class="aprov-grid-cell">${a.tipo==='video'?'<span style="font-size:24px">▶</span>':`<img src="${a.thumbUrl||(a.fileId?'https://drive.google.com/thumbnail?id='+a.fileId+'&sz=w600':'')}"/>`}</div>`).join('')}</div></div>`;}
 function _mostrarErroAprov(msg){document.getElementById('aprovLoading').style.display='none';document.getElementById('aprovError').style.display='flex';document.getElementById('aprovErrorMsg').textContent=msg;}
-function _mostrarConfAprov(tipo,texto,comentario){document.getElementById('aprovContent').style.display='none';document.getElementById('aprovBarAcoes').style.display='none';document.getElementById('aprovBarForm').style.display='none';document.getElementById('aprovLoading').style.display='none';const conf=document.getElementById('aprovConfirmacao');conf.style.display='flex';document.getElementById('aprovConfIcone').textContent=tipo==='aprovado'?'✅':'✏️';document.getElementById('aprovConfTitulo').textContent=tipo==='aprovado'?'Material aprovado!':'Solicitação enviada!';document.getElementById('aprovConfTexto').textContent=texto||(tipo==='aprovado'?'A equipe foi notificada.':'Suas observações foram registradas.');if(comentario){const el=document.getElementById('aprovConfComent');el.textContent='"'+comentario+'"';el.style.display='block';}}
-async function aprovarMaterial(itemIndex){ if(!confirm('Confirma a aprovação deste material?'))return; await _enviarDecisao('aprovado','',itemIndex); }
-function mostrarFormAlteracao(itemIndex){ _aprovItemAtivo=itemIndex; document.getElementById('aprovBarAcoes').style.display='none'; document.getElementById('aprovBarForm').style.display='flex'; setTimeout(()=>document.getElementById('aprovComentario').focus(),100); }
+function _mostrarConfAprov(tipo,texto,comentario){document.getElementById('aprovContent').style.display='none';document.getElementById('aprovBarAcoes').style.display='none';document.getElementById('aprovBarForm').style.display='none';document.getElementById('aprovLoading').style.display='none';const conf=document.getElementById('aprovConfirmacao');conf.style.display='flex';document.getElementById('aprovConfIcone').textContent=tipo==='aprovado'?'✅':'✏️';document.getElementById('aprovConfTitulo').textContent=tipo==='aprovado'?'Análise enviada!':'Feedback enviado!';document.getElementById('aprovConfTexto').textContent=texto||'A equipe foi notificada com suas respostas.';if(comentario){const el=document.getElementById('aprovConfComent');el.textContent='"'+comentario+'"';el.style.display='block';}}
+function aprovarMaterial(itemIndex){ if(itemIndex===undefined||itemIndex===null) itemIndex=0; _aprovDecisoesPendentes[itemIndex]={itemIndex,decisao:'aprovado',comentario:''}; rerenderAprovacaoAtual(); }
+function mostrarFormAlteracao(itemIndex){ _aprovItemAtivo=(itemIndex===undefined||itemIndex===null)?0:itemIndex; document.getElementById('aprovBarForm').style.display='flex'; document.getElementById('aprovComentario').value=_aprovDecisoesPendentes[_aprovItemAtivo]?.comentario||''; setTimeout(()=>document.getElementById('aprovComentario').focus(),100); }
 function cancelarAlteracao(){document.getElementById('aprovBarForm').style.display='none';document.getElementById('aprovComentario').value='';}
-async function enviarAlteracao(){ const comentario=document.getElementById('aprovComentario').value.trim(); if(!comentario){alert('Por favor, descreva o que precisa ser ajustado.');return;} await _enviarDecisao('alteracao',comentario,_aprovItemAtivo); }
-async function _enviarDecisao(decisao,comentario,itemIndex){ try{ const r=await sheetsPost({action:'processarDecisaoAprovacao', token:_aprovTokenAtivo, decisao, comentario, itemIndex, nomeAprovador:'cliente'}); if(!r.ok){alert('Erro: '+(r.msg||'Tente novamente.'));return;} if(itemIndex!==undefined && itemIndex!==null){ alert(decisao==='aprovado'?'Material aprovado.':'Solicitação enviada.'); document.getElementById('aprovBarForm').style.display='none'; document.getElementById('aprovComentario').value=''; await iniciarPaginaAprovacao(_aprovTokenAtivo); return; } _mostrarConfAprov(decisao,null,comentario); }catch(e){alert('Erro de conexão: '+e.message);} }
+function enviarAlteracao(){ const comentario=document.getElementById('aprovComentario').value.trim(); if(!comentario){showToast('Descreva o que precisa ser ajustado.','var(--red)');return;} _aprovDecisoesPendentes[_aprovItemAtivo]={itemIndex:_aprovItemAtivo,decisao:'alteracao',comentario}; cancelarAlteracao(); rerenderAprovacaoAtual(); }
+function rerenderAprovacaoAtual(){ if(_aprovDataAtiva) _renderAprovContent(_aprovDataAtiva); }
+function atualizarBarAnaliseAprovacao(){ const bar=document.getElementById('aprovBarAcoes'); const info=document.getElementById('aprovAnaliseResumo'); const btn=document.getElementById('btnEnviarAnaliseAprov'); if(!bar||!info||!btn)return; const total=_aprovItensAtivos.length; const pendServer=_aprovItensAtivos.filter((it,i)=>String(it.status||'pendente')==='pendente'&&!_aprovDecisoesPendentes[i]).length; const marcadas=Object.keys(_aprovDecisoesPendentes).length; if(marcadas>0){bar.style.display='flex'; info.textContent=pendServer>0?`${marcadas} resposta(s) marcada(s). Faltam ${pendServer} material(is) para concluir.`:`${marcadas} resposta(s) pronta(s). Envie a análise para a agência.`; btn.disabled=pendServer>0;} else {bar.style.display='none';} }
+async function enviarAnaliseAprovacao(){ const decisoes=Object.values(_aprovDecisoesPendentes); if(!decisoes.length)return; const pend=_aprovItensAtivos.filter((it,i)=>String(it.status||'pendente')==='pendente'&&!_aprovDecisoesPendentes[i]).length; if(pend>0){showToast('Ainda existem materiais pendentes.','var(--red)');return;} showLoading('Enviando análise…'); try{ const r=await sheetsPost({action:'processarAnaliseAprovacao', token:_aprovTokenAtivo, decisoes, nomeAprovador:'cliente'}); hideLoading(); if(!r.ok){showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;} _aprovDecisoesPendentes={}; _mostrarConfAprov(r.status==='aprovado'?'aprovado':'alteracao','Recebemos sua análise. A equipe foi notificada.',''); }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');} }
+async function _enviarDecisao(decisao,comentario,itemIndex){ _aprovDecisoesPendentes[itemIndex||0]={itemIndex:itemIndex||0,decisao,comentario}; await enviarAnaliseAprovacao(); }
 console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notificações');
 </script>
 
