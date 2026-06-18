@@ -316,6 +316,28 @@ tr:hover td{background:rgba(255,255,255,.015)}
   .content,.admin-content{padding:14px 10px 22px}.topbar,.admin-topbar{padding:9px 10px}.mobile-menu-btn{width:36px;height:36px}.page-title{font-size:15px}.kcard{padding:15px}.kv{font-size:24px}.kanban-col{min-width:90vw;max-width:90vw;flex-basis:90vw}.chart-bar-label{width:78px}.login-box{max-width:calc(100vw - 28px);padding:34px 24px}
 }
 
+
+/* ═══════════════════════════════════════════════════
+   MÓDULO DE APROVAÇÃO — CSS
+═══════════════════════════════════════════════════ */
+#aprovacaoPage { display:none }
+.ig-feed-mock{width:100%;max-width:420px;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ig-feed-header{display:flex;align-items:center;gap:10px;padding:11px 13px}
+.ig-feed-avatar{width:34px;height:34px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);flex-shrink:0}
+.ig-feed-avatar img,.ig-feed-avatar div{width:100%;height:100%;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff}
+.ig-feed-media{width:100%;aspect-ratio:1;background:var(--card2);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ig-feed-media img,.ig-feed-media iframe{width:100%;height:100%;object-fit:cover;border:none}
+.ig-feed-actions{display:flex;align-items:center;padding:9px 13px;gap:13px;font-size:19px}
+.ig-feed-caption{padding:0 13px 13px;font-size:13px;line-height:1.6}
+.ig-story-mock,.ig-reels-mock{width:100%;max-width:260px;aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--border)}
+.ig-story-overlay,.ig-reels-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 30%,transparent 65%,rgba(0,0,0,.65) 100%);pointer-events:none;z-index:1}
+.ig-story-progress{position:absolute;top:10px;left:8px;right:8px;height:2px;background:rgba(255,255,255,.35);border-radius:2px;z-index:2}
+.ig-story-progress-fill{height:100%;width:55%;background:#fff;border-radius:2px}
+.ig-story-header{position:absolute;top:18px;left:9px;right:9px;display:flex;align-items:center;gap:7px;z-index:2}
+.ig-story-caption{position:absolute;bottom:22px;left:10px;right:10px;font-size:12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9);line-height:1.5;z-index:2}
+.aprov-file-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--card2);border-radius:8px;margin-bottom:6px;border:1px solid var(--border);transition:.15s}
+.aprov-file-row:hover{border-color:var(--orange)}
+.aprov-file-thumb{width:38px;height:38px;border-radius:6px;object-fit:cover;flex-shrink:0;background:var(--card)}
 </style>
 </head>
 <body>
@@ -339,6 +361,92 @@ tr:hover td{background:rgba(255,255,255,.015)}
   <div class="login-brand" style="margin-bottom:0;">Agência Ângelo</div>
 </div>
 <div class="login-sub">Portal do Cliente</div><div class="field"><label>Usuário</label><input id="lu" type="text" placeholder="usuario ou admin"/></div><div class="field"><label>Senha</label><input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div><button class="btn-primary" onclick="doLogin()">Entrar</button><div class="err" id="lerr">Usuário ou senha incorretos.</div></div></div>
+
+<!-- ═══════════════════════════════════════════════════
+     PÁGINA PÚBLICA DE APROVAÇÃO
+═══════════════════════════════════════════════════ -->
+<div id="aprovacaoPage" style="display:none;min-height:100vh;background:var(--bg);flex-direction:column;align-items:center;color:var(--text);font-family:'Segoe UI',system-ui,sans-serif">
+
+  <!-- HEADER -->
+  <div style="width:100%;background:var(--sidebar);border-bottom:1px solid var(--border);padding:13px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10">
+    <div style="font-size:15px;font-weight:800;color:var(--orange);display:flex;align-items:center;gap:8px">
+      <img src="https://drive.google.com/thumbnail?id=1Qq6HsayTVnmq_Cg9d5pue15Zk-T4QWQ1&sz=w64" style="width:28px;height:28px;object-fit:contain;border-radius:7px" onerror="this.style.display='none'"/>
+      Agência Ângelo
+    </div>
+    <div style="font-size:10px;background:rgba(232,84,26,.12);border:1px solid var(--orange);color:var(--orange);padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:.5px">APROVAÇÃO</div>
+  </div>
+
+  <!-- LOADING -->
+  <div id="aprovLoading" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:80vh">
+    <div class="spinner"></div>
+    <div style="font-size:13px;color:var(--muted)">Carregando material...</div>
+  </div>
+
+  <!-- ERROR -->
+  <div id="aprovError" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:80vh;text-align:center;padding:40px 24px">
+    <div style="font-size:48px">⚠️</div>
+    <div style="font-size:16px;font-weight:800">Não foi possível carregar</div>
+    <div id="aprovErrorMsg" style="font-size:13px;color:var(--muted);max-width:320px;line-height:1.6"></div>
+    <div style="font-size:11px;color:var(--muted)">Entre em contato com a agência caso precise de ajuda.</div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div id="aprovContent" style="display:none;width:100%;max-width:500px;padding:20px 16px 140px;flex-direction:column;align-items:center;gap:18px">
+
+    <!-- Título -->
+    <div style="text-align:center;width:100%">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px" id="aprovNomeCliente"></div>
+      <h2 style="font-size:19px;font-weight:800;margin-bottom:6px" id="aprovTituloMaterial"></h2>
+      <div id="aprovVersaoLabel" style="display:none;display:inline-block;background:rgba(74,158,255,.12);border:1px solid rgba(74,158,255,.25);color:var(--blue);font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px"></div>
+    </div>
+
+    <!-- Preview social -->
+    <div id="aprovPreviewContainer" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px"></div>
+
+    <!-- Legenda expandida -->
+    <div id="aprovLegendaBlock" style="display:none;width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.65;color:var(--text)"></div>
+
+    <!-- Informações -->
+    <div id="aprovInfoBlock" style="width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px">
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px">Informações da publicação</div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px">
+        <span style="color:var(--muted)">Data prevista</span>
+        <span style="font-weight:600" id="aprovInfoData">—</span>
+      </div>
+      <div id="aprovObsRow" style="display:none;padding:7px 0;font-size:12px">
+        <div style="color:var(--muted);margin-bottom:4px">Observações da agência</div>
+        <div id="aprovInfoObs" style="font-weight:500;line-height:1.5"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONFIRMAÇÃO (pós-decisão) -->
+  <div id="aprovConfirmacao" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;min-height:80vh">
+    <div id="aprovConfIcone" style="font-size:64px;margin-bottom:16px">✅</div>
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:10px" id="aprovConfTitulo"></h2>
+    <p style="font-size:14px;color:var(--muted);max-width:340px;line-height:1.7" id="aprovConfTexto"></p>
+    <div id="aprovConfComent" style="display:none;margin-top:16px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:13px;color:var(--muted);font-style:italic;max-width:380px;width:100%;text-align:left"></div>
+    <div style="margin-top:24px;font-size:12px;color:var(--muted)">— Agência Ângelo</div>
+  </div>
+
+  <!-- BARRA DE AÇÃO (fixa no rodapé) -->
+  <div id="aprovBarAcoes" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--sidebar);border-top:1px solid var(--border);padding:14px 16px;display:none;gap:10px;z-index:50">
+    <button onclick="aprovarMaterial()" style="flex:1;background:linear-gradient(135deg,var(--green),#27ae60);border:none;color:#fff;padding:13px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">✅ Aprovar publicação</button>
+    <button onclick="mostrarFormAlteracao()" style="flex:1;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:13px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer">✏️ Solicitar alteração</button>
+  </div>
+
+  <!-- FORMULÁRIO DE ALTERAÇÃO (fixa no rodapé) -->
+  <div id="aprovBarForm" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--sidebar);border-top:1px solid var(--border);padding:14px 16px;flex-direction:column;gap:10px;z-index:50">
+    <div style="font-size:13px;font-weight:700">Descreva o que precisa ser ajustado:</div>
+    <textarea id="aprovComentario" placeholder="Ex.: Alterar a cor do fundo, mudar o texto do título para..." style="width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-size:13px;resize:none;min-height:80px;font-family:inherit;outline:none"></textarea>
+    <div style="display:flex;gap:8px">
+      <button onclick="cancelarAlteracao()" style="flex:1;background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:11px;border-radius:9px;font-weight:700;cursor:pointer">Cancelar</button>
+      <button onclick="enviarAlteracao()" style="flex:2;background:linear-gradient(135deg,var(--orange),var(--orange2));border:none;color:#fff;padding:11px;border-radius:9px;font-weight:800;font-size:14px;cursor:pointer">Enviar solicitação</button>
+    </div>
+  </div>
+
+</div>
 <div id="clientApp">
 <aside class="sidebar">
 <div class="sb-top"><div class="sb-toprow"><div class="sb-icon">
@@ -1376,7 +1484,7 @@ function renderKanbanBoard(containerId, items, columns, itemType){
       let colunaAtual;
       if(itemType === 'demand'){
         // Normaliza status legados antes de comparar
-        const raw = String(it.lista_trello || it.status || 'Briefing').trim();
+        const raw = String(it.lista_trello || it.status || 'Aguardando Info').trim();
         colunaAtual = LEGACY_STATUS_MAP[raw.toLowerCase()] || raw;
       } else {
         colunaAtual = effectiveStatus(it, columns);
@@ -1543,32 +1651,25 @@ if((r && !r.ok) || (trelloResult && !trelloResult.ok)){
 
 function getTrilhaDemanda(demandaOuTipo, statusOpcional) {
   const isObj = demandaOuTipo && typeof demandaOuTipo === 'object';
-  const tipo  = isObj ? String(demandaOuTipo.tipo || '') : String(demandaOuTipo || '');
-
-  // Prioridade 1 — tipo da demanda define a trilha
-  if (tipo === 'Arte / Design')    return 'designer';
-  if (tipo === 'Vídeo / Reels')    return 'audiovisual';
-  if (tipo === 'Edição de Vídeo')  return 'audiovisual';
-  if (tipo === 'Gravação')         return 'audiovisual';
-  if (tipo === 'Estratégia')       return 'gestao';
-  if (tipo === 'Relatório')        return 'gestao';
-  if (tipo === 'Ideia')            return 'gestao';
-  if (tipo === 'Outro')            return 'gestao';
-
-  // Prioridade 2 — fallback pelo status (para cards importados do Trello sem tipo)
+  const tipo = isObj ? String(demandaOuTipo.tipo || '') : String(demandaOuTipo || '');
   const status = isObj
     ? String(demandaOuTipo.lista_trello || demandaOuTipo.status || '')
     : String(statusOpcional || '');
+
   const s = status.trim().toLowerCase();
 
-  if (s === 'a fazer filmmaker' || s === 'gravando' || s === 'a fazer - editor' || s === 'editando') return 'audiovisual';
-  if (s === 'em andamento' || s === 'aguardando aprovação' || s === 'aguardando aprovacao') {
-    // ambíguo — usa tipo se disponível, senão gestao
-    return 'gestao';
-  }
+  const gestao = ['briefing','aguardando info','em produção','em producao','aguardando cliente'];
+  const designer = ['briefing','a fazer','em andamento','aguardando aprovação','aguardando aprovacao'];
+  const audiovisual = ['briefing','a fazer filmmaker','gravando','aguardando edição','aguardando edicao','a fazer editor','a fazer - editor','editando'];
 
+  if(gestao.includes(s)) return 'gestao';
+  if(designer.includes(s)) return 'designer';
+  if(audiovisual.includes(s)) return 'audiovisual';
+
+  if (tipo === 'Arte / Design') return 'designer';
+  if (tipo === 'Vídeo / Reels' || tipo === 'Gravação' || tipo === 'Edição de Vídeo') return 'audiovisual';
   return 'gestao';
-  }
+}
 function getColumnsByTrilha(trilha) {
   if (trilha === 'designer') return DESIGN_COLUMNS;
   if (trilha === 'audiovisual') return AUDIOVISUAL_COLUMNS;
@@ -1736,7 +1837,10 @@ function detailDemanda(id){
     if(remocao){
       footer += dBtn('✅ Cancelar solicitação de remoção','secondary',`cancelarRemocaoDem('${d.id}')`);
     }
-    footer += dBtn('🗑️ Remover demanda','secondary',`removeDemandAdmin('${d.id}')`);
+    if(d.trello_card_id){
+      footer += dBtn('🔗 Gerar aprovação','secondary',`closeDetail();abrirModalGerarAprovacao('${d.id}')`);
+    }
+    footer += dBtn('🗑️ Remover demanda','secondary',`removeDemandAdmin('${d.id}')`);"
   } else if(String(d.clientUser||'')===String(currentUser?.user||'')){
     const listaAtual = String(d.lista_trello || d.status || '').trim().toLowerCase();
 const podeEditar = ['briefing','a fazer','a fazer - editor','a fazer editor',''].includes(listaAtual);
@@ -3393,6 +3497,12 @@ document.addEventListener('click',(e)=>{
 
 /* Restaurar sessão ao carregar a página */
 window.addEventListener('DOMContentLoaded', async ()=>{
+  // ── Página pública de aprovação (sem login) ──
+  const _uParams = new URLSearchParams(window.location.search);
+  if (_uParams.get('page') === 'aprovacao') {
+    await iniciarPaginaAprovacao(_uParams.get('token'));
+    return;
+  }
   const restored = await restoreSession();
   if(!restored){
     // mostra login normalmente
@@ -4176,7 +4286,469 @@ if(__originalANavMobile){
   };
 }
 
+
+/* ═══════════════════════════════════════════════════
+   MÓDULO DE APROVAÇÃO — FUNÇÕES JS
+═══════════════════════════════════════════════════ */
+
+/* ─── ADMIN: abrir modal de geração ─────────────── */
+let _aprovArquivos = [];
+
+async function abrirModalGerarAprovacao(demandaId) {
+  const d = [...DB.demands, ...DB.clientDemands].find(x => String(x.id) === String(demandaId));
+  if (!d) { showToast('Demanda não encontrada.', 'var(--red)'); return; }
+
+  // Pré-preenche
+  document.getElementById('aprovDemandaId').value      = demandaId;
+  document.getElementById('aprovCardIdHidden').value   = d.trello_card_id || '';
+  document.getElementById('aprovLegenda').value        = '';
+  document.getElementById('aprovHashtags').value       = '';
+  document.getElementById('aprovPerfil').value         = '';
+  document.getElementById('aprovObservacoes').value    = '';
+  document.getElementById('aprovDataPrevista').value   = d.prazo || '';
+  document.getElementById('aprovLinkManual').value     = '';
+  document.getElementById('aprovLinkGeradoBox').style.display = 'none';
+  document.getElementById('aprovListaArquivos').innerHTML    = '';
+  _aprovArquivos = [];
+
+  // Tipo de preview baseado no tipo da demanda
+  const tipo = (d.tipo || '').toLowerCase();
+  const tipoPreviewSel = document.getElementById('aprovTipoPreview');
+  if (tipo.includes('reels') || tipo.includes('vídeo') || tipo.includes('video')) tipoPreviewSel.value = 'reels';
+  else if (tipo.includes('story')) tipoPreviewSel.value = 'story';
+  else tipoPreviewSel.value = 'feed';
+
+  document.getElementById('gerarAprovacaoModal').classList.add('show');
+
+  // Busca arquivos no Trello
+  if (d.trello_card_id) {
+    document.getElementById('aprovBuscandoArq').style.display = 'block';
+    try {
+      const r = await sheetsPost({ action: 'buscarArquivosTrello', cardId: d.trello_card_id });
+      document.getElementById('aprovBuscandoArq').style.display = 'none';
+      if (r.ok && r.arquivos && r.arquivos.length) {
+        _aprovArquivos = r.arquivos;
+        renderListaArquivosAprov(r.arquivos);
+      } else {
+        document.getElementById('aprovListaArquivos').innerHTML =
+          '<div style="font-size:12px;color:var(--muted);padding:8px 0">Nenhum link do Drive encontrado nos comentários do card. Use o campo manual abaixo.</div>';
+      }
+    } catch(e) {
+      document.getElementById('aprovBuscandoArq').style.display = 'none';
+      document.getElementById('aprovListaArquivos').innerHTML =
+        '<div style="font-size:12px;color:var(--red)">Erro ao buscar: ' + e.message + '</div>';
+    }
+  } else {
+    document.getElementById('aprovListaArquivos').innerHTML =
+      '<div style="font-size:12px;color:var(--muted);padding:8px 0">Demanda sem card Trello. Use o campo manual abaixo.</div>';
+  }
+}
+
+function renderListaArquivosAprov(arquivos) {
+  const list = document.getElementById('aprovListaArquivos');
+  const icone = t => t === 'video' ? '🎬' : t === 'pdf' ? '📄' : t === 'documento' ? '📝' : '🖼️';
+  list.innerHTML = arquivos.map((a, i) => `
+    <div class="aprov-file-row">
+      <input type="checkbox" id="arqCk_${i}" class="arq-checkbox" checked style="width:15px;height:15px;cursor:pointer;flex-shrink:0"/>
+      ${a.tipo === 'imagem' && a.thumbUrl
+        ? `<img src="${a.thumbUrl}" class="aprov-file-thumb" onerror="this.style.display='none'"/>`
+        : `<div class="aprov-file-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px">${icone(a.tipo)}</div>`}
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.nome}</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:1px">${a.tipo}</div>
+      </div>
+    </div>`).join('');
+}
+
+async function gerarLinkAprovacao() {
+  const demandaId     = document.getElementById('aprovDemandaId').value;
+  const cardId        = document.getElementById('aprovCardIdHidden').value;
+  const tipoPreview   = document.getElementById('aprovTipoPreview').value;
+  const perfilIg      = document.getElementById('aprovPerfil').value.trim();
+  const legenda       = document.getElementById('aprovLegenda').value.trim();
+  const hashtags      = document.getElementById('aprovHashtags').value.trim();
+  const dataPrevista  = document.getElementById('aprovDataPrevista').value;
+  const obs           = document.getElementById('aprovObservacoes').value.trim();
+  const linkManual    = document.getElementById('aprovLinkManual').value.trim();
+
+  // Coleta arquivos selecionados
+  const arquivosSel = _aprovArquivos.filter((_, i) => {
+    const el = document.getElementById('arqCk_' + i);
+    return el && el.checked;
+  });
+
+  // Adiciona link manual como arquivo se preenchido
+  if (linkManual) {
+    const idMatch = linkManual.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    arquivosSel.push({
+      fileId:      idMatch ? idMatch[1] : '',
+      nome:        'Link manual',
+      tipo:        linkManual.match(/\.(mp4|mov|avi)/i) ? 'video' : 'outro',
+      thumbUrl:    idMatch ? 'https://drive.google.com/thumbnail?id=' + idMatch[1] + '&sz=w800' : '',
+      webViewLink: linkManual
+    });
+  }
+
+  if (!arquivosSel.length) {
+    showToast('⚠️ Selecione ao menos um arquivo ou adicione um link manual.', 'var(--red)');
+    return;
+  }
+
+  const d = [...DB.demands, ...DB.clientDemands].find(x => String(x.id) === String(demandaId));
+
+  showLoading('Gerando link de aprovação…');
+  try {
+    const r = await sheetsPost({
+      action:          'gerarLinkAprovacao',
+      demandaId,
+      trelloCardId:    cardId,
+      cliente:         d?.cliente || '',
+      titulo:          d?.titulo  || '',
+      tipoPreview,
+      perfilInstagram: perfilIg,
+      legenda:         legenda + (hashtags ? '
+' + hashtags : ''),
+      hashtags,
+      dataPrevista,
+      obs,
+      arquivos:        arquivosSel
+    });
+    hideLoading();
+
+    if (!r.ok) { showToast('❌ ' + (r.msg || 'Erro'), 'var(--red)'); return; }
+
+    // Monta URL pública
+    const base = window.location.origin + window.location.pathname;
+    const url  = base + '?page=aprovacao&token=' + r.token;
+
+    document.getElementById('aprovUrlGerada').value          = url;
+    document.getElementById('aprovLinkGeradoBox').style.display = 'block';
+
+    // Atualiza DB local
+    await syncAll(false);
+    showToast('✅ Link gerado!');
+
+  } catch(e) {
+    hideLoading();
+    showToast('❌ ' + e.message, 'var(--red)');
+  }
+}
+
+function copiarLinkAprovacao() {
+  const el = document.getElementById('aprovUrlGerada');
+  el.select();
+  try {
+    navigator.clipboard.writeText(el.value).then(() => showToast('✅ Link copiado!')).catch(() => {
+      document.execCommand('copy');
+      showToast('✅ Link copiado!');
+    });
+  } catch(e) {
+    document.execCommand('copy');
+    showToast('✅ Link copiado!');
+  }
+}
+
+/* ─── PÁGINA PÚBLICA ─────────────────────────────── */
+let _aprovTokenAtivo = null;
+
+async function iniciarPaginaAprovacao(token) {
+  document.getElementById('loginScreen').style.display = 'none';
+  const page = document.getElementById('aprovacaoPage');
+  page.style.display = 'flex';
+  _aprovTokenAtivo = token;
+
+  if (!token) { _mostrarErroAprov('Link inválido. Verifique o endereço.'); return; }
+
+  document.getElementById('aprovLoading').style.display = 'flex';
+
+  try {
+    const r = await sheetsGet({ action: 'loadAprovacaoPublica', token });
+    document.getElementById('aprovLoading').style.display = 'none';
+
+    if (!r.ok) { _mostrarErroAprov(r.msg || 'Link inválido ou expirado.'); return; }
+
+    const aprov = r.aprovacao;
+
+    if (aprov.status === 'aprovado') {
+      _mostrarConfAprov('aprovado', 'Este material já foi aprovado anteriormente. Obrigado!', ''); return;
+    }
+    if (aprov.status === 'alteracao') {
+      _mostrarConfAprov('alteracao', 'A solicitação de alteração já foi registrada. Aguarde o material revisado.', ''); return;
+    }
+
+    _renderAprovContent(aprov);
+
+  } catch(e) {
+    document.getElementById('aprovLoading').style.display = 'none';
+    _mostrarErroAprov('Erro ao carregar: ' + e.message);
+  }
+}
+
+function _renderAprovContent(aprov) {
+  document.getElementById('aprovNomeCliente').textContent  = aprov.cliente || '';
+  document.getElementById('aprovTituloMaterial').textContent = aprov.titulo  || 'Material para aprovação';
+
+  const vEl = document.getElementById('aprovVersaoLabel');
+  const v = parseInt(aprov.versao) || 1;
+  if (v > 1) { vEl.textContent = 'Versão ' + v; vEl.style.display = 'inline-block'; }
+
+  // Preview
+  const arquivos = Array.isArray(aprov.arquivos) ? aprov.arquivos : [];
+  const tipo     = String(aprov.tipoPreview || 'feed').toLowerCase();
+  const perfil   = aprov.perfilInstagram || '@agenciaangelo';
+  const legenda  = String(aprov.legenda   || '');
+  const container = document.getElementById('aprovPreviewContainer');
+
+  if (tipo === 'story')    container.innerHTML = _buildStoryHtml(arquivos[0], perfil, legenda);
+  else if (tipo === 'reels') container.innerHTML = _buildReelsHtml(arquivos[0], perfil, legenda);
+  else                     container.innerHTML = _buildFeedHtml(arquivos[0], perfil, legenda, tipo === 'carrossel' ? arquivos.length : 1);
+
+  // Legenda expandida (para feed/carrossel)
+  if (legenda && (tipo === 'feed' || tipo === 'carrossel')) {
+    const lb = document.getElementById('aprovLegendaBlock');
+    lb.textContent = legenda;
+    lb.style.display = 'block';
+  }
+
+  // Informações
+  document.getElementById('aprovInfoData').textContent = aprov.dataPrevista ? aprov.dataPrevista : '—';
+  const obs = String(aprov.obs || '').trim();
+  if (obs) {
+    document.getElementById('aprovInfoObs').textContent = obs;
+    document.getElementById('aprovObsRow').style.display = 'block';
+  }
+
+  document.getElementById('aprovContent').style.display   = 'flex';
+  document.getElementById('aprovBarAcoes').style.display  = 'flex';
+}
+
+function _buildMediaEl(arquivo, forceAspect) {
+  if (!arquivo) return '<div style="width:100%;height:100%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">🖼️</div>';
+  if (arquivo.tipo === 'video') {
+    const src = arquivo.fileId ? 'https://drive.google.com/file/d/' + arquivo.fileId + '/preview' : arquivo.webViewLink || '';
+    return '<iframe src="' + src + '" style="width:100%;height:100%;border:none" allowfullscreen></iframe>';
+  }
+  const src = arquivo.thumbUrl || (arquivo.fileId ? 'https://drive.google.com/thumbnail?id=' + arquivo.fileId + '&sz=w900' : '');
+  if (!src) return '<div style="width:100%;height:100%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">📎</div>';
+  return '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px&quot;>📎</div>'"/>';
+}
+
+function _buildAvatarEl(perfil, size) {
+  const s = size || 32;
+  const letra = (perfil.replace('@', '')[0] || 'A').toUpperCase();
+  return `<div style="width:${s}px;height:${s}px;border-radius:50%;background:linear-gradient(135deg,#f09433,#cc2366);display:flex;align-items:center;justify-content:center;font-size:${Math.round(s*0.4)}px;font-weight:800;color:#fff;flex-shrink:0">${letra}</div>`;
+}
+
+function _buildFeedHtml(arquivo, perfil, legenda, numArquivos) {
+  const leg = legenda.length > 120 ? legenda.slice(0, 120) + '… <span style="color:var(--muted)">mais</span>' : legenda;
+  const dots = numArquivos > 1
+    ? '<div style="display:flex;gap:5px;justify-content:center;padding:6px 0">' +
+      Array.from({length: Math.min(numArquivos, 8)}, (_, i) =>
+        `<div style="width:${i===0?8:6}px;height:${i===0?8:6}px;border-radius:50%;background:${i===0?'#3897f0':'rgba(255,255,255,.25)'}"></div>`
+      ).join('') + '</div>'
+    : '';
+  return `<div class="ig-feed-mock">
+    <div class="ig-feed-header">
+      <div class="ig-feed-avatar">${_buildAvatarEl(perfil,30)}</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700">${perfil}</div></div>
+      <div style="color:var(--muted);font-size:18px;letter-spacing:1px">•••</div>
+    </div>
+    <div class="ig-feed-media">${_buildMediaEl(arquivo)}</div>
+    ${dots}
+    <div class="ig-feed-actions">🤍 💬 📤 <div style="flex:1"></div> 🔖</div>
+    ${legenda ? `<div class="ig-feed-caption"><strong>${perfil}</strong> ${leg}</div>` : ''}
+  </div>`;
+}
+
+function _buildStoryHtml(arquivo, perfil, legenda) {
+  const mediaCss = arquivo && arquivo.tipo !== 'video' && arquivo.thumbUrl
+    ? `background:url('${arquivo.thumbUrl}') center/cover no-repeat;`
+    : 'background:linear-gradient(135deg,#252240,#1a1a3e);';
+  const videoEl = arquivo && arquivo.tipo === 'video'
+    ? `<iframe src="${arquivo.fileId ? 'https://drive.google.com/file/d/' + arquivo.fileId + '/preview' : ''}" style="position:absolute;inset:0;width:100%;height:100%;border:none;z-index:0" allowfullscreen></iframe>`
+    : '';
+  return `<div class="ig-story-mock">
+    <div style="${mediaCss}position:absolute;inset:0;z-index:0"></div>
+    ${videoEl}
+    <div class="ig-story-overlay"></div>
+    <div class="ig-story-progress"><div class="ig-story-progress-fill"></div></div>
+    <div class="ig-story-header">
+      ${_buildAvatarEl(perfil, 26)}
+      <div style="font-size:12px;font-weight:600;color:#fff">${perfil}</div>
+      <div style="font-size:10px;color:rgba(255,255,255,.6);margin-left:3px">Agora</div>
+    </div>
+    ${legenda ? `<div class="ig-story-caption">${legenda.slice(0,100)}</div>` : ''}
+  </div>`;
+}
+
+function _buildReelsHtml(arquivo, perfil, legenda) {
+  const mediaEl = arquivo && arquivo.tipo === 'video'
+    ? `<iframe src="${arquivo.fileId ? 'https://drive.google.com/file/d/' + arquivo.fileId + '/preview' : ''}" style="position:absolute;inset:0;width:100%;height:100%;border:none;z-index:0" allowfullscreen></iframe>`
+    : arquivo
+      ? `<img src="${arquivo.thumbUrl || ''}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0"/>`
+      : `<div style="position:absolute;inset:0;background:linear-gradient(135deg,#252240,#1a1a3e);display:flex;align-items:center;justify-content:center;font-size:40px">🎬</div>`;
+  return `<div class="ig-reels-mock">
+    ${mediaEl}
+    <div class="ig-reels-overlay"></div>
+    <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;align-items:center;z-index:2;font-size:20px">🤍 💬 📤 ⋯</div>
+    <div style="position:absolute;bottom:18px;left:10px;right:46px;z-index:2">
+      <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:3px">${perfil}</div>
+      ${legenda ? `<div style="font-size:11px;color:rgba(255,255,255,.85);line-height:1.4">${legenda.slice(0,80)}${legenda.length>80?'…':''}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function _mostrarErroAprov(msg) {
+  document.getElementById('aprovLoading').style.display = 'none';
+  document.getElementById('aprovError').style.display   = 'flex';
+  document.getElementById('aprovErrorMsg').textContent  = msg;
+}
+
+function _mostrarConfAprov(tipo, texto, comentario) {
+  document.getElementById('aprovContent').style.display  = 'none';
+  document.getElementById('aprovBarAcoes').style.display = 'none';
+  document.getElementById('aprovBarForm').style.display  = 'none';
+  document.getElementById('aprovLoading').style.display  = 'none';
+
+  const conf = document.getElementById('aprovConfirmacao');
+  conf.style.display = 'flex';
+  document.getElementById('aprovConfIcone').textContent  = tipo === 'aprovado' ? '✅' : '✏️';
+  document.getElementById('aprovConfTitulo').textContent = tipo === 'aprovado' ? 'Publicação aprovada!' : 'Solicitação enviada!';
+  document.getElementById('aprovConfTexto').textContent  = texto || (tipo === 'aprovado'
+    ? 'Ótimo! A equipe foi notificada e a publicação será agendada.'
+    : 'Suas observações foram registradas. A equipe vai revisar e enviar o material atualizado.');
+
+  if (comentario) {
+    const el = document.getElementById('aprovConfComent');
+    el.textContent   = '"' + comentario + '"';
+    el.style.display = 'block';
+  }
+}
+
+async function aprovarMaterial() {
+  if (!confirm('Confirma a aprovação desta publicação?')) return;
+  await _enviarDecisao('aprovado', '');
+}
+
+function mostrarFormAlteracao() {
+  document.getElementById('aprovBarAcoes').style.display = 'none';
+  document.getElementById('aprovBarForm').style.display  = 'flex';
+  setTimeout(() => document.getElementById('aprovComentario').focus(), 100);
+}
+
+function cancelarAlteracao() {
+  document.getElementById('aprovBarForm').style.display  = 'none';
+  document.getElementById('aprovBarAcoes').style.display = 'flex';
+  document.getElementById('aprovComentario').value = '';
+}
+
+async function enviarAlteracao() {
+  const comentario = document.getElementById('aprovComentario').value.trim();
+  if (!comentario) { alert('Por favor, descreva o que precisa ser ajustado.'); return; }
+  await _enviarDecisao('alteracao', comentario);
+}
+
+async function _enviarDecisao(decisao, comentario) {
+  document.getElementById('aprovBarAcoes').style.opacity       = '.5';
+  document.getElementById('aprovBarAcoes').style.pointerEvents = 'none';
+  document.getElementById('aprovBarForm').style.opacity        = '.5';
+  document.getElementById('aprovBarForm').style.pointerEvents  = 'none';
+
+  try {
+    const r = await sheetsPost({
+      action:          'processarDecisaoAprovacao',
+      token:           _aprovTokenAtivo,
+      decisao,
+      comentario,
+      nomeAprovador:   'cliente'
+    });
+    if (!r.ok) {
+      document.getElementById('aprovBarAcoes').style.opacity       = '';
+      document.getElementById('aprovBarAcoes').style.pointerEvents = '';
+      document.getElementById('aprovBarForm').style.opacity        = '';
+      document.getElementById('aprovBarForm').style.pointerEvents  = '';
+      alert('Erro: ' + (r.msg || 'Tente novamente.'));
+      return;
+    }
+    _mostrarConfAprov(decisao, null, comentario);
+  } catch(e) {
+    alert('Erro de conexão: ' + e.message);
+  }
+}
+
 console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notificações');
 </script>
+
+<!-- ═══════════════════════════════════════════════════
+     MODAL: GERAR LINK DE APROVAÇÃO
+═══════════════════════════════════════════════════ -->
+<div class="modal-bg" id="gerarAprovacaoModal">
+  <div class="modal" style="max-width:600px">
+    <h3>🔗 Gerar Link de Aprovação</h3>
+    <input type="hidden" id="aprovDemandaId" value="">
+    <input type="hidden" id="aprovCardIdHidden" value="">
+
+    <div class="section-sep">Preview para o cliente</div>
+    <div class="fr">
+      <div class="fg2">
+        <label>Tipo de preview</label>
+        <select id="aprovTipoPreview">
+          <option value="feed">📸 Feed Instagram</option>
+          <option value="story">📱 Story</option>
+          <option value="carrossel">🎠 Carrossel</option>
+          <option value="reels">🎬 Reels / Vídeo</option>
+        </select>
+      </div>
+      <div class="fg2">
+        <label>Perfil Instagram</label>
+        <input id="aprovPerfil" placeholder="@perfil"/>
+      </div>
+    </div>
+    <div class="fg2">
+      <label>Legenda</label>
+      <textarea id="aprovLegenda" placeholder="Legenda que aparecerá abaixo da publicação..." style="min-height:68px"></textarea>
+    </div>
+    <div class="fr">
+      <div class="fg2">
+        <label>Hashtags</label>
+        <input id="aprovHashtags" placeholder="#hashtag1 #hashtag2"/>
+      </div>
+      <div class="fg2">
+        <label>Data prevista</label>
+        <input id="aprovDataPrevista" type="date"/>
+      </div>
+    </div>
+    <div class="fg2">
+      <label>Observações para o cliente</label>
+      <textarea id="aprovObservacoes" placeholder="Contexto, instruções ou detalhes desta versão..."></textarea>
+    </div>
+
+    <div class="section-sep">Materiais encontrados no Trello</div>
+    <div id="aprovBuscandoArq" style="display:none;padding:12px;text-align:center">
+      <div class="spinner" style="width:20px;height:20px;border-width:3px;margin:0 auto 8px"></div>
+      <div style="font-size:11px;color:var(--muted)">Buscando arquivos nos comentários do card...</div>
+    </div>
+    <div id="aprovListaArquivos" style="margin-bottom:6px"></div>
+    <div class="fg2">
+      <label>Ou adicionar link manual (Drive, URL)</label>
+      <input id="aprovLinkManual" placeholder="https://drive.google.com/..."/>
+    </div>
+
+    <!-- Link gerado -->
+    <div id="aprovLinkGeradoBox" style="display:none;background:rgba(46,204,113,.07);border:1px solid rgba(46,204,113,.3);border-radius:10px;padding:14px 16px;margin-top:10px">
+      <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:8px">✅ Link gerado com sucesso!</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="aprovUrlGerada" readonly style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:7px;padding:8px 10px;color:var(--text);font-size:11px;font-family:monospace"/>
+        <button onclick="copiarLinkAprovacao()" class="btn-save" style="padding:8px 14px;font-size:12px;white-space:nowrap">📋 Copiar</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">Card Trello movido automaticamente para "Aguardando aprovação".</div>
+    </div>
+
+    <div class="modal-btns">
+      <button class="btn-save" onclick="gerarLinkAprovacao()">🔗 Gerar Link</button>
+      <button class="btn-cancel" onclick="closeModal('gerarAprovacaoModal')">Fechar</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
