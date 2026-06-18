@@ -1468,7 +1468,10 @@ function effectiveStatus(item, columns){
   return match ? match.key : columns[0].key;
 }
 
-function renderKanbanBoard(containerId, items, columns, itemType){
+let kanbanGlobalDragId = null;
+let kanbanGlobalDragType = null;
+
+function renderKanbanBoard(containerId, items, columns, itemType, lookupPool){
   const wrap = document.getElementById(containerId);
   if(!wrap) return;
   // Mapeamento de status legados para colunas novas
@@ -1498,7 +1501,7 @@ function renderKanbanBoard(containerId, items, columns, itemType){
       ${cards}
     </div>`;
   }).join('');
-  wireKanbanDragHandlers(wrap, items, itemType);
+  wireKanbanDragHandlers(wrap, items, itemType, lookupPool);
 }
 function renderKanbanCard(item, itemType){
   const draggable = canDrag(item, itemType) ? 'draggable="true"' : '';
@@ -1519,17 +1522,15 @@ function renderKanbanCard(item, itemType){
     <div class="kanban-card-foot"><span class="b bor">${item.prog||0}%</span><div class="pb" style="flex:1;margin:0"><div class="pf" style="width:${item.prog||0}%"></div></div></div>
   </div>`;
 }
-function wireKanbanDragHandlers(wrap, items, itemType){
-  let dragging = null;
+function wireKanbanDragHandlers(wrap, items, itemType, lookupPool){
+  const pool = lookupPool || items;
   let mouseDownPos = null;
 
   wrap.querySelectorAll('.kanban-card').forEach(card=>{
-    // Clique -> abre detalhes. Mas só dispara se NÃO houve drag (via flag).
     card.addEventListener('mousedown', e=>{
       mouseDownPos = { x: e.clientX, y: e.clientY };
     });
     card.addEventListener('click', e=>{
-      // Se o drag foi iniciado, ignora o click (previne abrir modal logo depois de arrastar)
       if(card._dragHappened){ card._dragHappened = false; return; }
       const id = card.dataset.id;
       const typ = card.dataset.itemtype;
@@ -1540,16 +1541,18 @@ function wireKanbanDragHandlers(wrap, items, itemType){
     if(card.getAttribute('draggable') !== 'true') return;
 
     card.addEventListener('dragstart', e=>{
-      dragging = card;
       card._dragHappened = true;
       card.classList.add('dragging');
+      kanbanGlobalDragId = card.dataset.id;
+      kanbanGlobalDragType = card.dataset.itemtype;
       e.dataTransfer.effectAllowed='move';
       try { e.dataTransfer.setData('text/plain', card.dataset.id); } catch(_) {}
     });
     card.addEventListener('dragend', ()=>{
       card.classList.remove('dragging');
-      dragging = null;
-      wrap.querySelectorAll('.kanban-col').forEach(c=>{
+      kanbanGlobalDragId = null;
+      kanbanGlobalDragType = null;
+      document.querySelectorAll('.kanban-col').forEach(c=>{
         c.classList.remove('drag-over');
         c.classList.remove('drag-forbidden');
       });
@@ -1558,9 +1561,8 @@ function wireKanbanDragHandlers(wrap, items, itemType){
 
   wrap.querySelectorAll('.kanban-col').forEach(col=>{
     col.addEventListener('dragover', e=>{
-      if(!dragging) return;
-      const id = dragging.dataset.id;
-      const item = items.find(x => String(x.id) === String(id));
+      if(!kanbanGlobalDragId) return;
+      const item = pool.find(x => String(x.id) === String(kanbanGlobalDragId));
       const status = col.dataset.status;
       if(item && canDrop(item, status, itemType)){
         e.preventDefault();
@@ -1570,7 +1572,6 @@ function wireKanbanDragHandlers(wrap, items, itemType){
       } else {
         col.classList.add('drag-forbidden');
         col.classList.remove('drag-over');
-        // NÃO chama preventDefault quando não pode dropar -> mostra ícone de proibido
       }
     });
     col.addEventListener('dragleave', ()=>{
@@ -1581,30 +1582,29 @@ function wireKanbanDragHandlers(wrap, items, itemType){
       e.preventDefault();
       col.classList.remove('drag-over');
       col.classList.remove('drag-forbidden');
-      if(!dragging) return;
-      const id = dragging.dataset.id;
+      if(!kanbanGlobalDragId) return;
+      const id = kanbanGlobalDragId;
       const newStatus = col.dataset.status;
-      const item = items.find(x => String(x.id) === String(id));
+      const item = pool.find(x => String(x.id) === String(id));
       if(!item){ console.warn('kanban: item não encontrado id=', id); return; }
       if(!canDrop(item, newStatus, itemType)){
         showToast('⚠️ Movimento não permitido pra essa coluna.','var(--red)');
         return;
       }
       if(String(item.lista_trello || item.status || '').toLowerCase() === String(newStatus).toLowerCase()) return;
-const oldStatus = item.status;
-const oldListaTrello = item.lista_trello;
-const oldStatusProducao = item.status_producao;
-item.status = newStatus;
-item.lista_trello = newStatus;
-if(itemType === 'demand'){
-  item.status_producao = newStatus;
-  if(isConcluido(newStatus) && !item.dataConclusao){
-    item.dataConclusao = new Date().toISOString().slice(0,10);
-  } else if(!isConcluido(newStatus)){
-    item.dataConclusao = '';
-  }
-}
-      // Re-render otimista
+      const oldStatus = item.status;
+      const oldListaTrello = item.lista_trello;
+      const oldStatusProducao = item.status_producao;
+      item.status = newStatus;
+      item.lista_trello = newStatus;
+      if(itemType === 'demand'){
+        item.status_producao = newStatus;
+        if(isConcluido(newStatus) && !item.dataConclusao){
+          item.dataConclusao = new Date().toISOString().slice(0,10);
+        } else if(!isConcluido(newStatus)){
+          item.dataConclusao = '';
+        }
+      }
       if(itemType==='demand'){
         if(currentUser.role==='admin') renderADemands();
         else renderCDemandsKanban();
@@ -1612,37 +1612,33 @@ if(itemType === 'demand'){
         if(currentUser.role==='admin') renderAActivities();
         else renderCActivitiesKanban();
       }
-      // Persiste
-      // Persiste
-showLoading('Movendo…');
-const aba = itemType==='demand' ? 'Demandas' : 'Atividades';
-const r = await sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
+      showLoading('Movendo…');
+      const aba = itemType==='demand' ? 'Demandas' : 'Atividades';
+      const r = await sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
 
-let trelloResult = { ok: true };
+      let trelloResult = { ok: true };
+      if (itemType === 'demand' && currentUser.role === 'admin' && item.trello_card_id) {
+        trelloResult = await sheetsPost({
+          action: 'moverCardTrello',
+          cardId: item.trello_card_id,
+          novoStatus: newStatus,
+          trilha: getTrilhaDemanda(item)
+        });
+      }
+      hideLoading();
 
-if (itemType === 'demand' && currentUser.role === 'admin' && item.trello_card_id) {
-  trelloResult = await sheetsPost({
-    action: 'moverCardTrello',
-    cardId: item.trello_card_id,
-    novoStatus: newStatus,
-    trilha: getTrilhaDemanda(item)
-  });
-}
-
-hideLoading();
-
-if((r && !r.ok) || (trelloResult && !trelloResult.ok)){
-  item.status = oldStatus;
-  item.lista_trello = oldListaTrello;
-  if(itemType === 'demand'){
-    item.status_producao = oldStatusProducao;
-  }
-  if(itemType==='demand'){currentUser.role==='admin'?renderADemands():renderCDemandsKanban();}
-  else {currentUser.role==='admin'?renderAActivities():renderCActivitiesKanban();}
-  showToast('❌ '+((r && r.msg) || (trelloResult && trelloResult.msg) || 'Falha ao mover'),'var(--red)');
-} else {
-  showToast('✅ Movido!');
-}
+      if((r && !r.ok) || (trelloResult && !trelloResult.ok)){
+        item.status = oldStatus;
+        item.lista_trello = oldListaTrello;
+        if(itemType === 'demand'){
+          item.status_producao = oldStatusProducao;
+        }
+        if(itemType==='demand'){currentUser.role==='admin'?renderADemands():renderCDemandsKanban();}
+        else {currentUser.role==='admin'?renderAActivities():renderCActivitiesKanban();}
+        showToast('❌ '+((r && r.msg) || (trelloResult && trelloResult.msg) || 'Falha ao mover'),'var(--red)');
+      } else {
+        showToast('✅ Movido!');
+      }
     });
   });
 }
@@ -1720,9 +1716,9 @@ function renderDemandasTrilhas(containerId, lista, itemType) {
     </div>
   `;
 
-  renderKanbanBoard(`${containerId}-gestao`, grupos.gestao, columnsForPortal(GESTAO_COLUMNS), itemType);
-  renderKanbanBoard(`${containerId}-designer`, grupos.designer, columnsForPortal(DESIGN_COLUMNS), itemType);
-  renderKanbanBoard(`${containerId}-audiovisual`, grupos.audiovisual, columnsForPortal(AUDIOVISUAL_COLUMNS), itemType);
+  renderKanbanBoard(`${containerId}-gestao`, grupos.gestao, columnsForPortal(GESTAO_COLUMNS), itemType, lista);
+  renderKanbanBoard(`${containerId}-designer`, grupos.designer, columnsForPortal(DESIGN_COLUMNS), itemType, lista);
+  renderKanbanBoard(`${containerId}-audiovisual`, grupos.audiovisual, columnsForPortal(AUDIOVISUAL_COLUMNS), itemType, lista);
 }
 /* ═══════════════════════════════════════════════════
    DETAIL PANEL
