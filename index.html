@@ -4524,12 +4524,12 @@ function _renderAprovContent(aprov) {
 function _buildMediaEl(arquivo, forceAspect) {
   if (!arquivo) return '<div style="width:100%;height:100%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">🖼️</div>';
   if (arquivo.tipo === 'video') {
-    const src = arquivo.fileId ? 'https://drive.google.com/file/d/' + arquivo.fileId + '/preview' : arquivo.webViewLink || '';
+    var src = arquivo.fileId ? 'https://drive.google.com/file/d/' + arquivo.fileId + '/preview' : arquivo.webViewLink || '';
     return '<iframe src="' + src + '" style="width:100%;height:100%;border:none" allowfullscreen></iframe>';
   }
-  const src = arquivo.thumbUrl || (arquivo.fileId ? 'https://drive.google.com/thumbnail?id=' + arquivo.fileId + '&sz=w900' : '');
+  var src = arquivo.thumbUrl || (arquivo.fileId ? 'https://drive.google.com/thumbnail?id=' + arquivo.fileId + '&sz=w900' : '');
   if (!src) return '<div style="width:100%;height:100%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">📎</div>';
-  return '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px&quot;>📎</div>'"/>';
+  return '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover"/>';
 }
 
 function _buildAvatarEl(perfil, size) {
