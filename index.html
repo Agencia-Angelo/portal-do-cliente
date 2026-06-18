@@ -342,6 +342,16 @@ tr:hover td{background:rgba(255,255,255,.015)}
 .service-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
 .service-title{font-size:14px;font-weight:800}.service-meta{font-size:11px;color:var(--muted);line-height:1.55}.payment-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}.payment-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:end}.payment-row input{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);font-size:12px}.service-progress{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:8px}.service-progress-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:99px}.mini-select-note{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.45}.pub-toggle{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:999px;padding:7px 10px;cursor:pointer;user-select:none;width:max-content}.pub-toggle input{width:15px;height:15px;accent-color:var(--orange)}.pub-toggle span{font-size:12px;color:var(--text);font-weight:700}.approval-actions-min{display:flex;gap:14px;align-items:center;padding:10px 13px}.approval-actions-min svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}.approval-actions-min .spacer{flex:1}.aprov-carousel{width:100%;position:relative}.aprov-carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.aprov-carousel-track::-webkit-scrollbar{display:none}.aprov-slide{min-width:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;background:var(--card2)}.aprov-car-btn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.28);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}.aprov-car-btn.left{left:8px}.aprov-car-btn.right{right:8px}.aprov-grid-preview{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:3px;overflow:hidden}.aprov-grid-cell{aspect-ratio:1;background:var(--card2);display:flex;align-items:center;justify-content:center;overflow:hidden}.aprov-grid-cell img,.aprov-grid-cell iframe{width:100%;height:100%;object-fit:cover;border:none}.approval-item-card{width:100%;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px}.approval-item-actions{display:flex;gap:8px;margin-top:12px}.approval-item-actions button{flex:1;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer}.approval-item-actions .ok{background:rgba(46,204,113,.14);border:1px solid rgba(46,204,113,.45);color:var(--green)}.approval-item-actions .alt{background:var(--card2);border:1px solid var(--border);color:var(--text)}.approval-item-status{font-size:11px;font-weight:800;border-radius:99px;padding:4px 9px}.approval-schedule-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:6px}.approval-schedule-row input{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);font-size:12px}
 
+/* Ajustes compactos para serviços e vínculos de demandas */
+.service-progress{height:6px;max-width:220px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:5px}
+.service-progress-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:999px}
+.service-progress-block{margin-top:8px;padding:8px 10px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:10px}
+.service-progress-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;font-size:11px;color:var(--muted)}
+.service-progress-row strong{color:var(--text);font-weight:800}
+.service-progress-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:720px){.service-progress-pair{grid-template-columns:1fr}}
+.service-empty-warning{font-size:11px;color:var(--muted);background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:10px;padding:9px;margin-top:7px}
+
 </style>
 </head>
 <body>
@@ -766,7 +776,50 @@ tr:hover td{background:rgba(255,255,255,.015)}
     </div>
   </div>
 </div>
-<div class="modal-bg" id="servicoModal"><div class="modal" style="max-width:680px"><h3 id="servicoModalTitle">Novo Serviço</h3><input type="hidden" id="svcEditId" value=""><div class="fg2"><label>Cliente</label><select id="svcCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Nome do serviço</label><input id="svcNome"/></div><div class="fg2"><label>Status</label><select id="svcStatus"><option>Em andamento</option><option>Concluído</option><option>Pendente pagamento</option><option>Aguardando informações</option></select></div></div><div class="fg2"><label>Entregáveis</label><textarea id="svcEntregaveis" placeholder="Ex.: 10 edições de vídeos"></textarea></div><div class="fr"><div class="fg2"><label>Valor total (R$)</label><input id="svcValor" type="number"/></div><div class="fg2"><label>Início</label><input id="svcInicio" type="date"/></div></div><div class="fr"><div class="fg2"><label>Fim</label><input id="svcFim" type="date"/></div><div></div></div><div class="section-sep">Pagamentos previstos</div><div id="svcPagPrev" class="payment-list"></div><button type="button" class="btn-add" style="font-size:11px;margin-top:6px" onclick="addPagamentoRow('svcPagPrev')">+ Data de pagamento</button><div class="section-sep">Pagamentos realizados</div><div id="svcPagReal" class="payment-list"></div><button type="button" class="btn-add" style="font-size:11px;margin-top:6px" onclick="addPagamentoRow('svcPagReal')">+ Pagamento recebido</button><div class="modal-btns"><button class="btn-save" onclick="saveServico()">Salvar</button><button class="btn-cancel" onclick="closeModal('servicoModal')">Cancelar</button><button class="btn-danger" id="btnDeleteSvc" onclick="deleteServico(document.getElementById('svcEditId').value)" style="display:none">Remover</button></div></div></div>
+<div class="modal-bg" id="servicoModal">
+  <div class="modal" style="max-width:720px">
+    <h3 id="servicoModalTitle">Novo Serviço</h3>
+    <input type="hidden" id="svcEditId" value="">
+
+    <div class="fg2"><label>Cliente</label><select id="svcCliente" class="client-select"></select></div>
+
+    <div class="fr">
+      <div class="fg2"><label>Nome do serviço</label><input id="svcNome"/></div>
+      <div class="fg2"><label>Status</label><select id="svcStatus"><option>Em andamento</option><option>Concluído</option><option>Pendente pagamento</option><option>Aguardando informações</option></select></div>
+    </div>
+
+    <div class="fg2"><label>Entregáveis</label><textarea id="svcEntregaveis" placeholder="Ex.: 10 edições de vídeos"></textarea></div>
+
+    <div class="fr">
+      <div class="fg2"><label>Valor total (R$)</label><input id="svcValor" type="number"/></div>
+      <div class="fg2"><label>Materiais previstos</label><input id="svcTotalMateriais" type="number" min="0" placeholder="Ex.: 10"/></div>
+    </div>
+
+    <div class="fr">
+      <div class="fg2"><label>Feitos fora do portal</label><input id="svcFeitosManual" type="number" min="0" placeholder="Ex.: 2"/></div>
+      <div class="fg2"><label>Início</label><input id="svcInicio" type="date"/></div>
+    </div>
+
+    <div class="fr">
+      <div class="fg2"><label>Fim</label><input id="svcFim" type="date"/></div>
+      <div class="fg2"><label>Produção automática</label><input readonly style="background:var(--card2);color:var(--muted);cursor:not-allowed" id="svcAutoInfo" placeholder="Demandas concluídas vinculadas ao serviço"/></div>
+    </div>
+
+    <div class="section-sep">Pagamentos previstos</div>
+    <div id="svcPagPrev" class="payment-list"></div>
+    <button type="button" class="btn-add" style="font-size:11px;margin-top:6px" onclick="addPagamentoRow('svcPagPrev')">+ Data de pagamento</button>
+
+    <div class="section-sep">Pagamentos realizados</div>
+    <div id="svcPagReal" class="payment-list"></div>
+    <button type="button" class="btn-add" style="font-size:11px;margin-top:6px" onclick="addPagamentoRow('svcPagReal')">+ Pagamento recebido</button>
+
+    <div class="modal-btns">
+      <button class="btn-save" onclick="saveServico()">Salvar</button>
+      <button class="btn-cancel" onclick="closeModal('servicoModal')">Cancelar</button>
+      <button class="btn-danger" id="btnDeleteSvc" onclick="deleteServico(document.getElementById('svcEditId').value)" style="display:none">Remover</button>
+    </div>
+  </div>
+</div>
 <div class="modal-bg" id="userModal">
   <div class="modal">
     <h3 id="userModalTitle">Novo Usuário</h3>
@@ -852,7 +905,7 @@ function clientServiceOptionsHtml(){ return CLIENT_SERVICE_OPTIONS.map(s=>`<opti
 function activeMarketingClients(){ return DB.clients.filter(c=>clienteAtivo(c)&&clienteIs360(c)); }
 function activeOtherClients(){ return DB.clients.filter(c=>clienteAtivo(c)&&!clienteIs360(c)); }
 function clienteIs360(c){ return servicosClienteArray(c).some(s=>normText(s).includes('assessoria de marketing 360')) || normText(c?.plano).includes('marketing 360'); }
-function clienteIs360ByName(nome){ const c=DB.clients.find(x=>String(x.nome)===String(nome)); return clienteIs360(c); }
+function clienteIs360ByName(nome){ const c=DB.clients.find(x=>String(x.nome)===String(nome)) || (String(currentUser?.clientData?.nome||'')===String(nome||'') ? currentUser.clientData : null); return clienteIs360(c); }
 function clienteAtivo(c){ return normText(c?.status||'Ativo')==='ativo'; }
 function clientesAtivos(){ return DB.clients.filter(clienteAtivo); }
 function clienteByName(nome){ return DB.clients.find(c=>String(c.nome||'')===String(nome||'')); }
@@ -867,6 +920,11 @@ function pagamentosServicoArray(s){ return parseMaybeJsonArray(s?.pagamentos).ma
 function pagamentosPrevistosArray(s){ return parseMaybeJsonArray(s?.pagamentosPrevistos || s?.vencimentos).map(p=> typeof p==='object'?p:{}); }
 function totalPagoServico(s){ return pagamentosServicoArray(s).reduce((acc,p)=>acc+(+p.valor||0),0); }
 function pctPagoServico(s){ const total=+(s?.valorTotal||s?.valor||0); return total>0 ? Math.min(100,Math.round((totalPagoServico(s)/total)*100)) : 0; }
+function totalMateriaisServico(s){ return +(s?.totalMateriais || s?.materiaisPrevistos || 0); }
+function demandasDoServico(id){ const sid=String(id||''); return [...(DB.demands||[]), ...(DB.clientDemands||[])].filter(d=>servicoIdsArray(d).map(String).includes(sid)); }
+function demandasConcluidasDoServico(id){ return demandasDoServico(id).filter(d=>isConcluido(d.status_producao || d.lista_trello || d.status)); }
+function feitosServico(s){ return Math.max(0, +(s?.materiaisFeitosManual || s?.materiaisFeitos || 0)) + demandasConcluidasDoServico(s?.id).length; }
+function pctProducaoServico(s){ const total=totalMateriaisServico(s); return total>0 ? Math.min(100,Math.round((feitosServico(s)/total)*100)) : 0; }
 function fmtDateTimeBR(v){ if(!v)return '—'; const d=new Date(String(v).includes('T')?String(v):String(v)+'T12:00:00'); if(isNaN(d))return String(v); return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})+(String(v).includes('T')?' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''); }
 function isClienteOutrosServicos(){ return currentUser && currentUser.role!=='admin' && !clienteIs360(currentUser.clientData||{}); }
 
@@ -965,7 +1023,11 @@ async function loadAllFromSheets(){
   DB.arquivos     = (d.Arquivos    ||[]).map(r=>({...r, id:toInt(r.id)||r.id}));
   DB.notifications= (d.Notifications||[]).map(r=>({...r, id:r.id}));
   DB.metasAgencia = (d.MetasAgencia ||[]).map(r=>({...r, metaPosts: toInt(r.metaPosts), mes: String(r.mes||'').slice(0,7)}));
-  DB.servicos     = (d.Servicos   ||[]).map(r=>({...r, id:toInt(r.id)||r.id, valor:toInt(r.valor), valorTotal:toInt(r.valorTotal||r.valor)}));
+  DB.servicos     = (d.Servicos   ||[]).map(r=>({...r, id:toInt(r.id)||r.id, valor:toInt(r.valor), valorTotal:toInt(r.valorTotal||r.valor), totalMateriais:toInt(r.totalMateriais||r.materiaisPrevistos), materiaisPrevistos:toInt(r.materiaisPrevistos||r.totalMateriais), materiaisFeitosManual:toInt(r.materiaisFeitosManual||r.materiaisFeitos||0)}));
+  if(currentUser && currentUser.role!=='admin'){
+    const ownClient = DB.clients.find(c=>String(c.id)===String(currentUser.clienteId)) || DB.clients.find(c=>String(c.nome||'')===String(currentUser.clientData?.nome||''));
+    if(ownClient){ currentUser.clientData = {...(currentUser.clientData||{}), ...ownClient}; sessionStorage.setItem('portalUser', JSON.stringify(currentUser)); }
+  }
   const all=[...DB.clients,...DB.demands,...DB.clientDemands,...DB.activities,...DB.indicadores,...DB.relatorios,...DB.mercado,...DB.estrategias,...DB.calEvents,...DB.campanhas,...DB.metas,...DB.platData,...DB.topContents,...DB.arquivos,...DB.notifications,...DB.servicos].map(x=>toInt(x.id));
   if(all.length) DB.nextId=Math.max(...all, DB.nextId)+1;
 }
@@ -2444,7 +2506,10 @@ async function salvarDemanda(){
   const editId=document.getElementById('demEditId').value;
 
   if(!tit||!tip){showToast('⚠️ Preencha título e tipo.','var(--red)');return;}
-  if(!clienteIs360ByName(myClientName()) && !servicoIds.length){showToast('⚠️ Vincule a demanda a um serviço.','var(--red)');return;}
+  if(!clienteIs360ByName(myClientName())){
+    if(!servicosDoCliente(myClientName()).length){showToast('⚠️ A agência precisa cadastrar um serviço antes de você criar demandas.','var(--red)');return;}
+    if(!servicoIds.length){showToast('⚠️ Vincule a demanda a um serviço.','var(--red)');return;}
+  }
   if(currentUser.role==='viewer'){showToast('⚠️ Viewer não pode criar demandas.','var(--red)');return;}
 
   const cn=myClientName();
@@ -2721,11 +2786,17 @@ function changeACalMonth(delta){aCalMonth+=delta;if(aCalMonth<0){aCalMonth=11;aC
 function updateDemandServiceSelects(){
   const fill=(selId,wrapId,clienteNome,selected)=>{
     const sel=document.getElementById(selId), wrap=document.getElementById(wrapId); if(!sel||!wrap)return;
-    const cli=clienteByName(clienteNome); const is360=clienteIs360(cli);
+    const cli=clienteByName(clienteNome) || (String(currentUser?.clientData?.nome||'')===String(clienteNome||'') ? currentUser.clientData : null);
+    const is360=clienteIs360(cli);
     const list=servicosDoCliente(clienteNome);
-    wrap.style.display = (!clienteNome || is360) ? 'none' : 'block';
+    const shouldShow = !!clienteNome && !is360;
+    wrap.style.display = shouldShow ? 'block' : 'none';
     sel.innerHTML=list.map(s=>`<option value="${s.id}">${escapeHtml(s.nome||'Serviço')}</option>`).join('');
     if(selected) setMultiSelectValues(selId, selected);
+    const old=wrap.querySelector('.service-empty-warning'); if(old) old.remove();
+    if(shouldShow && !list.length){
+      wrap.insertAdjacentHTML('beforeend','<div class="service-empty-warning">Nenhum serviço cadastrado para este cliente. Cadastre um serviço antes de criar a demanda.</div>');
+    }
   };
   fill('dServicos','dServicosWrap',myClientName(), document.getElementById('dServicos')?.dataset.selected || '');
   fill('aDemServicos','aDemServicosWrap',document.getElementById('aDemCliente')?.value || '', document.getElementById('aDemServicos')?.dataset.selected || '');
@@ -2738,10 +2809,11 @@ function renderCServicos(){
   el.innerHTML=list.map(renderServicoCard).join('') || '<div style="color:var(--muted);font-size:12px;padding:16px;text-align:center">Nenhum serviço cadastrado ainda.</div>';
 }
 function renderServicoCard(s, admin=false){
-  const pct=pctPagoServico(s); const pago=totalPagoServico(s); const total=+(s.valorTotal||s.valor||0);
+  const pctPay=pctPagoServico(s); const pago=totalPagoServico(s); const total=+(s.valorTotal||s.valor||0);
+  const totalMat=totalMateriaisServico(s); const feitos=feitosServico(s); const concluidas=demandasConcluidasDoServico(s.id).length; const pctProd=pctProducaoServico(s);
   const prev=pagamentosPrevistosArray(s).map(p=>`<div style="font-size:11px;color:var(--muted)">• ${fmtDateTimeBR(p.dataHora||p.data||p.vencimento)} — R$ ${(+p.valor||0).toLocaleString('pt-BR')}</div>`).join('');
   const pagos=pagamentosServicoArray(s).map(p=>`<div style="font-size:11px;color:var(--muted)">• ${fmtDateTimeBR(p.dataHora||p.data)} — R$ ${(+p.valor||0).toLocaleString('pt-BR')}</div>`).join('');
-  return `<div class="service-card"><div class="service-card-head"><div><div class="service-title">${escapeHtml(s.nome||'Serviço')}</div><div class="service-meta">${escapeHtml(s.cliente||'')} • ${fmtDate(s.dataInicio)} → ${fmtDate(s.dataFim)}</div></div><span class="b ${statusColor(s.status||'Em andamento')}">${s.status||'Em andamento'}</span></div><div class="service-meta"><strong>Entregáveis:</strong> ${escapeHtml(s.entregaveis||'—')}</div><div class="service-meta"><strong>Valor:</strong> R$ ${total.toLocaleString('pt-BR')} • <strong>Pago:</strong> R$ ${pago.toLocaleString('pt-BR')}</div><div class="service-progress"><div class="service-progress-fill" style="width:${pct}%"></div></div><div class="service-meta" style="margin-top:4px">${pct}% pago</div>${prev?`<div style="margin-top:8px"><div class="detail-field-label">Pagamentos previstos</div>${prev}</div>`:''}${pagos?`<div style="margin-top:8px"><div class="detail-field-label">Pagamentos realizados</div>${pagos}</div>`:''}${admin?`<div style="display:flex;gap:6px;margin-top:10px"><button class="btn-edit" onclick="openServicoModal('${s.id}')">Editar</button><button class="btn-rm" onclick="deleteServico('${s.id}')">Remover</button></div>`:''}</div>`;
+  return `<div class="service-card"><div class="service-card-head"><div><div class="service-title">${escapeHtml(s.nome||'Serviço')}</div><div class="service-meta">${escapeHtml(s.cliente||'')} • ${fmtDate(s.dataInicio)} → ${fmtDate(s.dataFim)}</div></div><span class="b ${statusColor(s.status||'Em andamento')}">${s.status||'Em andamento'}</span></div><div class="service-meta"><strong>Entregáveis:</strong> ${escapeHtml(s.entregaveis||'—')}</div><div class="service-meta"><strong>Valor:</strong> R$ ${total.toLocaleString('pt-BR')} • <strong>Pago:</strong> R$ ${pago.toLocaleString('pt-BR')}</div><div class="service-progress-pair"><div class="service-progress-block"><div class="service-progress-row"><span>Pagamento</span><strong>${pctPay}%</strong></div><div class="service-progress"><div class="service-progress-fill" style="width:${pctPay}%"></div></div></div><div class="service-progress-block"><div class="service-progress-row"><span>Produção</span><strong>${pctProd}%</strong></div><div class="service-progress"><div class="service-progress-fill" style="width:${pctProd}%"></div></div><div class="service-meta" style="margin-top:4px">${feitos}/${totalMat||'—'} materiais ${concluidas?`• ${concluidas} concluído(s) no portal`:''}</div></div></div>${prev?`<div style="margin-top:8px"><div class="detail-field-label">Pagamentos previstos</div>${prev}</div>`:''}${pagos?`<div style="margin-top:8px"><div class="detail-field-label">Pagamentos realizados</div>${pagos}</div>`:''}${admin?`<div style="display:flex;gap:6px;margin-top:10px"><button class="btn-edit" onclick="openServicoModal('${s.id}')">Editar</button><button class="btn-rm" onclick="deleteServico('${s.id}')">Remover</button></div>`:''}</div>`;
 }
 function renderAServicos(){
   const el=document.getElementById('a-servicos-list'); if(!el)return;
@@ -2757,9 +2829,12 @@ function openServicoModal(id){
   document.getElementById('svcNome').value=s?.nome||'';
   document.getElementById('svcEntregaveis').value=s?.entregaveis||'';
   document.getElementById('svcValor').value=s?.valorTotal||s?.valor||'';
+  document.getElementById('svcTotalMateriais').value=s?.totalMateriais||s?.materiaisPrevistos||'';
+  document.getElementById('svcFeitosManual').value=s?.materiaisFeitosManual||s?.materiaisFeitos||'';
   document.getElementById('svcStatus').value=s?.status||'Em andamento';
   document.getElementById('svcInicio').value=inputDateValue(s?.dataInicio);
   document.getElementById('svcFim').value=inputDateValue(s?.dataFim);
+  const auto=document.getElementById('svcAutoInfo'); if(auto) auto.value=s ? `${demandasConcluidasDoServico(s.id).length} demanda(s) concluída(s) vinculada(s)` : 'Será calculado pelas demandas concluídas';
   renderPagamentosEditor('svcPagPrev', pagamentosPrevistosArray(s), 'prev');
   renderPagamentosEditor('svcPagReal', pagamentosServicoArray(s), 'real');
   document.getElementById('btnDeleteSvc').style.display=s?'inline-block':'none';
@@ -2775,7 +2850,7 @@ function addPagamentoRow(id){ const box=document.getElementById(id); if(!box)ret
 function collectPagamentos(id){ return Array.from(document.querySelectorAll('#'+id+' .payment-row')).map(r=>({dataHora:r.querySelector('[data-pay-date]')?.value||'', valor:+(r.querySelector('[data-pay-valor]')?.value||0), obs:r.querySelector('[data-pay-obs]')?.value||''})).filter(p=>p.dataHora||p.valor||p.obs); }
 async function saveServico(){
   const editId=document.getElementById('svcEditId').value;
-  const row={id:editId||nid(), cliente:document.getElementById('svcCliente').value, nome:document.getElementById('svcNome').value.trim(), entregaveis:document.getElementById('svcEntregaveis').value.trim(), valorTotal:+document.getElementById('svcValor').value||0, valor:+document.getElementById('svcValor').value||0, status:document.getElementById('svcStatus').value, dataInicio:document.getElementById('svcInicio').value, dataFim:document.getElementById('svcFim').value, pagamentosPrevistos:JSON.stringify(collectPagamentos('svcPagPrev')), pagamentos:JSON.stringify(collectPagamentos('svcPagReal'))};
+  const row={id:editId||nid(), cliente:document.getElementById('svcCliente').value, nome:document.getElementById('svcNome').value.trim(), entregaveis:document.getElementById('svcEntregaveis').value.trim(), valorTotal:+document.getElementById('svcValor').value||0, valor:+document.getElementById('svcValor').value||0, totalMateriais:+document.getElementById('svcTotalMateriais').value||0, materiaisPrevistos:+document.getElementById('svcTotalMateriais').value||0, materiaisFeitosManual:+document.getElementById('svcFeitosManual').value||0, status:document.getElementById('svcStatus').value, dataInicio:document.getElementById('svcInicio').value, dataFim:document.getElementById('svcFim').value, pagamentosPrevistos:JSON.stringify(collectPagamentos('svcPagPrev')), pagamentos:JSON.stringify(collectPagamentos('svcPagReal'))};
   if(!row.cliente||!row.nome){showToast('⚠️ Cliente e nome são obrigatórios.','var(--red)');return;}
   showLoading('Salvando serviço…');
   const ix=DB.servicos.findIndex(x=>String(x.id)===String(row.id)); if(ix>=0)DB.servicos[ix]=row; else DB.servicos.push(row);
@@ -3343,7 +3418,10 @@ async function saveADemand(){
   };
 
   if(!row.titulo){showToast('⚠️ Título obrigatório.','var(--red)');return;}
-  if(!clienteIs360ByName(row.cliente) && !servicoIds.length){showToast('⚠️ Vincule a demanda a um serviço.','var(--red)');return;}
+  if(!clienteIs360ByName(row.cliente)){
+    if(!servicosDoCliente(row.cliente).length){showToast('⚠️ Cadastre um serviço para este cliente antes de criar a demanda.','var(--red)');return;}
+    if(!servicoIds.length){showToast('⚠️ Vincule a demanda a um serviço.','var(--red)');return;}
+  }
 
   showLoading(editId?'Atualizando demanda…':'Criando demanda…', { demand:true, progress:8, step:'Preparando briefing' });
 
