@@ -352,6 +352,17 @@ tr:hover td{background:rgba(255,255,255,.015)}
 @media(max-width:720px){.service-progress-pair{grid-template-columns:1fr}}
 .service-empty-warning{font-size:11px;color:var(--muted);background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:10px;padding:9px;margin-top:7px}
 
+
+/* CRM / Histórico / Reuniões / Aprovação Premium */
+.crm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.crm-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;min-height:96px}
+.crm-card .label{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.crm-card .value{font-size:26px;font-weight:900;line-height:1;color:var(--text)}
+.crm-card .sub{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4}.crm-chart-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}.crm-chart{width:100%;height:260px;overflow:hidden}.crm-chart svg{width:100%;height:100%;display:block}.crm-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.crm-legend span{font-size:10px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}.crm-dot{width:8px;height:8px;border-radius:99px}.history-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.history-filters select,.history-filters input{background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:9px 10px;font-size:12px}.history-list{display:flex;flex-direction:column;gap:8px}.history-item{display:grid;grid-template-columns:1.4fr .8fr .8fr .7fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:12px 14px}.history-item strong{font-size:12px}.history-item small{font-size:10px;color:var(--muted)}.meeting-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}.meeting-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.meeting-title{font-size:14px;font-weight:900}.meeting-meta{font-size:11px;color:var(--muted);margin-top:3px}.meeting-summary{font-size:12px;color:var(--text);line-height:1.55;margin-top:10px;white-space:pre-wrap}.meeting-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.meeting-links a{font-size:11px;color:var(--blue);text-decoration:none;border:1px solid var(--border);background:var(--card2);padding:6px 8px;border-radius:8px}.approval-progress-shell{width:100%;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px 14px;box-shadow:0 16px 50px rgba(0,0,0,.18)}.approval-progress-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:9px}.approval-progress-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.approval-progress-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:99px;transition:width .25s}.approval-send-overlay{position:fixed;inset:0;background:rgba(14,12,26,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:5000}.approval-send-card{width:min(88vw,330px);background:linear-gradient(180deg,var(--card),var(--sidebar));border:1px solid var(--border);border-radius:22px;padding:24px;text-align:center;box-shadow:0 30px 100px rgba(0,0,0,.48)}.approval-spinner{width:42px;height:42px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--orange);border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}.approval-single-action{display:flex;gap:8px;margin-top:12px}.approval-single-action button{width:100%;border-radius:12px;padding:12px 14px;font-size:12px;font-weight:900;cursor:pointer}.approval-single-action .alt{background:var(--card2);border:1px solid var(--border);color:var(--text)}.approval-single-action .ok{background:rgba(46,204,113,.14);border:1px solid rgba(46,204,113,.45);color:var(--green)}.approval-item-actions button.hidden-choice{display:none}.approval-item-actions button.full-choice{flex:1 1 100%}.approval-done-note{font-size:11px;color:var(--muted);background:rgba(46,204,113,.08);border:1px solid rgba(46,204,113,.2);border-radius:10px;padding:9px 10px;margin-top:10px}.aprov-carousel-track{touch-action:pan-x}.approval-app-card{width:100%;border-radius:24px;overflow:hidden;background:var(--sidebar);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 80px rgba(0,0,0,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.crm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.history-item{grid-template-columns:1fr}.crm-chart{height:230px}}
+@media(max-width:560px){#aprovContent{max-width:100%!important;padding:16px 12px 120px!important}.approval-item-card{border-radius:20px;padding:12px}.approval-item-actions{gap:7px}.approval-item-actions button,.approval-single-action button{padding:13px 10px;border-radius:13px}.aprov-car-btn{width:30px;height:30px}.approval-progress-shell{position:sticky;top:58px;z-index:9}.crm-grid{grid-template-columns:1fr}.history-filters{display:grid;grid-template-columns:1fr 1fr}.history-filters select,.history-filters input{min-width:0;width:100%}}
+
 </style>
 </head>
 <body>
@@ -415,6 +426,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
     </div>
 
     <!-- Preview social -->
+    <div id="aprovProgressBox" class="approval-progress-shell" style="display:none"><div class="approval-progress-top"><span>Progresso da análise</span><strong id="aprovProgressText">0/0</strong></div><div class="approval-progress-bar"><div class="approval-progress-fill" id="aprovProgressFill" style="width:0%"></div></div></div>
     <div id="aprovPreviewContainer" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px"></div>
 
     <!-- Legenda expandida -->
@@ -482,6 +494,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="ni active" onclick="cNav('overview',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="nl">Visão Geral</span></div>
 <div class="ni" onclick="cNav('demands',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span class="nl">Demandas</span></div>
 <div class="ni" onclick="cNav('services',this)" data-extra="services"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></svg><span class="nl">Serviços</span></div>
+<div class="ni" onclick="cNav('reunioes',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 10h8M8 14h5"/></svg><span class="nl">Reuniões</span></div>
 <div class="ni" onclick="cNav('indicadores',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nl">Indicadores</span></div>
 <div class="ni" onclick="cNav('relatorios',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="nl">Relatórios</span></div>
 <div class="ni" onclick="cNav('mercado',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg><span class="nl">Mercado</span></div>
@@ -499,6 +512,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="content">
 <div class="section active" id="c-overview"><div class="kpi-grid" id="c-kpi-overview"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="c-ov-act-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Score do Cliente</div></div><div class="sw" id="c-score-ring"><div style="width:68px;height:68px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">78</div></div><div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px">Colaboração excelente</div><div id="c-score-rows"></div></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas do Mês</div></div><div id="c-metas-list"></div></div></div>
 <div class="section" id="c-services"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Serviços contratados</div></div><div id="c-services-list"></div></div></div>
+<div class="section" id="c-reunioes"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Reuniões</div></div><div id="c-reunioes-list"></div></div></div>
 <div class="section" id="c-activities" style="display:none"><!-- Aba removida: tudo agora é Demandas --></div>
 <div class="section" id="c-demands"><div class="dem-form" id="demFormWrap"><h3 style="font-size:15px;font-weight:800;margin-bottom:4px" id="demFormTitle">➕ Nova Demanda</h3><input type="hidden" id="demEditId" value=""><div class="fr"><div class="fg2"><label>Título</label><input id="dTit"/></div><div class="fg2"><label>Tipo</label><select id="dTip" onchange="onDemTipoChange(this.value)"><option value="">Selecione...</option><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="dPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="dPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Responsável</label><input id="dResp" readonly style="background:var(--card2);color:var(--muted);cursor:not-allowed" placeholder="Definido pelo tipo"/></div><div class="fg2"><label>Descrição</label><textarea id="dDes" placeholder="Detalhe cores, referências, medidas..."></textarea></div><div class="fg2"><label>Material de base</label><input id="dLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="dWpp" style="width:16px;height:16px;cursor:pointer"/><label for="dWpp" style="font-size:13px;color:var(--muted);cursor:pointer">Material enviado pelo WhatsApp</label></div></div><div class="fg2"><label>Meta de posts</label><label class="pub-toggle" for="dPublicacao"><input type="checkbox" id="dPublicacao" checked/><span>Contar como publicação</span></label></div><div class="fg2" id="dServicosWrap" style="display:none"><label>Serviço vinculado</label><select id="dServicos" multiple size="3" class="client-select"></select><div class="mini-select-note">Obrigatório para clientes de outros serviços.</div></div><div style="display:flex;gap:10px;margin-top:8px">
   <button onclick="salvarDemanda()" class="btn-save" id="demBtnSave">Enviar Demanda</button>
@@ -542,6 +556,8 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="ani" onclick="aNav('a-campanhas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Campanhas</span></div>
 <div class="ani" onclick="aNav('a-metas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/></svg><span>Metas</span></div>
 <div class="ani" onclick="aNav('a-agencia',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg><span>Agência</span></div>
+<div class="ani" onclick="aNav('a-historico',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-7"/></svg><span>Histórico</span></div>
+<div class="ani" onclick="aNav('a-reunioes',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span>Reuniões</span></div>
 <div class="ani" onclick="aNav('a-briefings',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Briefings</span></div>
 <div class="ani" onclick="aNav('a-alertas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>Alertas</span></div>
 <div class="ani" onclick="aNav('a-upload',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload</span></div>
@@ -559,6 +575,16 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="admin-content">
 <div class="asec active" id="a-dash">
 <div class="kpi-grid" id="a-dash-kpis"></div>
+
+<div id="a-dash-crm">
+  <div class="crm-grid" id="crmKpis"></div>
+  <div class="g2">
+    <div class="crm-chart-wrap"><div class="ct"><div class="ct-left"><div class="ctd"></div>Produções por mês por cliente</div></div><div class="crm-chart" id="chartProdMesCliente"></div><div class="crm-legend" id="legendProdMesCliente"></div></div>
+    <div class="crm-chart-wrap"><div class="ct"><div class="ct-left"><div class="ctd"></div>Produções por tipo de serviço por dia</div></div><div class="crm-chart" id="chartProdTipoDia"></div></div>
+  </div>
+  <div class="crm-chart-wrap"><div class="ct"><div class="ct-left"><div class="ctd"></div>Ticket médio por serviço</div></div><div id="ticketServicoBox"></div></div>
+</div>
+
 <div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Serviços</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
 <div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas</div></div><div id="a-dash-metas"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📅 Próximos Eventos</div></div><div id="a-dash-events"></div></div></div>
 </div>
@@ -589,7 +615,20 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="kpi-grid" id="a-agencia-kpis"></div>
 <div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📊 Produção por Cliente — Mês selecionado</div><button onclick="openAgenciaMetaModal()" class="btn-add">+ Definir Meta</button></div><div id="a-agencia-clientes"></div></div>
 <div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📈 Histórico Mensal (últimos 12 meses)</div></div><div id="a-agencia-historico"></div></div>
-</div><div class="asec" id="a-briefings">
+</div>
+<div class="asec" id="a-historico">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap"><div style="font-size:14px;color:var(--muted)">Histórico gerencial de produções, acessos e materiais por cliente.</div></div>
+  <div class="history-filters"><select id="histCliente" onchange="renderHistoricoAdmin()"><option value="">Todos os clientes</option></select><input type="month" id="histMes" onchange="renderHistoricoAdmin()"><select id="histTipo" onchange="renderHistoricoAdmin()"><option value="">Todos os tipos</option><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Outro</option></select></div>
+  <div class="crm-grid" id="histKpis"></div>
+  <div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Produções</div></div><div class="history-list" id="histList"></div></div>
+</div>
+<div class="asec" id="a-reunioes">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Mapas mentais, resumos e próximos passos de reuniões.</div><button onclick="openReuniaoModal()" class="btn-add">+ Nova Reunião</button></div>
+  <div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fReunCliente" onchange="renderAReunioes()"><option value="">Todos</option></select></div>
+  <div id="a-reunioes-list"></div>
+</div>
+
+<div class="asec" id="a-briefings">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
     <div style="font-size:14px;color:var(--muted)">Briefings dos clientes</div>
   </div>
@@ -740,6 +779,28 @@ tr:hover td{background:rgba(255,255,255,.015)}
 .approval-grid-review .approval-grid-media img{width:100%;height:100%;object-fit:contain}
 .approval-grid-review .approval-grid-actions{padding:6px;display:flex;flex-direction:column;gap:5px}
 
+
+
+/* Ajuste final da página pública de aprovação — comportamento premium/mobile */
+@media(max-width:640px){
+  #aprovacaoPage{background:radial-gradient(circle at top,var(--card2) 0%,var(--bg) 46%,#070510 100%)!important}
+  #aprovacaoPage > div:first-child{padding:12px 14px!important;backdrop-filter:blur(12px);background:rgba(15,12,27,.84)!important}
+  #aprovContent{max-width:100%!important;padding:16px 12px 118px!important;gap:14px!important}
+  #aprovContent h2{font-size:18px!important;line-height:1.22!important}
+  .approval-progress-shell{border-radius:18px!important;padding:12px!important}
+  .approval-item-card{border-radius:22px!important;padding:12px!important;box-shadow:0 18px 70px rgba(0,0,0,.32)}
+  .approval-app-card{border-radius:22px!important;box-shadow:0 20px 80px rgba(0,0,0,.38)}
+  .approval-item-actions{gap:10px!important;margin-top:12px!important}
+  .approval-item-actions button{min-height:48px!important;border-radius:15px!important;font-size:13px!important}
+  .approval-grid-review{gap:3px!important}
+  .approval-grid-review .approval-grid-review-cell{border-radius:10px!important}
+  .approval-grid-review .approval-grid-actions{padding:5px!important;gap:5px!important}
+  .approval-grid-review .approval-grid-actions .approval-item-actions{flex-direction:column;margin-top:0!important}
+  .approval-grid-review .approval-grid-actions .approval-item-actions button{min-height:36px!important;font-size:10px!important;padding:7px 5px!important;border-radius:10px!important}
+  #aprovBarForm{padding:12px 12px calc(12px + env(safe-area-inset-bottom))!important;border-radius:20px 20px 0 0;box-shadow:0 -24px 80px rgba(0,0,0,.42)}
+  #aprovComentario{min-height:96px!important;border-radius:14px!important;font-size:14px!important}
+  .approval-send-card{border-radius:24px!important;padding:26px 22px!important}
+}
 </style>
 
 <!-- ═══════════════════════════════════════════════════
@@ -776,6 +837,9 @@ tr:hover td{background:rgba(255,255,255,.015)}
     </div>
   </div>
 </div>
+
+<div class="modal-bg" id="reuniaoModal"><div class="modal"><h3 id="reuniaoModalTitle">Nova Reunião</h3><input type="hidden" id="reunEditId" value=""><div class="fr"><div class="fg2"><label>Cliente</label><select id="reunCliente" class="client-select"></select></div><div class="fg2"><label>Data e hora</label><input id="reunData" type="datetime-local"></div></div><div class="fg2"><label>Título</label><input id="reunTitulo" placeholder="Ex.: Reunião de planejamento mensal"></div><div class="fg2"><label>Participantes</label><input id="reunParticipantes" placeholder="Nomes separados por vírgula"></div><div class="fg2"><label>Resumo da reunião</label><textarea id="reunResumo" style="min-height:100px" placeholder="Resumo objetivo dos principais pontos..."></textarea></div><div class="fg2"><label>Descrição / Observações</label><textarea id="reunDescricao" style="min-height:80px" placeholder="Detalhes, contexto ou observações internas..."></textarea></div><div class="fr"><div class="fg2"><label>Mapa mental / link</label><input id="reunMapa" placeholder="Link do Drive, Miro, PDF ou imagem"></div><div class="fg2"><label>Anexos / links extras</label><input id="reunLinks" placeholder="Separe links por vírgula"></div></div><div class="fg2"><label>Próximos passos</label><textarea id="reunProximos" style="min-height:80px" placeholder="Ações, responsáveis e prazos..."></textarea></div><div class="fr"><div class="fg2"><label>Status</label><select id="reunStatus"><option>Realizada</option><option>Pendente</option><option>Cancelada</option></select></div><div class="fg2"><label>Visibilidade</label><select id="reunVisivel"><option value="SIM">Visível para cliente</option><option value="NAO">Somente admin</option></select></div></div><div class="modal-btns"><button class="btn-save" onclick="saveReuniao()">Salvar</button><button class="btn-cancel" onclick="closeModal('reuniaoModal')">Cancelar</button><button class="btn-danger" id="btnDeleteReuniao" onclick="deleteReuniao(document.getElementById('reunEditId').value)" style="display:none">Remover</button></div></div></div>
+
 <div class="modal-bg" id="servicoModal">
   <div class="modal" style="max-width:720px">
     <h3 id="servicoModalTitle">Novo Serviço</h3>
@@ -866,15 +930,15 @@ let sessionToken = null;
 let DB = {
   clients:[], demands:[], clientDemands:[], activities:[], indicadores:[],
   platData:[], topContents:[], relatorios:[], mercado:[], estrategias:[],
-  calEvents:[], campanhas:[], metas:[], arquivos:[], notifications:[], users:[], servicos:[],
-  metasAgencia:[], servicos:[],
+  calEvents:[], campanhas:[], metas:[], arquivos:[], notifications:[], users:[], reunioes:[], loginLogs:[], servicos:[],
+  metasAgencia:[], servicos:[], reunioes:[], loginLogs:[],
   nextId: 1000
 };
 const FALLBACK = {
   clients:[{id:1,nome:'Cliente Demo',ini:'D',emp:'Empresa Demo',plano:'Marketing 360°',status:'Ativo',drive:''}],
   demands:[], activities:[], indicadores:[], platData:[], topContents:[],
   relatorios:[], mercado:[], estrategias:[], calEvents:[], campanhas:[], metas:[],
-  arquivos:[], notifications:[], users:[]
+  arquivos:[], notifications:[], users:[], reunioes:[], loginLogs:[]
 };
 function nid(){ return ++DB.nextId; }
 
@@ -1024,11 +1088,13 @@ async function loadAllFromSheets(){
   DB.notifications= (d.Notifications||[]).map(r=>({...r, id:r.id}));
   DB.metasAgencia = (d.MetasAgencia ||[]).map(r=>({...r, metaPosts: toInt(r.metaPosts), mes: String(r.mes||'').slice(0,7)}));
   DB.servicos     = (d.Servicos   ||[]).map(r=>({...r, id:toInt(r.id)||r.id, valor:toInt(r.valor), valorTotal:toInt(r.valorTotal||r.valor), totalMateriais:toInt(r.totalMateriais||r.materiaisPrevistos), materiaisPrevistos:toInt(r.materiaisPrevistos||r.totalMateriais), materiaisFeitosManual:toInt(r.materiaisFeitosManual||r.materiaisFeitos||0)}));
+  DB.reunioes     = (d.Reunioes   ||[]).map(r=>({...r, id:toInt(r.id)||r.id}));
+  DB.loginLogs    = (d.LoginLogs  ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
   if(currentUser && currentUser.role!=='admin'){
     const ownClient = DB.clients.find(c=>String(c.id)===String(currentUser.clienteId)) || DB.clients.find(c=>String(c.nome||'')===String(currentUser.clientData?.nome||''));
     if(ownClient){ currentUser.clientData = {...(currentUser.clientData||{}), ...ownClient}; sessionStorage.setItem('portalUser', JSON.stringify(currentUser)); }
   }
-  const all=[...DB.clients,...DB.demands,...DB.clientDemands,...DB.activities,...DB.indicadores,...DB.relatorios,...DB.mercado,...DB.estrategias,...DB.calEvents,...DB.campanhas,...DB.metas,...DB.platData,...DB.topContents,...DB.arquivos,...DB.notifications,...DB.servicos].map(x=>toInt(x.id));
+  const all=[...DB.clients,...DB.demands,...DB.clientDemands,...DB.activities,...DB.indicadores,...DB.relatorios,...DB.mercado,...DB.estrategias,...DB.calEvents,...DB.campanhas,...DB.metas,...DB.platData,...DB.topContents,...DB.arquivos,...DB.notifications,...DB.servicos,...DB.reunioes].map(x=>toInt(x.id));
   if(all.length) DB.nextId=Math.max(...all, DB.nextId)+1;
 }
 function loadFallback(){
@@ -1343,9 +1409,10 @@ function cNav(id,el){
   if(id==='drive'){updateClientDriveLabel();renderClientFiles();}
   if(id==='demands') renderCDemandsKanban();
   if(id==='services') renderCServicos();
+  if(id==='reunioes') renderCReunioes();
   if(id==='briefing') renderCBriefing();
 }
-const aTitles={'a-dash':'Dashboard','a-clients':'Clientes','a-servicos':'Serviços','a-demands':'Demandas','a-indicadores':'Indicadores','a-relatorios':'Relatórios','a-mercado':'Mercado','a-estrategias':'Estratégias','a-calendario':'Calendário','a-campanhas':'Campanhas','a-metas':'Metas','a-agencia':'Agência','a-briefings':'Briefings','a-alertas':'Alertas','a-upload':'Upload'};
+const aTitles={'a-dash':'Dashboard','a-clients':'Clientes','a-servicos':'Serviços','a-demands':'Demandas','a-indicadores':'Indicadores','a-relatorios':'Relatórios','a-mercado':'Mercado','a-estrategias':'Estratégias','a-calendario':'Calendário','a-campanhas':'Campanhas','a-metas':'Metas','a-agencia':'Agência','a-historico':'Histórico','a-reunioes':'Reuniões','a-briefings':'Briefings','a-alertas':'Alertas','a-upload':'Upload'};
 function aNav(id,el){
   document.querySelectorAll('.asec').forEach(s=>s.classList.remove('active'));
   const target = document.getElementById(id);
@@ -1359,18 +1426,20 @@ function aNav(id,el){
   if(id==='a-servicos') renderAServicos();
   if(id==='a-agencia') renderAgencia();
   if(id==='a-briefings') renderBriefingListaAdmin();
+  if(id==='a-historico') renderHistoricoAdmin();
+  if(id==='a-reunioes') renderAReunioes();
 }
 /* Navegar para aba pelo ID (usado nos KPI clicáveis do admin) */
 function aGoTo(id){
   const navItems = document.querySelectorAll('.ani');
   // Sidebar admin agora: dash, clients, demands, indicadores, relatorios, mercado, estrategias, calendario, campanhas, metas, agencia, alertas, upload
-  const map = {'a-dash':0,'a-clients':1,'a-demands':2,'a-indicadores':3,'a-relatorios':4,'a-mercado':5,'a-estrategias':6,'a-calendario':7,'a-campanhas':8,'a-metas':9,'a-agencia':10,'a-briefings':11,'a-alertas':12,'a-upload':13};
+  const map = {'a-dash':0,'a-clients':1,'a-servicos':2,'a-demands':3,'a-indicadores':4,'a-relatorios':5,'a-mercado':6,'a-estrategias':7,'a-calendario':8,'a-campanhas':9,'a-metas':10,'a-agencia':11,'a-historico':12,'a-reunioes':13,'a-briefings':14,'a-alertas':15,'a-upload':16};
   const el = navItems[map[id]];
   aNav(id, el);
 }
 function cGoTo(sectionId){
   // Sidebar do cliente: overview, demands, indicadores, relatorios, mercado, estrategias, calendario, campanhas, drive, briefing, preferencias, support
-  const map = {overview:0,demands:1,indicadores:2,relatorios:3,mercado:4,estrategias:5,calendario:6,campanhas:7,drive:8,briefing:9,preferencias:10,support:11};
+  const map = {overview:0,demands:1,services:2,reunioes:3,indicadores:4,relatorios:5,mercado:6,estrategias:7,calendario:8,campanhas:9,drive:10,briefing:11,preferencias:12,support:13};
   const navItems = document.querySelectorAll('#clientApp .ni');
   const el = navItems[map[sectionId]];
   cNav(sectionId, el);
@@ -2883,6 +2952,44 @@ function renderClientGroupCards(){
   const section=(titulo,list)=>`<div class="client-group-card"><div class="client-group-title"><span>${titulo}</span><span>${list.length}</span></div><div class="client-group-list">${list.map(c=>`<div class="client-group-item" onclick="editClientModal(${c.id})"><div class="client-group-name">${escapeHtml(c.nome||'Cliente')}</div><div class="client-group-meta">${escapeHtml(servicosResumoCliente(c))}</div></div>`).join('')||'<div style="color:var(--muted);font-size:12px;padding:8px">Nenhum cliente ativo.</div>'}</div></div>`;
   return section('Clientes de Marketing 360º', activeMarketingClients()) + section('Clientes de Outros Serviços', activeOtherClients());
 }
+
+function normalizeMoney(v){return +String(v||0).replace(/\./g,'').replace(',','.')||0;}
+function demDateRef(d){return String(d.dataConclusao||d.prazo||d.criadoEm||d.createdAt||'').slice(0,10);}
+function demMesRef(d){return demDateRef(d).slice(0,7);}
+function demTipoServico(d){return String(d.tipo||'Outro')||'Outro';}
+function moedaBR(v){return (+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function prodConcluidas(){return [...(DB.demands||[]),...(DB.clientDemands||[])].filter(d=>isConcluido(d.status_producao||d.lista_trello||d.status));}
+function renderDashboardCRM(allDem, mesRef){
+  const el=document.getElementById('crmKpis'); if(!el)return;
+  const concl=prodConcluidas();
+  const serv=(DB.servicos||[]);
+  const ativos360=activeMarketingClients();
+  const fat360=ativos360.reduce((a,c)=>a+(+c.valor||0),0);
+  const fatServ=serv.reduce((a,s)=>a+(+s.valorTotal||+s.valor||0),0);
+  const recebido=serv.reduce((a,s)=>a+totalPagoServico(s),0);
+  const ticket360=ativos360.length?fat360/ativos360.length:0;
+  const acessosMes=(DB.loginLogs||[]).filter(l=>String(l.mes||String(l.dataHora||'').slice(0,7))===mesRef).length;
+  el.innerHTML=`<div class="crm-card"><div class="label">Faturamento contratado</div><div class="value" style="color:var(--green)">${moedaBR(fat360+fatServ)}</div><div class="sub">360º + serviços avulsos</div></div><div class="crm-card"><div class="label">Recebido em serviços</div><div class="value" style="color:var(--orange)">${moedaBR(recebido)}</div><div class="sub">pagamentos registrados</div></div><div class="crm-card"><div class="label">Ticket médio 360º</div><div class="value" style="color:var(--blue)">${moedaBR(ticket360)}</div><div class="sub">${ativos360.length} cliente(s) ativo(s)</div></div><div class="crm-card"><div class="label">Acessos no mês</div><div class="value">${acessosMes}</div><div class="sub">logins registrados por cliente</div></div>`;
+  renderLineChartProdCliente(concl);
+  renderBarChartTipoDia(concl);
+  renderTicketServico();
+}
+function chartColor(i){return ['#e8541a','#4a9eff','#2ecc71','#f1c40f','#9b59b6','#e74c3c','#1abc9c','#ff7f50','#8e44ad','#3498db'][i%10];}
+function lastMonths(n=6){const a=[];const d=new Date();for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);a.push(`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`);}return a;}
+function renderLineChartProdCliente(list){const box=document.getElementById('chartProdMesCliente');const leg=document.getElementById('legendProdMesCliente');if(!box)return;const months=lastMonths(6);const clientes=[...new Set(list.map(d=>d.cliente).filter(Boolean))].slice(0,8);const max=Math.max(1,...clientes.flatMap(c=>months.map(m=>list.filter(d=>d.cliente===c&&demMesRef(d)===m).length)));const W=760,H=250,p=32;let svg=`<svg viewBox="0 0 ${W} ${H}">`+months.map((m,i)=>{const x=p+i*(W-p*2)/(months.length-1||1);return `<line x1="${x}" y1="${p}" x2="${x}" y2="${H-p}" stroke="rgba(255,255,255,.06)"/><text x="${x}" y="${H-8}" fill="#8b87a8" font-size="10" text-anchor="middle">${m.slice(5)}</text>`}).join('');clientes.forEach((c,ci)=>{const pts=months.map((m,i)=>{const val=list.filter(d=>d.cliente===c&&demMesRef(d)===m).length;const x=p+i*(W-p*2)/(months.length-1||1);const y=H-p-(val/max)*(H-p*2);return [x,y,val];});svg+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="${chartColor(ci)}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`+pts.map(pt=>`<circle cx="${pt[0]}" cy="${pt[1]}" r="3" fill="${chartColor(ci)}"><title>${c}: ${pt[2]}</title></circle>`).join('');});svg+='</svg>';box.innerHTML=svg; if(leg)leg.innerHTML=clientes.map((c,i)=>`<span><i class="crm-dot" style="background:${chartColor(i)}"></i>${escapeHtml(c)}</span>`).join('')||'<span>Sem produções concluídas.</span>';}
+function renderBarChartTipoDia(list){const box=document.getElementById('chartProdTipoDia');if(!box)return;const days=[...new Set(list.map(d=>demDateRef(d)).filter(Boolean))].sort().slice(-10);const tipos=[...new Set(list.map(d=>demTipoServico(d)).filter(Boolean))].slice(0,6);const max=Math.max(1,...days.map(day=>list.filter(d=>demDateRef(d)===day).length));const W=760,H=250,p=34,bw=(W-p*2)/(days.length||1);let svg=`<svg viewBox="0 0 ${W} ${H}">`;days.forEach((day,di)=>{let y=H-p;tipos.forEach((t,ti)=>{const val=list.filter(d=>demDateRef(d)===day&&demTipoServico(d)===t).length;const h=(val/max)*(H-p*2);if(val){svg+=`<rect x="${p+di*bw+5}" y="${y-h}" width="${Math.max(4,bw-10)}" height="${h}" fill="${chartColor(ti)}"><title>${t}: ${val}</title></rect>`;y-=h;}});svg+=`<text x="${p+di*bw+bw/2}" y="${H-8}" fill="#8b87a8" font-size="10" text-anchor="middle">${day.slice(8)}</text>`;});svg+='</svg>';box.innerHTML=svg;}
+function renderTicketServico(){const box=document.getElementById('ticketServicoBox');if(!box)return;const ativos360=activeMarketingClients();const ticket360=ativos360.length?ativos360.reduce((a,c)=>a+(+c.valor||0),0)/ativos360.length:0;const grupos={'Assessoria de Marketing 360º':{total:ticket360*ativos360.length,qtd:ativos360.length}};(DB.servicos||[]).forEach(s=>{const tipo=s.tipoServico||s.tipo||s.nome||'Outros serviços';if(!grupos[tipo])grupos[tipo]={total:0,qtd:0};grupos[tipo].total+=(+s.valorTotal||+s.valor||0);grupos[tipo].qtd++;});box.innerHTML=Object.entries(grupos).map(([k,v])=>`<div class="si2"><span>${escapeHtml(k)}</span><span style="font-weight:900;color:var(--orange)">${moedaBR(v.qtd?v.total/v.qtd:0)}</span><small style="color:var(--muted);margin-left:8px">${v.qtd} contrato(s)</small></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Sem dados.</div>';}
+function renderHistoricoAdmin(){populateAllSelects();const cli=document.getElementById('histCliente')?.value||'';const mes=document.getElementById('histMes')?.value||'';const tipo=document.getElementById('histTipo')?.value||'';let list=prodConcluidas().filter(d=>(!cli||d.cliente===cli)&&(!mes||demMesRef(d)===mes)&&(!tipo||String(d.tipo||'')===tipo));list=list.sort((a,b)=>String(demDateRef(b)).localeCompare(String(demDateRef(a))));const k=document.getElementById('histKpis');if(k){const acessos=(DB.loginLogs||[]).filter(l=>(!cli||String(l.cliente||'')===cli)&&(!mes||String(l.mes||String(l.dataHora||'').slice(0,7))===mes)).length;const alter=(DB.historicoAprovacoes||[]).filter?.(()=>false)?.length||0;k.innerHTML=`<div class="crm-card"><div class="label">Produções</div><div class="value">${list.length}</div><div class="sub">inclui demandas arquivadas</div></div><div class="crm-card"><div class="label">Acessos</div><div class="value">${acessos}</div><div class="sub">logins no período</div></div><div class="crm-card"><div class="label">Publicações</div><div class="value">${list.filter(isPublicacaoDemanda).length}</div><div class="sub">contaram na meta</div></div><div class="crm-card"><div class="label">Última entrega</div><div class="value" style="font-size:18px">${list[0]?fmtDate(demDateRef(list[0])):'—'}</div><div class="sub">data de referência</div></div>`;}const el=document.getElementById('histList');if(el)el.innerHTML=list.map(d=>`<div class="history-item"><div><strong>${escapeHtml(d.titulo||'Sem título')}</strong><br><small>${escapeHtml(d.cliente||'')} • ${escapeHtml(d.tipo||'—')}</small></div><div><small>Serviço</small><br><strong>${escapeHtml(servicosNomesDaDemanda(d)||'—')}</strong></div><div><small>Data</small><br><strong>${fmtDate(demDateRef(d))}</strong></div><div><small>Status</small><br><span class="b bgr">Concluído</span></div><div style="display:flex;gap:6px;justify-content:flex-end"><button class="btn-edit" onclick="detailDemanda(${d.id})">Ver</button>${d.materialLink?`<a class="btn-edit" href="${d.materialLink}" target="_blank" style="text-decoration:none">Drive</a>`:''}</div></div>`).join('')||'<div style="color:var(--muted);font-size:12px;padding:18px;text-align:center">Sem produções no filtro.</div>';}
+function linksFromText(v){return String(v||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean);}
+function renderMeetingCard(r,admin=false){const links=[r.mapaMental,r.links].flatMap(linksFromText).filter(Boolean);return `<div class="meeting-card"><div class="meeting-head"><div><div class="meeting-title">${escapeHtml(r.titulo||'Reunião')}</div><div class="meeting-meta">${escapeHtml(r.cliente||'')} • ${fmtDateTimeBR(r.dataHora||r.data)} • ${escapeHtml(r.participantes||'')}</div></div><span class="b ${statusColor(r.status||'Realizada')}">${r.status||'Realizada'}</span></div>${r.resumo?`<div class="meeting-summary">${escapeHtml(r.resumo)}</div>`:''}${r.proximosPassos?`<div class="meeting-summary"><strong>Próximos passos:</strong>\n${escapeHtml(r.proximosPassos)}</div>`:''}${links.length?`<div class="meeting-links">${links.map((l,i)=>`<a href="${l.startsWith('http')?l:'https://'+l}" target="_blank">${i===0?'Mapa mental':'Anexo '+i}</a>`).join('')}</div>`:''}${admin?`<div style="display:flex;gap:6px;margin-top:12px"><button class="btn-edit" onclick="openReuniaoModal('${r.id}')">Editar</button><button class="btn-rm" onclick="deleteReuniao('${r.id}')">Remover</button></div>`:''}</div>`;}
+function renderAReunioes(){populateAllSelects();const f=document.getElementById('fReunCliente')?.value||'';const list=(DB.reunioes||[]).filter(r=>!f||r.cliente===f).sort((a,b)=>String(b.dataHora||b.data||'').localeCompare(String(a.dataHora||a.data||'')));const el=document.getElementById('a-reunioes-list');if(el)el.innerHTML=list.map(r=>renderMeetingCard(r,true)).join('')||'<div class="card" style="color:var(--muted);font-size:12px;text-align:center">Nenhuma reunião cadastrada.</div>';}
+function renderCReunioes(){const cn=myClientName();const list=(DB.reunioes||[]).filter(r=>String(r.cliente||'')===cn&&String(r.visivelCliente||'SIM').toUpperCase()!=='NAO').sort((a,b)=>String(b.dataHora||b.data||'').localeCompare(String(a.dataHora||a.data||'')));const el=document.getElementById('c-reunioes-list');if(el)el.innerHTML=list.map(r=>renderMeetingCard(r,false)).join('')||'<div style="color:var(--muted);font-size:12px;padding:16px;text-align:center">Nenhuma reunião disponível.</div>';}
+function openReuniaoModal(id){populateAllSelects();const r=(DB.reunioes||[]).find(x=>String(x.id)===String(id));document.getElementById('reunEditId').value=r?.id||'';document.getElementById('reunCliente').value=r?.cliente||'';document.getElementById('reunData').value=inputDateTimeValue(r?.dataHora||r?.data);document.getElementById('reunTitulo').value=r?.titulo||'';document.getElementById('reunParticipantes').value=r?.participantes||'';document.getElementById('reunResumo').value=r?.resumo||'';document.getElementById('reunDescricao').value=r?.descricao||'';document.getElementById('reunMapa').value=r?.mapaMental||'';document.getElementById('reunLinks').value=r?.links||'';document.getElementById('reunProximos').value=r?.proximosPassos||'';document.getElementById('reunStatus').value=r?.status||'Realizada';document.getElementById('reunVisivel').value=r?.visivelCliente||'SIM';document.getElementById('btnDeleteReuniao').style.display=r?'inline-block':'none';document.getElementById('reuniaoModalTitle').textContent=r?'Editar Reunião':'Nova Reunião';document.getElementById('reuniaoModal').classList.add('show');}
+async function saveReuniao(){const editId=document.getElementById('reunEditId').value;const row={id:editId||nid(),cliente:document.getElementById('reunCliente').value,titulo:document.getElementById('reunTitulo').value.trim(),dataHora:document.getElementById('reunData').value,participantes:document.getElementById('reunParticipantes').value.trim(),resumo:document.getElementById('reunResumo').value.trim(),descricao:document.getElementById('reunDescricao').value.trim(),mapaMental:document.getElementById('reunMapa').value.trim(),links:document.getElementById('reunLinks').value.trim(),proximosPassos:document.getElementById('reunProximos').value.trim(),status:document.getElementById('reunStatus').value,visivelCliente:document.getElementById('reunVisivel').value};if(!row.cliente||!row.titulo){showToast('⚠️ Cliente e título são obrigatórios.','var(--red)');return;}showLoading('Salvando reunião…');const ix=DB.reunioes.findIndex(x=>String(x.id)===String(row.id));if(ix>=0)DB.reunioes[ix]=row;else DB.reunioes.push(row);await sheetsSave('Reunioes',row,'admin');hideLoading();closeModal('reuniaoModal');renderAReunioes();showToast('✅ Reunião salva!');}
+async function deleteReuniao(id){if(!id||!confirm('Remover reunião?'))return;showLoading('Removendo…');DB.reunioes=DB.reunioes.filter(r=>String(r.id)!==String(id));await sheetsDelete('Reunioes',id);hideLoading();renderAReunioes();showToast('✅ Reunião removida!');}
+function showApprovalOverlay(msg){const ov=document.getElementById('approvalSendOverlay');if(ov){ov.querySelector('.approval-send-card div:nth-child(2)').textContent=msg||'Enviando feedback';ov.style.display='flex';}}
+function hideApprovalOverlay(){const ov=document.getElementById('approvalSendOverlay');if(ov)ov.style.display='none';}
+
 function renderDashClientRows(){
   const section=(titulo,list)=>`<tr><td colspan="4" style="background:var(--card2);font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800">${titulo} · ${list.length}</td></tr>` + (list.map(c=>`<tr><td><strong>${escapeHtml(c.nome||'')}</strong></td><td style="font-size:11px;color:var(--muted)">${escapeHtml(servicosResumoCliente(c))}</td><td><span class="b ${c.status==='Ativo'?'bgr':'bred'}">${c.status||'Ativo'}</span></td><td><button class="btn-sm btn-sm-or" onclick="editClientModal(${c.id})">Editar</button></td></tr>`).join('') || `<tr><td colspan="4" style="color:var(--muted);font-size:12px;padding:12px">Nenhum cliente ativo.</td></tr>`);
   return section('Clientes de Marketing 360º', activeMarketingClients()) + section('Clientes de Outros Serviços', activeOtherClients());
@@ -2944,6 +3051,7 @@ function _renderDashAdminInterna(){
     <span class="b bgr">Concluído</span></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Sem demandas concluídas.</div>';
   document.getElementById('a-dash-metas').innerHTML=DB.metas.slice(0,4).map(metaBarHTML).join('')||'<div style="color:var(--muted);font-size:12px">Sem metas.</div>';
   const upc=DB.calEvents.filter(e=>new Date(String(e.date).split('T')[0])>=new Date(new Date().toDateString())).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+  renderDashboardCRM(allDem, mesRef);
   document.getElementById('a-dash-events').innerHTML=upc.map(e=>`
     <div class="dash-row-item" onclick="detailCalEvento(${e.id})" style="border-left:3px solid ${calEvColors[e.tipo]||'var(--orange)'}">
       <div style="flex:1"><div style="font-size:12px;font-weight:700">${calEvIcons[e.tipo]||'📅'} ${e.titulo}</div><div style="font-size:10px;color:var(--muted)">${e.cliente} • ${fmtDate(e.date)}</div></div></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Nenhum evento futuro.</div>';
@@ -4714,6 +4822,8 @@ let _aprovArquivos = [];
 let _aprovItens = [];
 let _aprovTokenAtivo = null;
 let _aprovItemAtivo = null;
+let _aprovEnviosEmCurso = {};
+let _aprovItensOcultosLocal = {};
 
 async function abrirModalGerarAprovacao(demandaId) {
   const d = [...DB.demands, ...DB.clientDemands].find(x => String(x.id) === String(demandaId));
@@ -4799,55 +4909,89 @@ async function gerarLinkAprovacao() {
   try{ const r=await sheetsPost({action:'gerarLinkAprovacao', demandaId:first.demandaId||'', trelloCardId:first.trelloCardId||'', cliente:first.cliente||'', titulo:itens.length>1?`${itens.length} materiais para aprovação`:(first.titulo||''), tipoPreview, perfilInstagram:perfilIg, legenda:legenda+(hashtags?'\n'+hashtags:''), hashtags, dataPrevista:(collectAprovAgendamentos()[0]?.dataHora||''), agendamentos:collectAprovAgendamentos(), obs, statusAnteriorAprovacao:first.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:first.trilhaAnteriorAprovacao||'', arquivos:arquivosSel, itens}); hideLoading(); if(!r.ok){showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;} const base=window.location.origin+window.location.pathname; document.getElementById('aprovUrlGerada').value=base+'?page=aprovacao&token='+r.token; document.getElementById('aprovLinkGeradoBox').style.display='block'; await syncAll(false); showToast('✅ Link gerado!'); }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
 }
 function copiarLinkAprovacao(){ const el=document.getElementById('aprovUrlGerada'); el.select(); try{navigator.clipboard.writeText(el.value).then(()=>showToast('✅ Link copiado!')).catch(()=>{document.execCommand('copy');showToast('✅ Link copiado!')});}catch(e){document.execCommand('copy');showToast('✅ Link copiado!');}}
-async function iniciarPaginaAprovacao(token){ document.getElementById('loginScreen').style.display='none'; const page=document.getElementById('aprovacaoPage'); page.style.display='flex'; _aprovTokenAtivo=token; _aprovDecisoesPendentes={}; _aprovDataAtiva=null; _aprovItensAtivos=[]; if(!token){_mostrarErroAprov('Link inválido. Verifique o endereço.');return;} document.getElementById('aprovLoading').style.display='flex'; try{ const r=await sheetsGet({action:'loadAprovacaoPublica',token}); document.getElementById('aprovLoading').style.display='none'; if(!r.ok){_mostrarErroAprov(r.msg||'Link inválido ou expirado.');return;} _renderAprovContent(r.aprovacao); }catch(e){document.getElementById('aprovLoading').style.display='none';_mostrarErroAprov('Erro ao carregar: '+e.message);} }
+async function iniciarPaginaAprovacao(token){ document.getElementById('loginScreen').style.display='none'; const page=document.getElementById('aprovacaoPage'); page.style.display='flex'; _aprovTokenAtivo=token; _aprovDecisoesPendentes={}; _aprovItensOcultosLocal={}; _aprovDataAtiva=null; _aprovItensAtivos=[]; if(!token){_mostrarErroAprov('Link inválido. Verifique o endereço.');return;} document.getElementById('aprovLoading').style.display='flex'; try{ const r=await sheetsGet({action:'loadAprovacaoPublica',token}); document.getElementById('aprovLoading').style.display='none'; if(!r.ok){_mostrarErroAprov(r.msg||'Link inválido ou expirado.');return;} _renderAprovContent(r.aprovacao); }catch(e){document.getElementById('aprovLoading').style.display='none';_mostrarErroAprov('Erro ao carregar: '+e.message);} }
 let _aprovDataAtiva=null;
 let _aprovItensAtivos=[];
 let _aprovDecisoesPendentes={};
 function _renderAprovContent(aprov){
   _aprovDataAtiva=aprov;
-  document.getElementById('aprovNomeCliente').textContent=aprov.cliente||'';
-  document.getElementById('aprovTituloMaterial').textContent=aprov.titulo||'Material para aprovação';
-  const vEl=document.getElementById('aprovVersaoLabel'); const v=parseInt(aprov.versao)||1;
-  if(v>1){vEl.textContent='Versão '+v;vEl.style.display='inline-block';} else vEl.style.display='none';
-  const itens=Array.isArray(aprov.itens)&&aprov.itens.length?aprov.itens:(Array.isArray(aprov.arquivos)?aprov.arquivos.map((a,i)=>({id:'legacy_'+i,arquivo:a,titulo:aprov.titulo,status:aprov.status||'pendente'})):[]);
-  _aprovItensAtivos=itens;
-  const tipo=String(aprov.tipoPreview||'feed').toLowerCase(); const perfil=aprov.perfilInstagram||'@agenciaangelo'; const legenda=String(aprov.legenda||'');
-  const container=document.getElementById('aprovPreviewContainer');
-  if(tipo==='carrossel') container.innerHTML=_buildCarouselApprovalHtml(itens,perfil,legenda);
-  else if(tipo==='grid') container.innerHTML=_buildGridApprovalHtml(itens,perfil);
-  else container.innerHTML=itens.map((it,i)=>_buildApprovalItemHtml(it,i,tipo,perfil,legenda)).join('')||'<div style="color:var(--muted);font-size:12px">Nenhum arquivo neste link.</div>';
-  const lb=document.getElementById('aprovLegendaBlock'); if(legenda){lb.textContent=legenda;lb.style.display='block';} else lb.style.display='none';
-  const ags=parseMaybeJsonArray(aprov.agendamentos); document.getElementById('aprovInfoData').textContent=ags.length?ags.map(a=>fmtDateTimeBR(a.dataHora||a.data)).join(' • '):(aprov.dataPrevista?fmtDateTimeBR(aprov.dataPrevista):'—');
-  const obs=String(aprov.obs||'').trim(); if(obs){document.getElementById('aprovInfoObs').textContent=obs;document.getElementById('aprovObsRow').style.display='block';} else document.getElementById('aprovObsRow').style.display='none';
+  _aprovItensAtivos = Array.isArray(aprov.itens)&&aprov.itens.length ? aprov.itens : (aprov.arquivos||[]).map((a,i)=>({arquivo:a,titulo:aprov.titulo,status:'pendente',itemIndex:i,_originalIndex:i}));
+  _aprovItensAtivos = _aprovItensAtivos.map((it,i)=>({...it,_visibleIndex:i,_originalIndex:it._originalIndex!==undefined?it._originalIndex:(it.itemIndex!==undefined?it.itemIndex:i)})).filter(it=>!_aprovItensOcultosLocal[it._originalIndex]);
   document.getElementById('aprovContent').style.display='flex';
-  atualizarBarAnaliseAprovacao();
+  document.getElementById('aprovBarAcoes').style.display='none';
+  document.getElementById('aprovNomeCliente').textContent=aprov.cliente||'Agência Ângelo';
+  document.getElementById('aprovTituloMaterial').textContent=aprov.titulo||'Material para aprovação';
+  const vLabel=document.getElementById('aprovVersaoLabel'); if(aprov.versao){vLabel.textContent='Versão '+aprov.versao;vLabel.style.display='inline-block';}
+  const leg=(aprov.legenda||'').trim(); const legBlock=document.getElementById('aprovLegendaBlock'); if(leg){legBlock.style.display='block';legBlock.innerHTML=escapeHtml(leg).split('\n').join('<br>');}else legBlock.style.display='none';
+  const agendas=Array.isArray(aprov.agendamentos)?aprov.agendamentos:[]; document.getElementById('aprovInfoData').textContent=agendas.length?agendas.map(a=>fmtDateTimeBR(a.dataHora||a.data)).join(' • '):(aprov.dataPrevista?fmtDateTimeBR(aprov.dataPrevista):'A definir');
+  if(aprov.obs){document.getElementById('aprovObsRow').style.display='block';document.getElementById('aprovInfoObs').textContent=aprov.obs;}else document.getElementById('aprovObsRow').style.display='none';
+  const box=document.getElementById('aprovPreviewContainer');
+  if(!_aprovItensAtivos.length){
+    box.innerHTML='<div class="approval-app-card" style="padding:28px;text-align:center"><div style="font-size:42px;margin-bottom:12px">✅</div><div style="font-size:18px;font-weight:900;margin-bottom:6px">Análise concluída</div><div style="font-size:13px;color:var(--muted);line-height:1.6">Todos os materiais deste link já receberam feedback.</div></div>';
+    updateAprovProgress();
+    return;
+  }
+  if(String(aprov.tipoPreview||'').toLowerCase()==='grid'){
+    box.innerHTML=_buildGridApprovalHtml(_aprovItensAtivos,aprov.perfilInstagram||'@cliente');
+  }else{
+    box.innerHTML=_aprovItensAtivos.map((it,i)=>_buildApprovalItemHtml(it,i,aprov)).join('');
+  }
+  updateAprovProgress();
 }
-function _viewItem(it,i){ const p=_aprovDecisoesPendentes[i]; return p?{...it,status:p.decisao,comentario:p.comentario,_local:true}:it; }
-function _statusLabel(status,local){ return status==='aprovado'?(local?'Aprovado · não enviado':'Aprovado'):status==='alteracao'?(local?'Alteração · não enviada':'Alteração solicitada'):'Pendente'; }
+function _viewItem(it,i){ const p=_aprovDecisoesPendentes[it._originalIndex ?? i]; return p?{...it,status:p.decisao,comentario:p.comentario,_local:true}:it; }
+function _statusLabel(status,local){ return status==='aprovado'?(local?'Enviando aprovação':'Aprovado'):status==='alteracao'?(local?'Enviando alteração':'Alteração solicitada'):'Pendente'; }
 function _statusStyle(status){ return `background:${status==='aprovado'?'rgba(46,204,113,.14)':status==='alteracao'?'rgba(232,84,26,.14)':'rgba(255,255,255,.06)'};color:${status==='aprovado'?'var(--green)':status==='alteracao'?'var(--orange)':'var(--muted)'}`; }
-function _itemHeaderHtml(it,i){ const v=_viewItem(it,i); const status=String(v.status||'pendente'); return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div style="font-size:13px;font-weight:800">${escapeHtml(v.titulo||(v.arquivo&&v.arquivo.nome)||'Material')}</div><span class="approval-item-status" style="${_statusStyle(status)}">${_statusLabel(status,!!v._local)}</span></div>`; }
-function _itemActionsHtml(i){ const v=_viewItem(_aprovItensAtivos[i]||{},i); const status=String(v.status||'pendente'); if(status!=='pendente') return `${v.comentario?`<div style="margin-top:10px;font-size:12px;color:var(--muted);white-space:pre-wrap">${escapeHtml(v.comentario)}</div>`:''}${v._local?`<div class="approval-local-note">Este feedback ainda não foi enviado. Você pode alterar a resposta antes de concluir.</div><div class="approval-item-actions"><button class="ok" onclick="aprovarMaterial(${i})">Marcar aprovado</button><button class="alt" onclick="mostrarFormAlteracao(${i})">Alterar feedback</button></div>`:''}`; return `<div class="approval-item-actions"><button class="ok" onclick="aprovarMaterial(${i})">Aprovar</button><button class="alt" onclick="mostrarFormAlteracao(${i})">Solicitar alteração</button></div>`; }
-function _buildApprovalItemHtml(it,i,tipo,perfil,legenda){ const arquivo=it.arquivo||it; const preview= tipo==='story'?_buildStoryHtml(arquivo,perfil,legenda):tipo==='reels'?_buildReelsHtml(arquivo,perfil,legenda):_buildFeedHtml(arquivo,perfil,legenda,1); return `<div class="approval-item-card" data-item-index="${i}">${_itemHeaderHtml(it,i)}${preview}${_itemActionsHtml(i)}</div>`; }
-function _buildCarouselApprovalHtml(itens,perfil,legenda){ return `<div class="approval-carousel"><div class="approval-carousel-track" id="approvalCarouselTrack">${itens.map((it,i)=>`<div class="approval-carousel-slide"><div class="approval-item-card" data-item-index="${i}">${_itemHeaderHtml(it,i)}${_buildFeedHtml(it.arquivo||it,perfil,legenda,itens.length)}${_itemActionsHtml(i)}</div></div>`).join('')}</div><div class="approval-carousel-nav"><button onclick="moveApprovalCarousel(-1)">‹</button><button onclick="moveApprovalCarousel(1)">›</button></div><div style="text-align:center;font-size:11px;color:var(--muted)">Arraste para o lado para ver as páginas do carrossel.</div></div>`; }
-function moveApprovalCarousel(dir){ const tr=document.getElementById('approvalCarouselTrack'); if(!tr)return; tr.scrollBy({left:dir*tr.clientWidth,behavior:'smooth'}); }
-function _buildGridApprovalHtml(itens,perfil){ return `<div style="width:100%"><div style="font-size:13px;font-weight:800;text-align:center;margin-bottom:10px">${escapeHtml(perfil)}</div><div class="approval-grid-review">${itens.map((it,i)=>{const a=it.arquivo||it;const v=_viewItem(it,i);const src=a.thumbUrl||(a.fileId?'https://drive.google.com/thumbnail?id='+a.fileId+'&sz=w600':'');return `<div class="approval-grid-review-cell"><div class="approval-grid-media">${a.tipo==='video'?'<span style="font-size:22px">▶</span>':`<img src="${src}"/>`}</div><div class="approval-grid-actions"><span class="approval-item-status" style="${_statusStyle(String(v.status||'pendente'))};text-align:center">${_statusLabel(String(v.status||'pendente'),!!v._local)}</span>${String(v.status||'pendente')==='pendente'?`<button class="btn-save" style="font-size:10px;padding:6px" onclick="aprovarMaterial(${i})">Aprovar</button><button class="btn-cancel" style="font-size:10px;padding:6px" onclick="mostrarFormAlteracao(${i})">Alterar</button>`:`${v._local?`<button class="btn-edit" style="font-size:10px;padding:6px" onclick="mostrarFormAlteracao(${i})">Editar</button>`:''}`}</div></div>`;}).join('')}</div></div>`; }
-function _buildMediaEl(arquivo){ if(!arquivo)return '<div style="width:100%;min-height:220px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">🖼️</div>'; if(arquivo.tipo==='video'){ var src=arquivo.fileId?'https://drive.google.com/file/d/'+arquivo.fileId+'/preview':arquivo.webViewLink||''; return '<iframe src="'+src+'" style="width:100%;aspect-ratio:16/9;min-height:240px;border:none" allowfullscreen></iframe>'; } var src=arquivo.thumbUrl||(arquivo.fileId?'https://drive.google.com/thumbnail?id='+arquivo.fileId+'&sz=w1200':''); if(!src)return '<div style="width:100%;min-height:220px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:36px">📎</div>'; return '<img src="'+src+'" style="max-width:100%;height:auto;display:block;object-fit:contain"/>'; }
-function _buildAvatarEl(perfil,size){ const s=size||32; const letra=(String(perfil).replace('@','')[0]||'A').toUpperCase(); return `<div style="width:${s}px;height:${s}px;border-radius:50%;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:${Math.round(s*.4)}px;font-weight:800;color:var(--text);flex-shrink:0">${letra}</div>`; }
-function _iconsHtml(){return `<div class="approval-actions-min"><svg viewBox="0 0 24 24"><path d="M20.8 4.6c-1.5-1.4-3.9-1.3-5.3.2L12 8.3 8.5 4.8C7.1 3.3 4.7 3.2 3.2 4.6c-1.6 1.5-1.6 4.1-.1 5.7L12 19l8.9-8.7c1.5-1.6 1.5-4.2-.1-5.7z"/></svg><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5A8.5 8.5 0 0121 11v.5z"/></svg><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="spacer"></span><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div>`;}
-function _buildFeedHtml(arquivo,perfil,legenda,numArquivos){ const leg=legenda.length>120?legenda.slice(0,120)+'…':legenda; return `<div class="ig-feed-mock"><div class="ig-feed-header">${_buildAvatarEl(perfil,30)}<div style="flex:1"><div style="font-size:13px;font-weight:700">${perfil}</div></div>${numArquivos>1?`<div style="font-size:11px;color:var(--muted)">${numArquivos} páginas</div>`:'<div style="color:var(--muted);font-size:18px;letter-spacing:1px">•••</div>'}</div><div class="ig-feed-media" style="aspect-ratio:auto;min-height:120px;overflow:visible">${_buildMediaEl(arquivo)}</div>${_iconsHtml()}${legenda?`<div class="ig-feed-caption"><strong>${perfil}</strong> ${escapeHtml(leg)}</div>`:''}</div>`;}
-function _buildStoryHtml(arquivo,perfil,legenda){ return `<div class="ig-story-mock" style="height:auto;aspect-ratio:auto;max-width:360px;background:var(--card)"><div style="padding:10px;display:flex;align-items:center;gap:8px">${_buildAvatarEl(perfil,26)}<strong>${perfil}</strong><span style="font-size:10px;color:var(--muted)">Agora</span></div><div style="display:flex;justify-content:center">${_buildMediaEl(arquivo)}</div>${legenda?`<div class="ig-story-caption" style="position:static;color:var(--text);text-shadow:none;padding:10px">${escapeHtml(legenda.slice(0,100))}</div>`:''}</div>`;}
-function _buildReelsHtml(arquivo,perfil,legenda){ return `<div class="ig-reels-mock" style="height:auto;aspect-ratio:auto;max-width:360px;background:var(--card)"><div style="display:flex;justify-content:center">${_buildMediaEl(arquivo)}</div>${_iconsHtml()}<div style="padding:0 13px 13px"><strong>${perfil}</strong>${legenda?` <span style="font-size:12px;color:var(--muted)">${escapeHtml(legenda.slice(0,80))}</span>`:''}</div></div>`;}
+function updateAprovProgress(){ const box=document.getElementById('aprovProgressBox'); if(!box)return; const total=(_aprovDataAtiva?.totalItens || (_aprovItensAtivos.length + (_aprovDataAtiva?.respondidos||0)) || _aprovItensAtivos.length); const pend=_aprovItensAtivos.filter(it=>String(it.status||'pendente')==='pendente').length; const done=Math.max(0,total-pend); const pct=total?Math.round(done/total*100):100; box.style.display='block'; document.getElementById('aprovProgressText').textContent=`${done}/${total} analisados`; document.getElementById('aprovProgressFill').style.width=pct+'%'; }
+function _itemActionsHtml(i){ const it=_aprovItensAtivos[i]||{}; const idx=it._originalIndex ?? i; const v=_viewItem(it,i); const status=String(v.status||'pendente'); if(_aprovEnviosEmCurso[idx]) return `<div class="approval-done-note">Enviando feedback…</div>`; if(status==='aprovado'||status==='alteracao') return ''; return `<div class="approval-item-actions"><button class="ok" onclick="aprovarMaterial(${i})">Aprovar</button><button class="alt" onclick="mostrarFormAlteracao(${i})">Solicitar alteração</button></div>`; }
+function _buildApprovalItemHtml(it,i,aprov){const a=it.arquivo||it; const status=String((_viewItem(it,i).status)||'pendente'); return `<div class="approval-item-card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-size:12px;font-weight:900">${escapeHtml(it.titulo||aprov.titulo||'Material')}</div><span class="approval-item-status" style="${_statusStyle(status)}">${_statusLabel(status,false)}</span></div>${_buildMediaPreview(a,[a])}${_itemActionsHtml(i)}</div>`;}
+function _buildMediaPreview(a,all){ if(!a) return '<div style="color:var(--muted);font-size:12px">Sem arquivo.</div>'; const src=a.fileId?`https://drive.google.com/file/d/${a.fileId}/preview`:(a.webViewLink||a.link||''); const thumb=a.thumbUrl||(a.fileId?`https://drive.google.com/thumbnail?id=${a.fileId}&sz=w1200`:src); if(a.tipo==='video'||String(a.mimeType||'').startsWith('video/')) return `<div class="approval-app-card"><iframe src="${src}" style="width:100%;min-height:360px;border:0;background:#000" allow="autoplay; encrypted-media" allowfullscreen></iframe><div class="approval-actions-min"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="spacer"></span><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div></div>`; if(a.tipo==='imagem'||String(a.mimeType||'').startsWith('image/')) return `<div class="approval-app-card"><img src="${thumb}" style="width:100%;height:auto;max-height:75vh;object-fit:contain;display:block;background:#05040a"/><div class="approval-actions-min"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="spacer"></span><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div></div>`; return `<div class="approval-app-card"><iframe src="${src}" style="width:100%;min-height:520px;border:0;background:#fff" allowfullscreen></iframe></div>`;}
+function _buildGridApprovalHtml(itens,perfil){ return `<div style="width:100%"><div style="font-size:13px;font-weight:800;text-align:center;margin-bottom:10px">${escapeHtml(perfil)}</div><div class="approval-grid-review">${itens.map((it,i)=>{const a=it.arquivo||it;const v=_viewItem(it,i);const src=a.thumbUrl||(a.fileId?'https://drive.google.com/thumbnail?id='+a.fileId+'&sz=w600':'');return `<div class="approval-grid-review-cell"><div class="approval-grid-media">${a.tipo==='video'?'<span style="font-size:22px">▶</span>':`<img src="${src}"/>`}</div><div class="approval-grid-actions"><span class="approval-item-status" style="${_statusStyle(String(v.status||'pendente'))};text-align:center">${_statusLabel(String(v.status||'pendente'),!!v._local)}</span>${_itemActionsHtml(i)}</div></div>`;}).join('')}</div></div>`; }
 function _buildGridHtml(arquivos,perfil){ return `<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="font-size:13px;font-weight:800">${perfil}</div><div class="aprov-grid-preview">${arquivos.map(a=>`<div class="aprov-grid-cell">${a.tipo==='video'?'<span style="font-size:24px">▶</span>':`<img src="${a.thumbUrl||(a.fileId?'https://drive.google.com/thumbnail?id='+a.fileId+'&sz=w600':'')}"/>`}</div>`).join('')}</div></div>`;}
+
 function _mostrarErroAprov(msg){document.getElementById('aprovLoading').style.display='none';document.getElementById('aprovError').style.display='flex';document.getElementById('aprovErrorMsg').textContent=msg;}
 function _mostrarConfAprov(tipo,texto,comentario){document.getElementById('aprovContent').style.display='none';document.getElementById('aprovBarAcoes').style.display='none';document.getElementById('aprovBarForm').style.display='none';document.getElementById('aprovLoading').style.display='none';const conf=document.getElementById('aprovConfirmacao');conf.style.display='flex';document.getElementById('aprovConfIcone').textContent=tipo==='aprovado'?'✅':'✏️';document.getElementById('aprovConfTitulo').textContent=tipo==='aprovado'?'Análise enviada!':'Feedback enviado!';document.getElementById('aprovConfTexto').textContent=texto||'A equipe foi notificada com suas respostas.';if(comentario){const el=document.getElementById('aprovConfComent');el.textContent='"'+comentario+'"';el.style.display='block';}}
-function aprovarMaterial(itemIndex){ if(itemIndex===undefined||itemIndex===null) itemIndex=0; _aprovDecisoesPendentes[itemIndex]={itemIndex,decisao:'aprovado',comentario:''}; rerenderAprovacaoAtual(); }
-function mostrarFormAlteracao(itemIndex){ _aprovItemAtivo=(itemIndex===undefined||itemIndex===null)?0:itemIndex; document.getElementById('aprovBarForm').style.display='flex'; document.getElementById('aprovComentario').value=_aprovDecisoesPendentes[_aprovItemAtivo]?.comentario||''; setTimeout(()=>document.getElementById('aprovComentario').focus(),100); }
+async function aprovarMaterial(itemIndex){
+  if(itemIndex===undefined||itemIndex===null) itemIndex=0;
+  await enviarFeedbackMaterial(itemIndex,'aprovado','');
+}
+function mostrarFormAlteracao(itemIndex){ _aprovItemAtivo=(itemIndex===undefined||itemIndex===null)?0:itemIndex; document.getElementById('aprovBarForm').style.display='flex'; document.getElementById('aprovComentario').value=''; setTimeout(()=>document.getElementById('aprovComentario').focus(),100); }
 function cancelarAlteracao(){document.getElementById('aprovBarForm').style.display='none';document.getElementById('aprovComentario').value='';}
-function enviarAlteracao(){ const comentario=document.getElementById('aprovComentario').value.trim(); if(!comentario){showToast('Descreva o que precisa ser ajustado.','var(--red)');return;} _aprovDecisoesPendentes[_aprovItemAtivo]={itemIndex:_aprovItemAtivo,decisao:'alteracao',comentario}; cancelarAlteracao(); rerenderAprovacaoAtual(); }
+async function enviarAlteracao(){ const comentario=document.getElementById('aprovComentario').value.trim(); if(!comentario){showToast('Descreva o que precisa ser ajustado.','var(--red)');return;} cancelarAlteracao(); await enviarFeedbackMaterial(_aprovItemAtivo,'alteracao',comentario); }
 function rerenderAprovacaoAtual(){ if(_aprovDataAtiva) _renderAprovContent(_aprovDataAtiva); }
-function atualizarBarAnaliseAprovacao(){ const bar=document.getElementById('aprovBarAcoes'); const info=document.getElementById('aprovAnaliseResumo'); const btn=document.getElementById('btnEnviarAnaliseAprov'); if(!bar||!info||!btn)return; const total=_aprovItensAtivos.length; const pendServer=_aprovItensAtivos.filter((it,i)=>String(it.status||'pendente')==='pendente'&&!_aprovDecisoesPendentes[i]).length; const marcadas=Object.keys(_aprovDecisoesPendentes).length; if(marcadas>0){bar.style.display='flex'; info.textContent=pendServer>0?`${marcadas} resposta(s) marcada(s). Faltam ${pendServer} material(is) para concluir.`:`${marcadas} resposta(s) pronta(s). Envie a análise para a agência.`; btn.disabled=pendServer>0;} else {bar.style.display='none';} }
-async function enviarAnaliseAprovacao(){ const decisoes=Object.values(_aprovDecisoesPendentes); if(!decisoes.length)return; const pend=_aprovItensAtivos.filter((it,i)=>String(it.status||'pendente')==='pendente'&&!_aprovDecisoesPendentes[i]).length; if(pend>0){showToast('Ainda existem materiais pendentes.','var(--red)');return;} showLoading('Enviando análise…'); try{ const r=await sheetsPost({action:'processarAnaliseAprovacao', token:_aprovTokenAtivo, decisoes, nomeAprovador:'cliente'}); hideLoading(); if(!r.ok){showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;} _aprovDecisoesPendentes={}; _mostrarConfAprov(r.status==='aprovado'?'aprovado':'alteracao','Recebemos sua análise. A equipe foi notificada.',''); }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');} }
-async function _enviarDecisao(decisao,comentario,itemIndex){ _aprovDecisoesPendentes[itemIndex||0]={itemIndex:itemIndex||0,decisao,comentario}; await enviarAnaliseAprovacao(); }
+function atualizarBarAnaliseAprovacao(){ updateAprovProgress(); const bar=document.getElementById('aprovBarAcoes'); if(bar)bar.style.display='none'; }
+async function enviarFeedbackMaterial(itemIndex,decisao,comentario){
+  const item=_aprovItensAtivos[itemIndex]||{};
+  if(!item || Object.keys(item).length===0){ showToast('Material não encontrado. Atualize o link e tente novamente.','var(--red)'); return; }
+  const originalIndex=item._originalIndex!==undefined?item._originalIndex:itemIndex;
+  _aprovEnviosEmCurso[originalIndex]=true;
+  _aprovItensOcultosLocal[originalIndex]=true;
+  rerenderAprovacaoAtual();
+  showApprovalOverlay(decisao==='aprovado'?'Registrando aprovação…':'Enviando solicitação de alteração…');
+  try{
+    const r=await sheetsPost({action:'processarAnaliseAprovacao',token:_aprovTokenAtivo,decisoes:[{itemIndex:originalIndex,decisao,comentario}],nomeAprovador:'cliente'});
+    delete _aprovEnviosEmCurso[originalIndex];
+    if(!r.ok){
+      delete _aprovItensOcultosLocal[originalIndex];
+      hideApprovalOverlay();
+      showToast('❌ '+(r.msg||'Erro'),'var(--red)');
+      rerenderAprovacaoAtual();
+      return;
+    }
+    const load=await sheetsGet({action:'loadAprovacaoPublica',token:_aprovTokenAtivo});
+    hideApprovalOverlay();
+    if(load.ok){_aprovDecisoesPendentes={};_aprovItensOcultosLocal={};_renderAprovContent(load.aprovacao);} else {_mostrarConfAprov(decisao,'Feedback registrado.','');}
+    showToast(decisao==='aprovado'?'✅ Aprovação registrada!':'✏️ Alteração enviada!');
+  }catch(e){
+    hideApprovalOverlay();
+    delete _aprovEnviosEmCurso[originalIndex];
+    delete _aprovItensOcultosLocal[originalIndex];
+    showToast('❌ '+e.message,'var(--red)');
+    rerenderAprovacaoAtual();
+  }
+}
+async function enviarAnaliseAprovacao(){ return; }
+async function _enviarDecisao(decisao,comentario,itemIndex){ await enviarFeedbackMaterial(itemIndex||0,decisao,comentario||''); }
+
 console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notificações');
 </script>
 
@@ -4922,5 +5066,6 @@ console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notific
     </div>
   </div>
 </div>
+<div class="approval-send-overlay" id="approvalSendOverlay"><div class="approval-send-card"><div class="approval-spinner"></div><div style="font-size:15px;font-weight:900;margin-bottom:6px">Enviando feedback</div><div style="font-size:12px;color:var(--muted);line-height:1.5">Aguarde enquanto registramos sua resposta no portal.</div></div></div>
 </body>
 </html>
