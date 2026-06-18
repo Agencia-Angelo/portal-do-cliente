@@ -482,7 +482,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="content">
 <div class="section active" id="c-overview"><div class="kpi-grid" id="c-kpi-overview"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="c-ov-act-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Score do Cliente</div></div><div class="sw" id="c-score-ring"><div style="width:68px;height:68px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">78</div></div><div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px">Colaboração excelente</div><div id="c-score-rows"></div></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas do Mês</div></div><div id="c-metas-list"></div></div></div>
 <div class="section" id="c-activities" style="display:none"><!-- Aba removida: tudo agora é Demandas --></div>
-<div class="section" id="c-demands"><div class="dem-form" id="demFormWrap"><h3 style="font-size:15px;font-weight:800;margin-bottom:4px" id="demFormTitle">➕ Nova Demanda</h3><input type="hidden" id="demEditId" value=""><div class="fr"><div class="fg2"><label>Título</label><input id="dTit"/></div><div class="fg2"><label>Tipo</label><select id="dTip" onchange="onDemTipoChange(this.value)"><option value="">Selecione...</option><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="dPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="dPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Responsável</label><input id="dResp" readonly style="background:var(--card2);color:var(--muted);cursor:not-allowed" placeholder="Definido pelo tipo"/></div><div class="fg2"><label>Descrição</label><textarea id="dDes" placeholder="Detalhe cores, referências, medidas..."></textarea></div><div class="fg2"><label>Material de base</label><input id="dLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="dWpp" style="width:16px;height:16px;cursor:pointer"/><label for="dWpp" style="font-size:13px;color:var(--muted);cursor:pointer">Material enviado pelo WhatsApp</label></div></div><div style="display:flex;gap:10px;margin-top:8px">
+<div class="section" id="c-demands"><div class="dem-form" id="demFormWrap"><h3 style="font-size:15px;font-weight:800;margin-bottom:4px" id="demFormTitle">➕ Nova Demanda</h3><input type="hidden" id="demEditId" value=""><div class="fr"><div class="fg2"><label>Título</label><input id="dTit"/></div><div class="fg2"><label>Tipo</label><select id="dTip" onchange="onDemTipoChange(this.value)"><option value="">Selecione...</option><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="dPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="dPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Responsável</label><input id="dResp" readonly style="background:var(--card2);color:var(--muted);cursor:not-allowed" placeholder="Definido pelo tipo"/></div><div class="fg2"><label>Descrição</label><textarea id="dDes" placeholder="Detalhe cores, referências, medidas..."></textarea></div><div class="fg2"><label>Material de base</label><input id="dLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="dWpp" style="width:16px;height:16px;cursor:pointer"/><label for="dWpp" style="font-size:13px;color:var(--muted);cursor:pointer">Material enviado pelo WhatsApp</label></div></div><div class="fg2"><label>Contagem de produção</label><div style="display:flex;align-items:flex-start;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px"><input type="checkbox" id="dPublicacao" checked style="width:16px;height:16px;cursor:pointer;margin-top:1px"/><label for="dPublicacao" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.45"><strong style="color:var(--text)">É uma publicação</strong><br><span style="font-size:11px">Conta na meta de posts da agência e do cliente.</span></label></div></div><div style="display:flex;gap:10px;margin-top:8px">
   <button onclick="salvarDemanda()" class="btn-save" id="demBtnSave">Enviar Demanda</button>
   <button onclick="cancelarEditDemanda()" class="btn-cancel" id="demBtnCancel" style="display:none">Cancelar edição</button>
 </div>
@@ -593,7 +593,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </div>
 <div class="modal-bg" id="urlModal"><div class="modal"><h3>⚙️ Configurar Apps Script</h3><div class="info-box">Cole a URL do Apps Script publicado como App da Web.</div><div class="fg2"><label>URL</label><input id="urlInput" placeholder="https://script.google.com/macros/s/.../exec"/></div><div id="urlStatus" style="font-size:12px;margin-bottom:8px"></div><div class="modal-btns"><button class="btn-save" onclick="salvarUrl()">Salvar</button><button class="btn-cancel" onclick="closeModal('urlModal')">Cancelar</button><button class="btn-danger" onclick="removerUrl()">Remover</button></div></div></div>
 <div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><div class="fr"><div class="fg2"><label>Plano</label><select id="mPlano"><option>Marketing 360°</option><option>Digital</option><option>Conteúdo</option><option>Offline</option></select></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
-<div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip" onchange="onADemTipoChange(this.value)"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
+<div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip" onchange="onADemTipoChange(this.value)"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
   <option>Aguardando Info</option>
   <option>Em produção</option>
   <option>Aguardando cliente</option>
@@ -607,6 +607,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </select></div><div class="fg2"><label>Descrição</label><textarea id="aDemDesc"></textarea></div><div class="fg2"><label>Material de base</label><input id="aDemLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="aDemWpp" style="width:16px;height:16px;cursor:pointer"/>
 <label for="aDemWpp" style="font-size:13px;color:var(--muted);cursor:pointer">Material enviado pelo WhatsApp</label>
 </div></div>
+<div class="fg2"><label>Contagem de produção</label><div style="display:flex;align-items:flex-start;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px"><input type="checkbox" id="aDemPublicacao" checked style="width:16px;height:16px;cursor:pointer;margin-top:1px"/><label for="aDemPublicacao" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.45"><strong style="color:var(--text)">É uma publicação</strong><br><span style="font-size:11px">Conta na meta de posts da agência e do cliente.</span></label></div></div>
 <div class="modal-btns">
 <button class="btn-save" onclick="saveADemand()">Salvar</button>
 <button class="btn-cancel" onclick="closeModal('aDemandModal')">Cancelar</button>
@@ -1471,7 +1472,7 @@ function effectiveStatus(item, columns){
 let kanbanGlobalDragId = null;
 let kanbanGlobalDragType = null;
 
-function renderKanbanBoard(containerId, items, columns, itemType, lookupPool){
+function renderKanbanBoard(containerId, items, columns, itemType, lookupPool, trilhaDestino){
   const wrap = document.getElementById(containerId);
   if(!wrap) return;
   // Mapeamento de status legados para colunas novas
@@ -1496,12 +1497,12 @@ function renderKanbanBoard(containerId, items, columns, itemType, lookupPool){
     });
     const cards = colItems.map(it => renderKanbanCard(it, itemType)).join('') ||
       '<div class="kanban-col-empty">Nenhum item</div>';
-    return `<div class="kanban-col ${col.cls}" data-status="${col.key}" data-itemtype="${itemType}">
+    return `<div class="kanban-col ${col.cls}" data-status="${col.key}" data-itemtype="${itemType}" data-trilha="${trilhaDestino || ''}">
       <div class="kanban-col-header"><div class="kanban-col-title" style="color:${col.color}">${col.label}</div><div class="kanban-col-count">${colItems.length}</div></div>
       ${cards}
     </div>`;
   }).join('');
-  wireKanbanDragHandlers(wrap, items, itemType, lookupPool);
+  wireKanbanDragHandlers(wrap, items, itemType, lookupPool, trilhaDestino);
 }
 function renderKanbanCard(item, itemType){
   const draggable = canDrag(item, itemType) ? 'draggable="true"' : '';
@@ -1509,10 +1510,13 @@ function renderKanbanCard(item, itemType){
   if(itemType==='demand'){
     const remocao = String(item.remocaoSolicitada||'').toUpperCase()==='SIM';
     const badge = remocao ? '<span class="b bred" style="margin-left:4px">🗑️ Remoção</span>' : '';
+    const pubBadge = isPublicacaoDemanda(item)
+      ? '<span class="b bgr">Publicação</span>'
+      : '<span class="b bye">Não conta na meta</span>';
     return `<div class="kanban-card" ${draggable} ${cursorStyle} data-id="${item.id}" data-itemtype="demand">
       <div class="kanban-card-title">${item.titulo||'—'}${badge}</div>
       <div class="kanban-card-meta">${item.cliente||'—'}${item.clientUser?' • 👤 '+item.clientUser:''} · 📅 ${fmtDate(item.prazo)}</div>
-      <div class="kanban-card-foot"><span class="b ${prioColor(item.prioridade)}">${item.prioridade||'Normal'}</span><span class="b bbl">${item.tipo||'—'}</span></div>
+      <div class="kanban-card-foot"><span class="b ${prioColor(item.prioridade)}">${item.prioridade||'Normal'}</span><span class="b bbl">${item.tipo||'—'}</span>${pubBadge}</div>
     </div>`;
   }
   // activity
@@ -1522,7 +1526,7 @@ function renderKanbanCard(item, itemType){
     <div class="kanban-card-foot"><span class="b bor">${item.prog||0}%</span><div class="pb" style="flex:1;margin:0"><div class="pf" style="width:${item.prog||0}%"></div></div></div>
   </div>`;
 }
-function wireKanbanDragHandlers(wrap, items, itemType, lookupPool){
+function wireKanbanDragHandlers(wrap, items, itemType, lookupPool, trilhaDestino){
   const pool = lookupPool || items;
   let mouseDownPos = null;
 
@@ -1562,6 +1566,7 @@ function wireKanbanDragHandlers(wrap, items, itemType, lookupPool){
   wrap.querySelectorAll('.kanban-col').forEach(col=>{
     col.addEventListener('dragover', e=>{
       if(!kanbanGlobalDragId) return;
+      if(kanbanGlobalDragType && kanbanGlobalDragType !== itemType) return;
       const item = pool.find(x => String(x.id) === String(kanbanGlobalDragId));
       const status = col.dataset.status;
       if(item && canDrop(item, status, itemType)){
@@ -1587,18 +1592,32 @@ function wireKanbanDragHandlers(wrap, items, itemType, lookupPool){
       const newStatus = col.dataset.status;
       const item = pool.find(x => String(x.id) === String(id));
       if(!item){ console.warn('kanban: item não encontrado id=', id); return; }
+
+      const targetTrilha = col.dataset.trilha || trilhaDestino || getTrilhaDemanda(item);
+      const oldTrilhaAtual = getTrilhaDemanda(item);
+
       if(!canDrop(item, newStatus, itemType)){
         showToast('⚠️ Movimento não permitido pra essa coluna.','var(--red)');
         return;
       }
-      if(String(item.lista_trello || item.status || '').toLowerCase() === String(newStatus).toLowerCase()) return;
+      if(String(item.lista_trello || item.status || '').toLowerCase() === String(newStatus).toLowerCase() && String(targetTrilha||'') === String(oldTrilhaAtual||'')) return;
+
       const oldStatus = item.status;
       const oldListaTrello = item.lista_trello;
       const oldStatusProducao = item.status_producao;
+      const oldTrilhaProducao = item.trilha_producao;
+      const oldTipo = item.tipo;
+      const oldResponsavel = item.responsavel;
+
       item.status = newStatus;
       item.lista_trello = newStatus;
       if(itemType === 'demand'){
         item.status_producao = newStatus;
+        item.trilha_producao = targetTrilha;
+        if(targetTrilha && targetTrilha !== oldTrilhaAtual){
+          item.tipo = tipoAutomaticoPorTrilha(targetTrilha, newStatus, item.tipo);
+          item.responsavel = getDemResponsavel(item.tipo) || item.responsavel;
+        }
         if(isConcluido(newStatus) && !item.dataConclusao){
           item.dataConclusao = new Date().toISOString().slice(0,10);
         } else if(!isConcluido(newStatus)){
@@ -1622,7 +1641,7 @@ function wireKanbanDragHandlers(wrap, items, itemType, lookupPool){
           action: 'moverCardTrello',
           cardId: item.trello_card_id,
           novoStatus: newStatus,
-          trilha: getTrilhaDemanda(item)
+          trilha: targetTrilha
         });
       }
       hideLoading();
@@ -1632,6 +1651,9 @@ function wireKanbanDragHandlers(wrap, items, itemType, lookupPool){
         item.lista_trello = oldListaTrello;
         if(itemType === 'demand'){
           item.status_producao = oldStatusProducao;
+          item.trilha_producao = oldTrilhaProducao;
+          item.tipo = oldTipo;
+          item.responsavel = oldResponsavel;
         }
         if(itemType==='demand'){currentUser.role==='admin'?renderADemands():renderCDemandsKanban();}
         else {currentUser.role==='admin'?renderAActivities():renderCActivitiesKanban();}
@@ -1645,8 +1667,56 @@ function wireKanbanDragHandlers(wrap, items, itemType, lookupPool){
 </script>
 <script>
 
+function normalizarTrilhaPortal(v) {
+  const t = String(v || '').trim().toLowerCase();
+  if (t === 'gestao' || t === 'gestão' || t === 'planejamento' || t === 'estrategia' || t === 'estratégia') return 'gestao';
+  if (t === 'designer' || t === 'design') return 'designer';
+  if (t === 'audiovisual' || t === 'audio' || t === 'vídeo' || t === 'video' || t === 'filmmaker') return 'audiovisual';
+  return '';
+}
+
+function inferirTrilhaPorTipoPortal(tipo) {
+  const t = String(tipo || '').toLowerCase();
+  if (t.includes('arte') || t.includes('design')) return 'designer';
+  if (t.includes('vídeo') || t.includes('video') || t.includes('reels') || t.includes('grava') || t.includes('edição') || t.includes('edicao')) return 'audiovisual';
+  return 'gestao';
+}
+
+function tipoAutomaticoPorTrilha(trilha, status, tipoAtual) {
+  const target = normalizarTrilhaPortal(trilha);
+  const st = String(status || '').toLowerCase();
+  const atual = String(tipoAtual || '').trim();
+
+  if (target === 'designer') return 'Arte / Design';
+
+  if (target === 'audiovisual') {
+    if (st.includes('editor') || st.includes('editando') || st.includes('edição') || st.includes('edicao')) return 'Edição de Vídeo';
+    if (st.includes('filmmaker') || st.includes('gravando')) return 'Gravação';
+    if (['Vídeo / Reels','Edição de Vídeo','Gravação'].includes(atual)) return atual;
+    return 'Vídeo / Reels';
+  }
+
+  if (target === 'gestao') {
+    if (['Roteiro','Estratégia','Relatório','Ideia','Outro'].includes(atual)) return atual;
+    return 'Estratégia';
+  }
+
+  return atual || 'Outro';
+}
+
 function getTrilhaDemanda(demandaOuTipo, statusOpcional) {
   const isObj = demandaOuTipo && typeof demandaOuTipo === 'object';
+
+  if (isObj) {
+    const trilhaSalva = normalizarTrilhaPortal(
+      demandaOuTipo.trilha_producao ||
+      demandaOuTipo.trilha ||
+      demandaOuTipo.trello_board ||
+      demandaOuTipo.board
+    );
+    if (trilhaSalva) return trilhaSalva;
+  }
+
   const tipo = isObj ? String(demandaOuTipo.tipo || '') : String(demandaOuTipo || '');
   const status = isObj
     ? String(demandaOuTipo.lista_trello || demandaOuTipo.status || '')
@@ -1654,17 +1724,18 @@ function getTrilhaDemanda(demandaOuTipo, statusOpcional) {
 
   const s = status.trim().toLowerCase();
 
-  const gestao = ['briefing','aguardando info','em produção','em producao','aguardando cliente'];
-  const designer = ['briefing','a fazer','em andamento','aguardando aprovação','aguardando aprovacao'];
-  const audiovisual = ['briefing','a fazer filmmaker','gravando','aguardando edição','aguardando edicao','a fazer editor','a fazer - editor','editando'];
+  const statusCompartilhado = ['briefing','aguardando aprovação','aguardando aprovacao','concluído','concluido'];
+  if (statusCompartilhado.includes(s)) return inferirTrilhaPorTipoPortal(tipo);
 
-  if(gestao.includes(s)) return 'gestao';
-  if(designer.includes(s)) return 'designer';
-  if(audiovisual.includes(s)) return 'audiovisual';
+  const gestao = ['aguardando info','em produção','em producao','aguardando cliente'];
+  const designer = ['a fazer','em andamento'];
+  const audiovisual = ['a fazer filmmaker','gravando','aguardando edição','aguardando edicao','a fazer editor','a fazer - editor','editando'];
 
-  if (tipo === 'Arte / Design') return 'designer';
-  if (tipo === 'Vídeo / Reels' || tipo === 'Gravação' || tipo === 'Edição de Vídeo') return 'audiovisual';
-  return 'gestao';
+  if (gestao.includes(s)) return 'gestao';
+  if (designer.includes(s)) return 'designer';
+  if (audiovisual.includes(s)) return 'audiovisual';
+
+  return inferirTrilhaPorTipoPortal(tipo);
 }
 function getColumnsByTrilha(trilha) {
   if (trilha === 'designer') return DESIGN_COLUMNS;
@@ -1716,9 +1787,9 @@ function renderDemandasTrilhas(containerId, lista, itemType) {
     </div>
   `;
 
-  renderKanbanBoard(`${containerId}-gestao`, grupos.gestao, columnsForPortal(GESTAO_COLUMNS), itemType, lista);
-  renderKanbanBoard(`${containerId}-designer`, grupos.designer, columnsForPortal(DESIGN_COLUMNS), itemType, lista);
-  renderKanbanBoard(`${containerId}-audiovisual`, grupos.audiovisual, columnsForPortal(AUDIOVISUAL_COLUMNS), itemType, lista);
+  renderKanbanBoard(`${containerId}-gestao`, grupos.gestao, columnsForPortal(GESTAO_COLUMNS), itemType, lista, 'gestao');
+  renderKanbanBoard(`${containerId}-designer`, grupos.designer, columnsForPortal(DESIGN_COLUMNS), itemType, lista, 'designer');
+  renderKanbanBoard(`${containerId}-audiovisual`, grupos.audiovisual, columnsForPortal(AUDIOVISUAL_COLUMNS), itemType, lista, 'audiovisual');
 }
 /* ═══════════════════════════════════════════════════
    DETAIL PANEL
@@ -1815,6 +1886,7 @@ function detailDemanda(id){
     remocao ? '<span class="b bred">🗑️ Remoção solicitada</span>' : ''
   ) + dGrid(dField('Tipo',d.tipo),dField('Prazo',fmtDate(d.prazo)))
     + dField('Cliente',d.cliente)
+    + dField('Meta de posts', isPublicacaoDemanda(d) ? 'Conta como publicação' : 'Não conta como publicação')
     + (d.clientUser?dField('Criado por',d.clientUser):'')
     + (() => {
       const listaAtual = String(d.lista_trello || d.status || '').trim().toLowerCase();
@@ -2234,6 +2306,7 @@ async function salvarDemanda(){
   const des=document.getElementById('dDes').value.trim();
   const link=document.getElementById('dLink').value.trim();
   const wpp=document.getElementById('dWpp').checked;
+  const publicacao=getPublicacaoControl('dPublicacao');
   const editId=document.getElementById('demEditId').value;
 
   if(!tit||!tip){showToast('⚠️ Preencha título e tipo.','var(--red)');return;}
@@ -2244,6 +2317,8 @@ async function salvarDemanda(){
   const statusInicial = getDefaultDemandStatusByTipo_PATCHED(tip);
 
   const antiga = DB.clientDemands.find(x=>String(x.id)===editId);
+  const statusAtual = editId?(antiga?.status||statusInicial):statusInicial;
+  const trilhaSalvaAtual = (antiga && String(antiga.tipo||'')===String(tip)) ? (antiga.trilha_producao || '') : '';
 
   const row={
     id:editId?+editId:nid(),
@@ -2252,10 +2327,12 @@ async function salvarDemanda(){
     tipo:tip,
     prazo:pra,
     prioridade:pri,
-    status:editId?(antiga?.status||statusInicial):statusInicial,
+    status:statusAtual,
     lista_trello:editId?(antiga?.lista_trello||statusInicial):statusInicial,
     status_producao:editId?(antiga?.status_producao||antiga?.lista_trello||antiga?.status||statusInicial):statusInicial,
-    dataConclusao: (()=>{ const s=editId?(antiga?.status||statusInicial):statusInicial; return isConcluido(s)?(antiga?.dataConclusao||new Date().toISOString().slice(0,10)):''; })(),
+    trilha_producao:getTrilhaDemanda({tipo:tip, status:statusAtual, trilha_producao: trilhaSalvaAtual}),
+    publicacao:publicacao,
+    dataConclusao: (()=>{ const s=statusAtual; return isConcluido(s)?(antiga?.dataConclusao||new Date().toISOString().slice(0,10)):''; })(),
     trello_card_id:editId?(antiga?.trello_card_id||''):'',
     descricaoLiberada: editId?(antiga?.descricaoLiberada||''):'',
     enviado_trello:editId?(antiga?.enviado_trello||''):'',
@@ -2311,6 +2388,7 @@ function editClientDemand(id){
   document.getElementById('dPra').value=d.prazo||'';
   document.getElementById('dPri').value=d.prioridade||'Normal';
   document.getElementById('dDes').value=d.desc||'';
+  setPublicacaoControl('dPublicacao', d.publicacao || 'SIM');
   document.getElementById('demFormTitle').textContent='✏️ Editar Demanda';
   document.getElementById('demBtnSave').textContent='Salvar alterações';
   document.getElementById('demBtnCancel').style.display='inline-block';
@@ -2335,6 +2413,7 @@ function resetDemForm(){
   document.getElementById('dTip').selectedIndex=0;
   document.getElementById('dPri').selectedIndex=0;
   document.getElementById('dWpp').checked=false;
+  setPublicacaoControl('dPublicacao', 'SIM');
   document.getElementById('demFormTitle').textContent='➕ Nova Demanda';
   document.getElementById('demBtnSave').textContent='Enviar Demanda';
   document.getElementById('demBtnCancel').style.display='none';
@@ -2525,12 +2604,13 @@ function renderDashAdmin(){
 }
 function _renderDashAdminInterna(){
   const allDem = [...DB.demands, ...DB.clientDemands];
+  const allPublicacoes = allDem.filter(isPublicacaoDemanda);
   // KPI de Posts Concluídos no Mês: conta demandas com status=Concluído cuja data de prazo cai no mês atual
   const now = new Date();
   const yyyy = now.getFullYear();
   const mm = String(now.getMonth()+1).padStart(2,'0');
   const mesRef = `${yyyy}-${mm}`;
-  const concluidosNoMes = allDem.filter(d=>{
+  const concluidosNoMes = allPublicacoes.filter(d=>{
     if(!String(d.status||'').toLowerCase().includes('conclu')) return false;
     const dataRef = String(d.dataConclusao||'').slice(0,7) || String(d.prazo||'').slice(0,7);
     return dataRef === mesRef;
@@ -2587,9 +2667,10 @@ function renderClientTable(){
   const now = new Date();
   const mesRef = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
   const allDem = [...DB.demands, ...DB.clientDemands];
+  const allPublicacoes = allDem.filter(isPublicacaoDemanda);
   const ativos = DB.clients.filter(c=>c.status==='Ativo').length;
   const demandasAbertas = allDem.filter(d=>!String(d.status||'').toLowerCase().includes('conclu')).length;
-  const concluidosMes = allDem.filter(d=>{
+  const concluidosMes = allPublicacoes.filter(d=>{
     if(!String(d.status||'').toLowerCase().includes('conclu')) return false;
     const dataRef = String(d.dataConclusao||'').slice(0,7) || String(d.prazo||'').slice(0,7);
     return dataRef === mesRef;
@@ -2955,6 +3036,7 @@ function openADemandModal(id){
   document.getElementById('aDemPri').selectedIndex=0;
   document.getElementById('aDemLink').value='';
   document.getElementById('aDemWpp').checked=false;
+  setPublicacaoControl('aDemPublicacao', 'SIM');
   document.getElementById('btnDeleteADemand').style.display='none';
 
   const statusEl = document.getElementById('aDemStatus');
@@ -2972,6 +3054,7 @@ function openADemandModal(id){
       document.getElementById('aDemDesc').value=d.desc||'';
       document.getElementById('aDemLink').value=d.materialLink||'';
       document.getElementById('aDemWpp').checked=d.materialWpp==='SIM';
+      setPublicacaoControl('aDemPublicacao', d.publicacao || 'SIM');
       const respEl=document.getElementById('aDemResp');
       if(respEl) respEl.value=d.responsavel||getDemResponsavel(d.tipo);
       document.getElementById('btnDeleteADemand').style.display='inline-block';
@@ -2991,8 +3074,10 @@ async function saveADemand(){
   const tip=document.getElementById('aDemTip').value;
   const resp=getDemResponsavel(tip);
   const statusSelecionado = getValidDemandStatusForTipo(tip, document.getElementById('aDemStatus').value);
+  const publicacao=getPublicacaoControl('aDemPublicacao');
 
   const antiga = [...DB.demands, ...DB.clientDemands].find(x=>String(x.id)===String(editId));
+  const trilhaSalvaAtual = (antiga && String(antiga.tipo||'')===String(tip)) ? (antiga.trilha_producao || '') : '';
 
   const row={
     id:editId||nid(),
@@ -3004,6 +3089,8 @@ async function saveADemand(){
     status:statusSelecionado,
     lista_trello:statusSelecionado,
     status_producao:statusSelecionado,
+    trilha_producao:getTrilhaDemanda({tipo:tip, status:statusSelecionado, trilha_producao: trilhaSalvaAtual}),
+    publicacao:publicacao,
     dataConclusao: isConcluido(statusSelecionado)
       ? (antiga?.dataConclusao || new Date().toISOString().slice(0,10))
       : '',
@@ -3923,7 +4010,8 @@ function _renderAgenciaInterna(){
   const mesRef = mesEl.value;
   const [y,m] = mesRef.split('-').map(Number);
   const allDem = [...DB.demands, ...DB.clientDemands];
-  const concluidasNoMes = allDem.filter(d=>{
+  const allPublicacoes = allDem.filter(isPublicacaoDemanda);
+  const concluidasNoMes = allPublicacoes.filter(d=>{
     if(!String(d.status||'').toLowerCase().includes('conclu')) return false;
     // Usa dataConclusao se disponível, senão cai para prazo (retrocompatibilidade)
     const dataRef = String(d.dataConclusao||'').slice(0,7) || String(d.prazo||'').slice(0,7);
@@ -3995,7 +4083,7 @@ function _renderAgenciaInterna(){
   for(let i=11; i>=0; i--){
     const d = new Date(hoje.getFullYear(), hoje.getMonth()-i, 1);
     const ymStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-    const concl = allDem.filter(de => {
+    const concl = allPublicacoes.filter(de => {
       if(!String(de.status||'').toLowerCase().includes('conclu')) return false;
       const dataRef = String(de.dataConclusao||'').slice(0,7) || String(de.prazo||'').slice(0,7);
       return dataRef === ymStr;
@@ -4097,6 +4185,7 @@ const DEMAND_STATUS_BY_TIPO = {
   'Vídeo / Reels': ['Briefing','A fazer Filmmaker','Gravando','A fazer - Editor','Editando','Aguardando aprovação','Concluído'],
   'Edição de Vídeo': ['A fazer - Editor','Editando','Aguardando aprovação','Concluído'],
   'Gravação': ['Briefing','A fazer Filmmaker','Gravando','A fazer - Editor'],
+  'Roteiro': ['Briefing','Em produção','Aguardando cliente','Concluído'],
   'Estratégia': ['Briefing','Em produção','Aguardando cliente','Concluído'],
   'Relatório': ['Briefing','Em produção','Aguardando cliente','Concluído'],
   'Ideia': ['Briefing','Em produção','Aguardando cliente','Concluído'],
@@ -4143,6 +4232,7 @@ function getDemResponsavel(tipo){
     'Vídeo / Reels': 'Filmmaker',
     'Edição de Vídeo': 'Editor',
     'Gravação': 'Filmmaker',
+    'Roteiro': 'Gestão (Adson)',
     'Estratégia': 'Gestão (Adson)',
     'Relatório': 'Gestão (Adson)',
     'Ideia': 'Gestão (Adson)',
@@ -4158,6 +4248,21 @@ function getDefaultDemandStatusByTipo_PATCHED(tipo){
   const t=String(tipo||'').toLowerCase();
   if(t.includes('edição') || t.includes('edicao')) return 'A fazer - Editor';
   return 'Briefing';
+}
+
+function isPublicacaoDemanda(d){
+  const raw = String((d && (d.publicacao ?? d.ehPublicacao ?? d.isPublicacao ?? d.contaMetaPosts)) ?? '').trim().toUpperCase();
+  if(!raw) return true; // retrocompatibilidade: demandas antigas continuam contando até serem revisadas
+  return ['SIM','S','TRUE','1','YES','PUBLICAÇÃO','PUBLICACAO'].includes(raw);
+}
+function setPublicacaoControl(id, value){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.checked = isPublicacaoDemanda({ publicacao: value || 'SIM' });
+}
+function getPublicacaoControl(id){
+  const el = document.getElementById(id);
+  return (!el || el.checked) ? 'SIM' : 'NAO';
 }
 
 function isConcluido(status){
@@ -4406,6 +4511,8 @@ async function gerarLinkAprovacao() {
       hashtags,
       dataPrevista,
       obs,
+      statusAnteriorAprovacao: d?.lista_trello || d?.status_producao || d?.status || '',
+      trilhaAnteriorAprovacao: d?.trilha_producao || getTrilhaDemanda(d),
       arquivos:        arquivosSel
     });
     hideLoading();
