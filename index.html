@@ -388,9 +388,70 @@ tr:hover td{background:rgba(255,255,255,.015)}
 .approval-send-progress{height:7px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:16px}.approval-send-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:999px;transition:width .22s ease}.approval-send-percent{font-size:11px;color:var(--muted);font-weight:800;margin-top:7px}
 @media(max-width:560px){.approval-schedule-row{grid-template-columns:1fr 78px auto!important}.approval-schedule-row input[data-ag-obs]{grid-column:1 / -2}.approval-media-frame iframe{height:68vh;min-height:300px}.approval-media-frame img,.approval-media-frame video{max-height:70vh}.approval-carousel-arrow{width:30px;height:30px}.approval-carousel-counter{font-size:10px}.approval-send-card{width:min(92vw,360px)!important;border-radius:26px!important;padding:26px 22px!important}.approval-item-title small{font-size:9px}}
 
+
+
+/* ═══ Tema claro/escuro — fundo branco gelo opcional ═══ */
+body.theme-light{
+  --bg:#f6f4ee;
+  --sidebar:#fffaf3;
+  --card:#ffffff;
+  --card2:#f1ede4;
+  --text:#201a2f;
+  --muted:#6f6885;
+  --border:#ddd6c8;
+}
+body.theme-light{background:var(--bg);color:var(--text)}
+body.theme-light #loginScreen{background:radial-gradient(ellipse at 60% 35%,#fff3e8 0%,#f6f4ee 56%,#eee9df 100%)}
+body.theme-light .login-box{background:rgba(255,255,255,.94);border-color:#ded6c8;box-shadow:0 30px 90px rgba(70,54,31,.12)}
+body.theme-light .topbar,
+body.theme-light .admin-topbar,
+body.theme-light .sidebar,
+body.theme-light .admin-sidebar{background:rgba(255,250,243,.94);backdrop-filter:blur(14px)}
+body.theme-light .kcard,
+body.theme-light .card,
+body.theme-light .crm-card,
+body.theme-light .crm-chart-wrap,
+body.theme-light .dashboard-filter-card,
+body.theme-light .modal-card,
+body.theme-light .client-form,
+body.theme-light .service-card,
+body.theme-light .history-card,
+body.theme-light .meeting-card{box-shadow:0 18px 50px rgba(54,40,20,.06)}
+body.theme-light input,
+body.theme-light select,
+body.theme-light textarea{background:#fffaf3;color:var(--text);border-color:#ddd6c8}
+body.theme-light .notif,
+body.theme-light .uchip,
+body.theme-light .cpill,
+body.theme-light .chip,
+body.theme-light .badge{background:#f1ede4}
+body.theme-light #loadingOverlay{background:rgba(246,244,238,.82)}
+body.theme-light .loading-card{box-shadow:0 28px 90px rgba(60,45,25,.16)}
+.theme-toggle-btn{height:34px;min-width:34px;border-radius:8px;background:var(--card2);border:1px solid var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-size:12px;font-weight:800;padding:0 10px;transition:.18s;white-space:nowrap}
+.theme-toggle-btn:hover{border-color:var(--orange);color:var(--orange)}
+.theme-toggle-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.theme-light .theme-toggle-btn{background:#f1ede4}
+.crm-chart svg text{font-size:14px!important;font-weight:800!important;fill:var(--muted)!important}
+.crm-chart .chart-clickable{transition:filter .16s,opacity .16s,stroke .16s;cursor:pointer}
+.crm-chart .chart-selected{stroke:var(--text)!important;stroke-width:3!important;filter:drop-shadow(0 0 8px rgba(232,84,26,.55));opacity:1!important}
+.crm-legend span.chart-selected{color:var(--text)!important;background:rgba(232,84,26,.10);border:1px solid rgba(232,84,26,.32);border-radius:999px;padding:3px 8px}
+body.theme-light .crm-chart .chart-selected{stroke:#2a2440!important;filter:drop-shadow(0 0 7px rgba(232,84,26,.35))}
+body.theme-light #aprovacaoPage{background:radial-gradient(circle at top,#fff3e8 0%,#f6f4ee 48%,#eee9df 100%)!important;color:var(--text)}
+body.theme-light #aprovacaoPage > div:first-child{background:rgba(255,250,243,.92)!important;border-bottom-color:var(--border)!important;backdrop-filter:blur(14px)}
+body.theme-light .approval-app-card,
+body.theme-light .approval-item-card,
+body.theme-light .approval-progress-shell,
+body.theme-light .approval-send-card{box-shadow:0 22px 80px rgba(60,45,25,.12)!important}
+body.theme-light .approval-send-overlay{background:rgba(246,244,238,.82)!important}
+body.theme-light .approval-carousel-premium,
+body.theme-light .approval-media-frame{background:#f1ede4!important}
+body.theme-light .approval-media-frame img,
+body.theme-light .approval-media-frame video{background:#f1ede4!important}
+@media(max-width:640px){.theme-toggle-btn span{display:none}.tbr .theme-toggle-btn{padding:0;width:36px}body.theme-light #aprovacaoPage{background:radial-gradient(circle at top,#fff3e8 0%,#f6f4ee 48%,#eee9df 100%)!important}body.theme-light #aprovacaoPage > div:first-child{background:rgba(255,250,243,.92)!important}}
+
 </style>
 </head>
-<body>
+<body class="theme-light view-login">
 <div id="syncBanner"><span id="syncBannerMsg"></span><span class="banner-close" onclick="document.getElementById('syncBanner').className=''">✕</span></div>
 <div id="loadingOverlay">
   <div class="loading-card">
@@ -534,7 +595,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 <div class="sb-foot" onclick="doLogout()"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="fl">Sair</span></div>
 </aside>
 <main class="main">
-<div class="topbar"><div class="page-title" id="cTitle">Visão Geral</div><div class="tbr"><div class="notif" onclick="syncAll(true)" title="Sincronizar dados"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 5.36A9 9 0 0020.49 15"/></svg></div><div class="notif" id="cNotifBell" onclick="openNotifPanel()" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><div class="notif-badge" id="cNotifBadge" style="display:none">0</div></div><div class="uchip"><div class="uav" id="cTAv">A</div><span id="cTName" style="font-size:13px;font-weight:600">Cliente</span></div></div></div>
+<div class="topbar"><div class="page-title" id="cTitle">Visão Geral</div><div class="tbr"><div class="notif" onclick="syncAll(true)" title="Sincronizar dados"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 5.36A9 9 0 0020.49 15"/></svg></div><button class="theme-toggle-btn" onclick="togglePortalTheme()" title="Alternar fundo claro/escuro"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M3 12h2M19 12h2M5.64 18.36l1.42-1.42M16.94 7.06l1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg><span data-theme-label>Claro</span></button><div class="notif" id="cNotifBell" onclick="openNotifPanel()" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><div class="notif-badge" id="cNotifBadge" style="display:none">0</div></div><div class="uchip"><div class="uav" id="cTAv">A</div><span id="cTName" style="font-size:13px;font-weight:600">Cliente</span></div></div></div>
 <div class="content">
 <div class="section active" id="c-overview"><div class="kpi-grid" id="c-kpi-overview"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="c-ov-act-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Score do Cliente</div></div><div class="sw" id="c-score-ring"><div style="width:68px;height:68px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">78</div></div><div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px">Colaboração excelente</div><div id="c-score-rows"></div></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas do Mês</div></div><div id="c-metas-list"></div></div></div>
 <div class="section" id="c-services"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Serviços contratados</div></div><div id="c-services-list"></div></div></div>
@@ -597,7 +658,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </div>
 </aside>
 <div class="admin-main">
-<div class="admin-topbar"><div class="page-title" id="aTitle">Dashboard Geral</div><div class="tbr"><div class="notif" onclick="syncAll(true)" title="Sincronizar dados"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 5.36A9 9 0 0020.49 15"/></svg></div><div class="notif" id="aNotifBell" onclick="openNotifPanel()" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><div class="notif-badge" id="aNotifBadge" style="display:none">0</div></div><div style="background:rgba(232,84,26,.15);border:1px solid var(--orange);color:var(--orange);font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px">ADMIN</div></div></div>
+<div class="admin-topbar"><div class="page-title" id="aTitle">Dashboard Geral</div><div class="tbr"><div class="notif" onclick="syncAll(true)" title="Sincronizar dados"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 5.36A9 9 0 0020.49 15"/></svg></div><button class="theme-toggle-btn" onclick="togglePortalTheme()" title="Alternar fundo claro/escuro"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M3 12h2M19 12h2M5.64 18.36l1.42-1.42M16.94 7.06l1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg><span data-theme-label>Claro</span></button><div class="notif" id="aNotifBell" onclick="openNotifPanel()" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><div class="notif-badge" id="aNotifBadge" style="display:none">0</div></div><div style="background:rgba(232,84,26,.15);border:1px solid var(--orange);color:var(--orange);font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px">ADMIN</div></div></div>
 <div class="admin-content">
 <div class="asec active" id="a-dash">
 <div class="dashboard-filter-card">
@@ -1331,6 +1392,23 @@ function setDynamicFavicon(url){
 setDynamicFavicon(
   'https://drive.google.com/thumbnail?id=1Qq6HsayTVnmq_Cg9d5pue15Zk-T4QWQ1&sz=w64'
 );
+
+function getPortalTheme(){return localStorage.getItem('portalTheme') || 'dark';}
+function applyTheme(mode){
+  const m=(mode==='light')?'light':'dark';
+  document.body.classList.toggle('theme-light',m==='light');
+  document.body.classList.toggle('theme-dark',m==='dark');
+  document.querySelectorAll('[data-theme-label]').forEach(el=>el.textContent=m==='light'?'Claro':'Escuro');
+}
+function applyPortalTheme(){applyTheme(getPortalTheme());document.body.classList.remove('view-login');}
+function applyLoginTheme(){applyTheme('light');document.body.classList.add('view-login');}
+function applyApprovalTheme(){applyTheme('light');document.body.classList.remove('view-login');}
+function togglePortalTheme(){
+  const next=document.body.classList.contains('theme-light')?'dark':'light';
+  localStorage.setItem('portalTheme',next);
+  applyTheme(next);
+}
+
 async function doLogin(){
   const u=document.getElementById('lu').value.trim().toLowerCase();
   const p=document.getElementById('lp').value.trim();
@@ -1373,6 +1451,7 @@ async function loadAndEnter(){
   else enterClient();
 }
 function enterClient(){
+  applyPortalTheme();
   document.getElementById('loginScreen').style.display='none';
   document.getElementById('clientApp').classList.add('show');
   const empName = currentUser.clientData?.emp || currentUser.clientData?.nome || currentUser.nome;
@@ -1388,6 +1467,7 @@ function enterClient(){
   setTimeout(hideLoading, 280);
 }
 function enterAdmin(){
+  applyPortalTheme();
   document.getElementById('loginScreen').style.display='none';
   document.getElementById('adminApp').classList.add('show');
   renderAllAdmin();
@@ -3141,7 +3221,7 @@ function renderLineChartProdCliente(list){
   });
   svg+='</svg>';box.innerHTML=svg;
   box.querySelectorAll('.chart-clickable[data-msg]').forEach(el=>el.addEventListener('click',function(){dashHighlightDatum(this,this.getAttribute('data-msg'));}));
-  if(leg){leg.innerHTML=clientes.map((c,i)=>`<span class="chart-clickable" data-msg="${escapeHtml(c)}"><i class="crm-dot" style="background:${chartColor(i)}"></i>${escapeHtml(c)}</span>`).join('')+'<div class="chart-hint">Clique em um ponto, linha ou legenda para destacar a informação.</div>';leg.querySelectorAll('[data-msg]').forEach(el=>el.addEventListener('click',function(){dashHighlightDatum(this,this.getAttribute('data-msg'));}));}
+  if(leg)leg.innerHTML=clientes.map((c,i)=>`<span onclick='dashHighlightDatum(this,${JSON.stringify('${CLIENT}').replace('${CLIENT}', c)})'><i class="crm-dot" style="background:${chartColor(i)}"></i>${escapeHtml(c)}</span>`).join('')+'<div class="chart-hint">Clique em um ponto, linha ou legenda para destacar a informação.</div>';
 }
 function renderBarChartTipoDia(list){
   const box=document.getElementById('chartProdTipoDia');const leg=document.getElementById('legendProdTipoDia');if(!box)return;
@@ -3151,9 +3231,9 @@ function renderBarChartTipoDia(list){
   const max=Math.max(1,...days.map(day=>list.filter(d=>demDateRef(d)===day).length));
   const W=760,H=250,p=40,bw=(W-p*2)/(days.length||1);
   let svg=`<svg viewBox="0 0 ${W} ${H}">`;
-  days.forEach((day,di)=>{let y=H-p;tipos.forEach((t,ti)=>{const val=list.filter(d=>demDateRef(d)===day&&demTipoServico(d)===t).length;const h=(val/max)*(H-p*2);if(val){const msg=`${t}: ${val} produção(ões) em ${day.slice(8)}/${day.slice(5,7)}`;svg+=`<rect class="chart-clickable" data-msg="${escapeHtml(msg)}" x="${p+di*bw+5}" y="${y-h}" width="${Math.max(5,bw-10)}" height="${h}" fill="${chartColor(ti)}"><title>${escapeHtml(msg)}</title></rect>`;y-=h;}});svg+=`<text class="chart-label" x="${p+di*bw+bw/2}" y="${H-9}" text-anchor="middle">${day.slice(8)}</text>`;});
-  svg+='</svg>';box.innerHTML=svg;box.querySelectorAll('.chart-clickable[data-msg]').forEach(el=>el.addEventListener('click',function(){dashHighlightDatum(this,this.getAttribute('data-msg'));}));
-  if(leg){leg.innerHTML=tipos.map((t,i)=>`<span class="chart-clickable" data-msg="${escapeHtml(t)}"><i class="crm-dot" style="background:${chartColor(i)}"></i>${escapeHtml(t)}</span>`).join('')+'<div class="chart-hint">Clique em uma barra ou legenda para destacar a informação.</div>';leg.querySelectorAll('[data-msg]').forEach(el=>el.addEventListener('click',function(){dashHighlightDatum(this,this.getAttribute('data-msg'));}));}
+  days.forEach((day,di)=>{let y=H-p;tipos.forEach((t,ti)=>{const val=list.filter(d=>demDateRef(d)===day&&demTipoServico(d)===t).length;const h=(val/max)*(H-p*2);if(val){const msg=`${t}: ${val} produção(ões) em ${day.slice(8)}/${day.slice(5,7)}`;svg+=`<rect class="chart-clickable" onclick='dashHighlightDatum(this,${JSON.stringify(msg)})' x="${p+di*bw+5}" y="${y-h}" width="${Math.max(5,bw-10)}" height="${h}" fill="${chartColor(ti)}"><title>${msg}</title></rect>`;y-=h;}});svg+=`<text class="chart-label" x="${p+di*bw+bw/2}" y="${H-9}" text-anchor="middle">${day.slice(8)}</text>`;});
+  svg+='</svg>';box.innerHTML=svg;
+  if(leg)leg.innerHTML=tipos.map((t,i)=>`<span onclick='dashHighlightDatum(this,${JSON.stringify(t)})'><i class="crm-dot" style="background:${chartColor(i)}"></i>${escapeHtml(t)}</span>`).join('')+'<div class="chart-hint">Clique em uma barra ou legenda para destacar a informação.</div>';
 }
 function renderTicketServico(){
   const box=document.getElementById('ticketServicoBox');if(!box)return;
@@ -3163,7 +3243,7 @@ function renderTicketServico(){
   const rows=Object.entries(grupos).map(([k,v],i)=>({nome:k, ticket:v.qtd?v.total/v.qtd:0, qtd:v.qtd, color:chartColor(i)})).filter(r=>r.qtd>0||r.ticket>0).sort((a,b)=>b.ticket-a.ticket);
   if(!rows.length){box.innerHTML='<div class="crm-chart-empty">Sem dados de ticket médio no filtro.</div>';return;}
   const max=Math.max(...rows.map(r=>r.ticket),1);
-  box.innerHTML=`<div>${rows.map(r=>`<div class="ticket-chart-row" title="${escapeHtml(r.nome)} · ${r.qtd} contrato(s)"><div class="ticket-name">${escapeHtml(r.nome)}</div><div class="ticket-bar-track"><div class="ticket-bar-fill chart-clickable" data-msg="${escapeHtml(r.nome+': '+moedaBR(r.ticket))}" style="width:${Math.max(3,Math.round((r.ticket/max)*100))}%;background:${r.color}"></div></div><div class="ticket-value">${moedaBR(r.ticket)}</div></div>`).join('')}</div><div class="crm-legend">${rows.map(r=>`<span class="chart-clickable" data-msg="${escapeHtml(r.nome)}"><i class="crm-dot" style="background:${r.color}"></i>${escapeHtml(r.nome)} · ${r.qtd}</span>`).join('')}</div><div class="chart-hint">Clique em uma barra ou legenda para destacar a informação.</div>`;box.querySelectorAll('[data-msg]').forEach(el=>el.addEventListener('click',function(){dashHighlightDatum(this,this.getAttribute('data-msg'));}));
+  box.innerHTML=`<div>${rows.map(r=>`<div class="ticket-chart-row" title="${escapeHtml(r.nome)} · ${r.qtd} contrato(s)"><div class="ticket-name">${escapeHtml(r.nome)}</div><div class="ticket-bar-track"><div class="ticket-bar-fill chart-clickable" onclick='dashHighlightDatum(this,${JSON.stringify(r.nome+': '+moedaBR(r.ticket))})' style="width:${Math.max(3,Math.round((r.ticket/max)*100))}%;background:${r.color}"></div></div><div class="ticket-value">${moedaBR(r.ticket)}</div></div>`).join('')}</div><div class="crm-legend">${rows.map(r=>`<span onclick='dashHighlightDatum(this,${JSON.stringify(r.nome)})'><i class="crm-dot" style="background:${r.color}"></i>${escapeHtml(r.nome)} · ${r.qtd}</span>`).join('')}</div><div class="chart-hint">Clique em uma barra ou legenda para destacar a informação.</div>`;
 }
 function renderHistoricoAdmin(){populateAllSelects();const cli=document.getElementById('histCliente')?.value||'';const mes=document.getElementById('histMes')?.value||'';const tipo=document.getElementById('histTipo')?.value||'';let list=prodConcluidas().filter(d=>(!cli||d.cliente===cli)&&(!mes||demMesRef(d)===mes)&&(!tipo||String(d.tipo||'')===tipo));list=list.sort((a,b)=>String(demDateRef(b)).localeCompare(String(demDateRef(a))));const k=document.getElementById('histKpis');if(k){const acessos=(DB.loginLogs||[]).filter(l=>(!cli||String(l.cliente||'')===cli)&&(!mes||String(l.mes||String(l.dataHora||'').slice(0,7))===mes)).length;const alter=(DB.historicoAprovacoes||[]).filter?.(()=>false)?.length||0;k.innerHTML=`<div class="crm-card"><div class="label">Produções</div><div class="value">${list.length}</div><div class="sub">inclui demandas arquivadas</div></div><div class="crm-card"><div class="label">Acessos</div><div class="value">${acessos}</div><div class="sub">logins no período</div></div><div class="crm-card"><div class="label">Publicações</div><div class="value">${list.filter(isPublicacaoDemanda).length}</div><div class="sub">contaram na meta</div></div><div class="crm-card"><div class="label">Última entrega</div><div class="value" style="font-size:18px">${list[0]?fmtDate(demDateRef(list[0])):'—'}</div><div class="sub">data de referência</div></div>`;}const el=document.getElementById('histList');if(el)el.innerHTML=list.map(d=>`<div class="history-item"><div><strong>${escapeHtml(d.titulo||'Sem título')}</strong><br><small>${escapeHtml(d.cliente||'')} • ${escapeHtml(d.tipo||'—')}</small></div><div><small>Serviço</small><br><strong>${escapeHtml(servicosNomesDaDemanda(d)||'—')}</strong></div><div><small>Data</small><br><strong>${fmtDate(demDateRef(d))}</strong></div><div><small>Status</small><br><span class="b bgr">Concluído</span></div><div style="display:flex;gap:6px;justify-content:flex-end"><button class="btn-edit" onclick="detailDemanda(${d.id})">Ver</button>${d.materialLink?`<a class="btn-edit" href="${d.materialLink}" target="_blank" style="text-decoration:none">Drive</a>`:''}</div></div>`).join('')||'<div style="color:var(--muted);font-size:12px;padding:18px;text-align:center">Sem produções no filtro.</div>';}
 function linksFromText(v){return String(v||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean);}
@@ -3255,7 +3335,7 @@ function _renderDashAdminInterna(){
       <div class="kc">finalizadas em ${fmtDate(hojeISO)}</div>
     </div>
     <div class="kcard" onclick="aGoTo('a-clients')">
-      <div class="kl">Novos clientes no mês</div>
+      <div class="kl">Novos clientes no período</div>
       <div class="kv" style="color:var(--blue)">${novosClientesPeriodo}</div>
       <div class="kc">com data de cadastro no filtro</div>
     </div>`;
@@ -4245,9 +4325,11 @@ document.addEventListener('click',(e)=>{
 
 /* Restaurar sessão ao carregar a página */
 window.addEventListener('DOMContentLoaded', async ()=>{
+  applyLoginTheme();
   // ── Página pública de aprovação (sem login) ──
   const _uParams = new URLSearchParams(window.location.search);
   if (_uParams.get('page') === 'aprovacao') {
+    applyApprovalTheme();
     await iniciarPaginaAprovacao(_uParams.get('token'));
     return;
   }
@@ -5200,7 +5282,7 @@ async function gerarLinkAprovacao() {
   try{ const r=await sheetsPost({action:'gerarLinkAprovacao', demandaId:first.demandaId||'', trelloCardId:first.trelloCardId||'', cliente:first.cliente||'', titulo:itens.length>1?`${itens.length} materiais para aprovação`:(first.titulo||''), tipoPreview, perfilInstagram:perfilIg, legenda:legenda+(hashtags?'\n'+hashtags:''), hashtags, dataPrevista:(collectAprovAgendamentos()[0]?.dataHora||''), agendamentos:collectAprovAgendamentos(), obs, statusAnteriorAprovacao:first.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:first.trilhaAnteriorAprovacao||'', logoCliente:aprovClienteLogo.logoCliente||aprovClienteLogo.logo||'', logoClienteFileId:aprovClienteLogo.logoClienteFileId||aprovClienteLogo.logoFileId||'', arquivos:arquivosSel, itens}); hideLoading(); if(!r.ok){showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;} const base=window.location.origin+window.location.pathname; document.getElementById('aprovUrlGerada').value=base+'?page=aprovacao&token='+r.token; document.getElementById('aprovLinkGeradoBox').style.display='block'; await syncAll(false); showToast('✅ Link gerado!'); }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
 }
 function copiarLinkAprovacao(){ const el=document.getElementById('aprovUrlGerada'); el.select(); try{navigator.clipboard.writeText(el.value).then(()=>showToast('✅ Link copiado!')).catch(()=>{document.execCommand('copy');showToast('✅ Link copiado!')});}catch(e){document.execCommand('copy');showToast('✅ Link copiado!');}}
-async function iniciarPaginaAprovacao(token){ document.getElementById('loginScreen').style.display='none'; const page=document.getElementById('aprovacaoPage'); page.style.display='flex'; _aprovTokenAtivo=token; _aprovDecisoesPendentes={}; _aprovItensOcultosLocal={}; _aprovDataAtiva=null; _aprovItensAtivos=[]; if(!token){_mostrarErroAprov('Link inválido. Verifique o endereço.');return;} document.getElementById('aprovLoading').style.display='flex'; try{ const r=await sheetsGet({action:'loadAprovacaoPublica',token}); document.getElementById('aprovLoading').style.display='none'; if(!r.ok){_mostrarErroAprov(r.msg||'Link inválido ou expirado.');return;} _renderAprovContent(r.aprovacao); }catch(e){document.getElementById('aprovLoading').style.display='none';_mostrarErroAprov('Erro ao carregar: '+e.message);} }
+async function iniciarPaginaAprovacao(token){ applyApprovalTheme(); document.getElementById('loginScreen').style.display='none'; const page=document.getElementById('aprovacaoPage'); page.style.display='flex'; _aprovTokenAtivo=token; _aprovDecisoesPendentes={}; _aprovItensOcultosLocal={}; _aprovDataAtiva=null; _aprovItensAtivos=[]; if(!token){_mostrarErroAprov('Link inválido. Verifique o endereço.');return;} document.getElementById('aprovLoading').style.display='flex'; try{ const r=await sheetsGet({action:'loadAprovacaoPublica',token}); document.getElementById('aprovLoading').style.display='none'; if(!r.ok){_mostrarErroAprov(r.msg||'Link inválido ou expirado.');return;} _renderAprovContent(r.aprovacao); }catch(e){document.getElementById('aprovLoading').style.display='none';_mostrarErroAprov('Erro ao carregar: '+e.message);} }
 let _aprovDataAtiva=null;
 let _aprovItensAtivos=[];
 let _aprovDecisoesPendentes={};
@@ -5218,7 +5300,8 @@ function _renderAprovContent(aprov){
   else if(aprovLogoBox){aprovLogoBox.style.display='none';}
   document.getElementById('aprovTituloMaterial').textContent=aprov.titulo||'Material para aprovação';
   const vLabel=document.getElementById('aprovVersaoLabel'); if(aprov.versao){vLabel.textContent='Versão '+aprov.versao;vLabel.style.display='inline-block';}
-  const leg=(aprov.legenda||'').trim(); const legBlock=document.getElementById('aprovLegendaBlock'); if(leg){legBlock.style.display='block';legBlock.innerHTML=escapeHtml(leg).replace(/\n/g,'<br>');}else legBlock.style.display='none';
+  const leg=(aprov.legenda||'').trim(); const legBlock=document.getElementById('aprovLegendaBlock'); if(leg){legBlock.style.display='block';legBlock.innerHTML=escapeHtml(leg).replace(/
+/g,'<br>');}else legBlock.style.display='none';
   const agendas=Array.isArray(aprov.agendamentos)?aprov.agendamentos:[]; document.getElementById('aprovInfoData').textContent=agendas.length?agendas.map(a=>fmtDateTimeBR(a.dataHora||a.data)).join(' • '):(aprov.dataPrevista?fmtDateTimeBR(aprov.dataPrevista):'A definir');
   if(aprov.obs){document.getElementById('aprovObsRow').style.display='block';document.getElementById('aprovInfoObs').textContent=aprov.obs;}else document.getElementById('aprovObsRow').style.display='none';
   const box=document.getElementById('aprovPreviewContainer');
