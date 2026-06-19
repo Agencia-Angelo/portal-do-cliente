@@ -110,6 +110,12 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .ndot{width:7px;height:7px;background:var(--orange);border-radius:50%;position:absolute;top:4px;right:4px}
 .uchip{display:flex;align-items:center;gap:8px;background:var(--card2);padding:5px 12px 5px 5px;border-radius:30px;border:1px solid var(--border)}
 .uav{width:26px;height:26px;background:linear-gradient(135deg,var(--orange),#9b1e6b);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px}
+.cpill .av img,.uav img{width:100%;height:100%;object-fit:contain;border-radius:50%;background:#fff;padding:2px;box-sizing:border-box}
+.client-logo-preview{width:74px;height:74px;border-radius:18px;border:1px solid var(--border);background:var(--card2);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:11px;font-weight:800;text-align:center}
+.client-logo-preview img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
+.client-logo-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.aprov-client-logo-box{width:92px;height:92px;border-radius:24px;border:1px solid var(--border);background:var(--card);display:none;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 18px 55px rgba(0,0,0,.08);overflow:hidden}
+.aprov-client-logo-box img{width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box}
 .content{padding:26px;flex:1}
 .section{display:none}.section.active{display:block}
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
@@ -439,6 +445,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 
     <!-- Título -->
     <div style="text-align:center;width:100%">
+      <div class="aprov-client-logo-box" id="aprovClienteLogoBox"><img id="aprovClienteLogo" alt="Logo do cliente"></div>
       <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px" id="aprovNomeCliente"></div>
       <h2 style="font-size:19px;font-weight:800;margin-bottom:6px" id="aprovTituloMaterial"></h2>
       <div id="aprovVersaoLabel" style="display:none;display:inline-block;background:rgba(74,158,255,.12);border:1px solid rgba(74,158,255,.25);color:var(--blue);font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px"></div>
@@ -680,7 +687,7 @@ tr:hover td{background:rgba(255,255,255,.015)}
 </div>
 </div>
 <div class="modal-bg" id="urlModal"><div class="modal"><h3>⚙️ Configurar Apps Script</h3><div class="info-box">Cole a URL do Apps Script publicado como App da Web.</div><div class="fg2"><label>URL</label><input id="urlInput" placeholder="https://script.google.com/macros/s/.../exec"/></div><div id="urlStatus" style="font-size:12px;margin-bottom:8px"></div><div class="modal-btns"><button class="btn-save" onclick="salvarUrl()">Salvar</button><button class="btn-cancel" onclick="closeModal('urlModal')">Cancelar</button><button class="btn-danger" onclick="removerUrl()">Remover</button></div></div></div>
-<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><input type="hidden" id="mPlano" value=""><div class="fr"><div class="fg2"><label>Serviços contratados</label><select id="mServicos" multiple size="5" class="client-select service-multi" onchange="onClientServicesChange()"></select><div class="mini-select-note">Use Ctrl/Cmd para selecionar mais de um. Clientes 360º incluem todos os outros serviços.</div></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fr"><div class="fg2"><label>Instagram / @ do cliente</label><input id="mInstagram" placeholder="@cliente"/></div><div class="fg2"><label>Data de pagamento mensal</label><input id="mDataPagamento" type="date"/></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
+<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><input type="hidden" id="mPlano" value=""><div class="fr"><div class="fg2"><label>Serviços contratados</label><select id="mServicos" multiple size="5" class="client-select service-multi" onchange="onClientServicesChange()"></select><div class="mini-select-note">Use Ctrl/Cmd para selecionar mais de um. Clientes 360º incluem todos os outros serviços.</div></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fr"><div class="fg2"><label>Instagram / @ do cliente</label><input id="mInstagram" placeholder="@cliente"/></div><div class="fg2"><label>Data de pagamento mensal</label><input id="mDataPagamento" type="date"/></div></div><div class="section-sep">Marca do cliente</div><div class="fr"><div class="fg2"><label>Logomarca do cliente</label><div class="client-logo-actions"><div class="client-logo-preview" id="mLogoPreviewBox">Sem logo</div><button type="button" class="btn-edit" onclick="document.getElementById('mLogoFileIn').click()">Enviar logo</button><button type="button" class="btn-rm" onclick="limparLogoClienteTemp()">Remover</button></div><input type="file" id="mLogoFileIn" class="file-hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="clientLogoFileSelect(this.files)"><div id="mLogoFileName" style="font-size:11px;color:var(--green);margin-top:6px"></div><div class="mini-select-note">Use PNG sem fundo, SVG, JPG ou WebP. A visualização usa proporção automática e não corta a marca.</div></div><div class="fg2"><label>Link da logomarca</label><input id="mLogoCliente" placeholder="URL ou link do Drive" oninput="updateClientLogoPreviewFromFields()"/><div class="mini-select-note">Opcional. Se fizer upload, o link será preenchido automaticamente.</div></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
 <div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select" onchange="updateDemandServiceSelects()"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip" onchange="onADemTipoChange(this.value)"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
   <option>Aguardando Info</option>
   <option>Em produção</option>
@@ -1002,6 +1009,29 @@ function clienteAtivo(c){ return normText(c?.status||'Ativo')==='ativo'; }
 function clientesAtivos(){ return DB.clients.filter(clienteAtivo); }
 function clienteByName(nome){ return DB.clients.find(c=>String(c.nome||'')===String(nome||'')); }
 function clientInstagram(c){ const v=String(c?.instagram || c?.perfilInstagram || c?.arroba || '').trim(); if(!v)return ''; return v.startsWith('@')?v:'@'+v; }
+function extractDriveFileIdFromUrl_(url){
+  const u=String(url||'');
+  const m=u.match(/\/d\/([a-zA-Z0-9_-]+)/)||u.match(/[?&]id=([a-zA-Z0-9_-]+)/)||u.match(/thumbnail\?id=([a-zA-Z0-9_-]+)/);
+  return m?m[1]:'';
+}
+function clientLogoUrl(c,sz='w320'){
+  if(!c) return '';
+  const fileId=String(c.logoClienteFileId||c.logoFileId||c.logoId||'').trim() || extractDriveFileIdFromUrl_(c.logoCliente||c.logo||c.logoLink||'');
+  if(fileId) return `https://drive.google.com/thumbnail?id=${fileId}&sz=${sz}`;
+  return String(c.logoCliente||c.logo||c.logoLink||'').trim();
+}
+function renderClientLogoContent(c, fallbackText){
+  const url=clientLogoUrl(c);
+  if(url) return `<img src="${url}" alt="Logo" onerror="this.parentElement.textContent='${escapeHtml(fallbackText||'Logo')}'">`;
+  return escapeHtml(fallbackText||'Sem logo');
+}
+function setLogoAvatar(el,c,fallback){
+  if(!el) return;
+  const url=clientLogoUrl(c,'w160');
+  if(url){ el.innerHTML=`<img src="${url}" alt="Logo" onerror="this.parentElement.textContent='${escapeHtml(fallback||'?')}'">`; }
+  else { el.textContent=fallback||'?'; }
+}
+
 function getMultiSelectValues(id){ const el=document.getElementById(id); return el ? Array.from(el.selectedOptions).map(o=>o.value).filter(Boolean) : []; }
 function setMultiSelectValues(id, values){ const el=document.getElementById(id); if(!el)return; const arr=parseMaybeJsonArray(values).map(String); Array.from(el.options).forEach(o=>o.selected=arr.includes(String(o.value))); }
 function servicoIdsArray(d){ return parseMaybeJsonArray(d?.servicoIds || d?.servicosIds || d?.servicosVinculados); }
@@ -1347,7 +1377,7 @@ function enterClient(){
   document.getElementById('clientApp').classList.add('show');
   const empName = currentUser.clientData?.emp || currentUser.clientData?.nome || currentUser.nome;
   const ini=(empName[0]||'?').toUpperCase();
-  ['cAv','cTAv'].forEach(id=>document.getElementById(id).textContent=ini);
+  ['cAv','cTAv'].forEach(id=>setLogoAvatar(document.getElementById(id), currentUser.clientData, ini));
   document.getElementById('cName').textContent=empName;
   document.getElementById('cTName').textContent=empName;
   applyRolePermissions();
@@ -1678,6 +1708,40 @@ function aDemRemoveAnexo(){aDemAnexoTemp=null;document.getElementById('aDemUpLis
 let contratoTemp=null;
 function contratoFileDrop(e){e.preventDefault();document.getElementById('contratoUpZone').classList.remove('drag');contratoFileSelect(e.dataTransfer.files);}
 function contratoFileSelect(files){if(!files||!files[0])return;contratoTemp=files[0];const el=document.getElementById('contratoFileName');el.textContent=`Arquivo: ${contratoTemp.name} (${fmtBytes(contratoTemp.size)})`;}
+let clientLogoTemp=null;
+let clientLogoRemoveRequested=false;
+function clientLogoFileSelect(files){
+  if(!files||!files[0])return;
+  const f=files[0];
+  if(!String(f.type||'').startsWith('image/') && !/\.svg$/i.test(f.name||'')){
+    showToast('⚠️ Envie uma imagem da logomarca.','var(--red)');
+    return;
+  }
+  clientLogoTemp=f; clientLogoRemoveRequested=false;
+  const nameEl=document.getElementById('mLogoFileName');
+  if(nameEl) nameEl.textContent=`Arquivo selecionado: ${f.name} (${fmtBytes(f.size)})`;
+  const box=document.getElementById('mLogoPreviewBox');
+  if(box){
+    const reader=new FileReader();
+    reader.onload=e=>{ box.innerHTML=`<img src="${e.target.result}" alt="Logo do cliente">`; };
+    reader.readAsDataURL(f);
+  }
+}
+function updateClientLogoPreviewFromFields(){
+  if(clientLogoTemp) return; clientLogoRemoveRequested=false;
+  const box=document.getElementById('mLogoPreviewBox'); if(!box)return;
+  const url=clientLogoUrl({logoCliente:document.getElementById('mLogoCliente')?.value||''},'w320');
+  box.innerHTML=url?`<img src="${url}" alt="Logo do cliente" onerror="this.parentElement.textContent='Sem prévia'">`:'Sem logo';
+}
+function limparLogoClienteTemp(){
+  clientLogoTemp=null;
+  clientLogoRemoveRequested=true;
+  const file=document.getElementById('mLogoFileIn'); if(file)file.value='';
+  const link=document.getElementById('mLogoCliente'); if(link)link.value='';
+  const name=document.getElementById('mLogoFileName'); if(name)name.textContent='';
+  const box=document.getElementById('mLogoPreviewBox'); if(box)box.textContent='Sem logo';
+}
+
 
 let currentFileFilter='all';
 function filterFiles(type,el){currentFileFilter=type;document.querySelectorAll('#c-drive .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderClientFiles();}
@@ -3346,14 +3410,16 @@ function isClientModal360(){ return getMultiSelectValues('mServicos').some(s=>no
 function clientById(id){ return DB.clients.find(c=>String(c.id)===String(id)); }
 function openClientModal(){
   document.getElementById('editClientIdx').value=-1;
-  ['mNome','mUser','mPass','mEmp','mDrive','mContratoIni','mContratoFim','mRenovacao','mValor','mDataPagamento','mInstagram','mAnivEmp','mFundacao','mColabs','mScoreGeral','mScoreRespostas','mScoreAprovacoes','mScoreReunioes'].forEach(id=>document.getElementById(id).value='');
+  ['mNome','mUser','mPass','mEmp','mDrive','mContratoIni','mContratoFim','mRenovacao','mValor','mDataPagamento','mInstagram','mLogoCliente','mAnivEmp','mFundacao','mColabs','mScoreGeral','mScoreRespostas','mScoreAprovacoes','mScoreReunioes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('mPlano').value='Assessoria de Marketing 360º';
   const mServ=document.getElementById('mServicos'); if(mServ){mServ.innerHTML=clientServiceOptionsHtml(); setMultiSelectValues('mServicos',['Assessoria de Marketing 360º']);}
   document.getElementById('mStatus').selectedIndex=0;
   document.getElementById('clientModalTitle').textContent='Novo Cliente';
   document.getElementById('btnDeleteClient').style.display='none';
   document.getElementById('contratoFileName').textContent='';
-  contratoTemp=null;
+  const logoName=document.getElementById('mLogoFileName'); if(logoName) logoName.textContent='';
+  const logoBox=document.getElementById('mLogoPreviewBox'); if(logoBox) logoBox.textContent='Sem logo';
+  contratoTemp=null; clientLogoTemp=null; clientLogoRemoveRequested=false;
   document.getElementById('btnAddUser').style.display='none';
   document.getElementById('usersList').innerHTML='<div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div>';
   document.getElementById('clientModal').classList.add('show');
@@ -3362,7 +3428,7 @@ function editClientModal(id){
   const c=DB.clients.find(x=>x.id===id);if(!c)return;
   document.getElementById('editClientIdx').value=c.id;
   const set=(i,v)=>{const el=document.getElementById(i);if(el)el.value=v||'';};
-  set('mNome',c.nome);set('mUser',c.user);set('mPass','');set('mEmp',c.emp);set('mDrive',c.drive);set('mInstagram',clientInstagram(c));set('mDataPagamento',inputDateValue(c.dataPagamento));
+  set('mNome',c.nome);set('mUser',c.user);set('mPass','');set('mEmp',c.emp);set('mDrive',c.drive);set('mInstagram',clientInstagram(c));set('mDataPagamento',inputDateValue(c.dataPagamento));set('mLogoCliente',c.logoCliente||c.logo||'');
   const mServ=document.getElementById('mServicos'); if(mServ){mServ.innerHTML=clientServiceOptionsHtml(); setMultiSelectValues('mServicos',servicosClienteArray(c));}
   set('mContratoIni',inputDateValue(c.contratoIni));set('mContratoFim',inputDateValue(c.contratoFim));set('mRenovacao',inputDateValue(c.renovacao));set('mValor',c.valor);
   set('mAnivEmp',inputDateValue(c.anivEmp));set('mFundacao',c.fundacao);set('mColabs',c.colabs);set('mScoreGeral',c.scoreGeral);set('mScoreRespostas',c.scoreRespostas);set('mScoreAprovacoes',c.scoreAprovacoes);set('mScoreReunioes',c.scoreReunioes);
@@ -3372,7 +3438,9 @@ function editClientModal(id){
   document.getElementById('clientModalTitle').textContent='Editar Cliente';
   document.getElementById('btnDeleteClient').style.display='inline-block';
   document.getElementById('contratoFileName').textContent=c.contratoArq?`Contrato atual: ${c.contratoArq}`:'';
-  contratoTemp=null;
+  const logoName=document.getElementById('mLogoFileName'); if(logoName) logoName.textContent=clientLogoUrl(c)?'Logo atual configurada':'';
+  const logoBox=document.getElementById('mLogoPreviewBox'); if(logoBox) logoBox.innerHTML=renderClientLogoContent(c,'Sem logo');
+  contratoTemp=null; clientLogoTemp=null; clientLogoRemoveRequested=false;
   document.getElementById('btnAddUser').style.display='inline-flex';
   loadUsersOfClient(c.id);
   document.getElementById('clientModal').classList.add('show');
@@ -3396,6 +3464,8 @@ async function saveClient(){
     valor: +document.getElementById('mValor').value||0,
     dataPagamento: document.getElementById('mDataPagamento').value,
     instagram: document.getElementById('mInstagram').value.trim(),
+    logoCliente: document.getElementById('mLogoCliente').value.trim(),
+    logoClienteFileId: '',
     servicos: JSON.stringify(servs),
     anivEmp: document.getElementById('mAnivEmp').value,
     fundacao: document.getElementById('mFundacao').value,
@@ -3406,13 +3476,29 @@ async function saveClient(){
     scoreAprovacoes: Math.max(0, Math.min(100, +document.getElementById('mScoreAprovacoes').value || 0)),
     scoreReunioes: Math.max(0, Math.min(100, +document.getElementById('mScoreReunioes').value || 0))
   };
+  if(editId>0 && !clientLogoTemp && !clientLogoRemoveRequested){
+    const oldLogoClient=clientById(editId)||{};
+    if(!row.logoCliente) row.logoCliente=oldLogoClient.logoCliente||oldLogoClient.logo||'';
+    if(!row.logoClienteFileId) row.logoClienteFileId=oldLogoClient.logoClienteFileId||oldLogoClient.logoFileId||'';
+  }
   if(!row.nome||!row.user){showToast('⚠️ Preencha nome e usuário.','var(--red)');return;}
+  if(clientLogoTemp && !row.drive){showToast('⚠️ Para enviar a logomarca, informe o ID da pasta Google Drive do cliente.','var(--red)');return;}
   showLoading('Salvando cliente…');
   if(editId>0){const ix=DB.clients.findIndex(x=>x.id===editId);if(ix>=0)DB.clients[ix]={...DB.clients[ix],...row};}
   else DB.clients.push(row);
   if(contratoTemp && row.drive){
     const r=await uploadFile(contratoTemp,{folderId:row.drive,cliente:row.nome,clientUser:row.user,tipo:'Contrato'});
     if(r.ok) DB.arquivos.push({id:nid(),nome:contratoTemp.name,cliente:row.nome,link:r.link,fileId:r.fileId,tipo:'Contrato',data:new Date().toISOString(),uploadedAt:new Date().toISOString(),clientUser:row.user,mimeType:contratoTemp.type,origemPortal:'SIM',visivelCliente:'SIM'});
+  }
+  if(clientLogoTemp && row.drive){
+    const lr=await uploadFile(clientLogoTemp,{folderId:row.drive,cliente:row.nome,clientUser:row.user,tipo:'Logo do Cliente'});
+    if(lr.ok){
+      row.logoCliente=lr.link;
+      row.logoClienteFileId=lr.fileId||'';
+      DB.arquivos.push({id:nid(),nome:clientLogoTemp.name,cliente:row.nome,link:lr.link,fileId:lr.fileId,tipo:'Logo do Cliente',data:new Date().toISOString(),uploadedAt:new Date().toISOString(),clientUser:row.user,mimeType:clientLogoTemp.type,origemPortal:'SIM',visivelCliente:'SIM'});
+      const ixLogo=DB.clients.findIndex(x=>String(x.id)===String(row.id));
+      if(ixLogo>=0) DB.clients[ixLogo]={...DB.clients[ixLogo],logoCliente:row.logoCliente,logoClienteFileId:row.logoClienteFileId};
+    }
   }
   await sheetsSave('Clientes',row,'admin');
   hideLoading();
@@ -4950,7 +5036,7 @@ async function abrirModalGerarAprovacao(demandaId) {
   if (tipo.includes('reels') || tipo.includes('vídeo') || tipo.includes('video')) tipoPreviewSel.value = 'reels';
   else if (tipo.includes('story')) tipoPreviewSel.value = 'story';
   else tipoPreviewSel.value = 'feed';
-  if(tipoPreviewSel && !tipoPreviewSel.dataset.boundCarousel){ tipoPreviewSel.dataset.boundCarousel='1'; tipoPreviewSel.addEventListener('change',()=>{renderListaArquivosAprov(_aprovArquivos);renderAprovItensSelecionados();}); }
+  if(tipoPreviewSel && !tipoPreviewSel.dataset.boundCarousel){ tipoPreviewSel.dataset.boundCarousel='1'; tipoPreviewSel.addEventListener('change',()=>renderAprovItensSelecionados()); }
   document.getElementById('gerarAprovacaoModal').classList.add('show');
   await carregarArquivosParaAprovacao(d);
 }
@@ -4969,8 +5055,7 @@ async function carregarArquivosParaAprovacao(d, append=false){
   try{
     let arquivos=[];
     if(d.trello_card_id){ const r=await sheetsPost({ action:'buscarArquivosTrello', cardId:d.trello_card_id }); if(r.ok) arquivos=r.arquivos||[]; }
-    const grupoCarrossel = append ? nextAprovCarouselNum() : 1;
-    const novos=arquivos.map(a=>({...a, demandaId:d.id, trelloCardId:d.trello_card_id||'', titulo:d.titulo||'', cliente:d.cliente||'', statusAnteriorAprovacao:d.lista_trello||d.status_producao||d.status||'', trilhaAnteriorAprovacao:d.trilha_producao||getTrilhaDemanda(d), carouselGrupo:grupoCarrossel}));
+    const novos=arquivos.map(a=>({...a, demandaId:d.id, trelloCardId:d.trello_card_id||'', titulo:d.titulo||'', cliente:d.cliente||'', statusAnteriorAprovacao:d.lista_trello||d.status_producao||d.status||'', trilhaAnteriorAprovacao:d.trilha_producao||getTrilhaDemanda(d)}));
     if(append) _aprovArquivos=[..._aprovArquivos, ...novos];
     else _aprovArquivos=novos;
     if(!_aprovArquivos.length){
@@ -4983,16 +5068,11 @@ async function carregarArquivosParaAprovacao(d, append=false){
   document.getElementById('aprovBuscandoArq').style.display = 'none';
 }
 function isAprovCarouselMode(){ const v=String(document.getElementById('aprovTipoPreview')?.value||'').toLowerCase(); return v==='carrossel'||v==='grid'; }
-function maxAprovCarouselNum(){ return Math.max(1,...(_aprovArquivos||[]).map(a=>parseInt(a.carouselGrupo,10)||1)); }
-function nextAprovCarouselNum(){ return (_aprovArquivos&&_aprovArquivos.length) ? maxAprovCarouselNum()+1 : 1; }
-function setAprovArquivoCarousel(i,val){ if(!_aprovArquivos[i])return; _aprovArquivos[i].carouselGrupo=parseInt(val,10)||1; renderListaArquivosAprov(_aprovArquivos); renderAprovItensSelecionados(); }
-function carouselOptionsHtml(selected){ const max=maxAprovCarouselNum()+1; return Array.from({length:max},(_,idx)=>idx+1).map(n=>`<option value="${n}" ${String(n)===String(selected||1)?'selected':''}>Carrossel ${n}</option>`).join(''); }
 function groupArquivosAprovacao(arquivos){
   const map={}; const groups=[];
   (arquivos||[]).forEach((a,idx)=>{
-    const grupo=String(a.carouselGrupo||'');
-    const key=grupo ? ('carousel::'+grupo) : (String(a.demandaId||'manual')+'::'+String(a.trelloCardId||'')+'::'+String(a.titulo||'Material'));
-    if(!map[key]){ map[key]={key, grupo:grupo||String(groups.length+1), ordem:groups.length, demandaId:a.demandaId||'', trelloCardId:a.trelloCardId||'', titulo:a.titulo||'Material', cliente:a.cliente||'', statusAnteriorAprovacao:a.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:a.trilhaAnteriorAprovacao||'', arquivos:[]}; groups.push(map[key]); }
+    const key=String(a.demandaId||'manual')+'::'+String(a.trelloCardId||'')+'::'+String(a.titulo||'Material');
+    if(!map[key]){ map[key]={key, ordem:groups.length, demandaId:a.demandaId||'', trelloCardId:a.trelloCardId||'', titulo:a.titulo||'Material', cliente:a.cliente||'', statusAnteriorAprovacao:a.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:a.trilhaAnteriorAprovacao||'', arquivos:[]}; groups.push(map[key]); }
     map[key].arquivos.push({...a,_flatIndex:idx});
   });
   return groups;
@@ -5015,8 +5095,7 @@ function removeAprovArquivo(i){ _aprovArquivos.splice(i,1); renderListaArquivosA
 function renderListaArquivosAprov(arquivos) {
   const list = document.getElementById('aprovListaArquivos');
   const icone = t => t === 'video' ? '🎬' : t === 'pdf' ? '📄' : t === 'documento' ? '📝' : '🖼️';
-  const carMode=isAprovCarouselMode();
-  list.innerHTML = arquivos.map((a, i) => `<div class="aprov-file-row"><input type="checkbox" id="arqCk_${i}" class="arq-checkbox" checked style="width:15px;height:15px;cursor:pointer;flex-shrink:0"/>${a.tipo==='imagem'&&a.thumbUrl?`<img src="${a.thumbUrl}" class="aprov-file-thumb" onerror="this.style.display='none'"/>`:`<div class="aprov-file-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px">${icone(a.tipo)}</div>`}<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.nome)}</div><div style="font-size:10px;color:var(--muted);margin-top:1px">${escapeHtml(a.titulo||'')} • ${a.tipo}</div>${carMode?`<select style="margin-top:6px;max-width:150px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:6px 8px;font-size:11px" onchange="setAprovArquivoCarousel(${i},this.value)">${carouselOptionsHtml(a.carouselGrupo||1)}</select>`:''}</div></div>`).join('');
+  list.innerHTML = arquivos.map((a, i) => `<div class="aprov-file-row"><input type="checkbox" id="arqCk_${i}" class="arq-checkbox" checked style="width:15px;height:15px;cursor:pointer;flex-shrink:0"/>${a.tipo==='imagem'&&a.thumbUrl?`<img src="${a.thumbUrl}" class="aprov-file-thumb" onerror="this.style.display='none'"/>`:`<div class="aprov-file-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px">${icone(a.tipo)}</div>`}<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.nome)}</div><div style="font-size:10px;color:var(--muted);margin-top:1px">${escapeHtml(a.titulo||'')} • ${a.tipo}</div></div></div>`).join('');
 }
 function splitAprovDateTimeValue(v){
   const raw=String(v||'').trim();
@@ -5064,8 +5143,10 @@ async function gerarLinkAprovacao() {
   if(linkManual){ const idMatch=linkManual.match(/\/d\/([a-zA-Z0-9_-]+)/); const d=[...DB.demands,...DB.clientDemands].find(x=>String(x.id)===String(document.getElementById('aprovDemandaId').value)); arquivosSel.push({fileId:idMatch?idMatch[1]:'',nome:'Link manual',tipo:linkManual.match(/\.(mp4|mov|avi)/i)?'video':'outro',thumbUrl:idMatch?'https://drive.google.com/thumbnail?id='+idMatch[1]+'&sz=w800':'',webViewLink:linkManual,demandaId:d?.id||'',trelloCardId:d?.trello_card_id||'',titulo:d?.titulo||'',cliente:d?.cliente||'',statusAnteriorAprovacao:d?.lista_trello||d?.status_producao||d?.status||'',trilhaAnteriorAprovacao:d?.trilha_producao||getTrilhaDemanda(d)}); }
   if(!arquivosSel.length){showToast('⚠️ Selecione ao menos um arquivo ou adicione um link manual.','var(--red)');return;}
   const itens=buildItensAprovacaoParaEnvio(arquivosSel,tipoPreview);
-  const first=itens[0]||{}; showLoading('Gerando link de aprovação…');
-  try{ const r=await sheetsPost({action:'gerarLinkAprovacao', demandaId:first.demandaId||'', trelloCardId:first.trelloCardId||'', cliente:first.cliente||'', titulo:itens.length>1?`${itens.length} materiais para aprovação`:(first.titulo||''), tipoPreview, perfilInstagram:perfilIg, legenda:legenda+(hashtags?'\n'+hashtags:''), hashtags, dataPrevista:(collectAprovAgendamentos()[0]?.dataHora||''), agendamentos:collectAprovAgendamentos(), obs, statusAnteriorAprovacao:first.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:first.trilhaAnteriorAprovacao||'', arquivos:arquivosSel, itens}); hideLoading(); if(!r.ok){showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;} const base=window.location.origin+window.location.pathname; document.getElementById('aprovUrlGerada').value=base+'?page=aprovacao&token='+r.token; document.getElementById('aprovLinkGeradoBox').style.display='block'; await syncAll(false); showToast('✅ Link gerado!'); }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
+  const first=itens[0]||{};
+  const aprovClienteLogo=clienteByName(first.cliente||'')||{};
+  showLoading('Gerando link de aprovação…');
+  try{ const r=await sheetsPost({action:'gerarLinkAprovacao', demandaId:first.demandaId||'', trelloCardId:first.trelloCardId||'', cliente:first.cliente||'', titulo:itens.length>1?`${itens.length} materiais para aprovação`:(first.titulo||''), tipoPreview, perfilInstagram:perfilIg, legenda:legenda+(hashtags?'\n'+hashtags:''), hashtags, dataPrevista:(collectAprovAgendamentos()[0]?.dataHora||''), agendamentos:collectAprovAgendamentos(), obs, statusAnteriorAprovacao:first.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:first.trilhaAnteriorAprovacao||'', logoCliente:aprovClienteLogo.logoCliente||aprovClienteLogo.logo||'', logoClienteFileId:aprovClienteLogo.logoClienteFileId||aprovClienteLogo.logoFileId||'', arquivos:arquivosSel, itens}); hideLoading(); if(!r.ok){showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;} const base=window.location.origin+window.location.pathname; document.getElementById('aprovUrlGerada').value=base+'?page=aprovacao&token='+r.token; document.getElementById('aprovLinkGeradoBox').style.display='block'; await syncAll(false); showToast('✅ Link gerado!'); }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
 }
 function copiarLinkAprovacao(){ const el=document.getElementById('aprovUrlGerada'); el.select(); try{navigator.clipboard.writeText(el.value).then(()=>showToast('✅ Link copiado!')).catch(()=>{document.execCommand('copy');showToast('✅ Link copiado!')});}catch(e){document.execCommand('copy');showToast('✅ Link copiado!');}}
 async function iniciarPaginaAprovacao(token){ document.getElementById('loginScreen').style.display='none'; const page=document.getElementById('aprovacaoPage'); page.style.display='flex'; _aprovTokenAtivo=token; _aprovDecisoesPendentes={}; _aprovItensOcultosLocal={}; _aprovDataAtiva=null; _aprovItensAtivos=[]; if(!token){_mostrarErroAprov('Link inválido. Verifique o endereço.');return;} document.getElementById('aprovLoading').style.display='flex'; try{ const r=await sheetsGet({action:'loadAprovacaoPublica',token}); document.getElementById('aprovLoading').style.display='none'; if(!r.ok){_mostrarErroAprov(r.msg||'Link inválido ou expirado.');return;} _renderAprovContent(r.aprovacao); }catch(e){document.getElementById('aprovLoading').style.display='none';_mostrarErroAprov('Erro ao carregar: '+e.message);} }
@@ -5079,6 +5160,11 @@ function _renderAprovContent(aprov){
   document.getElementById('aprovContent').style.display='flex';
   document.getElementById('aprovBarAcoes').style.display='none';
   document.getElementById('aprovNomeCliente').textContent=aprov.cliente||'Agência Ângelo';
+  const aprovLogoBox=document.getElementById('aprovClienteLogoBox');
+  const aprovLogoImg=document.getElementById('aprovClienteLogo');
+  const aprovLogoUrl=clientLogoUrl(aprov,'w320');
+  if(aprovLogoBox&&aprovLogoImg&&aprovLogoUrl){aprovLogoImg.src=aprovLogoUrl;aprovLogoBox.style.display='flex';}
+  else if(aprovLogoBox){aprovLogoBox.style.display='none';}
   document.getElementById('aprovTituloMaterial').textContent=aprov.titulo||'Material para aprovação';
   const vLabel=document.getElementById('aprovVersaoLabel'); if(aprov.versao){vLabel.textContent='Versão '+aprov.versao;vLabel.style.display='inline-block';}
   const leg=(aprov.legenda||'').trim(); const legBlock=document.getElementById('aprovLegendaBlock'); if(leg){legBlock.style.display='block';legBlock.innerHTML=escapeHtml(leg).replace(/\n/g,'<br>');}else legBlock.style.display='none';
