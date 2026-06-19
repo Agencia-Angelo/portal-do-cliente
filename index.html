@@ -471,7 +471,7 @@ body.theme-light .approval-media-frame video{background:#f1ede4!important}
        style="width:42px;height:42px;object-fit:contain;border-radius:10px;">
   <div class="login-brand" style="margin-bottom:0;">Agência Ângelo</div>
 </div>
-<div class="login-sub">Portal do Cliente</div><div class="field"><label>Usuário</label><input id="lu" type="text" placeholder="usuario ou admin"/></div><div class="field"><label>Senha</label><input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div><button class="btn-primary" onclick="doLogin()">Entrar</button><div class="err" id="lerr">Usuário ou senha incorretos.</div></div></div>
+<div class="login-sub">Portal do Cliente</div><div class="field"><label>Usuário</label><input id="lu" type="text" placeholder="usuario"/></div><div class="field"><label>Senha</label><input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div><button class="btn-primary" onclick="doLogin()">Entrar</button><div class="err" id="lerr">Usuário ou senha incorretos.</div></div></div>
 
 <!-- ═══════════════════════════════════════════════════
      PÁGINA PÚBLICA DE APROVAÇÃO
@@ -597,7 +597,7 @@ body.theme-light .approval-media-frame video{background:#f1ede4!important}
 <main class="main">
 <div class="topbar"><div class="page-title" id="cTitle">Visão Geral</div><div class="tbr"><div class="notif" onclick="syncAll(true)" title="Sincronizar dados"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 5.36A9 9 0 0020.49 15"/></svg></div><button class="theme-toggle-btn" onclick="togglePortalTheme()" title="Alternar fundo claro/escuro"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M3 12h2M19 12h2M5.64 18.36l1.42-1.42M16.94 7.06l1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg><span data-theme-label>Claro</span></button><div class="notif" id="cNotifBell" onclick="openNotifPanel()" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><div class="notif-badge" id="cNotifBadge" style="display:none">0</div></div><div class="uchip"><div class="uav" id="cTAv">A</div><span id="cTName" style="font-size:13px;font-weight:600">Cliente</span></div></div></div>
 <div class="content">
-<div class="section active" id="c-overview"><div class="kpi-grid" id="c-kpi-overview"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="c-ov-act-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Score do Cliente</div></div><div class="sw" id="c-score-ring"><div style="width:68px;height:68px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">78</div></div><div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px">Colaboração excelente</div><div id="c-score-rows"></div></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎯 Metas do Mês</div></div><div id="c-metas-list"></div></div></div>
+<div class="section active" id="c-overview"><div class="kpi-grid" id="c-kpi-overview"></div><div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="c-ov-act-list"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Score do Cliente</div></div><div class="sw" id="c-score-ring"><div style="width:68px;height:68px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">78</div></div><div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px">Colaboração excelente</div><div id="c-score-rows"></div></div></div></div>
 <div class="section" id="c-services"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Serviços contratados</div></div><div id="c-services-list"></div></div></div>
 <div class="section" id="c-reunioes"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Reuniões</div></div><div id="c-reunioes-list"></div></div></div>
 <div class="section" id="c-activities" style="display:none"><!-- Aba removida: tudo agora é Demandas --></div>
@@ -2717,7 +2717,7 @@ function renderCOverview(){
   ring.style.background=`conic-gradient(var(--orange) 0% ${scoreGeral}%,var(--border) ${scoreGeral}%)`;
   const ringNum=ring.querySelector('div'); if(ringNum) ringNum.textContent=scoreGeral;
   document.getElementById('c-score-rows').innerHTML=[['Respostas',scoreRespostas],['Aprovações',scoreAprovacoes],['Reuniões',scoreReunioes]].map(([l,v])=>`<div class="si2"><span>${l}</span><span style="font-weight:700;color:var(--orange)">${v}%</span></div>`).join('');
-  document.getElementById('c-metas-list').innerHTML=myMetas.length?myMetas.map(metaBarHTML).join(''):'<div style="color:var(--muted);font-size:12px;padding:10px">Sem metas cadastradas.</div>';
+  // Metas removidas do dashboard do cliente por decisão operacional.
 }
 function metaBarHTML(m){
   const pct=Math.min(100,Math.round((m.atual/m.total)*100));
@@ -5300,8 +5300,7 @@ function _renderAprovContent(aprov){
   else if(aprovLogoBox){aprovLogoBox.style.display='none';}
   document.getElementById('aprovTituloMaterial').textContent=aprov.titulo||'Material para aprovação';
   const vLabel=document.getElementById('aprovVersaoLabel'); if(aprov.versao){vLabel.textContent='Versão '+aprov.versao;vLabel.style.display='inline-block';}
-  const leg=(aprov.legenda||'').trim(); const legBlock=document.getElementById('aprovLegendaBlock'); if(leg){legBlock.style.display='block';legBlock.innerHTML=escapeHtml(leg).replace(/
-/g,'<br>');}else legBlock.style.display='none';
+  const leg=(aprov.legenda||'').trim(); const legBlock=document.getElementById('aprovLegendaBlock'); if(leg){legBlock.style.display='block';legBlock.innerHTML=escapeHtml(leg).replace(/\n/g,'<br>');}else legBlock.style.display='none';
   const agendas=Array.isArray(aprov.agendamentos)?aprov.agendamentos:[]; document.getElementById('aprovInfoData').textContent=agendas.length?agendas.map(a=>fmtDateTimeBR(a.dataHora||a.data)).join(' • '):(aprov.dataPrevista?fmtDateTimeBR(aprov.dataPrevista):'A definir');
   if(aprov.obs){document.getElementById('aprovObsRow').style.display='block';document.getElementById('aprovInfoObs').textContent=aprov.obs;}else document.getElementById('aprovObsRow').style.display='none';
   const box=document.getElementById('aprovPreviewContainer');
