@@ -568,6 +568,50 @@ body.theme-light .crm-chart svg .axis-line{stroke:rgba(120,86,47,.22)}
   .approval-carousel-slide-premium{min-height:180px!important}
 }
 
+
+
+/* Dashboard IA */
+.dash-ai-card{margin:0 0 22px;background:linear-gradient(135deg,rgba(232,84,26,.11),rgba(255,255,255,.94) 44%,rgba(245,247,251,.96));border:1px solid rgba(232,84,26,.24);border-radius:22px;padding:18px;box-shadow:0 20px 55px rgba(31,41,55,.08);overflow:hidden;position:relative}
+body.dark .dash-ai-card{background:linear-gradient(135deg,rgba(232,84,26,.12),rgba(24,27,35,.96) 48%,rgba(19,21,28,.98));border-color:rgba(255,255,255,.08)}
+.dash-ai-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.dash-ai-title{display:flex;align-items:center;gap:10px;font-weight:950;color:var(--text);font-size:16px}
+.dash-ai-icon{width:34px;height:34px;border-radius:14px;background:linear-gradient(135deg,var(--orange),#ff9b62);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(232,84,26,.22)}
+.dash-ai-sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45;max-width:760px}
+.dash-ai-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.dash-ai-btn{border:1px solid rgba(232,84,26,.22);background:rgba(255,255,255,.72);color:var(--text);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:850;cursor:pointer;transition:.2s}
+.dash-ai-btn:hover{transform:translateY(-1px);border-color:var(--orange);box-shadow:0 10px 24px rgba(232,84,26,.14)}
+.dash-ai-btn.primary{background:linear-gradient(135deg,var(--orange),#ff8a4a);border-color:transparent;color:#fff}
+body.dark .dash-ai-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.dash-ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dash-ai-analysis{background:rgba(255,255,255,.72);border:1px solid rgba(31,41,55,.08);border-radius:18px;padding:14px;min-height:150px}
+body.dark .dash-ai-analysis{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+.dash-ai-analysis h4{margin:0 0 8px;font-size:13px;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dash-ai-pill{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--orange);background:rgba(232,84,26,.10);border:1px solid rgba(232,84,26,.20);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.dash-ai-empty{color:var(--muted);font-size:12px;line-height:1.55;padding:10px 0}
+.dash-ai-summary{font-size:13px;line-height:1.55;color:var(--text);white-space:pre-wrap;margin-bottom:10px}
+.dash-ai-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.dash-ai-list li{font-size:12px;color:var(--muted);background:rgba(255,255,255,.45);border:1px solid rgba(31,41,55,.06);border-radius:12px;padding:8px 10px;line-height:1.45}
+body.dark .dash-ai-list li{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.07)}
+.dash-ai-metrics{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dash-ai-metric{font-size:10px;border-radius:999px;padding:5px 8px;background:rgba(31,41,55,.06);color:var(--muted);border:1px solid rgba(31,41,55,.06)}
+body.dark .dash-ai-metric{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+@media(max-width:900px){.dash-ai-grid{grid-template-columns:1fr}.dash-ai-card{padding:14px;border-radius:18px}.dash-ai-actions{justify-content:flex-start}.dash-ai-btn{width:100%;justify-content:center}}
+
+.dash-ai-history{margin-top:14px;border-top:1px solid rgba(232,84,26,.16);padding-top:12px}
+.dash-ai-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dash-ai-history-title{font-size:13px;font-weight:950;color:var(--text);display:flex;align-items:center;gap:8px}
+.dash-ai-history-title::before{content:'';width:8px;height:8px;border-radius:999px;background:var(--orange);box-shadow:0 0 0 4px rgba(232,84,26,.12)}
+.dash-ai-history-controls{display:flex;gap:8px;flex-wrap:wrap}
+.dash-ai-history-controls select{height:34px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:0 10px;font-size:12px;font-weight:800}
+.dash-ai-history-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:360px;overflow:auto;padding-right:4px}
+.dash-ai-history-item{background:rgba(255,255,255,.58);border:1px solid rgba(31,41,55,.08);border-radius:16px;padding:11px 12px;cursor:pointer;transition:.18s}
+.dash-ai-history-item:hover{transform:translateY(-1px);border-color:rgba(232,84,26,.35);box-shadow:0 12px 28px rgba(31,41,55,.08)}
+.dash-ai-history-item strong{display:block;font-size:12px;color:var(--text);margin-bottom:4px}.dash-ai-history-item small{display:block;font-size:10px;color:var(--muted);line-height:1.35}.dash-ai-history-item p{margin:8px 0 0;font-size:11px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body.dark .dash-ai-history-item{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.08)}
+.dash-ai-modal-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.dash-ai-modal-meta span{font-size:10px;border-radius:999px;padding:5px 8px;background:rgba(232,84,26,.10);color:var(--orange);font-weight:850;border:1px solid rgba(232,84,26,.18)}
+@media(max-width:900px){.dash-ai-history-list{grid-template-columns:1fr;max-height:420px}.dash-ai-history-controls select{width:100%}}
+
+
 </style>
 
 <style id="portal-final-refinements-css">
@@ -596,7 +640,7 @@ body.theme-light .crm-chart svg .axis-line{stroke:rgba(120,86,47,.22)}
 .team-chat-card{display:none!important}
 body.theme-light #floatingTeamChat .floating-chat-panel{background:#fffaf3;border-color:rgba(210,184,150,.72);box-shadow:0 32px 120px rgba(78,51,18,.20)}
 body.theme-light .floating-chat-messages{background:linear-gradient(180deg,#fff7ec,#f6f4ee)}
-body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}body.theme-light .float-msg.me{background:#fff0df}
+body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-light .float-msg.me{background:#fff0df}
 
 /* Cards IA */
 .ia-panel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.ia-card{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:13px}.ia-card h4{font-size:13px;margin-bottom:6px}.ia-card p{font-size:12px;color:var(--muted);line-height:1.55;white-space:pre-wrap}.ia-card .ia-meta{font-size:10px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}.ia-card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ia-card-actions button{font-size:11px;padding:7px 9px;border-radius:9px}.ia-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.ia-toolbar .fg2{margin-bottom:0;min-width:220px;flex:1}.ia-result-card{margin-top:14px}
@@ -827,6 +871,22 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}body.theme-ligh
   </div>
 </div>
 <div class="kpi-grid" id="a-dash-kpis"></div>
+<div class="dash-ai-card" id="dashboardAiCard">
+  <div class="dash-ai-head">
+    <div>
+      <div class="dash-ai-title"><div class="dash-ai-icon">✦</div><span>Análise IA do Dashboard</span></div>
+      <div class="dash-ai-sub">A IA compara os indicadores da agência por semana e por mês, identifica variações, pontos de atenção e oportunidades de ação. As análises ficam salvas para consulta.</div>
+    </div>
+    <div class="dash-ai-actions">
+      <button class="dash-ai-btn primary" onclick="gerarAnaliseDashboardIA('semanal')">Gerar semanal</button>
+      <button class="dash-ai-btn" onclick="gerarAnaliseDashboardIA('mensal')">Gerar mensal</button>
+      <button class="dash-ai-btn" onclick="instalarTriggersAnaliseDashboardIA()">Ativar automático</button>
+      <button class="dash-ai-btn" onclick="syncAll(true)">Atualizar</button>
+    </div>
+  </div>
+  <div class="dash-ai-grid" id="dashboardAiGrid"></div>
+  <div class="dash-ai-history" id="dashboardAiHistory"></div>
+</div>
 <div id="teamChatDashMount"></div>
 
 <div id="a-dash-crm">
@@ -1337,6 +1397,7 @@ let DB = {
   platData:[], topContents:[], relatorios:[], mercado:[], estrategias:[],
   calEvents:[], campanhas:[], metas:[], arquivos:[], notifications:[], users:[], reunioes:[], loginLogs:[], servicos:[],
   metasAgencia:[], servicos:[], reunioes:[], loginLogs:[],
+  iaReunioes:[], iaDemandas:[], iaConteudos:[], iaInsights:[], iaMercado:[], iaDashboardAnalises:[],
   nextId: 1000
 };
 const FALLBACK = {
@@ -1517,6 +1578,12 @@ async function loadAllFromSheets(){
   DB.metasAgencia = (d.MetasAgencia ||[]).map(r=>({...r, metaPosts: toInt(r.metaPosts), mes: String(r.mes||'').slice(0,7)}));
   DB.servicos     = (d.Servicos   ||[]).map(r=>({...r, id:toInt(r.id)||r.id, valor:toInt(r.valor), valorTotal:toInt(r.valorTotal||r.valor), totalMateriais:toInt(r.totalMateriais||r.materiaisPrevistos), materiaisPrevistos:toInt(r.materiaisPrevistos||r.totalMateriais), materiaisFeitosManual:toInt(r.materiaisFeitosManual||r.materiaisFeitos||0)}));
   DB.reunioes     = (d.Reunioes   ||[]).map(r=>({...r, id:toInt(r.id)||r.id}));
+  DB.iaReunioes   = (d.IA_Reunioes ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
+  DB.iaDemandas   = (d.IA_Demandas_Sugeridas ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
+  DB.iaConteudos  = (d.IA_Conteudos_Gerados ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
+  DB.iaInsights   = (d.IA_Insights_Briefing ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
+  DB.iaMercado    = (d.IA_Mercado ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
+  DB.iaDashboardAnalises = (d.IA_Dashboard_Analises ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
   DB.loginLogs    = (d.LoginLogs  ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
   if(currentUser && currentUser.role!=='admin'){
     const ownClient = DB.clients.find(c=>String(c.id)===String(currentUser.clienteId)) || DB.clients.find(c=>String(c.nome||'')===String(currentUser.clientData?.nome||''));
@@ -3548,6 +3615,130 @@ function dashHighlightDatum(el,msg){
   if(msg) showToast('📌 '+msg);
 }
 function dashOpenHistorico(cliente='',mes='',tipo=''){dashHighlightDatum(document.activeElement, 'Informação destacada');}
+
+function parseJsonSafe(v, fallback){
+  if(v===undefined||v===null||v==='') return fallback;
+  if(typeof v==='object') return v;
+  try{return JSON.parse(v);}catch(e){return fallback;}
+}
+function dashboardAiTipoLabel(tipo){return String(tipo||'').toLowerCase()==='mensal'?'Mensal':'Semanal';}
+function dashboardAiSortDate(a){return String(a.criadoEm||a.data||a.periodoFim||'');}
+function latestDashboardAi(tipo){
+  const t=String(tipo||'').toLowerCase();
+  return (DB.iaDashboardAnalises||[]).filter(x=>String(x.tipo||'').toLowerCase()===t).sort((a,b)=>dashboardAiSortDate(b).localeCompare(dashboardAiSortDate(a)))[0]||null;
+}
+function formatDashAiPeriod(a){
+  if(!a) return '';
+  const p1=a.periodoInicio?fmtDate(a.periodoInicio):'';
+  const p2=a.periodoFim?fmtDate(a.periodoFim):'';
+  const c1=a.comparacaoInicio?fmtDate(a.comparacaoInicio):'';
+  const c2=a.comparacaoFim?fmtDate(a.comparacaoFim):'';
+  return `${p1} a ${p2}` + (c1&&c2?` · comparação: ${c1} a ${c2}`:'');
+}
+function renderOneDashboardAi(tipo){
+  const a=latestDashboardAi(tipo);
+  const label=dashboardAiTipoLabel(tipo);
+  if(!a){
+    return `<div class="dash-ai-analysis"><h4>${label}<span class="dash-ai-pill">Não gerada</span></h4><div class="dash-ai-empty">Nenhuma análise ${label.toLowerCase()} salva ainda. Clique em “Gerar ${label.toLowerCase()}” para criar a primeira análise com IA.</div></div>`;
+  }
+  const pontos=parseJsonSafe(a.pontosAtencao,[]);
+  const oportunidades=parseJsonSafe(a.oportunidades,[]);
+  const recomendacoes=parseJsonSafe(a.recomendacoes,[]);
+  const metricas=parseJsonSafe(a.metricasAtuais,{});
+  const metricItems=[
+    ['Demandas abertas',metricas.demandasAbertas],['Concluídas',metricas.producoesConcluidas],['Iniciadas',metricas.producoesIniciadas],['Novos clientes',metricas.novosClientes],['Campanhas ativas',metricas.campanhasAtivas],['Acessos',metricas.acessos]
+  ].filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='' );
+  const list = (titulo,arr)=>Array.isArray(arr)&&arr.length?`<div style="font-size:11px;font-weight:900;color:var(--text);margin-top:10px">${titulo}</div><ul class="dash-ai-list">${arr.slice(0,4).map(i=>`<li>${escapeHtml(typeof i==='string'?i:(i.texto||i.titulo||i.descricao||JSON.stringify(i)))}</li>`).join('')}</ul>`:'';
+  return `<div class="dash-ai-analysis">
+    <h4>${label}<span class="dash-ai-pill">${escapeHtml(formatDashAiPeriod(a))}</span></h4>
+    <div class="dash-ai-summary">${escapeHtml(a.resumo||'Análise salva sem resumo.')}</div>
+    ${list('Pontos de atenção',pontos)}
+    ${list('Oportunidades',oportunidades)}
+    ${list('Recomendações',recomendacoes)}
+    <div class="dash-ai-metrics">${metricItems.map(([k,v])=>`<span class="dash-ai-metric">${escapeHtml(k)}: <strong>${escapeHtml(v)}</strong></span>`).join('')}</div>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px">Gerada em ${fmtDateTimeBR(a.criadoEm||a.data||'')}</div>
+  </div>`;
+}
+
+function dashboardAiHistoryYears(){
+  const years=[...new Set((DB.iaDashboardAnalises||[]).map(a=>String(a.periodoInicio||a.criadoEm||'').slice(0,4)).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
+  return years;
+}
+function dashboardAiHistoryMonths(){
+  const meses=[...new Set((DB.iaDashboardAnalises||[]).filter(a=>String(a.tipo||'').toLowerCase()==='mensal').map(a=>String(a.periodoInicio||'').slice(0,7)).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
+  return meses;
+}
+function renderDashboardAIHistorico(){
+  const el=document.getElementById('dashboardAiHistory');
+  if(!el) return;
+  const all=(DB.iaDashboardAnalises||[]).slice().sort((a,b)=>dashboardAiSortDate(b).localeCompare(dashboardAiSortDate(a)));
+  if(!all.length){
+    el.innerHTML='<div class="dash-ai-history-head"><div class="dash-ai-history-title">Histórico de análises IA</div></div><div class="dash-ai-empty">As análises semanais e mensais geradas pela IA aparecerão aqui, organizadas por período.</div>';
+    return;
+  }
+  const years=dashboardAiHistoryYears();
+  const months=dashboardAiHistoryMonths();
+  const tipoSel=document.getElementById('dashAiHistTipo')?.value||'';
+  const anoSel=document.getElementById('dashAiHistAno')?.value||'';
+  const mesSel=document.getElementById('dashAiHistMes')?.value||'';
+  const list=all.filter(a=>{
+    const tipo=String(a.tipo||'').toLowerCase();
+    const ano=String(a.periodoInicio||a.criadoEm||'').slice(0,4);
+    const mes=String(a.periodoInicio||'').slice(0,7);
+    return (!tipoSel||tipo===tipoSel)&&(!anoSel||ano===anoSel)&&(!mesSel||mes===mesSel);
+  });
+  const opt=(arr,sel,allLabel)=>`<option value="">${allLabel}</option>`+arr.map(v=>`<option value="${escapeHtml(v)}" ${String(v)===String(sel)?'selected':''}>${escapeHtml(v)}</option>`).join('');
+  el.innerHTML=`<div class="dash-ai-history-head"><div class="dash-ai-history-title">Histórico de análises IA</div><div class="dash-ai-history-controls"><select id="dashAiHistTipo" onchange="renderDashboardAIHistorico()">${opt(['semanal','mensal'],tipoSel,'Todos os tipos')}</select><select id="dashAiHistAno" onchange="renderDashboardAIHistorico()">${opt(years,anoSel,'Todos os anos')}</select><select id="dashAiHistMes" onchange="renderDashboardAIHistorico()">${opt(months,mesSel,'Todos os meses')}</select></div></div><div class="dash-ai-history-list">${list.map(a=>`<div class="dash-ai-history-item" onclick="openDashboardAiDetail('${escapeHtml(a.id||'')}')"><strong>${escapeHtml(dashboardAiTipoLabel(a.tipo))} · ${escapeHtml(formatDashAiPeriod(a))}</strong><small>Gerada em ${escapeHtml(fmtDateTimeBR(a.criadoEm||a.data||''))}${a.criadoPor?` · ${escapeHtml(a.criadoPor)}`:''}</small><p>${escapeHtml(a.resumo||'Análise salva sem resumo.')}</p></div>`).join('')||'<div class="dash-ai-empty">Nenhuma análise encontrada neste filtro.</div>'}</div>`;
+}
+function openDashboardAiDetail(id){
+  const a=(DB.iaDashboardAnalises||[]).find(x=>String(x.id||'')===String(id));
+  if(!a){showToast('Análise não encontrada.','var(--red)');return;}
+  const pontos=parseJsonSafe(a.pontosAtencao,[]), oportunidades=parseJsonSafe(a.oportunidades,[]), recomendacoes=parseJsonSafe(a.recomendacoes,[]), leitura=parseJsonSafe(a.leituraDosNumeros,[]), atuais=parseJsonSafe(a.metricasAtuais,{}), anteriores=parseJsonSafe(a.metricasAnteriores,{});
+  const li=(arr)=>Array.isArray(arr)&&arr.length?`<ul class="dash-ai-list">${arr.map(i=>`<li>${escapeHtml(typeof i==='string'?i:(i.analise?`${i.indicador||''}: ${i.analise}`:(i.texto||i.titulo||i.descricao||JSON.stringify(i))))}</li>`).join('')}</ul>`:'<div class="dash-ai-empty">Nenhum item registrado.</div>';
+  const body=document.getElementById('dashboardAiDetailBody');
+  const title=document.getElementById('dashboardAiDetailTitle');
+  if(title) title.textContent=`${dashboardAiTipoLabel(a.tipo)} · ${formatDashAiPeriod(a)}`;
+  if(body) body.innerHTML=`<div class="dash-ai-modal-meta"><span>Atual: ${escapeHtml(a.periodoInicio||'')} a ${escapeHtml(a.periodoFim||'')}</span><span>Comparação: ${escapeHtml(a.comparacaoInicio||'')} a ${escapeHtml(a.comparacaoFim||'')}</span><span>Gerada em ${escapeHtml(fmtDateTimeBR(a.criadoEm||''))}</span></div><div class="info-box"><strong>Resumo:</strong><br>${escapeHtml(a.resumo||'')}</div><div class="ct" style="margin-top:14px"><div class="ct-left"><div class="ctd"></div>Pontos de atenção</div></div>${li(pontos)}<div class="ct" style="margin-top:14px"><div class="ct-left"><div class="ctd"></div>Oportunidades</div></div>${li(oportunidades)}<div class="ct" style="margin-top:14px"><div class="ct-left"><div class="ctd"></div>Recomendações</div></div>${li(recomendacoes)}<div class="ct" style="margin-top:14px"><div class="ct-left"><div class="ctd"></div>Leitura dos números</div></div>${li(leitura)}<div class="dash-ai-metrics" style="margin-top:14px"><span class="dash-ai-metric">Demandas abertas: <strong>${escapeHtml(atuais.demandasAbertas??'—')}</strong></span><span class="dash-ai-metric">Concluídas: <strong>${escapeHtml(atuais.producoesConcluidas??'—')}</strong></span><span class="dash-ai-metric">Novos clientes: <strong>${escapeHtml(atuais.novosClientes??'—')}</strong></span><span class="dash-ai-metric">Acessos: <strong>${escapeHtml(atuais.acessos??'—')}</strong></span><span class="dash-ai-metric">Comparação concluídas: <strong>${escapeHtml(anteriores.producoesConcluidas??'—')}</strong></span></div>`;
+  document.getElementById('dashboardAiDetailModal')?.classList.add('show');
+}
+
+function renderDashboardAIAnalises(){
+  const el=document.getElementById('dashboardAiGrid');
+  if(!el) return;
+  el.innerHTML=renderOneDashboardAi('semanal')+renderOneDashboardAi('mensal');
+  renderDashboardAIHistorico();
+}
+async function gerarAnaliseDashboardIA(tipo){
+  const label=dashboardAiTipoLabel(tipo).toLowerCase();
+  showLoading(`Gerando análise ${label} com IA…`, {sync:true, progress:18, step:'Coletando indicadores'});
+  try{
+    const r=await sheetsPost({action:'analisarDashboardIA', tipo});
+    if(!r.ok) throw new Error(r.msg||'Não foi possível gerar análise.');
+    updateLoadingProgress(78,'Salvando análise no dashboard');
+    const a=r.analise;
+    if(a){
+      const ix=(DB.iaDashboardAnalises||[]).findIndex(x=>String(x.id)===String(a.id));
+      if(ix>=0) DB.iaDashboardAnalises[ix]=a; else DB.iaDashboardAnalises=[a,...(DB.iaDashboardAnalises||[])];
+    }
+    renderDashboardAIAnalises();
+    updateLoadingProgress(100,'Análise concluída');
+    await new Promise(res=>setTimeout(res,280));
+    hideLoading();
+    showToast(r.already?'✅ Análise já existente carregada.':'✅ Análise IA gerada e salva.');
+  }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
+}
+async function instalarTriggersAnaliseDashboardIA(){
+  showLoading('Ativando análises automáticas…', {sync:true, progress:20, step:'Configurando agendamentos'});
+  try{
+    const r=await sheetsPost({action:'instalarTriggersAnaliseDashboardIA'});
+    if(!r.ok) throw new Error(r.msg||'Não foi possível ativar.');
+    updateLoadingProgress(100,'Agendamentos ativados');
+    await new Promise(res=>setTimeout(res,280));
+    hideLoading();
+    showToast('✅ Análises automáticas ativadas.');
+  }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
+}
+
 function renderDashboardCRM(allDem, mesRef){
   const el=document.getElementById('crmKpis'); if(!el)return;
   const f=dashFilters();
@@ -3766,6 +3957,7 @@ function _renderDashAdminInterna(){
   const dashMetasEl=document.getElementById('a-dash-metas'); if(dashMetasEl) dashMetasEl.innerHTML='';
   const upc=DB.calEvents.filter(e=>(!f.cliente||String(e.cliente||'')===f.cliente)&&new Date(String(e.date).split('T')[0])>=new Date(new Date().toDateString())).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
   renderDashboardCRM(dashDem, mesRef);
+  renderDashboardAIAnalises();
   document.getElementById('a-dash-events').innerHTML=upc.map(e=>`
     <div class="dash-row-item" onclick="detailCalEvento(${e.id})" style="border-left:3px solid ${calEvColors[e.tipo]||'var(--orange)'}">
       <div style="flex:1"><div style="font-size:12px;font-weight:700">${calEvIcons[e.tipo]||'📅'} ${escapeHtml(e.titulo||'')}</div><div style="font-size:10px;color:var(--muted)">${escapeHtml(e.cliente||'')} • ${fmtDate(e.date)}</div></div></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Nenhum evento futuro.</div>';
@@ -6107,6 +6299,7 @@ Concluído | concluido</textarea><div class="mini-select-note">Formato: Nome da 
 </script>
 
 
+<div class="modal-bg" id="dashboardAiDetailModal"><div class="modal" style="max-width:860px"><h3 id="dashboardAiDetailTitle">Análise IA do Dashboard</h3><div id="dashboardAiDetailBody"></div><div class="modal-btns"><button class="btn-cancel" onclick="closeModal('dashboardAiDetailModal')">Fechar</button></div></div></div>
 <div class="modal-bg" id="iaReviewModal"><div class="modal" style="max-width:980px"><h3 id="iaReviewTitle">Análise da IA</h3><div id="iaReviewBody"></div><div class="modal-btns"><button class="btn-cancel" onclick="closeModal('iaReviewModal')">Fechar</button></div></div></div>
 <div class="modal-bg" id="kanbanRuleModal"><div class="modal" style="max-width:560px"><h3>Editar função da lista</h3><input type="hidden" id="kbRuleId"><input type="hidden" id="kbRuleTrilha"><input type="hidden" id="kbRuleBoardId"><input type="hidden" id="kbRuleListaId"><div class="fg2"><label>Nome da lista/status</label><input id="kbRuleNome"></div><div class="fg2"><label>Função no sistema</label><select id="kbRuleFuncao"><option value="entrada">Entrada / Briefing</option><option value="producao">Produção</option><option value="revisao_interna">Revisão interna</option><option value="aprovacao_cliente">Aguardando aprovação do cliente</option><option value="retorno_alteracao_cliente">Retorno de alteração do cliente</option><option value="concluido">Concluído</option><option value="pausado">Pausado</option><option value="cancelado">Cancelado / Arquivado</option><option value="outro">Outro operacional</option></select></div><div class="mini-select-note">A automação usa esta função. Ex.: alteração do cliente volta para a lista marcada como retorno de alteração.</div><div class="modal-btns"><button class="btn-save" onclick="saveKanbanRuleConfig()">Salvar função</button><button class="btn-cancel" onclick="closeModal('kanbanRuleModal')">Cancelar</button></div></div></div>
 <div id="floatingTeamChat" style="display:none"></div>
@@ -6165,6 +6358,227 @@ Concluído | concluido</textarea><div class="mini-select-note">Formato: Nome da 
   const oldRenderAllAdmin2=window.renderAllAdmin; if(oldRenderAllAdmin2){window.renderAllAdmin=async function(){await oldRenderAllAdmin2(); finalHooks();};}
   const oldEnterAdmin2=window.enterAdmin; if(oldEnterAdmin2){window.enterAdmin=function(){oldEnterAdmin2(); setTimeout(finalHooks,450);};}
   setTimeout(finalHooks,900);
+})();
+</script>
+
+
+<style id="ia-reunioes-expandida-patch-css">
+#aDemandModal{z-index:1150!important}
+#aDemandModal .modal{box-shadow:0 36px 120px rgba(0,0,0,.38)}
+#iaReviewModal{z-index:850!important}
+.ia-collapse{border:1px solid var(--border);border-radius:18px;background:var(--card);box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
+.ia-collapse>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;font-weight:950;color:var(--text)}
+.ia-collapse>summary::-webkit-details-marker{display:none}
+.ia-collapse>summary:after{content:'Expandir';font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--orange);border:1px solid rgba(232,84,26,.25);background:rgba(232,84,26,.08);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.ia-collapse[open]>summary:after{content:'Recolher'}
+.ia-collapse-body{padding:0 16px 16px}
+.ia-summary-line{font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}
+.meeting-card.meeting-collapsible{padding:0;overflow:hidden}
+.meeting-card.meeting-collapsible>summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.meeting-card.meeting-collapsible>summary::-webkit-details-marker{display:none}
+.meeting-card.meeting-collapsible .meeting-body{padding:0 16px 16px}
+.meeting-card.meeting-collapsible>summary:after{content:'Abrir';font-size:10px;font-weight:950;text-transform:uppercase;letter-spacing:.5px;color:var(--orange);border:1px solid rgba(232,84,26,.25);background:rgba(232,84,26,.08);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.meeting-card.meeting-collapsible[open]>summary:after{content:'Fechar'}
+.ia-saved-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:950;text-transform:uppercase;letter-spacing:.45px;color:var(--green);background:rgba(39,201,117,.1);border:1px solid rgba(39,201,117,.25);border-radius:999px;padding:4px 8px;margin-top:8px}
+.ia-result-card{margin-top:14px}
+@media(max-width:760px){#aDemandModal{align-items:flex-start!important;padding-top:8px}.ia-collapse>summary,.meeting-card.meeting-collapsible>summary{align-items:flex-start}.ia-collapse>summary:after,.meeting-card.meeting-collapsible>summary:after{margin-top:2px}}
+</style>
+<script id="ia-reunioes-expandida-patch-js">
+(function(){
+  if(!window.DB) window.DB={};
+  DB.iaReunioes=DB.iaReunioes||[]; DB.iaDemandas=DB.iaDemandas||[]; DB.iaConteudos=DB.iaConteudos||[]; DB.iaInsights=DB.iaInsights||[]; DB.iaMercado=DB.iaMercado||[];
+  const esc2 = (window.escapeHtml || window.esc || (v=>String(v??'')));
+  function safeHtml(v){ return esc2(String(v??'')); }
+  function findAnaliseReuniaoLocal(reuniaoId){
+    const arr=(DB.iaReunioes||[]).filter(a=>String(a.reuniaoId||'')===String(reuniaoId||''));
+    return arr.sort((a,b)=>String(b.criadoEm||'').localeCompare(String(a.criadoEm||'')))[0]||null;
+  }
+  function getAnaliseBundleLocal(reuniaoId){
+    const analise=findAnaliseReuniaoLocal(reuniaoId);
+    if(!analise) return null;
+    const aid=String(analise.id||'');
+    return {ok:true, salva:true, analise:{id:analise.id,resumoExecutivo:analise.resumoExecutivo||analise.resumo||''},
+      demandas:(DB.iaDemandas||[]).filter(x=>String(x.analiseId||'')===aid),
+      conteudos:(DB.iaConteudos||[]).filter(x=>String(x.analiseId||'')===aid),
+      insights:(DB.iaInsights||[]).filter(x=>String(x.analiseId||'')===aid)};
+  }
+  window.abrirAnaliseReuniaoSalvaIA=function(reuniaoId){
+    const bundle=getAnaliseBundleLocal(reuniaoId);
+    if(!bundle){ showToast('Ainda não existe análise salva para esta reunião.','var(--orange)'); return; }
+    renderIAReuniaoResultado(bundle);
+    const modal=document.getElementById('iaReviewModal'); if(modal)modal.classList.add('show');
+  };
+  window.analisarReuniaoIA=async function(id){
+    const saved=getAnaliseBundleLocal(id);
+    if(saved){ renderIAReuniaoResultado(saved); const modal=document.getElementById('iaReviewModal'); if(modal)modal.classList.add('show'); showToast('Análise salva carregada.'); return; }
+    showLoading('Analisando reunião com IA…');
+    try{
+      const r=await sheetsPost({action:'analisarReuniaoComIA',reuniaoId:id});
+      if(!r.ok)throw new Error(r.msg||'Erro');
+      if(r.analise) DB.iaReunioes=[...(DB.iaReunioes||[]),{id:r.analise.id,reuniaoId:id,cliente:r.cliente||'',tituloReuniao:r.tituloReuniao||'',resumoExecutivo:r.analise.resumoExecutivo||'',criadoEm:r.criadoEm||new Date().toISOString(),status:'Concluída'}];
+      DB.iaDemandas=[...(DB.iaDemandas||[]),...(r.demandas||[])];
+      DB.iaConteudos=[...(DB.iaConteudos||[]),...(r.conteudos||[])];
+      DB.iaInsights=[...(DB.iaInsights||[]),...(r.insights||[])];
+      hideLoading(); renderIAReuniaoResultado(r); const modal=document.getElementById('iaReviewModal'); if(modal)modal.classList.add('show');
+      if(window.renderAReunioes) renderAReunioes();
+    }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
+  };
+  window.renderIAReuniaoResultado=function(r){
+    const body=document.getElementById('iaReviewBody'); if(!body)return;
+    const title=document.getElementById('iaReviewTitle'); if(title)title.textContent=(r.salva?'Análise salva da reunião':'Análise da reunião com IA');
+    const demandas=r.demandas||[], conteudos=r.conteudos||[], insights=r.insights||[];
+    const resumo=r.analise?.resumoExecutivo || r.resumoExecutivo || 'Análise concluída.';
+    const cardDemanda=d=>`<div class="ia-card" data-ia-id="${safeHtml(d.id)}"><div class="ia-meta">${safeHtml(d.tipo||'Outro')} • ${safeHtml(d.prioridade||'Normal')} • ${safeHtml(d.publicacao==='NAO'?'Não conta como publicação':'Publicação')}</div><h4>${safeHtml(d.titulo||'Demanda sugerida')}</h4><p>${safeHtml(d.descricao||'')}</p>${d.justificativa?`<p><strong>Justificativa:</strong> ${safeHtml(d.justificativa)}</p>`:''}${d.evidencia?`<p><strong>Evidência:</strong> ${safeHtml(d.evidencia)}</p>`:''}<div class="ia-card-actions"><button class="btn-save" onclick='demandaFromIA(${JSON.stringify(d).replace(/'/g,"&#39;")})'>Criar demanda</button><button class="btn-cancel" onclick="recusarIADemanda('${safeHtml(d.id)}',this)">Recusar</button></div></div>`;
+    const cardConteudo=c=>`<div class="ia-card"><div class="ia-meta">${safeHtml(c.tipo||'Outro')} • ${safeHtml(c.transformarEmDemanda==='SIM'?'Pode virar demanda':'Rascunho')}</div><h4>${safeHtml(c.titulo||'Conteúdo gerado')}</h4><p>${safeHtml(c.conteudo||'')}</p><div class="ia-card-actions"><button class="btn-save" onclick='demandaFromIA(${JSON.stringify({cliente:c.cliente,titulo:c.titulo,tipo:(c.tipo==='Roteiro'?'Roteiro':c.tipo==='Estratégia'?'Estratégia':'Outro'),conteudo:c.conteudo,usoSugerido:c.usoSugerido,publicacao:'SIM',prioridade:'Normal'}).replace(/'/g,"&#39;")})'>Criar demanda</button><button class="btn-edit" onclick="salvarConteudoIARascunho('${safeHtml(c.id)}')">Salvar rascunho</button></div></div>`;
+    const cardInsight=i=>`<div class="ia-card"><div class="ia-meta">${safeHtml(i.campo||'observacoes.obsGerais')}</div><p>${safeHtml(i.valor||'')}</p>${i.justificativa?`<p><strong>Justificativa:</strong> ${safeHtml(i.justificativa)}</p>`:''}<div class="ia-card-actions"><button class="btn-save" onclick="aprovarInsightIA('${safeHtml(i.id)}',this)">${String(i.statusIA||'').toLowerCase().includes('adicionado')?'Adicionado':'Adicionar ao briefing'}</button></div></div>`;
+    body.innerHTML=`<details class="ia-collapse" open><summary><span>Resumo executivo<div class="ia-summary-line">Clique para recolher ou expandir a análise.</div></span></summary><div class="ia-collapse-body"><div class="info-box">${safeHtml(resumo)}</div>${r.salva?'<span class="ia-saved-badge">Análise salva</span>':''}</div></details><details class="ia-collapse"><summary><span>Demandas sugeridas<div class="ia-summary-line">${demandas.length} sugestão(ões) encontrada(s)</div></span></summary><div class="ia-collapse-body"><div class="ia-panel-grid">${demandas.map(cardDemanda).join('')||'<div class="ia-card"><p>Nenhuma demanda sugerida.</p></div>'}</div></div></details><details class="ia-collapse"><summary><span>Conteúdos gerados<div class="ia-summary-line">${conteudos.length} rascunho(s) gerado(s)</div></span></summary><div class="ia-collapse-body"><div class="ia-panel-grid">${conteudos.map(cardConteudo).join('')||'<div class="ia-card"><p>Nenhum conteúdo gerado.</p></div>'}</div></div></details><details class="ia-collapse"><summary><span>Insights para briefing<div class="ia-summary-line">${insights.length} insight(s) sugerido(s)</div></span></summary><div class="ia-collapse-body"><div class="ia-panel-grid">${insights.map(cardInsight).join('')||'<div class="ia-card"><p>Nenhum insight sugerido.</p></div>'}</div></div></details>`;
+  };
+  window.demandaFromIA=function(sug){
+    if(!sug)return;
+    if(window.openADemandModal)openADemandModal();
+    const dem=document.getElementById('aDemandModal'); if(dem){dem.style.zIndex='1150'; dem.classList.add('show');}
+    const set=(id,v)=>{const el=document.getElementById(id); if(el)el.value=v||'';};
+    set('aDemCliente',sug.cliente); set('aDemTit',sug.titulo); set('aDemTip',sug.tipo||'Outro');
+    if(window.onADemTipoChange)onADemTipoChange(document.getElementById('aDemTip')?.value||'Outro');
+    set('aDemPra',window.inputDateValue?inputDateValue(sug.prazoSugerido||sug.prazo||''):(sug.prazoSugerido||''));
+    set('aDemPri',sug.prioridade||'Normal'); if(window.setPublicacaoControl)setPublicacaoControl('aDemPublicacao',sug.publicacao||'SIM');
+    set('aDemDesc',(sug.descricao||sug.conteudo||'')+(sug.justificativa?'\n\nJustificativa IA: '+sug.justificativa:'')+(sug.evidencia?'\n\nEvidência: '+sug.evidencia:'')+(sug.usoSugerido?'\n\nUso sugerido: '+sug.usoSugerido:''));
+    showToast('Revise e preencha os campos antes de salvar a demanda.');
+  };
+  window.aprovarInsightIA=async function(id,btn){
+    showLoading('Adicionando insight ao briefing…');
+    try{
+      if(btn){btn.disabled=true; btn.textContent='Adicionando...';}
+      const r=await sheetsPost({action:'aprovarInsightBriefingIA',id});
+      if(!r.ok)throw new Error(r.msg||'Erro');
+      const item=(DB.iaInsights||[]).find(x=>String(x.id)===String(id)); if(item){item.statusIA='Adicionado ao briefing'; item.aprovadoEm=new Date().toISOString();}
+      hideLoading();
+      if(btn){btn.textContent='Adicionado'; btn.disabled=true;}
+      showToast('✅ Insight adicionado ao briefing.');
+    }catch(e){hideLoading(); if(btn){btn.disabled=false; btn.textContent='Adicionar ao briefing';} showToast('❌ '+e.message,'var(--red)');}
+  };
+  function linksFromTextLocal(v){return String(v||'').split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean);}
+  window.renderMeetingCard=function(r,admin=false){
+    const links=[r.mapaMental,r.links].flatMap(linksFromTextLocal).filter(Boolean); const analise=findAnaliseReuniaoLocal(r.id);
+    return `<details class="meeting-card meeting-collapsible"><summary><div><div class="meeting-title">${safeHtml(r.titulo||'Reunião')}</div><div class="meeting-meta">${safeHtml(r.cliente||'')} • ${window.fmtDateTimeBR?fmtDateTimeBR(r.dataHora||r.data):safeHtml(r.dataHora||r.data||'')} • ${safeHtml(r.participantes||'')}</div>${analise?'<span class="ia-saved-badge">IA salva</span>':''}</div><span class="b ${window.statusColor?statusColor(r.status||'Realizada'):''}">${safeHtml(r.status||'Realizada')}</span></summary><div class="meeting-body">${r.resumo?`<div class="meeting-summary">${safeHtml(r.resumo)}</div>`:''}${r.proximosPassos?`<div class="meeting-summary"><strong>Próximos passos:</strong>\n${safeHtml(r.proximosPassos)}</div>`:''}${r.descricao?`<div class="meeting-summary"><strong>Descrição/transcrição:</strong>\n${safeHtml(String(r.descricao).slice(0,1200))}${String(r.descricao).length>1200?'...':''}</div>`:''}${links.length?`<div class="meeting-links">${links.map((l,i)=>`<a href="${l.startsWith('http')?l:'https://'+l}" target="_blank">${i===0?'Mapa mental':'Anexo '+i}</a>`).join('')}</div>`:''}${admin?`<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><button class="btn-save" onclick="${analise?`abrirAnaliseReuniaoSalvaIA('${String(r.id).replace(/'/g,"\\'")}')`:`analisarReuniaoIA('${String(r.id).replace(/'/g,"\\'")}')`}">${analise?'Ver análise IA':'Analisar com IA'}</button>${analise?`<button class="btn-edit" onclick="analisarReuniaoIA('${String(r.id).replace(/'/g,"\\'")}')">Carregar IA salva</button>`:''}<button class="btn-edit" onclick="openReuniaoModal('${String(r.id).replace(/'/g,"\\'")}')">Editar</button><button class="btn-rm" onclick="deleteReuniao('${String(r.id).replace(/'/g,"\\'")}')">Remover</button></div>`:''}</div></details>`;
+  };
+  function fillIAMercadoClientes(){
+    const sel=document.getElementById('iaMercCliente'); if(!sel)return;
+    const current=sel.value; const clientes=(DB.clients||[]).slice().sort((a,b)=>String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR'));
+    sel.innerHTML='<option value="">Selecione...</option>'+clientes.map(c=>`<option value="${safeHtml(c.nome||'')}">${safeHtml(c.nome||'')}</option>`).join('');
+    if(current && clientes.some(c=>String(c.nome||'')===String(current))) sel.value=current;
+  }
+  window.ensureMercadoIABoxFinal=function(){
+    const sec=document.getElementById('a-mercado'); if(!sec)return;
+    if(!document.getElementById('iaMercadoBox')){
+      sec.insertAdjacentHTML('afterbegin',`<div class="card" id="iaMercadoBox"><div class="ct"><div class="ct-left"><div class="ctd"></div>IA de Mercado</div></div><div class="ia-toolbar"><div class="fg2"><label>Cliente</label><select id="iaMercCliente" class="client-select"></select></div><div class="fg2"><label>Objetivo</label><input id="iaMercObjetivo" placeholder="Ex.: campanhas em alta, vídeos, estratégias..."/></div></div><div class="fg2"><label>Contexto atual / links / concorrentes</label><textarea id="iaMercContexto" placeholder="Cole aqui observações atuais, tendências, links, concorrentes, informações vistas no mercado..."></textarea></div><button class="btn-save" onclick="gerarMercadoIA()">Gerar insights IA</button><div id="iaMercadoResultados" class="ia-result-card"></div></div>`);
+    }
+    fillIAMercadoClientes();
+  };
+  const oldRenderAMercado=window.renderAMercado;
+  window.renderAMercado=function(){ if(oldRenderAMercado)oldRenderAMercado(); ensureMercadoIABoxFinal(); };
+  const oldANav=window.aNav;
+  window.aNav=function(id,el){ if(oldANav)oldANav(id,el); if(id==='a-mercado')setTimeout(ensureMercadoIABoxFinal,50); };
+  setTimeout(()=>{try{ensureMercadoIABoxFinal(); if(document.getElementById('a-reunioes')?.classList.contains('active')&&window.renderAReunioes)renderAReunioes();}catch(e){console.warn(e)}},400);
+})();
+</script>
+
+
+
+<style id="ia-destinos-duplicidade-css">
+.ia-dest-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.ia-status-lock{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:900;background:rgba(46,204,113,.11);color:var(--green);border:1px solid rgba(46,204,113,.22);margin-top:6px}
+.ia-dest-label{font-size:10px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;width:100%;margin-top:2px}
+.ia-card-actions button[disabled],.ia-dest-actions button[disabled]{opacity:.55;cursor:not-allowed;filter:grayscale(.2)}
+</style>
+
+<script id="ia-destinos-duplicidade-js">
+(function(){
+  const safe = window.safeHtml || window.esc || function(v){return String(v??'').replace(/[&<>"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]));};
+  const norm = v => String(v||'').toLowerCase();
+  function iaItemUsadoComoDemanda(item){ const s=norm(item.statusIA); return !!(item.demandaId || s.includes('demanda criada') || s.includes('aprovada')); }
+  function iaItemAdicionadoBriefing(item){ const s=norm(item.statusIA); return !!(item.briefingId || s.includes('adicionado ao briefing')); }
+  function iaDestinoSalvo(item,dest){ if(dest==='Estrategias')return !!item.estrategiaId || norm(item.statusIA).includes('estratégias') || norm(item.statusIA).includes('estrategias'); if(dest==='Mercado')return !!item.mercadoId || norm(item.statusIA).includes('mercado'); if(dest==='Indicadores')return !!item.indicadorId || norm(item.statusIA).includes('indicadores'); return false; }
+  function labelDestino(dest){return dest==='Estrategias'?'Estratégias':dest==='Indicadores'?'Indicadores':'Mercado';}
+  function origemSheetLabel(item){ if(item.campo && item.valor && !item.conteudo)return 'insight'; return 'conteudo'; }
+  function findIAItem(id,origem){ const pools=[]; if(origem==='insight')pools.push(DB.iaInsights||[]); else if(origem==='mercado')pools.push(DB.iaMercado||[]); else pools.push(DB.iaConteudos||[],DB.iaDemandas||[]); for(const p of pools){const f=(p||[]).find(x=>String(x.id)===String(id)); if(f)return f;} return null; }
+  function updateLocalIAItem(updated){ if(!updated||!updated.id)return; [['iaInsights',DB.iaInsights],['iaConteudos',DB.iaConteudos],['iaDemandas',DB.iaDemandas],['iaMercado',DB.iaMercado]].forEach(([k,arr])=>{const ix=(arr||[]).findIndex(x=>String(x.id)===String(updated.id)); if(ix>=0)DB[k][ix]={...DB[k][ix],...updated};}); }
+  window.salvarIAClienteDestino=async function(id,origem,destino,btn){
+    const item=findIAItem(id,origem); if(!item){showToast('Item da IA não encontrado.','var(--red)');return;}
+    if(iaDestinoSalvo(item,destino)){showToast('Esse item já foi salvo em '+labelDestino(destino)+'.');return;}
+    const oldText=btn?.textContent;
+    showLoading('Salvando em '+labelDestino(destino)+'…');
+    try{
+      if(btn){btn.disabled=true;btn.textContent='Salvando...';}
+      const r=await sheetsPost({action:'salvarIAClienteDestino',id,origem,destino});
+      if(!r.ok)throw new Error(r.msg||'Erro');
+      updateLocalIAItem(r.item||{});
+      if(destino==='Estrategias' && r.row){DB.estrategias=[...(DB.estrategias||[]),r.row]; if(window.renderAEstrategias)renderAEstrategias();}
+      if(destino==='Mercado' && r.row){DB.mercado=[...(DB.mercado||[]),r.row]; if(window.renderAMercado)renderAMercado();}
+      if(destino==='Indicadores' && r.row){DB.indicadores=[...(DB.indicadores||[]),r.row]; if(window.renderAIndicadores)renderAIndicadores();}
+      hideLoading();
+      if(btn){btn.textContent='Salvo';btn.disabled=true;}
+      showToast('✅ Salvo em '+labelDestino(destino)+'.');
+      const modalOpen=document.getElementById('iaReviewModal')?.classList.contains('show');
+      if(modalOpen && window._iaLastReviewData){
+        const item2=findIAItem(id,origem);
+        if(item2) Object.assign(item,item2);
+        renderIAReuniaoResultado(window._iaLastReviewData);
+      }
+    }catch(e){hideLoading(); if(btn){btn.disabled=false;btn.textContent=oldText||labelDestino(destino);} showToast('❌ '+e.message,'var(--red)');}
+  };
+  function destinoButtons(item,origem){
+    return `<div class="ia-dest-actions"><div class="ia-dest-label">Adicionar também em</div>${['Estrategias','Mercado','Indicadores'].map(dest=>{
+      const saved=iaDestinoSalvo(item,dest); return `<button class="${saved?'btn-cancel':'btn-edit'}" ${saved?'disabled':''} onclick="salvarIAClienteDestino('${safe(item.id)}','${origem}','${dest}',this)">${saved?'Salvo em ':''}${labelDestino(dest)}</button>`;
+    }).join('')}</div>`;
+  }
+  function demandaActions(item,origem){
+    if(iaItemUsadoComoDemanda(item)) return `<span class="ia-status-lock">✅ Demanda já criada</span>`;
+    return `<button class="btn-save" onclick='demandaFromIA(${JSON.stringify(item).replace(/'/g,"&#39;")},"${origem}")'>Criar demanda</button>`;
+  }
+  const oldRenderIA = window.renderIAReuniaoResultado;
+  window.renderIAReuniaoResultado=function(r){
+    window._iaLastReviewData=r||{};
+    const body=document.getElementById('iaReviewBody'); if(!body){ if(oldRenderIA)return oldRenderIA(r); return; }
+    const title=document.getElementById('iaReviewTitle'); if(title)title.textContent=(r?.salva?'Análise salva da reunião':'Análise da reunião com IA');
+    const demandas=r?.demandas||[], conteudos=r?.conteudos||[], insights=r?.insights||[];
+    const resumo=r?.analise?.resumoExecutivo || r?.resumoExecutivo || 'Análise concluída.';
+    const cardDemanda=d=>`<div class="ia-card" data-ia-id="${safe(d.id)}"><div class="ia-meta">${safe(d.tipo||'Outro')} • ${safe(d.prioridade||'Normal')} • ${safe(d.publicacao==='NAO'?'Não conta como publicação':'Publicação')}</div><h4>${safe(d.titulo||'Demanda sugerida')}</h4><p>${safe(d.descricao||'')}</p>${d.justificativa?`<p><strong>Justificativa:</strong> ${safe(d.justificativa)}</p>`:''}${d.evidencia?`<p><strong>Evidência:</strong> ${safe(d.evidencia)}</p>`:''}<div class="ia-card-actions">${demandaActions(d,'demanda')}${norm(d.statusIA).includes('recusada')?'<span class="ia-status-lock">Recusada</span>':`<button class="btn-cancel" onclick="recusarIADemanda('${safe(d.id)}',this)">Recusar</button>`}</div></div>`;
+    const cardConteudo=c=>`<div class="ia-card" data-ia-cont="${safe(c.id)}"><div class="ia-meta">${safe(c.tipo||'Outro')} ${c.destinoSugerido?'• Destino sugerido: '+safe(c.destinoSugerido):''}</div><h4>${safe(c.titulo||'Conteúdo gerado')}</h4><p>${safe(c.conteudo||c.descricao||'')}</p>${c.usoSugerido?`<p><strong>Uso sugerido:</strong> ${safe(c.usoSugerido)}</p>`:''}<div class="ia-card-actions">${demandaActions(c,'conteudo')}<button class="btn-edit" onclick="salvarConteudoIARascunho('${safe(c.id)}')">Salvar rascunho</button></div>${destinoButtons(c,'conteudo')}</div>`;
+    const cardInsight=i=>`<div class="ia-card" data-ia-ins="${safe(i.id)}"><div class="ia-meta">${safe(i.campo||'observacoes.obsGerais')}</div><p>${safe(i.valor||'')}</p>${i.justificativa?`<p><strong>Justificativa:</strong> ${safe(i.justificativa)}</p>`:''}<div class="ia-card-actions">${iaItemAdicionadoBriefing(i)?'<span class="ia-status-lock">✅ Já adicionado ao briefing</span>':`<button class="btn-save" onclick="aprovarInsightIA('${safe(i.id)}',this)">Adicionar ao briefing</button>`}</div>${destinoButtons(i,'insight')}</div>`;
+    body.innerHTML=`<details class="ia-collapse" open><summary><span>Resumo executivo<div class="ia-summary-line">Clique para recolher ou expandir a análise.</div></span></summary><div class="ia-collapse-body"><div class="info-box">${safe(resumo)}</div>${r?.salva?'<span class="ia-saved-badge">Análise salva</span>':''}</div></details><details class="ia-collapse" open><summary><span>Demandas sugeridas<div class="ia-summary-line">${demandas.length} sugestão(ões) encontrada(s)</div></span></summary><div class="ia-collapse-body"><div class="ia-panel-grid">${demandas.map(cardDemanda).join('')||'<div class="ia-card"><p>Nenhuma demanda sugerida.</p></div>'}</div></div></details><details class="ia-collapse"><summary><span>Conteúdos, estratégias e indicadores<div class="ia-summary-line">${conteudos.length} item(ns) gerado(s)</div></span></summary><div class="ia-collapse-body"><div class="ia-panel-grid">${conteudos.map(cardConteudo).join('')||'<div class="ia-card"><p>Nenhum conteúdo gerado.</p></div>'}</div></div></details><details class="ia-collapse"><summary><span>Insights para briefing<div class="ia-summary-line">${insights.length} insight(s) sugerido(s)</div></span></summary><div class="ia-collapse-body"><div class="ia-panel-grid">${insights.map(cardInsight).join('')||'<div class="ia-card"><p>Nenhum insight sugerido.</p></div>'}</div></div></details>`;
+  };
+  const oldDemandaFromIA=window.demandaFromIA;
+  window.demandaFromIA=function(sug,origem){
+    if(!sug)return;
+    if(iaItemUsadoComoDemanda(sug)){showToast('Essa sugestão já virou demanda.');return;}
+    window._iaDemandaFonte={id:sug.id,origem:origem||((sug.conteudo||sug.usoSugerido)?'conteudo':'demanda')};
+    if(oldDemandaFromIA) oldDemandaFromIA(sug);
+  };
+  const oldSaveADemand=window.saveADemand;
+  if(oldSaveADemand && !window.__iaSaveADemandWrapped){
+    window.__iaSaveADemandWrapped=true;
+    window.saveADemand=async function(){
+      const fonte=window._iaDemandaFonte;
+      const beforeIds=new Set([...(DB.demands||[]),...(DB.clientDemands||[])].map(d=>String(d.id)));
+      await oldSaveADemand.apply(this,arguments);
+      const modalOpen=document.getElementById('aDemandModal')?.classList.contains('show');
+      if(fonte && !modalOpen){
+        const created=[...(DB.demands||[]),...(DB.clientDemands||[])].find(d=>!beforeIds.has(String(d.id)));
+        try{
+          const r=await sheetsPost({action:'marcarIAItemDemandaCriada',id:fonte.id,origem:fonte.origem,demandaId:created?.id||''});
+          if(r.ok){updateLocalIAItem(r.item||{}); if(window._iaLastReviewData) renderIAReuniaoResultado(window._iaLastReviewData);}
+        }catch(e){console.warn('marcar IA demanda criada',e)}
+        window._iaDemandaFonte=null;
+      }
+    };
+  }
+  const oldAprovarInsight=window.aprovarInsightIA;
+  window.aprovarInsightIA=async function(id,btn){
+    const item=findIAItem(id,'insight'); if(item && iaItemAdicionadoBriefing(item)){showToast('Esse insight já foi adicionado ao briefing.');return;}
+    if(oldAprovarInsight) await oldAprovarInsight(id,btn);
+    if(btn && btn.textContent==='Adicionado'){ const item2=findIAItem(id,'insight'); if(item2){item2.statusIA='Adicionado ao briefing';} if(window._iaLastReviewData)renderIAReuniaoResultado(window._iaLastReviewData); }
+  };
 })();
 </script>
 
