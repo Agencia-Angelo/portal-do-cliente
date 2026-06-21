@@ -4242,10 +4242,6 @@ async function saveClient(){
     scoreAprovacoes: Math.max(0, Math.min(100, +document.getElementById('mScoreAprovacoes').value || 0)),
     scoreReunioes: Math.max(0, Math.min(100, +document.getElementById('mScoreReunioes').value || 0))
   };
-  if(editId>0 && !clientLogoTemp && existingClient){
-    if(!row.logoCliente) row.logoCliente=existingClient.logoCliente||existingClient.logo||'';
-    if(!row.logoClienteFileId) row.logoClienteFileId=existingClient.logoClienteFileId||existingClient.logoFileId||'';
-  }
   if(!row.nome||!row.user){showToast('⚠️ Preencha nome e usuário.','var(--red)');return;}
   if(clientLogoTemp && !row.drive){showToast('⚠️ Para enviar a logomarca, informe o ID da pasta Google Drive do cliente.','var(--red)');return;}
   showLoading('Salvando cliente…');
@@ -6777,5 +6773,117 @@ Concluído | concluido</textarea><div class="mini-select-note">Formato: Nome da 
   setTimeout(()=>{try{updateNotifBadge();}catch(e){}},800);
 })();
 </script>
+
+
+<style id="chat-team-mobile-final-fix-css">
+.chat-inline-loading,.float-chat-loading{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:12px;margin:auto;text-align:center;padding:14px}
+.chat-inline-loading:before,.float-chat-loading:before{content:"";width:15px;height:15px;border-radius:50%;border:2px solid rgba(232,84,26,.22);border-top-color:var(--orange);animation:spin .75s linear infinite;display:inline-block}
+.chat-send-disabled{opacity:.65!important;cursor:wait!important;pointer-events:none!important}
+.float-msg.pending,.team-chat-msg.pending{opacity:.72;border-style:dashed}
+.team-dash-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important;gap:14px!important;align-items:stretch!important}
+.team-dash-card{min-height:118px!important;padding:18px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;overflow:hidden!important}
+.team-dash-card .label{font-size:11px!important;line-height:1.25!important;letter-spacing:.35px!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important;text-wrap:balance!important}
+.team-dash-card .num{font-size:34px!important;line-height:1!important;margin-top:9px!important;white-space:nowrap!important}
+.team-dash-card .sub{font-size:11px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.team-status-list{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}.team-status-pill{min-width:0!important}.team-status-pill span{overflow-wrap:anywhere!important}
+body.team-access #dashboardAiCard{display:none!important}
+body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:none!important}
+@media(max-width:760px){
+  html,body{max-width:100%!important;overflow-x:hidden!important}
+  #adminApp,#clientApp,.main,.content,.section,.asec,.card,.modal,.topbar,.filter-bar{max-width:100%!important;box-sizing:border-box!important}
+  .content{padding-left:14px!important;padding-right:14px!important;overflow-x:hidden!important}
+  .g2,.fr,.kpi-grid,.crm-grid,.team-dash-grid,.team-status-list,.ia-panel-grid,.kanban-config-grid{grid-template-columns:1fr!important;width:100%!important;min-width:0!important}
+  .filter-bar{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;align-items:stretch!important;overflow:visible!important}
+  .filter-bar label{margin-left:0!important}.filter-bar input,.filter-bar select,.filter-bar button{width:100%!important;min-width:0!important}
+  .kanban-dyn-wrap{display:block!important;overflow-x:visible!important;width:100%!important;padding-bottom:0!important}
+  .kanban-dyn-wrap>.card{min-width:0!important;width:100%!important;margin:0 0 14px!important;box-sizing:border-box!important}
+  .kanban-board,.kb,.kanban-columns{display:block!important;overflow-x:visible!important;width:100%!important;min-width:0!important}
+  .kanban-col,.kcol{width:100%!important;min-width:0!important;margin-bottom:12px!important;box-sizing:border-box!important}
+  .dcard,.demand-card,.kanban-card{max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}
+  .team-dash-card{min-height:112px!important;padding:16px!important}.team-dash-card .num{font-size:30px!important}.team-dash-card .label{font-size:11px!important}
+  .floating-chat-panel{width:calc(100vw - 20px)!important;right:-4px!important;max-width:none!important}.floating-chat-compose{grid-template-columns:1fr!important}.floating-chat-compose .send-col{flex-direction:row!important;align-items:center!important;justify-content:space-between!important}
+  .tbl-wrap{width:100%!important;overflow-x:visible!important}table{width:100%!important;min-width:0!important}thead{display:none!important}tbody tr{display:block!important;border-bottom:1px solid var(--border)!important;padding:10px 0!important}tbody td{display:flex!important;justify-content:space-between!important;gap:12px!important;width:100%!important;box-sizing:border-box!important;border:0!important;padding:7px 4px!important;text-align:right!important;white-space:normal!important;overflow-wrap:anywhere!important}tbody td:before{content:attr(data-label);font-size:10px;color:var(--muted);font-weight:900;text-transform:uppercase;text-align:left;min-width:88px}tbody td:empty{display:none!important}
+}
+</style>
+<script id="chat-team-mobile-final-fix-js">
+(function(){
+  const normTxt=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+  const trailFromTipo=tipo=>{const t=normTxt(tipo); if(t.includes('arte')||t.includes('design'))return'designer'; if(t.includes('video')||t.includes('reels')||t.includes('grav')||t.includes('edicao'))return'audiovisual'; return '';};
+  const normTrail=v=>{const s=normTxt(v).replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,''); if(['gestao','planejamento','estrategia','estrategia_planejamento'].includes(s))return'gestao'; if(['design','designer'].includes(s))return'designer'; if(['audiovisual','audio','video','filmmaker'].includes(s))return'audiovisual'; return s;};
+  const sharedStatus=s=>['','briefing','orientacoes','orientações','aguardando aprovacao','aguardando aprovação','concluido','concluído'].includes(normTxt(s));
+  const oldIsArquivada=window.isDemandaArquivada;
+  window.isDemandaArquivada=function(d){
+    const deleted=['SIM','S','TRUE','1','YES'].includes(String(d?.excluida||d?.deletada||d?.removida||d?.deleted||'').trim().toUpperCase());
+    const st=normTxt(d?.status||d?.status_producao||d?.lista_trello||'');
+    return deleted || st.includes('cancelad') || (oldIsArquivada?oldIsArquivada(d):String(d?.arquivada||'').trim().toUpperCase()==='SIM');
+  };
+  const oldDashboardDemandList=window.dashboardDemandList;
+  if(oldDashboardDemandList){window.dashboardDemandList=function(list){return oldDashboardDemandList((list||[]).filter(d=>!window.isDemandaArquivada(d)));};}
+  const oldGetTrilha=window.getTrilhaDemanda;
+  window.getTrilhaDemanda=function(demandaOuTipo,statusOpcional){
+    const isObj=demandaOuTipo&&typeof demandaOuTipo==='object';
+    const tipo=isObj?String(demandaOuTipo.tipo||''):String(demandaOuTipo||'');
+    const status=isObj?String(demandaOuTipo.lista_trello||demandaOuTipo.status_producao||demandaOuTipo.status||statusOpcional||''):String(statusOpcional||'');
+    const byTipo=trailFromTipo(tipo);
+    const saved=isObj?normTrail(demandaOuTipo.trilha_producao||demandaOuTipo.trilha||demandaOuTipo.trello_board||demandaOuTipo.board||''):'';
+    if(byTipo && (sharedStatus(status) || !saved || saved==='gestao' && byTipo!=='gestao')) return byTipo;
+    if(saved) return saved;
+    const old=oldGetTrilha?oldGetTrilha(demandaOuTipo,statusOpcional):'';
+    return normTrail(old || byTipo || 'gestao');
+  };
+  const oldEnviar=window.enviarDemandaParaTrello;
+  if(oldEnviar&&!window.__enviarDemandaTrailFixed){
+    window.__enviarDemandaTrailFixed=true;
+    window.enviarDemandaParaTrello=async function(row){
+      if(row) row.trilha_producao=window.getTrilhaDemanda(row);
+      return oldEnviar.apply(this,arguments);
+    };
+  }
+  function setFloatingLoading(msg){const box=document.getElementById('floatChatMessages'); if(box)box.innerHTML=`<div class="float-chat-loading">${msg||'Carregando mensagens...'}</div>`;}
+  function setInlineLoading(msg){document.querySelectorAll('#teamChatBox').forEach(box=>box.innerHTML=`<div class="chat-inline-loading">${msg||'Carregando mensagens...'}</div>`);}
+  const oldLoadFloat=window.loadFloatingChat;
+  if(oldLoadFloat&&!window.__loadFloatingChatLoading){window.__loadFloatingChatLoading=true;window.loadFloatingChat=async function(silent=true){const panel=document.getElementById('floatingChatPanel'); if(!silent||panel?.classList.contains('show'))setFloatingLoading('Carregando mensagens...'); return oldLoadFloat.apply(this,arguments);};}
+  const oldSendFloat=window.sendFloatingChat;
+  if(oldSendFloat&&!window.__sendFloatingChatLoading){window.__sendFloatingChatLoading=true;window.sendFloatingChat=async function(){const btn=document.querySelector('.floating-chat-compose .btn-save'); const old=btn?btn.textContent:''; if(btn){btn.textContent='Enviando...';btn.classList.add('chat-send-disabled');} const txt=document.getElementById('floatChatText')?.value.trim(); if(txt){const box=document.getElementById('floatChatMessages'); if(box)box.insertAdjacentHTML('beforeend',`<div class="float-msg me pending"><strong>Você</strong><p>${(window.escapeHtml||window.esc||((v)=>String(v)))(txt)}</p><time>enviando...</time></div>`);} try{return await oldSendFloat.apply(this,arguments);}finally{if(btn){btn.textContent=old||'Enviar';btn.classList.remove('chat-send-disabled');}}};}
+  const oldLoadInline=window.loadTeamChat;
+  if(oldLoadInline&&!window.__loadTeamChatLoading){window.__loadTeamChatLoading=true;window.loadTeamChat=async function(silent=true){if(!silent)setInlineLoading('Carregando mensagens...'); return oldLoadInline.apply(this,arguments);};}
+  const oldSendInline=window.sendTeamChatMessage;
+  if(oldSendInline&&!window.__sendTeamChatLoading){window.__sendTeamChatLoading=true;window.sendTeamChatMessage=async function(){const btn=[...document.querySelectorAll('.team-chat-compose .btn-save')][0]; const old=btn?btn.textContent:''; if(btn){btn.textContent='Enviando...';btn.classList.add('chat-send-disabled');} try{return await oldSendInline.apply(this,arguments);}finally{if(btn){btn.textContent=old||'Enviar';btn.classList.remove('chat-send-disabled');}}};}
+  function hideTeamIA(){
+    const team=(window.isTeamUser&&isTeamUser())||String(window.currentUser?.role||'').toLowerCase()==='equipe';
+    document.body.classList.toggle('team-access',!!team);
+    if(!team)return;
+    const aiDash=document.getElementById('dashboardAiCard'); if(aiDash)aiDash.style.display='none';
+    document.querySelectorAll('button').forEach(b=>{const t=normTxt(b.textContent); if(t.includes('ia')||t.includes('inteligencia artificial')||t.includes('analisar com ia')||t.includes('gerar insights ia')) b.style.display='none';});
+    ['iaReviewModal','iaReviewBody','dashboardAiGrid','dashboardAiHistory','mercadoIABox'].forEach(id=>{const el=document.getElementById(id); if(el)el.style.display='none';});
+  }
+  window.hideTeamIAControls=hideTeamIA;
+  const oldApplyTeam=window.applyTeamAccessUI;
+  if(oldApplyTeam&&!window.__applyTeamNoIA){window.__applyTeamNoIA=true;window.applyTeamAccessUI=function(){const r=oldApplyTeam.apply(this,arguments); hideTeamIA(); return r;};}
+  const oldANav=window.aNav;
+  if(oldANav&&!window.__aNavNoIA){window.__aNavNoIA=true;window.aNav=function(){const r=oldANav.apply(this,arguments); setTimeout(()=>{hideTeamIA(); if(window.isTeamUser&&isTeamUser())renderTeamDashboard&&renderTeamDashboard();},60); return r;};}
+  const oldRenderTeam=window.renderTeamDashboard;
+  window.renderTeamDashboard=function(){
+    const k=document.getElementById('a-dash-kpis'); const crm=document.getElementById('a-dash-crm'); if(!k){if(oldRenderTeam)return oldRenderTeam();return;}
+    const today=new Date().toISOString().slice(0,10);
+    const list=[...(window.DB?.demands||[]),...(window.DB?.clientDemands||[])].filter(d=>!window.isDemandaArquivada(d)&&(!window.isDemandaDaEquipe||isDemandaDaEquipe(d)));
+    const abertas=list.filter(d=>!(window.isProducaoFinalizadaStatus&&isProducaoFinalizadaStatus(d.status_producao||d.lista_trello||d.status)));
+    const aguard=list.filter(d=>window.isAguardandoAprovacaoStatus&&isAguardandoAprovacaoStatus(d.status_producao||d.lista_trello||d.status));
+    const conclHoje=list.filter(d=>(window.demFinishDateRef?demFinishDateRef(d):String(d.dataConclusao||'').slice(0,10))===today);
+    const atras=list.filter(d=>d.prazo&&String(d.prazo).slice(0,10)<today&&!(window.isProducaoFinalizadaStatus&&isProducaoFinalizadaStatus(d.status_producao||d.lista_trello||d.status)));
+    const trilhas=(window.getTeamTrails?getTeamTrails():[]).join(', ')||'sua trilha';
+    k.innerHTML=`<div class="team-dash-grid"><div class="team-dash-card"><div><div class="label">Demandas abertas</div><div class="num">${abertas.length}</div></div><div class="sub">Somente ${trilhas}</div></div><div class="team-dash-card"><div><div class="label">Aguardando aprovação</div><div class="num">${aguard.length}</div></div><div class="sub">Materiais em validação</div></div><div class="team-dash-card"><div><div class="label">Concluídas hoje</div><div class="num">${conclHoje.length}</div></div><div class="sub">Movidas para aprovação/concluído</div></div><div class="team-dash-card"><div><div class="label">Atrasadas</div><div class="num">${atras.length}</div></div><div class="sub">Prazo vencido</div></div></div>`;
+    if(crm){const by={}; list.forEach(d=>{const s=d.status_producao||d.lista_trello||d.status||'Sem status';by[s]=(by[s]||0)+1;});crm.innerHTML=`<div class="crm-chart-wrap"><div class="ct"><div class="ct-left"><div class="ctd"></div>Resumo operacional da equipe</div></div><div class="team-status-list">${Object.keys(by).map(s=>`<div class="team-status-pill"><strong>${by[s]}</strong><span>${(window.escapeHtml||((v)=>String(v)))(s)}</span></div>`).join('')||'<div class="crm-chart-empty">Sem demandas nesta trilha.</div>'}</div></div>`;}
+    document.querySelectorAll('#a-dash > .g2,#a-dash-events,#dashboardAiCard').forEach(el=>el.style.display='none');
+    hideTeamIA();
+  };
+  function labelMobileTables(){document.querySelectorAll('table').forEach(tbl=>{const heads=[...tbl.querySelectorAll('thead th')].map(th=>th.textContent.trim());tbl.querySelectorAll('tbody tr').forEach(tr=>{[...tr.children].forEach((td,i)=>{if(!td.getAttribute('data-label'))td.setAttribute('data-label',heads[i]||'');});});});}
+  const oldRenderAllAdmin=window.renderAllAdmin;
+  if(oldRenderAllAdmin&&!window.__mobileLabelsRenderAll){window.__mobileLabelsRenderAll=true;window.renderAllAdmin=async function(){const r=await oldRenderAllAdmin.apply(this,arguments);setTimeout(labelMobileTables,150);return r;};}
+  setInterval(()=>{hideTeamIA();labelMobileTables();},3500);
+  document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{hideTeamIA();labelMobileTables();},600));
+})();
+</script>
+
 </body>
 </html>
