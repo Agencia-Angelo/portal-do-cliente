@@ -648,6 +648,16 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
 @media(max-width:760px){#floatingTeamChat{right:14px;bottom:14px}.floating-chat-btn{width:56px;height:56px;border-radius:20px}.floating-chat-panel{right:-2px;bottom:68px;width:calc(100vw - 24px);height:calc(100vh - 110px);border-radius:22px}.ia-panel-grid{grid-template-columns:1fr}.ia-toolbar{display:block}.ia-toolbar .fg2{min-width:0;margin-bottom:10px}}
 </style>
 
+
+<style id="client-payments-service-chips-css">
+.service-chip-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.service-chip{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800;cursor:pointer;transition:.18s}
+.service-chip:hover{transform:translateY(-1px);border-color:rgba(232,84,26,.45)}
+.service-chip.selected{background:linear-gradient(135deg,rgba(232,84,26,.18),rgba(232,84,26,.08));border-color:rgba(232,84,26,.55);color:var(--orange)}
+.service-chip:before{content:'+';display:inline-flex;margin-right:6px;font-weight:950}
+.service-chip.selected:before{content:'✓'}
+.payment-hint{font-size:10px;color:var(--muted);margin-top:4px}
+</style>
 </head>
 <body class="theme-light view-login">
 <div id="syncBanner"><span id="syncBannerMsg"></span><span class="banner-close" onclick="document.getElementById('syncBanner').className=''">✕</span></div>
@@ -998,7 +1008,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
   <div class="modal-btns"><button class="btn-save" onclick="saveEquipeUser()">Salvar</button><button class="btn-cancel" onclick="closeModal('equipeModal')">Cancelar</button><button class="btn-danger" id="btnDeleteEquipe" onclick="deleteEquipeUser()" style="display:none">Remover</button></div>
 </div></div>
 <div class="modal-bg" id="urlModal"><div class="modal"><h3>⚙️ Configurar Apps Script</h3><div class="info-box">Cole a URL do Apps Script publicado como App da Web.</div><div class="fg2"><label>URL</label><input id="urlInput" placeholder="https://script.google.com/macros/s/.../exec"/></div><div id="urlStatus" style="font-size:12px;margin-bottom:8px"></div><div class="modal-btns"><button class="btn-save" onclick="salvarUrl()">Salvar</button><button class="btn-cancel" onclick="closeModal('urlModal')">Cancelar</button><button class="btn-danger" onclick="removerUrl()">Remover</button></div></div></div>
-<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><input type="hidden" id="mPlano" value=""><div class="fr"><div class="fg2"><label>Serviços contratados</label><select id="mServicos" multiple size="5" class="client-select service-multi" onchange="onClientServicesChange()"></select><div class="mini-select-note">Use Ctrl/Cmd para selecionar mais de um. Clientes 360º incluem todos os outros serviços.</div></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fr"><div class="fg2"><label>Instagram / @ do cliente</label><input id="mInstagram" placeholder="@cliente"/></div><div class="fg2"><label>Data de pagamento mensal</label><input id="mDataPagamento" type="date"/></div></div><div class="section-sep">Marca do cliente</div><div class="fr"><div class="fg2"><label>Logomarca do cliente</label><div class="client-logo-actions"><div class="client-logo-preview" id="mLogoPreviewBox">Sem logo</div><button type="button" class="btn-edit" onclick="document.getElementById('mLogoFileIn').click()">Enviar logo</button><button type="button" class="btn-rm" onclick="limparLogoClienteTemp()">Remover</button></div><input type="file" id="mLogoFileIn" class="file-hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="clientLogoFileSelect(this.files)"><div id="mLogoFileName" style="font-size:11px;color:var(--green);margin-top:6px"></div><div class="mini-select-note">Use PNG sem fundo, SVG, JPG ou WebP. A visualização usa proporção automática e não corta a marca.</div></div><div class="fg2"><label>Link da logomarca</label><input id="mLogoCliente" placeholder="URL ou link do Drive" oninput="updateClientLogoPreviewFromFields()"/><div class="mini-select-note">Opcional. Se fizer upload, o link será preenchido automaticamente.</div></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fr"><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/></div><div class="fg2"><label>Ano de Fundação</label><input id="mFundacao" placeholder="2010"/></div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
+<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><input type="hidden" id="mPlano" value=""><div class="fr"><div class="fg2"><label>Serviços contratados</label><select id="mServicos" multiple size="5" class="client-select service-multi" onchange="onClientServicesChange()" style="display:none"></select><div id="mServicosChips" class="service-chip-grid"></div><div class="mini-select-note">Clique nos serviços para marcar ou desmarcar. Clientes 360º incluem todos os outros serviços.</div></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fr"><div class="fg2"><label>Instagram / @ do cliente</label><input id="mInstagram" placeholder="@cliente"/></div><div class="fg2"><label>Periodicidade de pagamento</label><select id="mFreqPagamento"><option value="Mensal">Mensal</option><option value="Quinzenal">Quinzenal</option><option value="Semestral">Semestral</option><option value="Anual">Anual</option><option value="Personalizado">Personalizado</option></select></div></div><div class="fr"><div class="fg2"><label>Próximo pagamento / 1º vencimento</label><input id="mDataPagamento" type="date"/></div><div class="fg2"><label>2º vencimento, se quinzenal</label><input id="mDataPagamento2" type="date"/></div></div><div class="fg2"><label>Observações de pagamento</label><input id="mObsPagamento" placeholder="Ex.: paga todo dia 5 e 20; contrato semestral; combinar antes da emissão"/></div><div class="section-sep">Marca do cliente</div><div class="fr"><div class="fg2"><label>Logomarca do cliente</label><div class="client-logo-actions"><div class="client-logo-preview" id="mLogoPreviewBox">Sem logo</div><button type="button" class="btn-edit" onclick="document.getElementById('mLogoFileIn').click()">Enviar logo</button><button type="button" class="btn-rm" onclick="limparLogoClienteTemp()">Remover</button></div><input type="file" id="mLogoFileIn" class="file-hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="clientLogoFileSelect(this.files)"><div id="mLogoFileName" style="font-size:11px;color:var(--green);margin-top:6px"></div><div class="mini-select-note">Tamanho recomendado: 800 × 800 px, em PNG sem fundo ou SVG. Mínimo ideal: 400 × 400 px. A visualização usa proporção automática e não corta a marca.</div></div><div class="fg2"><label>Link da logomarca</label><input id="mLogoCliente" placeholder="URL ou link do Drive" oninput="updateClientLogoPreviewFromFields()"/><div class="mini-select-note">Opcional. Se fizer upload, o link será preenchido automaticamente.</div></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/><div class="mini-select-note">Esse aniversário aparece na aba Alertas e também no sininho quando estiver próximo.</div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
 <div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select" onchange="updateDemandServiceSelects()"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip" onchange="onADemTipoChange(this.value)"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
   <option>Aguardando Info</option>
   <option>Em produção</option>
@@ -1464,7 +1474,17 @@ function setLogoAvatar(el,c,fallback){
 }
 
 function getMultiSelectValues(id){ const el=document.getElementById(id); return el ? Array.from(el.selectedOptions).map(o=>o.value).filter(Boolean) : []; }
-function setMultiSelectValues(id, values){ const el=document.getElementById(id); if(!el)return; const arr=parseMaybeJsonArray(values).map(String); Array.from(el.options).forEach(o=>o.selected=arr.includes(String(o.value))); }
+function setMultiSelectValues(id, values){ const el=document.getElementById(id); if(!el)return; const arr=parseMaybeJsonArray(values).map(String); const normArr=arr.map(v=>normText(v)); Array.from(el.options).forEach(o=>{const val=String(o.value); o.selected=arr.includes(val)||normArr.includes(normText(val));}); if(id==='mServicos') renderClientServiceChips(); }
+function renderClientServiceChips(){
+  const sel=document.getElementById('mServicos'), box=document.getElementById('mServicosChips'); if(!sel||!box)return;
+  box.innerHTML=Array.from(sel.options).map((o,i)=>`<button type="button" class="service-chip ${o.selected?'selected':''}" data-service-index="${i}" onclick="toggleClientServiceChip(${i})">${escapeHtml(o.textContent||o.value)}</button>`).join('');
+}
+function toggleClientServiceChip(i){
+  const sel=document.getElementById('mServicos'); if(!sel||!sel.options[i])return;
+  sel.options[i].selected=!sel.options[i].selected;
+  onClientServicesChange();
+}
+
 function servicoIdsArray(d){ return parseMaybeJsonArray(d?.servicoIds || d?.servicosIds || d?.servicosVinculados); }
 function servicosDoCliente(nome){ return (DB.servicos||[]).filter(s=>String(s.cliente||'')===String(nome||'')); }
 function servicoNomePorId(id){ const s=(DB.servicos||[]).find(x=>String(x.id)===String(id)); return s ? s.nome : ''; }
@@ -1575,6 +1595,7 @@ async function loadAllFromSheets(){
   DB.topContents  = (d.TopContents ||[]).map(r=>({...r, id:toInt(r.id)||r.id}));
   DB.arquivos     = (d.Arquivos    ||[]).map(r=>({...r, id:toInt(r.id)||r.id}));
   DB.notifications= (d.Notifications||[]).map(r=>({...r, id:r.id}));
+  DB.users        = (d.Usuarios||[]).map(u=>({id:u.id,clienteId:u.clienteid??u.clienteId,nome:u.nome,user:u.user,role:u.role,email:u.email||'',ativo:u.ativo||'SIM',funcaoEquipe:u.funcaoequipe||u.funcaoEquipe||u.funcao||'',trilhasEquipe:u.trilhasequipe||u.trilhasEquipe||u.trilhaEquipe||'',abasEquipe:u.abasequipe||u.abasEquipe||u.abas||''}));
   DB.metasAgencia = (d.MetasAgencia ||[]).map(r=>({...r, metaPosts: toInt(r.metaPosts), mes: String(r.mes||'').slice(0,7)}));
   DB.servicos     = (d.Servicos   ||[]).map(r=>({...r, id:toInt(r.id)||r.id, valor:toInt(r.valor), valorTotal:toInt(r.valorTotal||r.valor), totalMateriais:toInt(r.totalMateriais||r.materiaisPrevistos), materiaisPrevistos:toInt(r.materiaisPrevistos||r.totalMateriais), materiaisFeitosManual:toInt(r.materiaisFeitosManual||r.materiaisFeitos||0)}));
   DB.reunioes     = (d.Reunioes   ||[]).map(r=>({...r, id:toInt(r.id)||r.id}));
@@ -1589,7 +1610,7 @@ async function loadAllFromSheets(){
     const ownClient = DB.clients.find(c=>String(c.id)===String(currentUser.clienteId)) || DB.clients.find(c=>String(c.nome||'')===String(currentUser.clientData?.nome||''));
     if(ownClient){ currentUser.clientData = {...(currentUser.clientData||{}), ...ownClient}; sessionStorage.setItem('portalUser', JSON.stringify(currentUser)); }
   }
-  const all=[...DB.clients,...DB.demands,...DB.clientDemands,...DB.activities,...DB.indicadores,...DB.relatorios,...DB.mercado,...DB.estrategias,...DB.calEvents,...DB.campanhas,...DB.metas,...DB.platData,...DB.topContents,...DB.arquivos,...DB.notifications,...DB.servicos,...DB.reunioes].map(x=>toInt(x.id));
+  const all=[...DB.clients,...DB.demands,...DB.clientDemands,...DB.activities,...DB.indicadores,...DB.relatorios,...DB.mercado,...DB.estrategias,...DB.calEvents,...DB.campanhas,...DB.metas,...DB.platData,...DB.topContents,...DB.arquivos,...DB.notifications,...(DB.users||[]),...DB.servicos,...DB.reunioes].map(x=>toInt(x.id));
   if(all.length) DB.nextId=Math.max(...all, DB.nextId)+1;
 }
 function loadFallback(){
@@ -4112,7 +4133,7 @@ function renderAlertas(){
   const anivs=DB.clients.filter(c=>c.anivEmp).map(c=>({cliente:c.nome,data:c.anivEmp,dias:daysUntilAnnual(c.anivEmp),fundacao:c.fundacao})).sort((a,b)=>a.dias-b.dias);
   document.getElementById('a-alerta-aniv').innerHTML=anivs.slice(0,6).map(a=>`
     <div class="alert-card birthday">🎂 <div style="flex:1"><div style="font-size:13px;font-weight:700">${a.cliente}</div>
-    <div style="font-size:11px;color:var(--muted)">${fmtDate(a.data)} ${a.fundacao?`• Fundada em ${a.fundacao}`:''}</div></div>
+    <div style="font-size:11px;color:var(--muted)">${fmtDate(a.data)}</div></div>
     <span class="b ${a.dias<=7?'bred':a.dias<=30?'bor':'bye'}">${a.dias<=0?'Hoje!':a.dias+'d'}</span></div>`).join('')||'<div style="color:var(--muted);padding:12px;font-size:12px">—</div>';
   const colabs=[];
   DB.clients.forEach(c=>{if(!c.colabs)return;c.colabs.split('\n').forEach(line=>{const[nome,data]=line.split(',').map(s=>s?.trim());if(nome&&data){const[dia,mes]=data.split('/');if(dia&&mes){const today=new Date();let d=new Date(today.getFullYear(),+mes-1,+dia);if(d<today)d=new Date(today.getFullYear()+1,+mes-1,+dia);colabs.push({cliente:c.nome,nome,data,dias:Math.round((d-today)/86400000)});}}});});
@@ -4144,15 +4165,16 @@ function onClientServicesChange(){
   const servs=getMultiSelectValues('mServicos');
   const plano=planoDerivadoPorServicos(servs);
   const planoEl=document.getElementById('mPlano'); if(planoEl) planoEl.value=plano;
+  renderClientServiceChips();
 }
 function isClientModal360(){ return getMultiSelectValues('mServicos').some(s=>normText(s).includes('assessoria de marketing 360')); }
 function clientById(id){ return DB.clients.find(c=>String(c.id)===String(id)); }
 function openClientModal(){
   document.getElementById('editClientIdx').value=-1;
-  ['mNome','mUser','mPass','mEmp','mDrive','mContratoIni','mContratoFim','mRenovacao','mValor','mDataPagamento','mInstagram','mLogoCliente','mAnivEmp','mFundacao','mColabs','mScoreGeral','mScoreRespostas','mScoreAprovacoes','mScoreReunioes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['mNome','mUser','mPass','mEmp','mDrive','mContratoIni','mContratoFim','mRenovacao','mValor','mDataPagamento','mDataPagamento2','mFreqPagamento','mObsPagamento','mInstagram','mLogoCliente','mAnivEmp','mColabs','mScoreGeral','mScoreRespostas','mScoreAprovacoes','mScoreReunioes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('mPlano').value='Assessoria de Marketing 360º';
   const mServ=document.getElementById('mServicos'); if(mServ){mServ.innerHTML=clientServiceOptionsHtml(); setMultiSelectValues('mServicos',['Assessoria de Marketing 360º']);}
-  document.getElementById('mStatus').selectedIndex=0;
+  document.getElementById('mStatus').selectedIndex=0; const freqEl=document.getElementById('mFreqPagamento'); if(freqEl)freqEl.value='Mensal';
   document.getElementById('clientModalTitle').textContent='Novo Cliente';
   document.getElementById('btnDeleteClient').style.display='none';
   document.getElementById('contratoFileName').textContent='';
@@ -4167,10 +4189,10 @@ function editClientModal(id){
   const c=DB.clients.find(x=>x.id===id);if(!c)return;
   document.getElementById('editClientIdx').value=c.id;
   const set=(i,v)=>{const el=document.getElementById(i);if(el)el.value=v||'';};
-  set('mNome',c.nome);set('mUser',c.user);set('mPass','');set('mEmp',c.emp);set('mDrive',c.drive);set('mInstagram',clientInstagram(c));set('mDataPagamento',inputDateValue(c.dataPagamento));set('mLogoCliente',c.logoCliente||c.logo||'');
+  set('mNome',c.nome);set('mUser',c.user);set('mPass','');set('mEmp',c.emp);set('mDrive',c.drive);set('mInstagram',clientInstagram(c));set('mFreqPagamento',c.freqPagamento||c.periodicidadePagamento||'Mensal');set('mDataPagamento',inputDateValue(c.dataPagamento));set('mDataPagamento2',inputDateValue(c.dataPagamento2));set('mObsPagamento',c.obsPagamento||c.observacaoPagamento||'');set('mLogoCliente',c.logoCliente||c.logo||'');
   const mServ=document.getElementById('mServicos'); if(mServ){mServ.innerHTML=clientServiceOptionsHtml(); setMultiSelectValues('mServicos',servicosClienteArray(c));}
   set('mContratoIni',inputDateValue(c.contratoIni));set('mContratoFim',inputDateValue(c.contratoFim));set('mRenovacao',inputDateValue(c.renovacao));set('mValor',c.valor);
-  set('mAnivEmp',inputDateValue(c.anivEmp));set('mFundacao',c.fundacao);set('mColabs',c.colabs);set('mScoreGeral',c.scoreGeral);set('mScoreRespostas',c.scoreRespostas);set('mScoreAprovacoes',c.scoreAprovacoes);set('mScoreReunioes',c.scoreReunioes);
+  set('mAnivEmp',inputDateValue(c.anivEmp));set('mColabs',c.colabs);set('mScoreGeral',c.scoreGeral);set('mScoreRespostas',c.scoreRespostas);set('mScoreAprovacoes',c.scoreAprovacoes);set('mScoreReunioes',c.scoreReunioes);
   document.getElementById('mPlano').value=c.plano||planoDerivadoPorServicos(servicosClienteArray(c));
   onClientServicesChange();
   document.getElementById('mStatus').value=c.status||'Ativo';
@@ -4204,12 +4226,15 @@ async function saveClient(){
     renovacao: document.getElementById('mRenovacao').value,
     valor: +document.getElementById('mValor').value||0,
     dataPagamento: document.getElementById('mDataPagamento').value,
+    dataPagamento2: document.getElementById('mDataPagamento2')?.value || '',
+    freqPagamento: document.getElementById('mFreqPagamento')?.value || 'Mensal',
+    obsPagamento: document.getElementById('mObsPagamento')?.value.trim() || '',
     instagram: document.getElementById('mInstagram').value.trim(),
     logoCliente: document.getElementById('mLogoCliente').value.trim(),
     logoClienteFileId: '',
     servicos: JSON.stringify(servs),
     anivEmp: document.getElementById('mAnivEmp').value,
-    fundacao: document.getElementById('mFundacao').value,
+    fundacao: existingClient?.fundacao || '',
     colabs: document.getElementById('mColabs').value,
     contratoArq: contratoTemp?.name||'',
     scoreGeral: Math.max(0, Math.min(100, +document.getElementById('mScoreGeral').value || 0)),
@@ -4217,6 +4242,10 @@ async function saveClient(){
     scoreAprovacoes: Math.max(0, Math.min(100, +document.getElementById('mScoreAprovacoes').value || 0)),
     scoreReunioes: Math.max(0, Math.min(100, +document.getElementById('mScoreReunioes').value || 0))
   };
+  if(editId>0 && !clientLogoTemp && existingClient){
+    if(!row.logoCliente) row.logoCliente=existingClient.logoCliente||existingClient.logo||'';
+    if(!row.logoClienteFileId) row.logoClienteFileId=existingClient.logoClienteFileId||existingClient.logoFileId||'';
+  }
   if(!row.nome||!row.user){showToast('⚠️ Preencha nome e usuário.','var(--red)');return;}
   if(clientLogoTemp && !row.drive){showToast('⚠️ Para enviar a logomarca, informe o ID da pasta Google Drive do cliente.','var(--red)');return;}
   showLoading('Salvando cliente…');
@@ -6339,10 +6368,18 @@ Concluído | concluido</textarea><div class="mini-select-note">Formato: Nome da 
   /* Chat flutuante */
   let floatKnown='', floatPollStarted=false, floatSelected='';
   function partners(){return (DB.users||[]).filter(u=>String(u.role||'').toLowerCase()==='equipe'&&String(u.ativo||'SIM').toUpperCase()!=='NAO');}
+  async function ensureTeamUsersForChat(){
+    if(currentUser?.role!=='admin')return;
+    if(partners().length)return;
+    try{
+      const r=await sheetsPost({action:'listUsers'});
+      if(r.ok){DB.users=(r.users||[]).map(u=>({id:u.id,clienteId:u.clienteid??u.clienteId,nome:u.nome,user:u.user,role:u.role,email:u.email||'',ativo:u.ativo||'SIM',funcaoEquipe:u.funcaoequipe||u.funcaoEquipe||u.funcao||'',trilhasEquipe:u.trilhasequipe||u.trilhasEquipe||u.trilhaEquipe||'',abasEquipe:u.abasequipe||u.abasEquipe||u.abas||''}));}
+    }catch(e){console.warn('chat listUsers',e)}
+  }
   function isChatUser(){return currentUser&&(currentUser.role==='admin'||currentUser.role==='equipe');}
   function chatTarget(){if(currentUser?.role==='equipe')return String(currentUser.id||''); return document.getElementById('floatChatUser')?.value||floatSelected||'';}
-  function buildFloatingChat(){const root=document.getElementById('floatingTeamChat'); if(!root)return; if(!isChatUser()){root.style.display='none';return;} root.style.display='block'; if(root.dataset.ready)return; root.dataset.ready='1'; root.innerHTML=`<div class="floating-chat-panel" id="floatingChatPanel"><div class="floating-chat-head"><div><strong>Chat interno</strong><small>Admin ↔ equipe</small></div><button class="floating-chat-close" onclick="toggleFloatingChat(false)">×</button></div><div class="floating-chat-controls" id="floatChatControls"></div><div class="floating-chat-messages" id="floatChatMessages"><div style="color:var(--muted);font-size:12px;margin:auto;text-align:center">Abra uma conversa.</div></div><div class="floating-chat-compose"><textarea id="floatChatText" placeholder="Digite uma mensagem..."></textarea><div class="send-col"><label id="floatEmailWrap"><input type="checkbox" id="floatChatEmail"> Email</label><button class="btn-save" onclick="sendFloatingChat()">Enviar</button></div></div></div><div class="floating-chat-btn" onclick="toggleFloatingChat()"><img src="${LOGO_URL}" alt="Chat Agência Ângelo"><span class="floating-chat-badge" id="floatChatBadge">0</span></div>`; setupFloatControls();}
-  function setupFloatControls(){const c=document.getElementById('floatChatControls'); if(!c)return; if(currentUser?.role==='admin'){const opts=partners().map(u=>`<option value="${esc(u.id)}">${esc(u.nome||u.user||u.email)}</option>`).join(''); c.innerHTML=`<select id="floatChatUser" onchange="floatSelected=this.value;loadFloatingChat(false)"><option value="">Selecione alguém da equipe</option>${opts}</select><button class="btn-edit" onclick="requestBrowserNotifPermission()">Avisos</button>`;}else{c.innerHTML=`<span style="font-size:11px;color:var(--muted)">Conversa com o admin</span><button class="btn-edit" onclick="requestBrowserNotifPermission()">Avisos</button>`; const ew=document.getElementById('floatEmailWrap'); if(ew)ew.style.display='none';}}
+  function buildFloatingChat(){const root=document.getElementById('floatingTeamChat'); if(!root)return; if(!isChatUser()){root.style.display='none';return;} root.style.display='block'; if(root.dataset.ready){setupFloatControls();return;} root.dataset.ready='1'; root.innerHTML=`<div class="floating-chat-panel" id="floatingChatPanel"><div class="floating-chat-head"><div><strong>Chat interno</strong><small>Admin ↔ equipe</small></div><button class="floating-chat-close" onclick="toggleFloatingChat(false)">×</button></div><div class="floating-chat-controls" id="floatChatControls"></div><div class="floating-chat-messages" id="floatChatMessages"><div style="color:var(--muted);font-size:12px;margin:auto;text-align:center">Abra uma conversa.</div></div><div class="floating-chat-compose"><textarea id="floatChatText" placeholder="Digite uma mensagem..."></textarea><div class="send-col"><label id="floatEmailWrap"><input type="checkbox" id="floatChatEmail"> Email</label><button class="btn-save" onclick="sendFloatingChat()">Enviar</button></div></div></div><div class="floating-chat-btn" onclick="toggleFloatingChat()"><img src="${LOGO_URL}" alt="Chat Agência Ângelo"><span class="floating-chat-badge" id="floatChatBadge">0</span></div>`; setupFloatControls();}
+  async function setupFloatControls(){const c=document.getElementById('floatChatControls'); if(!c)return; if(currentUser?.role==='admin'){if(!partners().length){c.innerHTML=`<div style="font-size:11px;color:var(--muted);flex:1">Carregando equipe...</div><button class="btn-edit" onclick="requestBrowserNotifPermission()">Avisos</button>`; await ensureTeamUsersForChat();} const opts=partners().map(u=>`<option value="${esc(u.id)}">${esc(u.nome||u.user||u.email)}</option>`).join(''); c.innerHTML=`<select id="floatChatUser" onchange="floatSelected=this.value;loadFloatingChat(false)"><option value="">${opts?'Selecione alguém da equipe':'Nenhuma equipe cadastrada'}</option>${opts}</select><button class="btn-edit" onclick="requestBrowserNotifPermission()">Avisos</button>`; if(floatSelected)document.getElementById('floatChatUser').value=floatSelected;}else{c.innerHTML=`<span style="font-size:11px;color:var(--muted)">Conversa com o admin</span><button class="btn-edit" onclick="requestBrowserNotifPermission()">Avisos</button>`; const ew=document.getElementById('floatEmailWrap'); if(ew)ew.style.display='none';}}
   window.toggleFloatingChat=function(force){buildFloatingChat(); const panel=document.getElementById('floatingChatPanel'); if(!panel)return; const open=typeof force==='boolean'?force:!panel.classList.contains('show'); panel.classList.toggle('show',open); if(open){loadFloatingChat(false); markFloatingChatRead();}}
   function renderFloatMessages(arr){const box=document.getElementById('floatChatMessages'); if(!box)return; box.innerHTML=arr&&arr.length?arr.map(m=>{const me=String(m.remetenteId)===String(currentUser.id); const ts=m.criadoEm?new Date(m.criadoEm).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''; return `<div class="float-msg ${me?'me':''}"><strong>${esc(me?'Você':(m.remetenteNome||m.remetente||'Mensagem'))}</strong><p>${esc(m.mensagem||'')}</p><time>${ts}</time></div>`;}).join(''):'<div style="color:var(--muted);font-size:12px;margin:auto;text-align:center">Nenhuma mensagem ainda.</div>'; box.scrollTop=box.scrollHeight;}
   window.loadFloatingChat=async function(silent=true){if(!isChatUser())return; const equipeUserId=chatTarget(); if(currentUser.role==='admin'&&!equipeUserId){renderFloatMessages([]);return;} try{const r=await sheetsPost({action:'listChatEquipe',equipeUserId}); if(!r.ok)throw new Error(r.msg||'Erro'); renderFloatMessages(r.mensagens||[]); const last=(r.mensagens||[]).slice(-1)[0]; if(last)floatKnown=String(last.id||last.criadoEm||'');}catch(e){if(!silent)showToast('❌ '+e.message,'var(--red)');}};
@@ -6582,5 +6619,163 @@ Concluído | concluido</textarea><div class="mini-select-note">Formato: Nome da 
 })();
 </script>
 
+
+
+<script id="kanban-dinamico-visualizacao-fix-js">
+(function(){
+  function normText(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();}
+  function slugTrailFix(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'';}
+  function normTrailFix(v){
+    const s=normText(v).replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+    if(['gestao','planejamento','estrategia','estrategia_planejamento'].includes(s))return'gestao';
+    if(['design','designer'].includes(s))return'designer';
+    if(['audiovisual','audio','video','filmmaker'].includes(s))return'audiovisual';
+    return s||slugTrailFix(v);
+  }
+  function activeKanbanRowsFix(){return (window.DB&&Array.isArray(DB.kanbanConfig)?DB.kanbanConfig:[]).filter(r=>String(r.ativo||'SIM').toUpperCase()!=='NAO');}
+  function listRowsFix(trilha){const t=normTrailFix(trilha);return activeKanbanRowsFix().filter(r=>String(r.tipo||'lista').toLowerCase()!=='board'&&normTrailFix(r.trilha||r.slug||r.nomeTrilha)===t).sort((a,b)=>(+a.ordem||0)-(+b.ordem||0));}
+  function boardRowsFix(){
+    const map={};
+    activeKanbanRowsFix().forEach(r=>{const t=normTrailFix(r.trilha||r.slug||r.nomeTrilha); if(!t)return; if(!map[t])map[t]={trilha:t,nome:r.nomeTrilha||r.trilhaNome||r.nome||t,boardId:r.boardId||r.idBoardTrello||r.idBoard||''}; if(r.boardId||r.idBoardTrello||r.idBoard)map[t].boardId=r.boardId||r.idBoardTrello||r.idBoard;});
+    return Object.values(map);
+  }
+  function legacyColumnsFix(trilha){
+    const t=normTrailFix(trilha);
+    if(t==='designer'&&Array.isArray(window.DESIGN_COLUMNS))return window.DESIGN_COLUMNS;
+    if(t==='audiovisual'&&Array.isArray(window.AUDIOVISUAL_COLUMNS))return window.AUDIOVISUAL_COLUMNS;
+    if(Array.isArray(window.GESTAO_COLUMNS))return window.GESTAO_COLUMNS;
+    return [];
+  }
+  function funcByStatusFix(status,trilha){
+    const s=normText(status); const t=normTrailFix(trilha);
+    const row=listRowsFix(t).find(r=>normText(r.statusPortal||r.nomeLista||r.nome)===s);
+    if(row&&row.funcaoSistema)return String(row.funcaoSistema).toLowerCase();
+    if(['briefing','orientacoes','aguardando info','novo','planejamento'].includes(s))return'entrada';
+    if(['aguardando aprovacao','aguardando cliente','revisao'].includes(s))return'aprovacao_cliente';
+    if(['concluido'].includes(s))return'concluido';
+    if(s.includes('ajuste')||s.includes('alteracao'))return'retorno_alteracao_cliente';
+    if(s.includes('producao')||s.includes('andamento')||s.includes('editando')||s.includes('gravando')||s.includes('fazer')||s.includes('edicao'))return'producao';
+    return'outro';
+  }
+  function colorByFuncFix(func){
+    const f=String(func||'').toLowerCase();
+    if(f==='entrada')return'var(--purple)';
+    if(f==='producao')return'var(--orange)';
+    if(f==='aprovacao_cliente')return'var(--blue)';
+    if(f==='retorno_alteracao_cliente')return'var(--red)';
+    if(f==='concluido')return'var(--green)';
+    return'var(--muted)';
+  }
+  function clsByFuncFix(func){
+    const f=String(func||'').toLowerCase();
+    if(f==='entrada')return'col-novo';
+    if(f==='producao')return'col-andamento';
+    if(f==='aprovacao_cliente')return'col-revisao';
+    if(f==='retorno_alteracao_cliente')return'col-revisao';
+    if(f==='concluido')return'col-concluido';
+    return'col-novo';
+  }
+  function makeColumnFix(col,trilha){
+    if(col&&typeof col==='object'&&!Array.isArray(col)){
+      const key=String(col.key||col.statusPortal||col.nomeLista||col.nome||col.label||'').trim();
+      const func=col.funcaoSistema||funcByStatusFix(key,trilha);
+      return {key:key,label:col.label||col.nomeLista||col.statusPortal||key,cls:col.cls||clsByFuncFix(func),color:col.color||colorByFuncFix(func),funcaoSistema:func};
+    }
+    const key=String(col||'').trim(); const func=funcByStatusFix(key,trilha);
+    return {key:key,label:key,cls:clsByFuncFix(func),color:colorByFuncFix(func),funcaoSistema:func};
+  }
+  function canonicalStatusFix(status){
+    const raw=String(status||'').trim(); const s=normText(raw);
+    const map={'novo':'Briefing','revisao':'Aguardando aprovação','planejamento':'Briefing','a fazer filmmaker':'A fazer Filmmaker','a fazer editor':'A fazer - Editor','aguardando edicao':'A fazer - Editor','aguardando info':'Briefing','orientacoes':'Briefing'};
+    return map[s]||raw||'Briefing';
+  }
+  function addUnmappedColumnsFix(cols,items,trilha){
+    const out=(cols||[]).map(c=>makeColumnFix(c,trilha)).filter(c=>c.key);
+    const keys=new Set(out.map(c=>normText(c.key)));
+    (items||[]).forEach(it=>{
+      const st=canonicalStatusFix(it.lista_trello||it.status||'Briefing');
+      const n=normText(st);
+      if(n&&!keys.has(n)){const func=funcByStatusFix(st,trilha); out.push({key:st,label:st,cls:clsByFuncFix(func),color:colorByFuncFix(func),funcaoSistema:func}); keys.add(n);}
+    });
+    return out;
+  }
+  const previousColumnsForPortal=window.columnsForPortal;
+  window.columnsForPortal=function(columns,trilha,items){
+    const base=(columns&&columns.length)?columns:(previousColumnsForPortal?previousColumnsForPortal(columns):[]);
+    return addUnmappedColumnsFix(base,items||[],trilha||'');
+  };
+  const previousGetColumnsByTrilha=window.getColumnsByTrilha;
+  window.getColumnsByTrilha=function(trilha){
+    const rows=listRowsFix(trilha);
+    if(rows.length){return rows.map(r=>makeColumnFix({key:r.statusPortal||r.nomeLista||r.nome,label:r.nomeLista||r.statusPortal||r.nome,funcaoSistema:r.funcaoSistema},trilha));}
+    const legacy=previousGetColumnsByTrilha?previousGetColumnsByTrilha(trilha):legacyColumnsFix(trilha);
+    return (legacy||[]).map(c=>makeColumnFix(c,trilha));
+  };
+  const previousGetTrilha=window.getTrilhaDemanda;
+  window.getTrilhaDemanda=function(demandaOuTipo,statusOpcional){
+    const isObj=demandaOuTipo&&typeof demandaOuTipo==='object';
+    if(isObj){
+      const saved=demandaOuTipo.trilha_producao||demandaOuTipo.trilha||demandaOuTipo.trello_board||demandaOuTipo.board;
+      if(saved)return normTrailFix(saved);
+    }
+    const tipo=isObj?String(demandaOuTipo.tipo||''):String(demandaOuTipo||'');
+    const status=isObj?String(demandaOuTipo.lista_trello||demandaOuTipo.status||''):String(statusOpcional||'');
+    const old=previousGetTrilha?previousGetTrilha(demandaOuTipo,statusOpcional):'';
+    const statusNorm=normText(canonicalStatusFix(status));
+    const matches=activeKanbanRowsFix().filter(r=>String(r.tipo||'lista').toLowerCase()!=='board'&&normText(r.statusPortal||r.nomeLista||r.nome)===statusNorm);
+    if(matches.length===1)return normTrailFix(matches[0].trilha||matches[0].nomeTrilha);
+    if(old)return normTrailFix(old);
+    if(window.inferirTrilhaPorTipoPortal)return normTrailFix(inferirTrilhaPorTipoPortal(tipo));
+    return 'gestao';
+  };
+  function labelTrailFix(t){const b=boardRowsFix().find(x=>x.trilha===normTrailFix(t)); if(b)return b.nome; return ({gestao:'Estratégia/Planejamento',designer:'Design',audiovisual:'Audiovisual'}[normTrailFix(t)]||String(t||'').replace(/_/g,' '));}
+  window.renderDemandasTrilhas=function(containerId,lista,itemType){
+    const wrap=document.getElementById(containerId); if(!wrap)return;
+    const configured=boardRowsFix().map(b=>b.trilha);
+    const defaults=['gestao','designer','audiovisual'];
+    const present=[...new Set((lista||[]).map(d=>window.getTrilhaDemanda(d)).filter(Boolean))];
+    const trails=[...new Set([...(configured.length?configured:defaults),...present])];
+    wrap.innerHTML=`<div class="kanban-dyn-wrap" style="display:grid;grid-template-columns:repeat(${Math.max(1,trails.length)}, minmax(360px,1fr));gap:18px;align-items:start;overflow-x:auto;padding-bottom:10px">${trails.map(t=>`<div class="card" style="min-width:360px"><div class="ct"><div class="ct-left"><div class="ctd"></div>${(window.escapeHtml?escapeHtml(labelTrailFix(t)):labelTrailFix(t))}</div></div><div id="${containerId}-${t}"></div></div>`).join('')}</div>`;
+    trails.forEach(t=>{const items=(lista||[]).filter(d=>window.getTrilhaDemanda(d)===t); const cols=addUnmappedColumnsFix(window.getColumnsByTrilha(t),items,t); renderKanbanBoard(`${containerId}-${t}`,items,cols,itemType,lista,t);});
+  };
+  window.renderDemandasTrilhasEquipe=function(containerId,lista,itemType){
+    const wrap=document.getElementById(containerId); if(!wrap)return;
+    const trails=(window.getTeamTrails?getTeamTrails():[]).map(normTrailFix).filter(Boolean);
+    wrap.innerHTML=`<div class="kanban-dyn-wrap" style="display:grid;grid-template-columns:repeat(${Math.max(1,trails.length)}, minmax(320px,1fr));gap:18px;align-items:start;overflow-x:auto;padding-bottom:10px">${trails.map(t=>`<div class="card" style="min-width:320px"><div class="ct"><div class="ct-left"><div class="ctd"></div>${(window.escapeHtml?escapeHtml(labelTrailFix(t)):labelTrailFix(t))}</div></div><div id="${containerId}-${t}"></div></div>`).join('')}</div>`;
+    trails.forEach(t=>{const items=(lista||[]).filter(d=>window.getTrilhaDemanda(d)===t); const cols=addUnmappedColumnsFix(window.getColumnsByTrilha(t),items,t); renderKanbanBoard(`${containerId}-${t}`,items,cols,itemType,lista,t);});
+  };
+})();
+</script>
+
+
+<script id="birthdays-notifications-payment-client-patch-js">
+(function(){
+  const escPatch=window.escapeHtml||window.esc||function(v){return String(v??'').replace(/[&<>"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]));};
+  function bReadMap(){try{return JSON.parse(localStorage.getItem('portalBirthdayNotifRead')||'{}')}catch(e){return{}}}
+  function saveBRead(map){try{localStorage.setItem('portalBirthdayNotifRead',JSON.stringify(map||{}))}catch(e){}}
+  function annualKey(kind,client,name,date){const y=new Date().getFullYear();return `birthday:${kind}:${client}:${name||''}:${String(date||'').slice(0,10)}:${y}`;}
+  function addBirthdayVirtualNotifications(){
+    if(!window.currentUser||currentUser.role!=='admin')return[];
+    const out=[], read=bReadMap();
+    (DB.clients||[]).forEach(c=>{
+      if(c.anivEmp){const dias=daysUntilAnnual(c.anivEmp); if(dias>=0&&dias<=30){const id=annualKey('empresa',c.nome,'',c.anivEmp); out.push({id,target:'admin',titulo:dias===0?'🎂 Aniversário da empresa hoje':'🎂 Aniversário da empresa próximo',descricao:`${c.nome} faz aniversário em ${dias===0?'hoje':dias+' dia(s)'} (${fmtDate(c.anivEmp)}).`,data:new Date().toISOString(),lida:read[id]?'SIM':'NAO',link:JSON.stringify({type:'alertas',id:'aniversarios'})});}}
+      String(c.colabs||'').split('\n').forEach(line=>{const parts=line.split(',').map(s=>s.trim());const nome=parts[0], data=parts[1]; if(!nome||!data)return; const dm=data.split('/'); if(dm.length<2)return; const today=new Date(); let d=new Date(today.getFullYear(),+dm[1]-1,+dm[0]); if(d<today)d=new Date(today.getFullYear()+1,+dm[1]-1,+dm[0]); const dias=Math.round((d-today)/86400000); if(dias>=0&&dias<=30){const id=annualKey('colaborador',c.nome,nome,data); out.push({id,target:'admin',titulo:dias===0?'🎉 Aniversário de colaborador hoje':'🎉 Aniversário de colaborador próximo',descricao:`${nome} (${c.nome}) faz aniversário em ${dias===0?'hoje':dias+' dia(s)'} (${data}).`,data:new Date().toISOString(),lida:read[id]?'SIM':'NAO',link:JSON.stringify({type:'alertas',id:'colaboradores'})});}});
+    });
+    return out;
+  }
+  const oldGetNotif=window.getMyNotifications;
+  window.getMyNotifications=function(){const base=oldGetNotif?oldGetNotif():[]; const virtual=addBirthdayVirtualNotifications(); const ids=new Set(base.map(n=>String(n.id))); return base.concat(virtual.filter(n=>!ids.has(String(n.id))));};
+  const oldOnNotif=window.onNotifClick;
+  window.onNotifClick=async function(notifId){
+    if(String(notifId).startsWith('birthday:')){const m=bReadMap();m[notifId]=true;saveBRead(m);updateNotifBadge();closeNotifPanel(); if(currentUser?.role==='admin')aGoTo('a-alertas'); return;}
+    return oldOnNotif?oldOnNotif(notifId):null;
+  };
+  const oldMarkAll=window.markAllNotificationsRead;
+  window.markAllNotificationsRead=async function(){const virtual=addBirthdayVirtualNotifications(); if(virtual.length){const m=bReadMap();virtual.forEach(n=>m[n.id]=true);saveBRead(m);} return oldMarkAll?oldMarkAll():null;};
+  const oldRenderAlertas=window.renderAlertas;
+  if(oldRenderAlertas){window.renderAlertas=function(){oldRenderAlertas();updateNotifBadge();};}
+  setTimeout(()=>{try{updateNotifBadge();}catch(e){}},800);
+})();
+</script>
 </body>
 </html>
