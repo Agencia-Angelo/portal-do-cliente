@@ -909,7 +909,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
   <div class="crm-chart-wrap"><div class="ct"><div class="ct-left"><div class="ctd"></div>Ticket médio por serviço</div></div><div id="ticketServicoBox"></div></div>
 </div>
 
-<div class="g2"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Clientes</div><button onclick="aNav('a-clients',document.querySelectorAll('.ani')[1])" class="btn-add" style="font-size:11px;padding:5px 12px">+ Novo</button></div><div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Serviços</th><th>Status</th><th>Ação</th></tr></thead><tbody id="dashClientTable"></tbody></table></div></div><div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="a-dash-acts"></div></div></div></div>
+<div class="g2 dashboard-recent-grid"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Recentes</div></div><div id="a-dash-demands"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Demandas Concluídas Recentes</div></div><div id="a-dash-acts"></div></div></div>
 <div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>📅 Próximos Eventos</div></div><div id="a-dash-events"></div></div>
 </div>
 <div class="asec" id="a-clients">
@@ -3990,11 +3990,6 @@ function _renderDashAdminInterna(){
       <div class="kv" style="color:var(--green)">${concluidasHoje}</div>
       <div class="kc">finalizadas em ${fmtDate(hojeISO)}</div>
     </div>
-    <div class="kcard" onclick="aGoTo('a-clients')">
-      <div class="kl">Novos clientes no período</div>
-      <div class="kv" style="color:var(--blue)">${novosClientesPeriodo}</div>
-      <div class="kc">com data de cadastro no filtro</div>
-    </div>
     <div class="kcard" onclick="aGoTo('a-demands')">
       <div class="kl">Aguardando aprovação</div>
       <div class="kv" style="color:var(--purple)">${dashDem.filter(d=>isAguardandoAprovacaoStatus(d.status_producao||d.lista_trello||d.status)).length}</div>
@@ -4005,14 +4000,17 @@ function _renderDashAdminInterna(){
       <div class="kv" style="color:var(--orange)">${reunioesFeitasMes}</div>
       <div class="kc">reuniões no filtro atual</div>
     </div>`;
-  document.getElementById('dashClientTable').innerHTML=renderDashClientRows();
+  const dashClientTableEl=document.getElementById('dashClientTable');
+  if(dashClientTableEl) dashClientTableEl.innerHTML=renderDashClientRows();
   const recentes = dashDem.slice().sort((a,b)=>String(demDateRef(b)).localeCompare(String(demDateRef(a)))).slice(0,4);
-  document.getElementById('a-dash-demands').innerHTML=recentes.map(d=>`
+  const dashDemandsEl=document.getElementById('a-dash-demands');
+  if(dashDemandsEl) dashDemandsEl.innerHTML=recentes.map(d=>`
     <div class="dash-row-item" onclick="detailDemanda(${d.id})"><div style="width:7px;height:7px;background:var(--orange);border-radius:50%"></div>
     <div style="flex:1"><div style="font-size:12px;font-weight:700">${escapeHtml(d.titulo||'')}</div><div style="font-size:10px;color:var(--muted)">${escapeHtml(d.cliente||'')} • ${fmtDate(d.prazo)}</div></div>
     <span class="b ${statusColor(d.status||d.status_producao||d.lista_trello)}">${d.status||d.status_producao||d.lista_trello||'—'}</span></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Sem demandas no filtro.</div>';
   const concluidasRecentes = dashboardFinalizedDemandList(allDemRaw).sort((a,b)=>String(demFinishDateRef(b)||demDateRef(b)).localeCompare(String(demFinishDateRef(a)||demDateRef(a)))).slice(0,4);
-  document.getElementById('a-dash-acts').innerHTML=concluidasRecentes.map(d=>`
+  const dashActsEl=document.getElementById('a-dash-acts');
+  if(dashActsEl) dashActsEl.innerHTML=concluidasRecentes.map(d=>`
     <div class="dash-row-item" onclick="detailDemanda(${d.id})"><div style="width:7px;height:7px;background:var(--green);border-radius:50%"></div>
     <div style="flex:1"><div style="font-size:12px;font-weight:700">${escapeHtml(d.titulo||'')}</div><div style="font-size:10px;color:var(--muted)">${escapeHtml(d.cliente||'')} • ${fmtDate(demFinishDateRef(d)||demDateRef(d))}</div></div>
     <span class="b bgr">${isAguardandoAprovacaoStatus(demandaStatusRef(d))?'Aguardando aprovação':'Concluído'}</span></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Sem demandas concluídas no filtro.</div>';
@@ -4020,7 +4018,8 @@ function _renderDashAdminInterna(){
   const upc=DB.calEvents.filter(e=>(!f.cliente||String(e.cliente||'')===f.cliente)&&new Date(String(e.date).split('T')[0])>=new Date(new Date().toDateString())).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
   renderDashboardCRM(dashDem, mesRef);
   renderDashboardAIAnalises();
-  document.getElementById('a-dash-events').innerHTML=upc.map(e=>`
+  const dashEventsEl=document.getElementById('a-dash-events');
+  if(dashEventsEl) dashEventsEl.innerHTML=upc.map(e=>`
     <div class="dash-row-item" onclick="detailCalEvento(${e.id})" style="border-left:3px solid ${calEvColors[e.tipo]||'var(--orange)'}">
       <div style="flex:1"><div style="font-size:12px;font-weight:700">${calEvIcons[e.tipo]||'📅'} ${escapeHtml(e.titulo||'')}</div><div style="font-size:10px;color:var(--muted)">${escapeHtml(e.cliente||'')} • ${fmtDate(e.date)}</div></div></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Nenhum evento futuro.</div>';
 }
@@ -7068,7 +7067,7 @@ body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:
   function renderDashboardBirthdaysPeriod(){ const box=$('dashboardBirthdaysList'); if(!box)return; const f=filterRange(); const rows=[]; (DB.clients||[]).forEach(c=>{ if(f.cliente&&String(c.nome||'')!==f.cliente)return; const emp=parseDM(c.anivEmp); if(emp&&annualDateInRange(emp.d,emp.m,f.from,f.to)) rows.push({tipo:'Empresa',nome:c.nome,cliente:c.nome,data:emp.label,dias:daysFromToday(emp.d,emp.m)}); String(c.colabs||c.colaboradores||'').split(/\n|\|/).forEach(line=>{ const m=parseDM(line); if(!m)return; const nome=String(line).replace(/(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.]\d{2,4})?/,'').replace(/[,;:\-–—]+/g,' ').trim()||'Colaborador'; if(annualDateInRange(m.d,m.m,f.from,f.to)) rows.push({tipo:'Colaborador',nome,cliente:c.nome,data:m.label,dias:daysFromToday(m.d,m.m)}); }); }); rows.sort((a,b)=>a.dias-b.dias); box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>`<div class="birthday-item-dash"><strong>${esc2(r.tipo==='Empresa'?'🎂':'🎉')} ${esc2(r.nome)}</strong><small>${esc2(r.cliente)} • ${esc2(r.data)} • ${r.dias===0?'hoje':r.dias+' dia(s)'}</small></div>`).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período filtrado.</div>'; }
   function refreshDashboardVisuals(){ensureDashboardLayout(); renderClientesEntradaSaida(); renderProducaoPie(); renderDashboardBirthdaysPeriod(); if(typeof applyDashboardPrivacyState==='function')applyDashboardPrivacyState(); const bi=$('btnToggleDashAI'); if(bi) bi.textContent=(localStorage.getItem('portalDashAIHidden')==='1')?'Mostrar análise IA':'Ocultar análise IA'; const bf=$('btnToggleFinanceBlurInline'); if(bf) bf.textContent=(localStorage.getItem('portalFinanceBlur')==='1')?'Mostrar faturamento':'Ocultar faturamento'; }
   const oldCRM=window.renderDashboardCRM; window.renderDashboardCRM=function(allDem,mesRef){ if(oldCRM) oldCRM(allDem,mesRef); refreshDashboardVisuals(); };
-  const oldDash=window._renderDashAdminInterna; if(oldDash&&!window.__dashVisualFinalPatch){ window.__dashVisualFinalPatch=true; window._renderDashAdminInterna=function(){ const r=oldDash.apply(this,arguments); try{ const k=$('a-dash-kpis'); if(k) Array.from(k.children).forEach(card=>{const lab=card.querySelector('.kl')?.textContent||''; if(/novos clientes/i.test(lab)) card.remove();}); refreshDashboardVisuals(); }catch(e){console.warn(e);} return r; }; }
+  const oldDash=window._renderDashAdminInterna; if(oldDash&&!window.__dashVisualFinalPatch){ window.__dashVisualFinalPatch=true; window._renderDashAdminInterna=function(){ let r; try{ r=oldDash.apply(this,arguments); }catch(e){ console.error('Erro ao renderizar dashboard admin:',e); } try{ const k=$('a-dash-kpis'); if(k) Array.from(k.children).forEach(card=>{const lab=card.querySelector('.kl')?.textContent||''; if(/novos clientes/i.test(lab)) card.remove();}); refreshDashboardVisuals(); }catch(e){console.warn(e);} return r; }; }
   const oldPrivacy=window.applyDashboardPrivacyState; window.applyDashboardPrivacyState=function(){ if(oldPrivacy)oldPrivacy(); const crm=$('a-dash-crm'); if(crm)crm.classList.toggle('finance-blurred',localStorage.getItem('portalFinanceBlur')==='1'); const bf=$('btnToggleFinanceBlurInline'); if(bf)bf.textContent=(localStorage.getItem('portalFinanceBlur')==='1')?'Mostrar faturamento':'Ocultar faturamento'; };
   function ensureMetaModule(){
     if(!window.aTitles) window.aTitles={}; window.aTitles['a-meta']='Publicações Meta';
@@ -7098,5 +7097,11 @@ body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:
 })();
 </script>
 
+
+<style id="dashboard-null-fix-css">
+.dashboard-recent-grid{align-items:stretch}
+.dashboard-recent-grid>.card{min-width:0}
+@media(max-width:860px){.dashboard-recent-grid{grid-template-columns:1fr!important}}
+</style>
 </body>
 </html>
