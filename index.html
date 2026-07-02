@@ -881,6 +881,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
   </div>
 </div>
 <div class="kpi-grid" id="a-dash-kpis"></div>
+<div class="dashboard-privacy-actions"><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlur">Ocultar faturamento</button><button class="btn-edit" onclick="toggleDashboardAIVisibility()" id="btnToggleDashAI">Ocultar análise IA</button></div>
 <div class="dash-ai-card" id="dashboardAiCard">
   <div class="dash-ai-head">
     <div>
@@ -1023,6 +1024,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
 </select></div><div class="fg2"><label>Descrição</label><textarea id="aDemDesc"></textarea></div><div class="fg2"><label>Material de base</label><input id="aDemLink" placeholder="Cole aqui um link (Drive, YouTube, etc)"/><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="aDemWpp" style="width:16px;height:16px;cursor:pointer"/>
 <label for="aDemWpp" style="font-size:13px;color:var(--muted);cursor:pointer">Material enviado pelo WhatsApp</label>
 </div></div>
+<div class="fg2"><label>Anexar material da demanda</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="aDemUpZone" onclick="document.getElementById('aDemFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="aDemFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong> para enviar ao Drive do cliente</p></div><input type="file" id="aDemFileIn" class="file-hidden" onchange="aDemFileSelect(this.files)"><ul id="aDemUpList" style="list-style:none;padding:0;margin:6px 0 0"></ul><div class="mini-select-note">O arquivo será enviado para a pasta Drive do cliente e o link será adicionado automaticamente à demanda.</div></div>
 <div class="fg2"><label>Meta de posts</label><label class="pub-toggle" for="aDemPublicacao"><input type="checkbox" id="aDemPublicacao" checked/><span>Contar como publicação</span></label></div><div class="fg2" id="aDemServicosWrap" style="display:none"><label>Serviços vinculados</label><select id="aDemServicos" multiple size="3" class="client-select"></select><div class="mini-select-note">Obrigatório para clientes de outros serviços.</div></div>
 <div class="modal-btns">
 <button class="btn-save" onclick="saveADemand()">Salvar</button>
@@ -1313,7 +1315,7 @@ body.theme-light .crm-chart svg .axis-line{stroke:rgba(120,86,47,.22)}
   </div>
 </div>
 
-<div class="modal-bg" id="reuniaoModal"><div class="modal"><h3 id="reuniaoModalTitle">Nova Reunião</h3><input type="hidden" id="reunEditId" value=""><div class="fr"><div class="fg2"><label>Cliente</label><select id="reunCliente" class="client-select"></select></div><div class="fg2"><label>Data e hora</label><input id="reunData" type="datetime-local"></div></div><div class="fg2"><label>Título</label><input id="reunTitulo" placeholder="Ex.: Reunião de planejamento mensal"></div><div class="fg2"><label>Participantes</label><input id="reunParticipantes" placeholder="Nomes separados por vírgula"></div><div class="fg2"><label>Resumo da reunião</label><textarea id="reunResumo" style="min-height:100px" placeholder="Resumo objetivo dos principais pontos..."></textarea></div><div class="fg2"><label>Descrição / Observações</label><textarea id="reunDescricao" style="min-height:80px" placeholder="Detalhes, contexto ou observações internas..."></textarea></div><div class="fr"><div class="fg2"><label>Mapa mental / link</label><input id="reunMapa" placeholder="Link do Drive, Miro, PDF ou imagem"></div><div class="fg2"><label>Anexos / links extras</label><input id="reunLinks" placeholder="Separe links por vírgula"></div></div><div class="fg2"><label>Próximos passos</label><textarea id="reunProximos" style="min-height:80px" placeholder="Ações, responsáveis e prazos..."></textarea></div><div class="fr"><div class="fg2"><label>Status</label><select id="reunStatus"><option>Realizada</option><option>Pendente</option><option>Cancelada</option></select></div><div class="fg2"><label>Visibilidade</label><select id="reunVisivel"><option value="SIM">Visível para cliente</option><option value="NAO">Somente admin</option></select></div></div><div class="modal-btns"><button class="btn-save" onclick="saveReuniao()">Salvar</button><button class="btn-cancel" onclick="closeModal('reuniaoModal')">Cancelar</button><button class="btn-danger" id="btnDeleteReuniao" onclick="deleteReuniao(document.getElementById('reunEditId').value)" style="display:none">Remover</button></div></div></div>
+<div class="modal-bg" id="reuniaoModal"><div class="modal"><h3 id="reuniaoModalTitle">Nova Reunião</h3><input type="hidden" id="reunEditId" value=""><div class="fr"><div class="fg2"><label>Cliente</label><select id="reunCliente" class="client-select"></select></div><div class="fg2"><label>Data e hora</label><input id="reunData" type="datetime-local"></div></div><div class="fg2"><label>Título</label><input id="reunTitulo" placeholder="Ex.: Reunião de planejamento mensal"></div><div class="fg2"><label>Participantes</label><input id="reunParticipantes" placeholder="Nomes separados por vírgula"></div><div class="fg2"><label>Resumo da reunião</label><textarea id="reunResumo" style="min-height:100px" placeholder="Resumo objetivo dos principais pontos..."></textarea></div><div class="fg2"><label>Descrição / Observações</label><textarea id="reunDescricao" style="min-height:80px" placeholder="Detalhes, contexto ou observações internas..."></textarea></div><div class="fr"><div class="fg2"><label>Mapa mental / link</label><input id="reunMapa" placeholder="Link do Drive, Miro, PDF ou imagem"></div><div class="fg2"><label>Anexos / links extras</label><input id="reunLinks" placeholder="Separe links por vírgula"></div></div><div class="fg2"><label>Arquivo da reunião</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="reunUpZone" onclick="document.getElementById('reunFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="reunFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong> para enviar ao Drive do cliente</p></div><input type="file" id="reunFileIn" class="file-hidden" onchange="reunFileSelect(this.files)"><ul id="reunUpList" style="list-style:none;padding:0;margin:6px 0 0"></ul><div class="mini-select-note">O arquivo será salvo na pasta Drive do cliente e o link entrará automaticamente no cadastro da reunião.</div></div><div class="fg2"><label>Próximos passos</label><textarea id="reunProximos" style="min-height:80px" placeholder="Ações, responsáveis e prazos..."></textarea></div><div class="fr"><div class="fg2"><label>Status</label><select id="reunStatus"><option>Realizada</option><option>Pendente</option><option>Cancelada</option></select></div><div class="fg2"><label>Visibilidade</label><select id="reunVisivel"><option value="SIM">Visível para cliente</option><option value="NAO">Somente admin</option></select></div></div><div class="modal-btns"><button class="btn-save" onclick="saveReuniao()">Salvar</button><button class="btn-cancel" onclick="closeModal('reuniaoModal')">Cancelar</button><button class="btn-danger" id="btnDeleteReuniao" onclick="deleteReuniao(document.getElementById('reunEditId').value)" style="display:none">Remover</button></div></div></div>
 
 <div class="modal-bg" id="servicoModal">
   <div class="modal" style="max-width:720px">
@@ -1418,7 +1420,7 @@ const FALLBACK = {
 };
 function nid(){ return ++DB.nextId; }
 
-const CLIENT_SERVICE_OPTIONS = ['Assessoria de Marketing 360º','Gravação de conteúdo','Consultoria','Produção de materiais gráficos','Edição de vídeo'];
+const CLIENT_SERVICE_OPTIONS = ['Assessoria de Marketing 360º','Gravação de conteúdo','Consultoria','Produção de materiais gráficos','Edição de vídeo','Identidade Visual'];
 function normText(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
 function parseMaybeJsonArray(v){
   if(Array.isArray(v)) return v.filter(Boolean);
@@ -1495,7 +1497,7 @@ function totalPagoServico(s){ return pagamentosServicoArray(s).reduce((acc,p)=>a
 function pctPagoServico(s){ const total=+(s?.valorTotal||s?.valor||0); return total>0 ? Math.min(100,Math.round((totalPagoServico(s)/total)*100)) : 0; }
 function totalMateriaisServico(s){ return +(s?.totalMateriais || s?.materiaisPrevistos || 0); }
 function demandasDoServico(id){ const sid=String(id||''); return [...(DB.demands||[]), ...(DB.clientDemands||[])].filter(d=>servicoIdsArray(d).map(String).includes(sid)); }
-function demandasConcluidasDoServico(id){ return demandasDoServico(id).filter(d=>isConcluido(d.status_producao || d.lista_trello || d.status)); }
+function demandasConcluidasDoServico(id){ return demandasDoServico(id).filter(d=>demandaFinalizadaParaIndicador(d)); }
 function feitosServico(s){ return Math.max(0, +(s?.materiaisFeitosManual || s?.materiaisFeitos || 0)) + demandasConcluidasDoServico(s?.id).length; }
 function pctProducaoServico(s){ const total=totalMateriaisServico(s); return total>0 ? Math.min(100,Math.round((feitosServico(s)/total)*100)) : 0; }
 function fmtDateTimeBR(v){ if(!v)return '—'; const d=new Date(String(v).includes('T')?String(v):String(v)+'T12:00:00'); if(isNaN(d))return String(v); return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})+(String(v).includes('T')?' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''); }
@@ -2264,6 +2266,7 @@ const AUDIOVISUAL_COLUMNS = [
   {key:'Briefing', label:'Briefing', cls:'col-novo', color:'var(--purple)'},
   {key:'A fazer Filmmaker', label:'A fazer Filmmaker', cls:'col-novo', color:'var(--purple)'},
   {key:'Gravando', label:'Gravando', cls:'col-andamento', color:'var(--orange)'},
+  {key:'Gravação concluída', label:'Gravação concluída', cls:'col-revisao', color:'var(--blue)'},
   {key:'A fazer - Editor', label:'A fazer - Editor', cls:'col-novo', color:'var(--purple)'},
   {key:'Editando', label:'Editando', cls:'col-andamento', color:'var(--orange)'},
   {key:'Aguardando aprovação', label:'Aguardando aprovação', cls:'col-revisao', color:'var(--blue)'},
@@ -2470,7 +2473,7 @@ function wireKanbanDragHandlers(wrap, items, itemType, lookupPool, trilhaDestino
         if(!isBriefingStatus(newStatus) && isBriefingStatus(oldListaTrello || oldStatusProducao || oldStatus) && !item.dataInicioProducao){
           item.dataInicioProducao = hojeMov;
         }
-        if(isProducaoFinalizadaStatus(newStatus)){
+        if(isProducaoFinalizadaStatus(newStatus) && !item.dataFinalizacaoProducao){
           item.dataFinalizacaoProducao = hojeMov;
         }
         if(isConcluido(newStatus) && !item.dataConclusao){
@@ -3090,7 +3093,7 @@ function renderCOverview(){
   const myMetas = DB.metas.filter(m => m.cliente===cn || m.cliente==='Todos');
   const myCamps = DB.campanhas.filter(c => c.cliente===cn || c.cliente==='Todos');
   const myDems = [...DB.demands, ...DB.clientDemands].filter(d => d.cliente===cn || d.cliente==='Todos');
-  const myDemsConcluidas = myDems.filter(d => String(d.status||'').toLowerCase().includes('conclu'));
+  const myDemsConcluidas = myDems.filter(d => demandaFinalizadaParaIndicador(d));
   const myDemsAndamento = myDems.filter(d => d.status==='Em andamento');
   document.getElementById('c-kpi-overview').innerHTML=`
     <div class="kcard" onclick="cGoTo('demands')">
@@ -3209,6 +3212,21 @@ async function salvarDemanda(){
   };
 
   showLoading(editId?'Atualizando demanda…':'Criando demanda…', { demand:true, progress:8, step:'Preparando briefing' });
+
+  if(aDemAnexoTemp){
+    updateLoadingProgress(14, 'Enviando material ao Drive');
+    const cli=clienteByName(row.cliente)||{};
+    if(!cli.drive){hideLoading();showToast('⚠️ O cliente não tem pasta Drive cadastrada para receber o material.','var(--red)');return;}
+    const up=await uploadFile(aDemAnexoTemp,{folderId:cli.drive,cliente:cli.nome||row.cliente,clientUser:cli.user||row.clientUser||'',tipo:'Material da Demanda',demandaId:row.id},(p,s)=>updateLoadingProgress(14+Math.round(p*0.18),s||'Enviando arquivo'));
+    if(!up.ok){hideLoading();showToast('❌ Falha ao enviar material: '+(up.msg||'erro'),'var(--red)');return;}
+    row.materialLink = row.materialLink ? (row.materialLink+'\n'+up.link) : up.link;
+    row.materialFileId = up.fileId || '';
+    row.materialFileName = aDemAnexoTemp.name || '';
+    row.materialOrigem = 'Upload portal';
+    DB.arquivos.push({id:nid(),nome:aDemAnexoTemp.name,cliente:row.cliente,link:up.link,fileId:up.fileId,tipo:'Material da Demanda',data:new Date().toISOString(),uploadedAt:new Date().toISOString(),clientUser:cli.user||'',mimeType:aDemAnexoTemp.type,origemPortal:'SIM',visivelCliente:'SIM',demandaId:row.id});
+    const linkInput=document.getElementById('aDemLink'); if(linkInput)linkInput.value=row.materialLink;
+    aDemAnexoTemp=null; const upList=document.getElementById('aDemUpList'); if(upList)upList.innerHTML=''; const fileIn=document.getElementById('aDemFileIn'); if(fileIn)fileIn.value='';
+  }
 
   if(editId){
     const ix=DB.clientDemands.findIndex(x=>String(x.id)===editId);
@@ -3568,15 +3586,19 @@ function demStartDateRef(d){
   return !isBriefingStatus(st) ? demCreatedDateRef(d) : '';
 }
 function demFinishDateRef(d){
-  const raw=d.dataFinalizacaoProducao||d.dataAguardandoAprovacao||d.dataConclusao||'';
-  if(raw) return String(raw).slice(0,10);
-  return isProducaoFinalizadaStatus(d.status_producao||d.lista_trello||d.status) ? demDateRef(d) : '';
+  // Data operacional da finalização da produção.
+  // Não usa prazo nem data de uso/agendamento da aprovação, para não confundir
+  // a data em que o material será usado pelo cliente com a data em que ficou pronto.
+  const raw=d.dataFinalizacaoProducao||d.dataAguardandoAprovacao||d.dataConclusao||d.concluidoEm||d.updatedAt||d.atualizadoEm||'';
+  return raw ? String(raw).slice(0,10) : '';
 }
+function demandaStatusRef(d){return d.status_producao||d.lista_trello||d.status||'';}
+function demandaFinalizadaParaIndicador(d){return isProducaoFinalizadaStatus(demandaStatusRef(d));}
 function campaignIsActive(c){const s=String(c.status||c.situacao||'').trim().toLowerCase();return ['ativa','ativo','em andamento','andamento'].includes(s);}
 function demMesRef(d){return demDateRef(d).slice(0,7);}
 function demTipoServico(d){return String(d.tipo||'Outro')||'Outro';}
 function moedaBR(v){return (+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
-function prodConcluidas(){return [...(DB.demands||[]),...(DB.clientDemands||[])].filter(d=>isProducaoFinalizadaStatus(d.status_producao||d.lista_trello||d.status));}
+function prodConcluidas(){return [...(DB.demands||[]),...(DB.clientDemands||[])].filter(d=>demandaFinalizadaParaIndicador(d));}
 function dateISO(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function currentMonthRange(){const d=new Date();return {from:dateISO(new Date(d.getFullYear(),d.getMonth(),1)),to:dateISO(new Date(d.getFullYear(),d.getMonth()+1,0))};}
 let dashDateInitialized=false;
@@ -3601,6 +3623,12 @@ function inDateRangeValue(v,from,to){
   return true;
 }
 function dashboardDemandList(list){const f=dashFilters();return (list||[]).filter(d=>(!f.cliente||String(d.cliente||'')===f.cliente)&&inDateRangeValue(demDateRef(d),f.from,f.to));}
+function dashboardFinalizedDemandList(list){
+  const f=dashFilters();
+  return (list||[]).filter(d=>(!f.cliente||String(d.cliente||'')===f.cliente)
+    && demandaFinalizadaParaIndicador(d)
+    && inDateRangeValue(demFinishDateRef(d),f.from,f.to));
+}
 function dashboardServiceList(list){const f=dashFilters();return (list||[]).filter(s=>(!f.cliente||String(s.cliente||'')===f.cliente)&&(!f.from&&!f.to || inDateRangeValue(s.dataInicio||s.dataFim||s.criadoEm||'',f.from,f.to)));}
 function dashboardClientList(list){const f=dashFilters();return (list||[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente);}
 function dashboardLoginList(list){const f=dashFilters();return (list||[]).filter(l=>(!f.cliente||String(l.cliente||'')===f.cliente)&&inDateRangeValue(l.dataHora||l.data||'',f.from,f.to));}
@@ -3766,7 +3794,7 @@ async function instalarTriggersAnaliseDashboardIA(){
 function renderDashboardCRM(allDem, mesRef){
   const el=document.getElementById('crmKpis'); if(!el)return;
   const f=dashFilters();
-  const concl=dashboardDemandList(prodConcluidas());
+  const concl=dashboardFinalizedDemandList([...(DB.demands||[]),...(DB.clientDemands||[])]);
   const serv=dashboardServiceList(DB.servicos||[]);
   const ativos360=dashboardClientList(activeMarketingClients());
   const fat360=ativos360.reduce((a,c)=>a+(+c.valor||0),0);
@@ -3798,7 +3826,7 @@ function dashboardLineBuckets(){
   const months=dashboardMonths();
   return {items:months,mode:'month',label:'mês'};
 }
-function demBucketRef(d,mode){return mode==='day'?demDateRef(d):demMesRef(d);}
+function demBucketRef(d,mode){const ref=demFinishDateRef(d)||demDateRef(d);return mode==='day'?ref:ref.slice(0,7);}
 function renderLineChartProdCliente(list){
   const box=document.getElementById('chartProdMesCliente');
   const leg=document.getElementById('legendProdMesCliente');
@@ -3842,14 +3870,14 @@ function renderLineChartProdCliente(list){
 }
 function renderBarChartTipoDia(list){
   const box=document.getElementById('chartProdTipoDia');const leg=document.getElementById('legendProdTipoDia');if(!box)return;
-  const days=[...new Set((list||[]).map(d=>demDateRef(d)).filter(Boolean))].sort().slice(-10);
+  const days=[...new Set((list||[]).map(d=>demFinishDateRef(d)||demDateRef(d)).filter(Boolean))].sort().slice(-10);
   const tipos=[...new Set((list||[]).map(d=>demTipoServico(d)).filter(Boolean))].slice(0,8);
   if(!days.length||!tipos.length){box.innerHTML='<div class="crm-chart-empty">Sem dados por tipo no filtro.</div>';if(leg)leg.innerHTML='';return;}
-  const max=Math.max(1,...days.map(day=>(list||[]).filter(d=>demDateRef(d)===day).length));
+  const max=Math.max(1,...days.map(day=>(list||[]).filter(d=>(demFinishDateRef(d)||demDateRef(d))===day).length));
   const W=760,H=260,p=44,bw=(W-p*2)/(days.length||1);
   let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Produções por tipo de serviço por dia">`;
   svg+=`<line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="rgba(140,120,100,.18)"/>`;
-  days.forEach((day,di)=>{let y=H-p;const totalDia=(list||[]).filter(d=>demDateRef(d)===day).length;tipos.forEach((t,ti)=>{const val=(list||[]).filter(d=>demDateRef(d)===day&&demTipoServico(d)===t).length;const h=(val/max)*(H-p*2);if(val){const msg=`${t}: ${val} produção(ões) em ${day.slice(8)}/${day.slice(5,7)}`;svg+=`<rect class="chart-clickable" data-series="${escapeHtml(t)}" data-msg="${escapeHtml(msg)}" x="${p+di*bw+5}" y="${y-h}" width="${Math.max(5,bw-10)}" height="${h}" fill="${chartColor(ti)}"><title>${escapeHtml(msg)}</title></rect>`;y-=h;}});if(totalDia){svg+=`<text class="chart-value-label" x="${p+di*bw+bw/2}" y="${Math.max(20,y-8)}" text-anchor="middle">${totalDia}</text>`;}svg+=`<text class="chart-label" x="${p+di*bw+bw/2}" y="${H-12}" text-anchor="middle">${day.slice(8)}</text>`;});
+  days.forEach((day,di)=>{let y=H-p;const totalDia=(list||[]).filter(d=>(demFinishDateRef(d)||demDateRef(d))===day).length;tipos.forEach((t,ti)=>{const val=(list||[]).filter(d=>(demFinishDateRef(d)||demDateRef(d))===day&&demTipoServico(d)===t).length;const h=(val/max)*(H-p*2);if(val){const msg=`${t}: ${val} produção(ões) em ${day.slice(8)}/${day.slice(5,7)}`;svg+=`<rect class="chart-clickable" data-series="${escapeHtml(t)}" data-msg="${escapeHtml(msg)}" x="${p+di*bw+5}" y="${y-h}" width="${Math.max(5,bw-10)}" height="${h}" fill="${chartColor(ti)}"><title>${escapeHtml(msg)}</title></rect>`;y-=h;}});if(totalDia){svg+=`<text class="chart-value-label" x="${p+di*bw+bw/2}" y="${Math.max(20,y-8)}" text-anchor="middle">${totalDia}</text>`;}svg+=`<text class="chart-label" x="${p+di*bw+bw/2}" y="${H-12}" text-anchor="middle">${day.slice(8)}</text>`;});
   svg+='</svg>';box.innerHTML=svg;
   box.querySelectorAll('.chart-clickable[data-series]').forEach(el=>el.addEventListener('click',function(){dashToggleSeries(this,this.dataset.series,this.getAttribute('data-msg')||this.dataset.series);}));
   if(leg){
@@ -3873,8 +3901,8 @@ function linksFromText(v){return String(v||'').split(/[,\n]/).map(x=>x.trim()).f
 function renderMeetingCard(r,admin=false){const links=[r.mapaMental,r.links].flatMap(linksFromText).filter(Boolean);return `<div class="meeting-card"><div class="meeting-head"><div><div class="meeting-title">${escapeHtml(r.titulo||'Reunião')}</div><div class="meeting-meta">${escapeHtml(r.cliente||'')} • ${fmtDateTimeBR(r.dataHora||r.data)} • ${escapeHtml(r.participantes||'')}</div></div><span class="b ${statusColor(r.status||'Realizada')}">${r.status||'Realizada'}</span></div>${r.resumo?`<div class="meeting-summary">${escapeHtml(r.resumo)}</div>`:''}${r.proximosPassos?`<div class="meeting-summary"><strong>Próximos passos:</strong>\n${escapeHtml(r.proximosPassos)}</div>`:''}${links.length?`<div class="meeting-links">${links.map((l,i)=>`<a href="${l.startsWith('http')?l:'https://'+l}" target="_blank">${i===0?'Mapa mental':'Anexo '+i}</a>`).join('')}</div>`:''}${admin?`<div style="display:flex;gap:6px;margin-top:12px"><button class="btn-edit" onclick="openReuniaoModal('${r.id}')">Editar</button><button class="btn-rm" onclick="deleteReuniao('${r.id}')">Remover</button></div>`:''}</div>`;}
 function renderAReunioes(){populateAllSelects();const f=document.getElementById('fReunCliente')?.value||'';const list=(DB.reunioes||[]).filter(r=>!f||r.cliente===f).sort((a,b)=>String(b.dataHora||b.data||'').localeCompare(String(a.dataHora||a.data||'')));const el=document.getElementById('a-reunioes-list');if(el)el.innerHTML=list.map(r=>renderMeetingCard(r,true)).join('')||'<div class="card" style="color:var(--muted);font-size:12px;text-align:center">Nenhuma reunião cadastrada.</div>';}
 function renderCReunioes(){const cn=myClientName();const list=(DB.reunioes||[]).filter(r=>String(r.cliente||'')===cn&&String(r.visivelCliente||'SIM').toUpperCase()!=='NAO').sort((a,b)=>String(b.dataHora||b.data||'').localeCompare(String(a.dataHora||a.data||'')));const el=document.getElementById('c-reunioes-list');if(el)el.innerHTML=list.map(r=>renderMeetingCard(r,false)).join('')||'<div style="color:var(--muted);font-size:12px;padding:16px;text-align:center">Nenhuma reunião disponível.</div>';}
-function openReuniaoModal(id){populateAllSelects();const r=(DB.reunioes||[]).find(x=>String(x.id)===String(id));document.getElementById('reunEditId').value=r?.id||'';document.getElementById('reunCliente').value=r?.cliente||'';document.getElementById('reunData').value=inputDateTimeValue(r?.dataHora||r?.data);document.getElementById('reunTitulo').value=r?.titulo||'';document.getElementById('reunParticipantes').value=r?.participantes||'';document.getElementById('reunResumo').value=r?.resumo||'';document.getElementById('reunDescricao').value=r?.descricao||'';document.getElementById('reunMapa').value=r?.mapaMental||'';document.getElementById('reunLinks').value=r?.links||'';document.getElementById('reunProximos').value=r?.proximosPassos||'';document.getElementById('reunStatus').value=r?.status||'Realizada';document.getElementById('reunVisivel').value=r?.visivelCliente||'SIM';document.getElementById('btnDeleteReuniao').style.display=r?'inline-block':'none';document.getElementById('reuniaoModalTitle').textContent=r?'Editar Reunião':'Nova Reunião';document.getElementById('reuniaoModal').classList.add('show');}
-async function saveReuniao(){const editId=document.getElementById('reunEditId').value;const row={id:editId||nid(),cliente:document.getElementById('reunCliente').value,titulo:document.getElementById('reunTitulo').value.trim(),dataHora:document.getElementById('reunData').value,participantes:document.getElementById('reunParticipantes').value.trim(),resumo:document.getElementById('reunResumo').value.trim(),descricao:document.getElementById('reunDescricao').value.trim(),mapaMental:document.getElementById('reunMapa').value.trim(),links:document.getElementById('reunLinks').value.trim(),proximosPassos:document.getElementById('reunProximos').value.trim(),status:document.getElementById('reunStatus').value,visivelCliente:document.getElementById('reunVisivel').value};if(!row.cliente||!row.titulo){showToast('⚠️ Cliente e título são obrigatórios.','var(--red)');return;}showLoading('Salvando reunião…');const ix=DB.reunioes.findIndex(x=>String(x.id)===String(row.id));if(ix>=0)DB.reunioes[ix]=row;else DB.reunioes.push(row);await sheetsSave('Reunioes',row,'admin');hideLoading();closeModal('reuniaoModal');renderAReunioes();showToast('✅ Reunião salva!');}
+function openReuniaoModal(id){populateAllSelects();const r=(DB.reunioes||[]).find(x=>String(x.id)===String(id));document.getElementById('reunEditId').value=r?.id||'';document.getElementById('reunCliente').value=r?.cliente||'';document.getElementById('reunData').value=inputDateTimeValue(r?.dataHora||r?.data);document.getElementById('reunTitulo').value=r?.titulo||'';document.getElementById('reunParticipantes').value=r?.participantes||'';document.getElementById('reunResumo').value=r?.resumo||'';document.getElementById('reunDescricao').value=r?.descricao||'';document.getElementById('reunMapa').value=r?.mapaMental||'';document.getElementById('reunLinks').value=r?.links||'';document.getElementById('reunProximos').value=r?.proximosPassos||'';document.getElementById('reunStatus').value=r?.status||'Realizada';document.getElementById('reunVisivel').value=r?.visivelCliente||'SIM';document.getElementById('btnDeleteReuniao').style.display=r?'inline-block':'none';if(typeof reunAnexoTemp!=='undefined')reunAnexoTemp=null;const reunUl=document.getElementById('reunUpList');if(reunUl)reunUl.innerHTML=r?.arquivoReuniaoLink?`<li><span style="flex:1">📎 Arquivo atual</span><a href="${r.arquivoReuniaoLink}" target="_blank" style="color:var(--blue);font-size:11px">Abrir</a></li>`:'';const reunFi=document.getElementById('reunFileIn');if(reunFi)reunFi.value='';document.getElementById('reuniaoModalTitle').textContent=r?'Editar Reunião':'Nova Reunião';document.getElementById('reuniaoModal').classList.add('show');}
+async function saveReuniao(){const editId=document.getElementById('reunEditId').value;const row={id:editId||nid(),cliente:document.getElementById('reunCliente').value,titulo:document.getElementById('reunTitulo').value.trim(),dataHora:document.getElementById('reunData').value,participantes:document.getElementById('reunParticipantes').value.trim(),resumo:document.getElementById('reunResumo').value.trim(),descricao:document.getElementById('reunDescricao').value.trim(),mapaMental:document.getElementById('reunMapa').value.trim(),links:document.getElementById('reunLinks').value.trim(),proximosPassos:document.getElementById('reunProximos').value.trim(),status:document.getElementById('reunStatus').value,visivelCliente:document.getElementById('reunVisivel').value};if(!row.cliente||!row.titulo){showToast('⚠️ Cliente e título são obrigatórios.','var(--red)');return;}showLoading('Salvando reunião…');try{if(reunAnexoTemp){updateLoadingProgress(18,'Enviando arquivo da reunião');const cli=clienteByName(row.cliente)||{};if(!cli.drive){hideLoading();showToast('⚠️ O cliente não tem pasta Drive cadastrada para receber o arquivo da reunião.','var(--red)');return;}const up=await uploadFile(reunAnexoTemp,{folderId:cli.drive,cliente:cli.nome||row.cliente,clientUser:cli.user||'',tipo:'Arquivo de Reunião'},(p,s)=>updateLoadingProgress(18+Math.round(p*.32),s||'Enviando arquivo'));if(!up.ok){hideLoading();showToast('❌ Falha ao enviar arquivo da reunião: '+(up.msg||'erro'),'var(--red)');return;}row.links=row.links?(row.links+', '+up.link):up.link;row.arquivoReuniaoLink=up.link;row.arquivoReuniaoFileId=up.fileId||'';row.arquivoReuniaoNome=reunAnexoTemp.name||'';DB.arquivos.push({id:nid(),nome:reunAnexoTemp.name,cliente:row.cliente,link:up.link,fileId:up.fileId,tipo:'Arquivo de Reunião',data:new Date().toISOString(),uploadedAt:new Date().toISOString(),clientUser:cli.user||'',mimeType:reunAnexoTemp.type,origemPortal:'SIM',visivelCliente:'NAO',reuniaoId:row.id});const linksEl=document.getElementById('reunLinks');if(linksEl)linksEl.value=row.links;reunAnexoTemp=null;const ul=document.getElementById('reunUpList');if(ul)ul.innerHTML='';const fi=document.getElementById('reunFileIn');if(fi)fi.value='';}const ix=DB.reunioes.findIndex(x=>String(x.id)===String(row.id));if(ix>=0)DB.reunioes[ix]=row;else DB.reunioes.push(row);await sheetsSave('Reunioes',row,'admin');hideLoading();closeModal('reuniaoModal');renderAReunioes();renderDashAdmin&&renderDashAdmin();showToast('✅ Reunião salva!');}catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}}
 async function deleteReuniao(id){if(!id||!confirm('Remover reunião?'))return;showLoading('Removendo…');DB.reunioes=DB.reunioes.filter(r=>String(r.id)!==String(id));await sheetsDelete('Reunioes',id);hideLoading();renderAReunioes();showToast('✅ Reunião removida!');}
 function setApprovalOverlayProgress(pct){
   const ov=document.getElementById('approvalSendOverlay');
@@ -3916,7 +3944,7 @@ function _renderDashAdminInterna(){
   const now = new Date();
   const mesRef = f.from ? f.from.slice(0,7) : `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
   const periodoLabel = (f.from||f.to) ? 'no período' : 'no mês';
-  const concluidosPeriodo = allPublicacoes.filter(d=>String(d.status||d.status_producao||d.lista_trello||'').toLowerCase().includes('conclu')).length;
+  const concluidosPeriodo = dashboardFinalizedDemandList(allPublicacoes).length;
   const metasDoMes = (DB.metasAgencia||[]).filter(m=>String(m.mes||'')===mesRef && (!f.cliente || String(m.cliente||m.clienteNome||'')===f.cliente || String(m.clienteId||'')===''));
   const metaTotalMes = metasDoMes.reduce((acc,m)=>acc+(+m.metaPosts||0), 0);
   const pctConcluido = metaTotalMes>0 ? Math.round((concluidosPeriodo/metaTotalMes)*100) : 0;
@@ -3926,6 +3954,7 @@ function _renderDashAdminInterna(){
   const iniciadasHoje = allDemRaw.filter(d=>(!f.cliente||String(d.cliente||'')===f.cliente)&&demStartDateRef(d)===hojeISO).length;
   const concluidasHoje = allDemRaw.filter(d=>(!f.cliente||String(d.cliente||'')===f.cliente)&&isProducaoFinalizadaStatus(d.status_producao||d.lista_trello||d.status)&&demFinishDateRef(d)===hojeISO).length;
   const novosClientesPeriodo = DB.clients.filter(c=>inDateRangeValue(clientCreatedDateRef(c),f.from,f.to)).length;
+  const reunioesFeitasMes = (DB.reunioes||[]).filter(r=>String(r.status||'Realizada').toLowerCase() !== 'cancelada' && (!f.cliente || String(r.cliente||'')===f.cliente) && inDateRangeValue(r.dataHora||r.data||r.criadoEm||'', f.from, f.to)).length;
   document.getElementById('a-dash-kpis').innerHTML=`
     <div class="kcard" onclick="aGoTo('a-clients')">
       <div class="kl">Clientes Ativos</div>
@@ -3934,7 +3963,7 @@ function _renderDashAdminInterna(){
     </div>
     <div class="kcard" onclick="aGoTo('a-demands')">
       <div class="kl">Demandas Abertas</div>
-      <div class="kv" style="color:var(--blue)">${dashDem.filter(d=>!String(d.status||d.status_producao||d.lista_trello||'').toLowerCase().includes('conclu')).length}</div>
+      <div class="kv" style="color:var(--blue)">${dashDem.filter(d=>!demandaFinalizadaParaIndicador(d)).length}</div>
       <div class="kc">em andamento ${periodoLabel}</div>
     </div>
     <div class="kcard" onclick="aGoTo('a-agencia')">
@@ -3966,6 +3995,11 @@ function _renderDashAdminInterna(){
       <div class="kl">Aguardando aprovação</div>
       <div class="kv" style="color:var(--purple)">${dashDem.filter(d=>isAguardandoAprovacaoStatus(d.status_producao||d.lista_trello||d.status)).length}</div>
       <div class="kc">materiais em validação</div>
+    </div>
+    <div class="kcard" onclick="aGoTo('a-reunioes')">
+      <div class="kl">Reuniões feitas no mês</div>
+      <div class="kv" style="color:var(--orange)">${reunioesFeitasMes}</div>
+      <div class="kc">reuniões no filtro atual</div>
     </div>`;
   document.getElementById('dashClientTable').innerHTML=renderDashClientRows();
   const recentes = dashDem.slice().sort((a,b)=>String(demDateRef(b)).localeCompare(String(demDateRef(a)))).slice(0,4);
@@ -3973,11 +4007,11 @@ function _renderDashAdminInterna(){
     <div class="dash-row-item" onclick="detailDemanda(${d.id})"><div style="width:7px;height:7px;background:var(--orange);border-radius:50%"></div>
     <div style="flex:1"><div style="font-size:12px;font-weight:700">${escapeHtml(d.titulo||'')}</div><div style="font-size:10px;color:var(--muted)">${escapeHtml(d.cliente||'')} • ${fmtDate(d.prazo)}</div></div>
     <span class="b ${statusColor(d.status||d.status_producao||d.lista_trello)}">${d.status||d.status_producao||d.lista_trello||'—'}</span></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Sem demandas no filtro.</div>';
-  const concluidasRecentes = dashDem.filter(d=>String(d.status||d.status_producao||d.lista_trello||'').toLowerCase().includes('conclu')).sort((a,b)=>String(demDateRef(b)).localeCompare(String(demDateRef(a)))).slice(0,4);
+  const concluidasRecentes = dashboardFinalizedDemandList(allDemRaw).sort((a,b)=>String(demFinishDateRef(b)||demDateRef(b)).localeCompare(String(demFinishDateRef(a)||demDateRef(a)))).slice(0,4);
   document.getElementById('a-dash-acts').innerHTML=concluidasRecentes.map(d=>`
     <div class="dash-row-item" onclick="detailDemanda(${d.id})"><div style="width:7px;height:7px;background:var(--green);border-radius:50%"></div>
-    <div style="flex:1"><div style="font-size:12px;font-weight:700">${escapeHtml(d.titulo||'')}</div><div style="font-size:10px;color:var(--muted)">${escapeHtml(d.cliente||'')} • ${fmtDate(demDateRef(d))}</div></div>
-    <span class="b bgr">Concluído</span></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Sem demandas concluídas no filtro.</div>';
+    <div style="flex:1"><div style="font-size:12px;font-weight:700">${escapeHtml(d.titulo||'')}</div><div style="font-size:10px;color:var(--muted)">${escapeHtml(d.cliente||'')} • ${fmtDate(demFinishDateRef(d)||demDateRef(d))}</div></div>
+    <span class="b bgr">${isAguardandoAprovacaoStatus(demandaStatusRef(d))?'Aguardando aprovação':'Concluído'}</span></div>`).join('')||'<div style="color:var(--muted);font-size:12px">Sem demandas concluídas no filtro.</div>';
   const dashMetasEl=document.getElementById('a-dash-metas'); if(dashMetasEl) dashMetasEl.innerHTML='';
   const upc=DB.calEvents.filter(e=>(!f.cliente||String(e.cliente||'')===f.cliente)&&new Date(String(e.date).split('T')[0])>=new Date(new Date().toDateString())).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
   renderDashboardCRM(dashDem, mesRef);
@@ -3993,10 +4027,10 @@ function renderClientTable(){
   const allDem = [...DB.demands, ...DB.clientDemands];
   const allPublicacoes = allDem.filter(isPublicacaoDemanda);
   const ativos = DB.clients.filter(c=>c.status==='Ativo').length;
-  const demandasAbertas = allDem.filter(d=>!String(d.status||'').toLowerCase().includes('conclu')).length;
+  const demandasAbertas = allDem.filter(d=>!demandaFinalizadaParaIndicador(d)).length;
   const concluidosMes = allPublicacoes.filter(d=>{
-    if(!String(d.status||'').toLowerCase().includes('conclu')) return false;
-    const dataRef = String(d.dataConclusao||'').slice(0,7) || String(d.prazo||'').slice(0,7);
+    if(!demandaFinalizadaParaIndicador(d)) return false;
+    const dataRef = String(demFinishDateRef(d)||'').slice(0,7);
     return dataRef === mesRef;
   }).length;
   const renovacoes = DB.clients.filter(c=>{if(!c.renovacao)return false;const d=daysUntil(c.renovacao);return d>=0&&d<=30;}).length;
@@ -4406,6 +4440,7 @@ function openADemandModal(id){
   document.getElementById('aDemPri').selectedIndex=0;
   document.getElementById('aDemLink').value='';
   document.getElementById('aDemWpp').checked=false;
+  aDemAnexoTemp=null; const aDemUl=document.getElementById('aDemUpList'); if(aDemUl)aDemUl.innerHTML=''; const aDemFi=document.getElementById('aDemFileIn'); if(aDemFi)aDemFi.value='';
   setPublicacaoControl('aDemPublicacao', 'SIM');
   document.getElementById('aDemServicos').dataset.selected=''; updateDemandServiceSelects();
   document.getElementById('btnDeleteADemand').style.display='none';
@@ -4425,6 +4460,7 @@ function openADemandModal(id){
       document.getElementById('aDemDesc').value=d.desc||'';
       document.getElementById('aDemLink').value=d.materialLink||'';
       document.getElementById('aDemWpp').checked=d.materialWpp==='SIM';
+      if(aDemUl&&d.materialFileName){aDemUl.innerHTML=`<li><span style="flex:1">📎 ${escapeHtml(d.materialFileName)}</span>${d.materialLink?`<a href="${escapeHtml(String(d.materialLink).split('\n').slice(-1)[0])}" target="_blank" style="color:var(--blue);font-size:11px">Abrir</a>`:''}</li>`;}
       setPublicacaoControl('aDemPublicacao', d.publicacao || 'SIM');
       document.getElementById('aDemServicos').dataset.selected=d.servicoIds||d.servicosVinculados||''; updateDemandServiceSelects();
       const respEl=document.getElementById('aDemResp');
@@ -4485,6 +4521,21 @@ async function saveADemand(){
   }
 
   showLoading(editId?'Atualizando demanda…':'Criando demanda…', { demand:true, progress:8, step:'Preparando briefing' });
+
+  if(aDemAnexoTemp){
+    updateLoadingProgress(14, 'Enviando material ao Drive');
+    const cli=clienteByName(row.cliente)||{};
+    if(!cli.drive){hideLoading();showToast('⚠️ O cliente não tem pasta Drive cadastrada para receber o material.','var(--red)');return;}
+    const up=await uploadFile(aDemAnexoTemp,{folderId:cli.drive,cliente:cli.nome||row.cliente,clientUser:cli.user||row.clientUser||'',tipo:'Material da Demanda',demandaId:row.id},(p,s)=>updateLoadingProgress(14+Math.round(p*0.18),s||'Enviando arquivo'));
+    if(!up.ok){hideLoading();showToast('❌ Falha ao enviar material: '+(up.msg||'erro'),'var(--red)');return;}
+    row.materialLink = row.materialLink ? (row.materialLink+'\n'+up.link) : up.link;
+    row.materialFileId = up.fileId || '';
+    row.materialFileName = aDemAnexoTemp.name || '';
+    row.materialOrigem = 'Upload portal';
+    DB.arquivos.push({id:nid(),nome:aDemAnexoTemp.name,cliente:row.cliente,link:up.link,fileId:up.fileId,tipo:'Material da Demanda',data:new Date().toISOString(),uploadedAt:new Date().toISOString(),clientUser:cli.user||'',mimeType:aDemAnexoTemp.type,origemPortal:'SIM',visivelCliente:'SIM',demandaId:row.id});
+    const linkInput=document.getElementById('aDemLink'); if(linkInput)linkInput.value=row.materialLink;
+    aDemAnexoTemp=null; const upList=document.getElementById('aDemUpList'); if(upList)upList.innerHTML=''; const fileIn=document.getElementById('aDemFileIn'); if(fileIn)fileIn.value='';
+  }
 
   if(editId){
     let ix=DB.demands.findIndex(x=>x.id===editId);
@@ -5392,9 +5443,8 @@ function _renderAgenciaInterna(){
   const allDem = [...DB.demands, ...DB.clientDemands];
   const allPublicacoes = allDem.filter(isPublicacaoDemanda);
   const concluidasNoMes = allPublicacoes.filter(d=>{
-    if(!String(d.status||'').toLowerCase().includes('conclu')) return false;
-    // Usa dataConclusao se disponível, senão cai para prazo (retrocompatibilidade)
-    const dataRef = String(d.dataConclusao||'').slice(0,7) || String(d.prazo||'').slice(0,7);
+    if(!demandaFinalizadaParaIndicador(d)) return false;
+    const dataRef = String(demFinishDateRef(d)||'').slice(0,7);
     return dataRef === mesRef;
   });
   const metasDoMes = (DB.metasAgencia||[]).filter(m=>String(m.mes||'')===mesRef);
@@ -5464,8 +5514,8 @@ function _renderAgenciaInterna(){
     const d = new Date(hoje.getFullYear(), hoje.getMonth()-i, 1);
     const ymStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
     const concl = allPublicacoes.filter(de => {
-      if(!String(de.status||'').toLowerCase().includes('conclu')) return false;
-      const dataRef = String(de.dataConclusao||'').slice(0,7) || String(de.prazo||'').slice(0,7);
+      if(!demandaFinalizadaParaIndicador(de)) return false;
+      const dataRef = String(demFinishDateRef(de)||'').slice(0,7);
       return dataRef === ymStr;
     }).length;
     const metaH = (DB.metasAgencia||[]).filter(mt=>String(mt.mes)===ymStr && (String(mt.clienteId)==='0'||+mt.clienteId===0)).reduce((acc,mt)=>acc+(+mt.metaPosts||0), 0)
@@ -5564,7 +5614,7 @@ const DEMAND_STATUS_BY_TIPO = {
   'Arte / Design': ['Briefing','A fazer','Em andamento','Aguardando aprovação','Concluído'],
   'Vídeo / Reels': ['Briefing','A fazer Filmmaker','Gravando','A fazer - Editor','Editando','Aguardando aprovação','Concluído'],
   'Edição de Vídeo': ['A fazer - Editor','Editando','Aguardando aprovação','Concluído'],
-  'Gravação': ['Briefing','A fazer Filmmaker','Gravando','A fazer - Editor'],
+  'Gravação': ['Briefing','A fazer Filmmaker','Gravando','Gravação concluída','A fazer - Editor'],
   'Roteiro': ['Briefing','Em produção','Aguardando cliente','Concluído'],
   'Estratégia': ['Briefing','Em produção','Aguardando cliente','Concluído'],
   'Relatório': ['Briefing','Em produção','Aguardando cliente','Concluído'],
@@ -5912,7 +5962,7 @@ async function gerarLinkAprovacao() {
   const first=itens[0]||{};
   const aprovClienteLogo=clienteByName(first.cliente||'')||{};
   showLoading('Gerando link de aprovação…');
-  try{ const r=await sheetsPost({action:'gerarLinkAprovacao', demandaId:first.demandaId||'', trelloCardId:first.trelloCardId||'', cliente:first.cliente||'', titulo:itens.length>1?`${itens.length} materiais para aprovação`:(first.titulo||''), tipoPreview, perfilInstagram:perfilIg, legenda:legenda+(hashtags?'\n'+hashtags:''), hashtags, dataPrevista:(collectAprovAgendamentos()[0]?.dataHora||''), agendamentos:collectAprovAgendamentos(), obs, statusAnteriorAprovacao:first.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:first.trilhaAnteriorAprovacao||'', logoCliente:aprovClienteLogo.logoCliente||aprovClienteLogo.logo||'', logoClienteFileId:aprovClienteLogo.logoClienteFileId||aprovClienteLogo.logoFileId||'', arquivos:arquivosSel, itens}); hideLoading(); if(!r.ok){showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;} const base=window.location.origin+window.location.pathname; document.getElementById('aprovUrlGerada').value=base+'?page=aprovacao&token='+r.token; document.getElementById('aprovLinkGeradoBox').style.display='block'; await syncAll(false); showToast('✅ Link gerado!'); }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
+  try{ const r=await sheetsPost({action:'gerarLinkAprovacao', demandaId:first.demandaId||'', trelloCardId:first.trelloCardId||'', cliente:first.cliente||'', titulo:itens.length>1?`${itens.length} materiais para aprovação`:(first.titulo||''), tipoPreview, perfilInstagram:perfilIg, legenda:legenda+(hashtags?'\n'+hashtags:''), hashtags, dataPrevista:(collectAprovAgendamentos()[0]?.dataHora||''), agendamentos:collectAprovAgendamentos(), obs, statusAnteriorAprovacao:first.statusAnteriorAprovacao||'', trilhaAnteriorAprovacao:first.trilhaAnteriorAprovacao||'', logoCliente:aprovClienteLogo.logoCliente||aprovClienteLogo.logo||'', logoClienteFileId:aprovClienteLogo.logoClienteFileId||aprovClienteLogo.logoFileId||'', arquivos:arquivosSel, itens}); hideLoading(); if(!r.ok){showToast('❌ '+(r.msg||'Erro'),'var(--red)');return;} const base=window.location.origin+window.location.pathname; const linkFinal=base+'?page=aprovacao&token='+r.token; document.getElementById('aprovUrlGerada').value=linkFinal; document.getElementById('aprovLinkGeradoBox').style.display='block'; if(window.showAprovLinkCenterModal)showAprovLinkCenterModal(linkFinal); await syncAll(false); showToast('✅ Link gerado!'); }catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}
 }
 function copiarLinkAprovacao(){ const el=document.getElementById('aprovUrlGerada'); el.select(); try{navigator.clipboard.writeText(el.value).then(()=>showToast('✅ Link copiado!')).catch(()=>{document.execCommand('copy');showToast('✅ Link copiado!')});}catch(e){document.execCommand('copy');showToast('✅ Link copiado!');}}
 async function iniciarPaginaAprovacao(token){ applyApprovalTheme(); document.getElementById('loginScreen').style.display='none'; const page=document.getElementById('aprovacaoPage'); page.style.display='flex'; _aprovTokenAtivo=token; _aprovDecisoesPendentes={}; _aprovItensOcultosLocal={}; _aprovDataAtiva=null; _aprovItensAtivos=[]; if(!token){_mostrarErroAprov('Link inválido. Verifique o endereço.');return;} document.getElementById('aprovLoading').style.display='flex'; try{ const r=await sheetsGet({action:'loadAprovacaoPublica',token}); document.getElementById('aprovLoading').style.display='none'; if(!r.ok){_mostrarErroAprov(r.msg||'Link inválido ou expirado.');return;} _renderAprovContent(r.aprovacao); }catch(e){document.getElementById('aprovLoading').style.display='none';_mostrarErroAprov('Erro ao carregar: '+e.message);} }
@@ -6117,6 +6167,7 @@ console.log('🧡 Portal Agência Ângelo v3 — Multi-usuário, Kanban, Notific
     </div>
   </div>
 </div>
+<div class="modal-bg" id="aprovLinkCenterModal"><div class="modal aprov-link-center-modal" style="max-width:720px"><h3>Link de aprovação gerado</h3><div class="info-box">Copie o link abaixo para enviar ao cliente.</div><input id="aprovUrlGeradaCenter" readonly style="width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text);font-size:12px;font-family:monospace"><div class="modal-btns"><button class="btn-save" onclick="copiarLinkAprovacaoCenter()">📋 Copiar link</button><button class="btn-cancel" onclick="closeModal('aprovLinkCenterModal')">Fechar</button></div></div></div>
 <div class="approval-send-overlay" id="approvalSendOverlay"><div class="approval-send-card"><div class="approval-spinner"></div><div data-approval-send-title style="font-size:15px;font-weight:900;margin-bottom:6px">Enviando feedback</div><div data-approval-send-desc style="font-size:12px;color:var(--muted);line-height:1.5">Estamos enviando seu feedback para nossa equipe.</div><div class="approval-send-progress"><div class="approval-send-progress-fill"></div></div><div class="approval-send-percent">0%</div></div></div>
 
 <style id="team-and-video-patch-css">
@@ -6925,6 +6976,60 @@ body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:
   if(oldRenderAllAdmin&&!window.__mobileLabelsRenderAll){window.__mobileLabelsRenderAll=true;window.renderAllAdmin=async function(){const r=await oldRenderAllAdmin.apply(this,arguments);setTimeout(labelMobileTables,150);return r;};}
   setInterval(()=>{hideTeamIA();labelMobileTables();},3500);
   document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{hideTeamIA();labelMobileTables();},600));
+})();
+</script>
+
+<style id="dashboard-drive-access-kanban-final-css">
+.dashboard-privacy-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.dashboard-privacy-actions .btn-edit{font-size:11px}.finance-blurred .finance-sensitive{filter:blur(7px);user-select:none;transition:.18s}.finance-blurred .finance-sensitive:hover{filter:blur(3px)}.dash-ai-card.dashboard-ai-hidden #dashboardAiGrid,.dash-ai-card.dashboard-ai-hidden #dashboardAiHistory{display:none}.dash-ai-card.dashboard-ai-hidden .dash-ai-sub:after{content:' Análise ocultada no painel.';font-weight:900;color:var(--orange)}.access-detail-list{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto}.access-detail-item{display:grid;grid-template-columns:1.1fr .7fr .7fr;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px}.access-role-pill{display:inline-flex;width:max-content;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:900;background:rgba(232,84,26,.12);color:var(--orange);border:1px solid rgba(232,84,26,.25)}.aprov-link-center-modal{box-shadow:0 36px 120px rgba(0,0,0,.42)!important}.kanban-order-input{width:72px!important;text-align:center;padding:7px 8px!important}.kanban-order-controls{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.kanban-list-rule{grid-template-columns:minmax(0,1.1fr) minmax(0,.75fr) minmax(170px,auto)!important}.kpi-grid .kcard{min-width:0}.crm-toolbar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:0 0 10px}@media(max-width:760px){.access-detail-item{grid-template-columns:1fr}.kanban-list-rule{grid-template-columns:1fr!important}.kanban-order-controls{justify-content:flex-start}.kanban-dyn-wrap{display:flex!important;flex-direction:column!important;overflow-x:hidden!important}.kanban-dyn-wrap>.card{min-width:0!important;width:100%!important}.kanban-col{min-width:0!important;max-width:none!important;flex-basis:auto!important;width:100%!important}.kanban-board{overflow-x:hidden!important}.crm-chart{overflow-x:hidden!important}.crm-chart svg{min-width:0!important;width:100%!important}.dashboard-filter-grid,.filter-bar{display:flex!important;flex-direction:column!important;align-items:stretch!important}.filter-bar label{margin-left:0!important}.filter-sel,.filter-bar input,.filter-bar select{width:100%!important;min-width:0!important}.modal{width:calc(100vw - 22px)!important;max-width:calc(100vw - 22px)!important}.fr{grid-template-columns:1fr!important}.access-detail-list{max-height:64vh}}
+</style>
+<div class="modal-bg" id="accessDashboardModal"><div class="modal" style="max-width:760px"><h3>Quem acessou o portal</h3><div id="accessDashboardBody"></div><div class="modal-btns"><button class="btn-cancel" onclick="closeModal('accessDashboardModal')">Fechar</button></div></div></div>
+<script id="dashboard-drive-access-kanban-final-js">
+(function(){
+  const esc=window.escapeHtml||function(v){return String(v??'').replace(/[&<>\"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[s]));};
+  function norm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+
+  window.reunAnexoTemp=null;
+  window.reunFileDrop=function(e){e.preventDefault();document.getElementById('reunUpZone')?.classList.remove('drag');reunFileSelect(e.dataTransfer.files);};
+  window.reunFileSelect=function(files){if(!files||!files[0])return;window.reunAnexoTemp=files[0];const ul=document.getElementById('reunUpList');if(ul){ul.innerHTML=`<li style="display:flex;gap:8px;align-items:center"><span style="flex:1">📎 ${esc(reunAnexoTemp.name)}</span><span style="font-size:10px;color:var(--muted)">${fmtBytes(reunAnexoTemp.size)}</span><button type="button" onclick="reunRemoveAnexo()" style="background:none;border:none;color:var(--red);cursor:pointer">✕</button></li>`;}};
+  window.reunRemoveAnexo=function(){window.reunAnexoTemp=null;const ul=document.getElementById('reunUpList');if(ul)ul.innerHTML='';const fi=document.getElementById('reunFileIn');if(fi)fi.value='';};
+
+  window.showAprovLinkCenterModal=function(url){const input=document.getElementById('aprovUrlGeradaCenter');if(input)input.value=url||'';const m=document.getElementById('aprovLinkCenterModal');if(m)m.classList.add('show');setTimeout(()=>{try{input&&input.select();}catch(e){}},120);};
+  window.copiarLinkAprovacaoCenter=function(){const el=document.getElementById('aprovUrlGeradaCenter');if(!el)return;el.select();try{navigator.clipboard.writeText(el.value).then(()=>showToast('✅ Link copiado!')).catch(()=>{document.execCommand('copy');showToast('✅ Link copiado!');});}catch(e){document.execCommand('copy');showToast('✅ Link copiado!');}};
+
+  window.dashboardLoginList=function(list){const f=dashFilters();return (list||[]).filter(l=>String(l.role||'').toLowerCase()!=='admin'&&(!f.cliente||String(l.cliente||'')===f.cliente)&&inDateRangeValue(l.dataHora||l.data||'',f.from,f.to));};
+  window.openAcessosDashboardModal=function(){const arr=dashboardLoginList(DB.loginLogs||[]).slice().sort((a,b)=>String(b.dataHora||b.data||'').localeCompare(String(a.dataHora||a.data||'')));const body=document.getElementById('accessDashboardBody');if(!body)return;const grouped={};arr.forEach(l=>{const key=String(l.cliente||l.usuario||'Sem identificação');if(!grouped[key])grouped[key]={qtd:0,last:'',role:l.role||'',usuario:l.usuario||''};grouped[key].qtd++;if(String(l.dataHora||'')>String(grouped[key].last||''))grouped[key].last=l.dataHora||l.data||'';});const rows=Object.entries(grouped).sort((a,b)=>b[1].qtd-a[1].qtd);body.innerHTML=rows.length?`<div class="info-box">Mostrando apenas acessos de clientes e equipe. Acessos do admin não entram neste número.</div><div class="access-detail-list">${rows.map(([nome,v])=>`<div class="access-detail-item"><div><strong>${esc(nome||'Sem identificação')}</strong><br><small>${esc(v.usuario||'')}</small></div><div><span class="access-role-pill">${esc(v.role||'cliente')}</span></div><div><strong>${v.qtd}</strong> acesso(s)<br><small>${fmtDateTimeBR(v.last)}</small></div></div>`).join('')}</div>`:'<div class="info-box">Nenhum acesso de cliente ou equipe no período filtrado.</div>';document.getElementById('accessDashboardModal')?.classList.add('show');};
+
+  function financialBlurOn(){return localStorage.getItem('portalFinanceBlur')==='1';}
+  function dashAIHidden(){return localStorage.getItem('portalDashAIHidden')==='1';}
+  window.toggleDashboardFinancialBlur=function(){localStorage.setItem('portalFinanceBlur',financialBlurOn()?'0':'1');renderDashAdmin&&renderDashAdmin();};
+  window.toggleDashboardAIVisibility=function(){localStorage.setItem('portalDashAIHidden',dashAIHidden()?'0':'1');applyDashboardPrivacyState();};
+  window.applyDashboardPrivacyState=function(){const crm=document.getElementById('a-dash-crm');if(crm)crm.classList.toggle('finance-blurred',financialBlurOn());const btn=document.getElementById('btnToggleFinanceBlur');if(btn)btn.textContent=financialBlurOn()?'Mostrar faturamento':'Ocultar faturamento';const ai=document.getElementById('dashboardAiCard');if(ai)ai.classList.toggle('dashboard-ai-hidden',dashAIHidden());const btnAI=document.getElementById('btnToggleDashAI');if(btnAI)btnAI.textContent=dashAIHidden()?'Mostrar análise IA':'Ocultar análise IA';};
+  window.renderDashboardCRM=function(allDem,mesRef){const el=document.getElementById('crmKpis');if(!el)return;const concl=dashboardFinalizedDemandList([...(DB.demands||[]),...(DB.clientDemands||[])]);const serv=dashboardServiceList(DB.servicos||[]);const ativos360=dashboardClientList(activeMarketingClients());const fat360=ativos360.reduce((a,c)=>a+(+c.valor||0),0);const fatServ=serv.reduce((a,s)=>a+(+s.valorTotal||+s.valor||0),0);const recebido=serv.reduce((a,s)=>a+totalPagoServico(s),0);const ticket360=ativos360.length?fat360/ativos360.length:0;const acessosMes=dashboardLoginList(DB.loginLogs||[]).length;el.innerHTML=`<div class="crm-card"><div class="label">Faturamento total</div><div class="value finance-sensitive" style="color:var(--green)">${moedaBR(fat360+fatServ)}</div><div class="sub">360º + serviços avulsos no filtro</div></div><div class="crm-card"><div class="label">Recebido em serviços</div><div class="value finance-sensitive" style="color:var(--orange)">${moedaBR(recebido)}</div><div class="sub">pagamentos registrados</div></div><div class="crm-card"><div class="label">Ticket médio 360º</div><div class="value finance-sensitive" style="color:var(--blue)">${moedaBR(ticket360)}</div><div class="sub">${ativos360.length} cliente(s) ativo(s)</div></div><div class="crm-card" onclick="openAcessosDashboardModal()" style="cursor:pointer"><div class="label">Acessos no período</div><div class="value">${acessosMes}</div><div class="sub">clique para ver clientes/equipe</div></div>`;applyDashboardPrivacyState();renderLineChartProdCliente(concl);renderBarChartTipoDia(concl);renderTicketServico();};
+
+  function parseColabLine(line){line=String(line||'').trim();if(!line)return null;let m=line.match(/(\d{1,2})[\/\-\.](\d{1,2})(?:[\/\-\.]\d{2,4})?/);if(!m)return null;const data=String(m[1]).padStart(2,'0')+'/'+String(m[2]).padStart(2,'0');let nome=line.replace(m[0],'').replace(/[,;:\-–—]+/g,' ').replace(/\s+/g,' ').trim();nome=nome||'Colaborador';return{nome,data};}
+  function birthdayDaysDDMM(data){const m=String(data||'').match(/(\d{1,2})\/(\d{1,2})/);if(!m)return 9999;const today=new Date();today.setHours(0,0,0,0);let d=new Date(today.getFullYear(),+m[2]-1,+m[1]);d.setHours(0,0,0,0);if(d<today)d=new Date(today.getFullYear()+1,+m[2]-1,+m[1]);return Math.round((d-today)/86400000);}
+  function birthdayKey(kind,client,name,date){return `birthday:v2:${new Date().getFullYear()}:${kind}:${client}:${name||''}:${date||''}`;}
+  function readB(){try{return JSON.parse(localStorage.getItem('portalBirthdayNotifRead')||'{}')}catch(e){return{}}}
+  function birthdayVirtualNotifications(){if(!window.currentUser||currentUser.role!=='admin')return[];const read=readB(),out=[];(DB.clients||[]).forEach(c=>{if(c.anivEmp){const dias=daysUntilAnnual(c.anivEmp);if(dias>=0&&dias<=30){const id=birthdayKey('empresa',c.nome,'',c.anivEmp);out.push({id,target:'admin',titulo:dias===0?'🎂 Aniversário da empresa hoje':'🎂 Aniversário da empresa próximo',descricao:`${c.nome} faz aniversário em ${dias===0?'hoje':dias+' dia(s)'} (${fmtDate(c.anivEmp)}).`,data:new Date().toISOString(),lida:read[id]?'SIM':'NAO',link:JSON.stringify({type:'alertas',id:'aniversarios'})});}}String(c.colabs||c.colaboradores||'').split(/\n|\|/).forEach(line=>{const item=parseColabLine(line);if(!item)return;const dias=birthdayDaysDDMM(item.data);if(dias>=0&&dias<=30){const id=birthdayKey('colaborador',c.nome,item.nome,item.data);out.push({id,target:'admin',titulo:dias===0?'🎉 Aniversário de colaborador hoje':'🎉 Aniversário de colaborador próximo',descricao:`${item.nome} (${c.nome}) faz aniversário em ${dias===0?'hoje':dias+' dia(s)'} (${item.data}).`,data:new Date().toISOString(),lida:read[id]?'SIM':'NAO',link:JSON.stringify({type:'alertas',id:'colaboradores'})});}});});return out;}
+  const oldGetMy=window.getMyNotifications;window.getMyNotifications=function(){const base=oldGetMy?oldGetMy():[];const ids=new Set(base.map(n=>String(n.id)));return base.concat(birthdayVirtualNotifications().filter(n=>!ids.has(String(n.id))));};
+
+  function activeRows(){return (DB.kanbanConfig||[]).filter(r=>String(r.ativo||'SIM').toUpperCase()!=='NAO');}
+  function ntrail(v){if(window.normalizarTrilhaPortal)return normalizarTrilhaPortal(v);const x=norm(v);if(['design','designer'].includes(x))return'designer';if(['audiovisual','audio','video','filmmaker'].includes(x))return'audiovisual';if(['gestao','planejamento','estrategia'].includes(x))return'gestao';return x.replace(/[^a-z0-9]+/g,'_');}
+  function boards(){const map={};activeRows().forEach(r=>{const t=ntrail(r.trilha||r.slug||r.nomeTrilha);if(!t)return;if(!map[t])map[t]={trilha:t,nome:r.nomeTrilha||r.trilhaNome||r.nome||t,boardId:r.boardId||r.idBoardTrello||r.idBoard||''};if(r.boardId||r.idBoardTrello||r.idBoard)map[t].boardId=r.boardId||r.idBoardTrello||r.idBoard;});if(Object.keys(map).length)return Object.values(map);return [{trilha:'gestao',nome:'Estratégia/Planejamento',boardId:''},{trilha:'designer',nome:'Design',boardId:''},{trilha:'audiovisual',nome:'Audiovisual',boardId:''}];}
+  function rowsFor(t){const rows=activeRows().filter(r=>String(r.tipo||'lista').toLowerCase()!=='board'&&ntrail(r.trilha||r.nomeTrilha)===ntrail(t)).filter(r=>{const hasBoard=!!(r.boardId||r.idBoardTrello||r.idBoard);const hasList=!!(r.listaId||r.idListaTrello||r.idList);return !hasBoard||hasList;});return rows.sort((a,b)=>(+a.ordem||999)-(+b.ordem||999));}
+  const legacyCols=window.getColumnsByTrilha;window.getColumnsByTrilha=function(trilha){const rows=rowsFor(trilha);if(rows.length)return rows.map(r=>r.statusPortal||r.nomeLista||r.nome).filter(Boolean);return legacyCols?legacyCols(trilha):[];};
+  function labelTrail(t){const b=boards().find(b=>b.trilha===ntrail(t));return b?b.nome:({'gestao':'Estratégia/Planejamento','designer':'Design','audiovisual':'Audiovisual'}[ntrail(t)]||String(t||''));}
+  function addUnmapped(cols,items){const keys=new Set((cols||[]).map(c=>String(typeof c==='string'?c:c.key||c.label||'')));(items||[]).forEach(d=>{const st=String(d.lista_trello||d.status_producao||d.status||'').trim();if(st&&!keys.has(st)){keys.add(st);cols.push({key:st,label:st,cls:'col-temp',color:'var(--muted)'});}});return cols;}
+  window.renderDemandasTrilhas=function(containerId,lista,itemType){const wrap=document.getElementById(containerId);if(!wrap)return;const configured=boards().map(b=>b.trilha);const present=[...new Set((lista||[]).map(d=>getTrilhaDemanda(d)).filter(Boolean))];const trails=[...new Set([...(configured.length?configured:['gestao','designer','audiovisual']),...present])];wrap.innerHTML=`<div class="kanban-dyn-wrap" style="display:grid;grid-template-columns:repeat(${Math.max(1,trails.length)}, minmax(360px,1fr));gap:18px;align-items:start;overflow-x:auto;padding-bottom:10px">${trails.map(t=>`<div class="card" style="min-width:360px"><div class="ct"><div class="ct-left"><div class="ctd"></div>${esc(labelTrail(t))}</div></div><div id="${containerId}-${t}"></div></div>`).join('')}</div>`;trails.forEach(t=>{const items=(lista||[]).filter(d=>getTrilhaDemanda(d)===t);renderKanbanBoard(`${containerId}-${t}`,items,addUnmapped(columnsForPortal(getColumnsByTrilha(t)),items),itemType,lista,t);});};
+  window.renderDemandasTrilhasEquipe=function(containerId,lista,itemType){const wrap=document.getElementById(containerId);if(!wrap)return;const trails=(window.getTeamTrails?getTeamTrails():[]).filter(Boolean);wrap.innerHTML=`<div class="kanban-dyn-wrap" style="display:grid;grid-template-columns:repeat(${Math.max(1,trails.length)}, minmax(320px,1fr));gap:18px;align-items:start;overflow-x:auto;padding-bottom:10px">${trails.map(t=>`<div class="card" style="min-width:320px"><div class="ct"><div class="ct-left"><div class="ctd"></div>${esc(labelTrail(t))}</div></div><div id="${containerId}-${t}"></div></div>`).join('')}</div>`;trails.forEach(t=>{const items=(lista||[]).filter(d=>getTrilhaDemanda(d)===t);renderKanbanBoard(`${containerId}-${t}`,items,addUnmapped(columnsForPortal(getColumnsByTrilha(t)),items),itemType,lista,t);});};
+  window.renderKanbanConfig=function(){const box=document.getElementById('kanbanConfigList');if(!box)return;const bs=boards();box.innerHTML=`<div class="kanban-config-actions-top"><button class="btn-edit" onclick="sincronizarKanbanPadraoPortal&&sincronizarKanbanPadraoPortal()">Sincronizar trilhas atuais</button><span style="font-size:11px;color:var(--muted);align-self:center">Altere a função e a ordem das listas no portal. A ordem aqui afeta a aba Demandas, sem mover listas no Trello.</span></div><div class="kanban-config-grid">${bs.map(b=>{const rows=rowsFor(b.trilha);const essenciais=['entrada','aprovacao_cliente','retorno_alteracao_cliente','concluido'];const faltam=essenciais.filter(fn=>!rows.some(r=>String(r.funcaoSistema||'').toLowerCase()===fn));return `<div class="kanban-config-card"><div class="kanban-config-head"><div><div class="kanban-config-title">${esc(b.nome)}</div><div class="kanban-config-sub">Slug: ${esc(b.trilha)} • Board: ${esc(b.boardId||'não sincronizado')}</div></div><span class="team-badge">${rows.length} listas</span></div>${faltam.length?`<div class="info-box" style="border-color:rgba(231,76,60,.3);color:var(--red);font-size:11px">Faltando função essencial: ${faltam.join(', ')}</div>`:''}<div>${rows.map(r=>`<div class="kanban-list-rule"><div><strong>${esc(r.nomeLista||r.statusPortal||r.nome||'Lista')}</strong><div class="kanban-config-sub">Status: ${esc(r.statusPortal||r.nomeLista||'')} • Ordem: ${esc(r.ordem||'')}</div></div><div><span class="kanban-rule-fn">${esc(r.funcaoSistema||'outro')}</span></div><div class="kanban-order-controls"><input class="kanban-order-input" type="number" min="1" value="${esc(r.ordem||'')}" onchange="quickSaveKanbanOrder('${esc(String(r.id||''))}',this.value)"><button class="btn-edit" onclick="openKanbanRuleModal('${esc(String(r.id||''))}','${esc(b.trilha)}','${esc(r.boardId||b.boardId||'')}','${esc(r.listaId||'')}','${esc(r.nomeLista||r.statusPortal||'')}','${esc(r.funcaoSistema||'outro')}','${esc(r.ordem||'')}')">Função</button><button class="btn-rm" onclick="desativarKanbanLista('${String(r.id).replace(/'/g,"\\'")}')">Arquivar</button></div></div>`).join('')}</div><div class="kanban-config-actions"><button class="btn-add" onclick="openKanbanListModal('${esc(b.trilha)}','${esc(b.boardId||'')}')">+ Lista</button></div></div>`;}).join('')}</div>`;};
+  const oldOpenRule=window.openKanbanRuleModal;window.openKanbanRuleModal=function(id,trilha,boardId,listaId,nome,funcao,ordem){oldOpenRule&&oldOpenRule(id,trilha,boardId,listaId,nome,funcao);const modal=document.getElementById('kanbanRuleModal .modal')||document.querySelector('#kanbanRuleModal .modal');if(modal&&!document.getElementById('kbRuleOrdem')){const note=modal.querySelector('.mini-select-note');if(note)note.insertAdjacentHTML('beforebegin','<div class="fg2"><label>Ordem no portal</label><input id="kbRuleOrdem" type="number" min="1" placeholder="1, 2, 3..."></div>');}const el=document.getElementById('kbRuleOrdem');if(el)el.value=ordem||((DB.kanbanConfig||[]).find(r=>String(r.id)===String(id))||{}).ordem||'';};
+  window.saveKanbanRuleConfig=async function(){const row={id:document.getElementById('kbRuleId').value,trilha:document.getElementById('kbRuleTrilha').value,boardId:document.getElementById('kbRuleBoardId').value,listaId:document.getElementById('kbRuleListaId').value,nomeLista:document.getElementById('kbRuleNome').value.trim(),statusPortal:document.getElementById('kbRuleNome').value.trim(),funcaoSistema:document.getElementById('kbRuleFuncao').value,ordem:document.getElementById('kbRuleOrdem')?.value||''};if(!row.id||!row.trilha||!row.nomeLista){showToast('Dados incompletos.','var(--red)');return;}showLoading('Salvando função…');try{const r=await sheetsPost({action:'atualizarFuncaoKanbanLista',row});if(!r.ok)throw new Error(r.msg||'Erro');hideLoading();closeModal('kanbanRuleModal');await syncAll(false);renderKanbanConfig();renderADemands&&renderADemands();showToast('✅ Função e ordem atualizadas.');}catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}};
+  window.quickSaveKanbanOrder=async function(id,ordem){const r=(DB.kanbanConfig||[]).find(x=>String(x.id)===String(id));if(!r)return;const row={...r,ordem};try{const res=await sheetsPost({action:'atualizarFuncaoKanbanLista',row});if(!res.ok)throw new Error(res.msg||'Erro');r.ordem=ordem;renderKanbanConfig();renderADemands&&renderADemands();showToast('✅ Ordem atualizada.');}catch(e){showToast('❌ '+e.message,'var(--red)');}};
+
+  const oldRenderDash=window.renderDashboardAIAnalises;window.renderDashboardAIAnalises=function(){oldRenderDash&&oldRenderDash();applyDashboardPrivacyState();};
+  const oldRenderAll=window.renderAllAdmin;if(oldRenderAll&&!window.__finalDashPatchRenderAll){window.__finalDashPatchRenderAll=true;window.renderAllAdmin=async function(){const r=await oldRenderAll.apply(this,arguments);setTimeout(applyDashboardPrivacyState,120);return r;};}
+  setTimeout(()=>{applyDashboardPrivacyState();},700);
 })();
 </script>
 
