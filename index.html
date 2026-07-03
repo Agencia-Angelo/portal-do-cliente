@@ -7044,9 +7044,31 @@ body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:
 <script id="dashboard-visual-meta-patch-js">
 (function(){
   const $=id=>document.getElementById(id); const esc2=v=>{try{return escapeHtml(String(v??''));}catch(e){return String(v??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}};
-  // Dashboard consolidado: este patch não monta mais gráficos/cards para evitar duplicidade.
-  function ensureDashboardLayout(){}
-  function refreshDashboardVisuals(){}
+  function ensureDashboardLayout(){
+    const dash=$('a-dash'); if(!dash)return;
+    const ai=$('dashboardAiCard'); const crm=$('a-dash-crm');
+    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div>`);
+    const finBtn=$('btnToggleFinanceBlur'), finIn=$('btnToggleFinanceBlurInline'); if(finBtn&&finIn) finBtn.style.display='none';
+    const aiBtn=$('btnToggleDashAI'); if(ai && aiBtn && !ai.querySelector('#btnToggleDashAI')){ const actions=ai.querySelector('.dash-ai-actions')||ai; actions.insertBefore(aiBtn,actions.firstChild); aiBtn.style.display='inline-flex'; }
+    const tbl=$('dashClientTable'); if(tbl){ const card=tbl.closest('.card'); if(card) card.remove(); }
+    const crmG2=crm?.querySelector('.g2'); if(crmG2 && !$('dashboardVisualCharts')) crmG2.insertAdjacentHTML('afterend',`<div class="dashboard-chart-grid" id="dashboardVisualCharts"><div class="dashboard-extra-chart"><div class="chart-title"><span>Entrada vs saída de clientes</span></div><div id="chartClientesEntradaSaida"></div><div class="chart-sub">Entradas usam a data de cadastro. Saídas usam data de saída/inativação/encerramento quando houver.</div></div><div class="dashboard-extra-chart"><div class="chart-title"><span>Produção de materiais</span></div><div id="chartProducaoMateriaisPizza"></div><div class="chart-sub">Considera materiais em Aguardando aprovação, Aguardando cliente e Concluído como produção finalizada.</div></div></div>`);
+    if(!$('dashboardBirthdaysPeriod')) dash.insertAdjacentHTML('beforeend',`<div class="card dashboard-birthdays-card" id="dashboardBirthdaysPeriod"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎂 Aniversariantes do período</div></div><div id="dashboardBirthdaysList"></div></div>`);
+    const birthdays=$('dashboardBirthdaysPeriod'); if(ai && birthdays){ dash.appendChild(birthdays); dash.appendChild(ai); }
+  }
+  function filterRange(){ const f=typeof dashFilters==='function'?dashFilters():{}; const now=new Date(); const start=f.from||`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`; const end=f.to||new Date(now.getFullYear(),now.getMonth()+1,0).toISOString().slice(0,10); return {from:start,to:end,cliente:f.cliente||''}; }
+  function dateInRange(v,from,to){ if(!v)return false; const s=String(v).slice(0,10); return (!from||s>=from)&&(!to||s<=to); }
+  function clientCreated(c){ return String(c.criadoEm||c.dataCadastro||c.createdAt||c.dataEntrada||c.inicio||'').slice(0,10); }
+  function clientExit(c){ return String(c.dataSaida||c.dataInativacao||c.encerradoEm||c.canceladoEm||c.contratoFim||'').slice(0,10); }
+  function renderClientesEntradaSaida(){ const box=$('chartClientesEntradaSaida'); if(!box)return; const f=filterRange(); const clients=(DB.clients||[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente); const entradas=clients.filter(c=>dateInRange(clientCreated(c),f.from,f.to)).length; const saidas=clients.filter(c=>String(c.status||'').toLowerCase().includes('inativo')&&dateInRange(clientExit(c),f.from,f.to)).length; const max=Math.max(entradas,saidas,1); box.innerHTML=`<div class="mini-bar-row entrada"><div class="mini-bar-label">Entradas</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${Math.max(3,entradas/max*100)}%"></div></div><div class="mini-bar-value">${entradas}</div></div><div class="mini-bar-row saida"><div class="mini-bar-label">Saídas</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${Math.max(3,saidas/max*100)}%"></div></div><div class="mini-bar-value">${saidas}</div></div>`; }
+  function renderProducaoPie(){ const box=$('chartProducaoMateriaisPizza'); if(!box)return; const f=typeof dashFilters==='function'?dashFilters():{}; const all=[...(DB.demands||[]),...(DB.clientDemands||[])].filter(d=>!f.cliente||String(d.cliente||'')===f.cliente); const pubs=all.filter(d=>typeof isPublicacaoDemanda==='function'?isPublicacaoDemanda(d):true); const concl=(typeof dashboardFinalizedDemandList==='function'?dashboardFinalizedDemandList(pubs):pubs.filter(d=>typeof demandaFinalizadaParaIndicador==='function'?demandaFinalizadaParaIndicador(d):false)).length; const mes=(f.from||'').slice(0,7)||new Date().toISOString().slice(0,7); const metas=(DB.metasAgencia||[]).filter(m=>String(m.mes||'').slice(0,7)===mes && (!f.cliente||String(m.cliente||m.clienteNome||'')===f.cliente)); const meta=metas.reduce((a,m)=>a+(+m.metaPosts||0),0); const total=meta||Math.max(concl,1); const pct=Math.min(100,Math.round(concl/total*100)); const deg=Math.round(pct*3.6); box.innerHTML=`<div class="pie-wrap"><div class="pie-donut" style="--pie-deg:${deg}deg"><strong>${pct}%</strong></div><div class="pie-legend"><span><b>${concl}</b> materiais concluídos no período</span><span><b>${meta||'Sem meta definida'}</b> meta de posts do mês</span><span><b>${Math.max((meta||0)-concl,0)}</b> restantes quando há meta</span></div></div>`; }
+  function annualDateInRange(day,month,from,to){ const a=new Date(from+'T00:00:00'), b=new Date(to+'T00:00:00'); if(isNaN(a)||isNaN(b))return false; for(let y=a.getFullYear();y<=b.getFullYear();y++){const d=new Date(y,month-1,day); if(d>=a&&d<=b)return true;} return false; }
+  function daysFromToday(day,month){ const today=new Date(); today.setHours(0,0,0,0); let d=new Date(today.getFullYear(),month-1,day); d.setHours(0,0,0,0); if(d<today)d=new Date(today.getFullYear()+1,month-1,day); return Math.round((d-today)/86400000); }
+  function parseDM(v){ const m=String(v||'').match(/(\d{1,2})[\/\-.](\d{1,2})/); return m?{d:+m[1],m:+m[2],label:String(m[1]).padStart(2,'0')+'/'+String(m[2]).padStart(2,'0')}:null; }
+  function renderDashboardBirthdaysPeriod(){ const box=$('dashboardBirthdaysList'); if(!box)return; const f=filterRange(); const rows=[]; (DB.clients||[]).forEach(c=>{ if(f.cliente&&String(c.nome||'')!==f.cliente)return; const emp=parseDM(c.anivEmp); if(emp&&annualDateInRange(emp.d,emp.m,f.from,f.to)) rows.push({tipo:'Empresa',nome:c.nome,cliente:c.nome,data:emp.label,dias:daysFromToday(emp.d,emp.m)}); String(c.colabs||c.colaboradores||'').split(/\n|\|/).forEach(line=>{ const m=parseDM(line); if(!m)return; const nome=String(line).replace(/(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.]\d{2,4})?/,'').replace(/[,;:\-–—]+/g,' ').trim()||'Colaborador'; if(annualDateInRange(m.d,m.m,f.from,f.to)) rows.push({tipo:'Colaborador',nome,cliente:c.nome,data:m.label,dias:daysFromToday(m.d,m.m)}); }); }); rows.sort((a,b)=>a.dias-b.dias); box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>`<div class="birthday-item-dash"><strong>${esc2(r.tipo==='Empresa'?'🎂':'🎉')} ${esc2(r.nome)}</strong><small>${esc2(r.cliente)} • ${esc2(r.data)} • ${r.dias===0?'hoje':r.dias+' dia(s)'}</small></div>`).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período filtrado.</div>'; }
+  function refreshDashboardVisuals(){ensureDashboardLayout(); renderClientesEntradaSaida(); renderProducaoPie(); renderDashboardBirthdaysPeriod(); if(typeof applyDashboardPrivacyState==='function')applyDashboardPrivacyState(); const bi=$('btnToggleDashAI'); if(bi) bi.textContent=(localStorage.getItem('portalDashAIHidden')==='1')?'Mostrar análise IA':'Ocultar análise IA'; const bf=$('btnToggleFinanceBlurInline'); if(bf) bf.textContent=(localStorage.getItem('portalFinanceBlur')==='1')?'Mostrar faturamento':'Ocultar faturamento'; }
+  const oldCRM=window.renderDashboardCRM; window.renderDashboardCRM=function(allDem,mesRef){ if(oldCRM) oldCRM(allDem,mesRef); refreshDashboardVisuals(); };
+  const oldDash=window._renderDashAdminInterna; if(oldDash&&!window.__dashVisualFinalPatch){ window.__dashVisualFinalPatch=true; window._renderDashAdminInterna=function(){ let r; try{ r=oldDash.apply(this,arguments); }catch(e){ console.error('Erro ao renderizar dashboard admin:',e); } try{ const k=$('a-dash-kpis'); if(k) Array.from(k.children).forEach(card=>{const lab=card.querySelector('.kl')?.textContent||''; if(/novos clientes/i.test(lab)) card.remove();}); refreshDashboardVisuals(); }catch(e){console.warn(e);} return r; }; }
+  const oldPrivacy=window.applyDashboardPrivacyState; window.applyDashboardPrivacyState=function(){ if(oldPrivacy)oldPrivacy(); const crm=$('a-dash-crm'); if(crm)crm.classList.toggle('finance-blurred',localStorage.getItem('portalFinanceBlur')==='1'); const bf=$('btnToggleFinanceBlurInline'); if(bf)bf.textContent=(localStorage.getItem('portalFinanceBlur')==='1')?'Mostrar faturamento':'Ocultar faturamento'; };
   function ensureMetaModule(){
     if(!window.aTitles) window.aTitles={}; window.aTitles['a-meta']='Publicações Meta';
     const nav=document.querySelector('.admin-sidebar nav'); if(nav&&!document.querySelector('[data-nav-meta]')){ const item=document.createElement('div'); item.className='ani'; item.setAttribute('data-nav-meta','1'); item.onclick=function(){aNav('a-meta',this);}; item.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h7M7 16h4"/></svg><span>Publicações Meta</span>'; const equipe=document.querySelector('[onclick*="a-equipe"]'); nav.insertBefore(item,equipe||null); }
@@ -7267,10 +7289,19 @@ body.light-theme #aprovMetaSafeRow,body.light-theme #metaPubSafeRow{background:r
   max-width:860px!important;
   border-radius:28px!important;
   padding:0!important;
-  overflow:hidden;
+  max-height:92vh;
+  overflow-y:auto;
+  overflow-x:hidden;
   background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035)),var(--card)!important;
   box-shadow:0 30px 90px rgba(0,0,0,.34)!important;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(232,84,26,.45) transparent;
 }
+#gerarAprovacaoModal .modal::-webkit-scrollbar{width:8px}
+#gerarAprovacaoModal .modal::-webkit-scrollbar-thumb{background:rgba(232,84,26,.4);border-radius:99px}
+#gerarAprovacaoModal .modal::-webkit-scrollbar-track{background:transparent}
+#gerarAprovacaoModal .approval-modern-head{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+#gerarAprovacaoModal .modal-btns{position:sticky;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--border);padding:12px clamp(16px,3vw,28px);margin:0}
 body.theme-light #gerarAprovacaoModal .modal,
 body.light-theme #gerarAprovacaoModal .modal{
   background:linear-gradient(180deg,#fffaf4 0%,#fff6ed 42%,#f7fafc 100%)!important;
@@ -7285,6 +7316,50 @@ body.light-theme #gerarAprovacaoModal .modal{
 .approval-auto-panel{display:none;margin-top:12px}.approval-auto-panel.show{display:block}.approval-social-icons{display:flex;gap:10px;flex-wrap:wrap}.approval-social-icon{width:58px;height:52px;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,.04);display:grid;place-items:center;cursor:pointer;filter:grayscale(1);opacity:.62;transition:.2s;position:relative}.approval-social-icon svg{width:28px;height:28px;stroke:var(--text);fill:none;stroke-width:1.8}.approval-social-icon[data-channel="Facebook"] svg{stroke-width:0;fill:var(--text)}.approval-social-icon.active{filter:none;opacity:1;border-color:rgba(232,84,26,.8);background:linear-gradient(135deg,rgba(232,84,26,.20),rgba(255,255,255,.06));box-shadow:0 14px 30px rgba(232,84,26,.15)}.approval-social-icon.active[data-channel="Instagram"] svg{stroke:#e8541a}.approval-social-icon.active[data-channel="Facebook"] svg{fill:#1877f2}.approval-social-icon small{position:absolute;bottom:-18px;font-size:9px;color:var(--muted);white-space:nowrap}
 .approval-format-pills{display:flex;gap:8px;flex-wrap:wrap}.approval-format-pill{border:1px solid var(--border);background:rgba(255,255,255,.035);color:var(--text);border-radius:99px;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer}.approval-format-pill.active{background:linear-gradient(135deg,var(--orange),#ff9a56);border-color:transparent;color:white}.approval-date-row{display:grid;grid-template-columns:1fr 120px;gap:10px}.approval-meta-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.approval-meta-grid .fg2 label{font-size:11px}.approval-story-mode #aprovLegendaWrap,.approval-story-mode #aprovHashtagWrap{display:none!important}.approval-non-publication #approvalPublicationDetails{display:none!important}.approval-non-publication #aprovMetaBox{display:none!important}.approval-non-automatic #aprovMetaFields{display:none!important}.approval-form-hidden-date{display:none!important}.approval-inline-note{font-size:11px;color:var(--muted);line-height:1.45;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:13px;padding:10px;margin-top:10px}.approval-inline-note strong{color:var(--orange)}#aprovMetaSummary{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:14px;padding:11px;line-height:1.45}.meta-config-box{border:0!important;background:transparent!important;padding:0!important}
 #gerarAprovacaoModal .section-sep{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border:0;margin:16px 0 9px;padding:0}
+
+/* ═══ Passos numerados premium — modal de aprovação ═══ */
+.approval-modern-shell{counter-reset:apstep}
+.approval-modern-section{position:relative;counter-increment:apstep}
+.approval-modern-section .approval-modern-section-title::before{
+  content:counter(apstep);
+  min-width:26px;height:26px;border-radius:9px;display:inline-grid;place-items:center;
+  background:linear-gradient(135deg,var(--orange),#ffb36f);color:#fff;
+  font-size:12px;font-weight:950;margin-right:4px;
+  box-shadow:0 8px 18px rgba(232,84,26,.28);
+}
+#gerarAprovacaoModal .section-sep{display:flex;align-items:center;gap:8px;counter-increment:apstep}
+#gerarAprovacaoModal .section-sep::before{
+  content:counter(apstep);
+  min-width:22px;height:22px;border-radius:8px;display:inline-grid;place-items:center;
+  background:linear-gradient(135deg,var(--orange),#ffb36f);color:#fff;
+  font-size:11px;font-weight:950;
+  box-shadow:0 6px 14px rgba(232,84,26,.24);
+}
+/* Ícone Instagram com gradiente oficial quando ativo */
+.approval-social-icon.active[data-channel="Instagram"]{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent}
+.approval-social-icon.active[data-channel="Instagram"] svg{stroke:#fff}
+.approval-social-icon.active[data-channel="Facebook"]{background:#1877f2;border-color:transparent}
+.approval-social-icon.active[data-channel="Facebook"] svg{fill:#fff}
+/* ═══ Passos numerados premium — modal/form de demandas ═══ */
+#aDemandModal .modal{counter-reset:fldstep;border-radius:24px!important;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),var(--card)!important;box-shadow:0 28px 80px rgba(0,0,0,.32)!important;max-height:92vh;overflow-y:auto}
+#aDemandModal .fg2>label{display:flex;align-items:center;gap:7px}
+#aDemandModal .fg2>label::before{
+  counter-increment:fldstep;content:counter(fldstep);
+  min-width:19px;height:19px;border-radius:7px;display:inline-grid;place-items:center;
+  background:linear-gradient(135deg,var(--orange),#ffb36f);color:#fff;
+  font-size:10px;font-weight:950;letter-spacing:0;
+  box-shadow:0 5px 12px rgba(232,84,26,.22);
+}
+#demFormWrap{counter-reset:fldstep;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),var(--card2)}
+#demFormWrap .fg2>label{display:flex;align-items:center;gap:7px}
+#demFormWrap .fg2>label::before{
+  counter-increment:fldstep;content:counter(fldstep);
+  min-width:19px;height:19px;border-radius:7px;display:inline-grid;place-items:center;
+  background:linear-gradient(135deg,var(--orange),#ffb36f);color:#fff;
+  font-size:10px;font-weight:950;
+  box-shadow:0 5px 12px rgba(232,84,26,.22);
+}
+
 @media(max-width:760px){#gerarAprovacaoModal .modal{max-width:96vw!important;max-height:92vh;overflow:auto}.approval-modern-head{padding:18px 15px}.approval-modern-shell{padding:16px 14px}.approval-choice-grid,.approval-meta-grid,.approval-date-row{grid-template-columns:1fr}.approval-social-icon{width:52px;height:48px}.approval-social-icons{padding-bottom:18px}.modal-btns{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--border);padding-top:10px}}
 
 /* Dashboard robusto e responsivo */
@@ -7505,9 +7580,52 @@ body.light-theme #gerarAprovacaoModal .modal{
     };
   }
 
-  // Dashboard consolidado: este patch mantém apenas o modal moderno de aprovação.
-  function ensureDashboardLayoutFixed(){}
-  function renderDashboardCRMSafe(){}
+  // Dashboard robusto: renderiza cada bloco isoladamente para um erro não travar o restante.
+  function filterRange(){ const f=typeof dashFilters==='function'?dashFilters():{}; const now=new Date(); const start=f.from||`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`; const end=f.to||new Date(now.getFullYear(),now.getMonth()+1,0).toISOString().slice(0,10); return {from:start,to:end,cliente:f.cliente||''}; }
+  function dateInRange(v,from,to){ if(!v) return false; const s=String(v).slice(0,10); return (!from||s>=from)&&(!to||s<=to); }
+  function clientCreated(c){ return String(c.criadoEm||c.dataCadastro||c.createdAt||c.dataEntrada||c.inicio||'').slice(0,10); }
+  function clientExit(c){ return String(c.dataSaida||c.dataInativacao||c.encerradoEm||c.canceladoEm||c.contratoFim||'').slice(0,10); }
+  function ensureDashboardLayoutFixed(){
+    const dash=$('a-dash'); if(!dash) return;
+    const crm=$('a-dash-crm'); const ai=$('dashboardAiCard');
+    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div>`);
+    const oldBtn=$('btnToggleFinanceBlur'); if(oldBtn) oldBtn.style.display='none';
+    const aiBtn=$('btnToggleDashAI'); if(ai&&aiBtn&&!ai.querySelector('#btnToggleDashAI')){ const actions=ai.querySelector('.dash-ai-actions')||ai; actions.insertBefore(aiBtn, actions.firstChild); }
+    const crmG2=crm?.querySelector('.g2'); if(crmG2 && !$('dashboardVisualCharts')) crmG2.insertAdjacentHTML('afterend',`<div class="dashboard-chart-grid" id="dashboardVisualCharts"><div class="dashboard-extra-chart"><div class="chart-title"><span>Entrada vs saída de clientes</span></div><div id="chartClientesEntradaSaida"></div><div class="chart-sub">Entradas usam data de cadastro. Saídas usam data de saída/inativação/encerramento.</div></div><div class="dashboard-extra-chart"><div class="chart-title"><span>Produção de materiais</span></div><div id="chartProducaoMateriaisPizza"></div><div class="chart-sub">Materiais em Aguardando aprovação, Aguardando cliente e Concluído entram como finalizados.</div></div></div>`);
+    if(!$('dashboardBirthdaysPeriod')) dash.insertAdjacentHTML('beforeend',`<div class="card dashboard-birthdays-card" id="dashboardBirthdaysPeriod"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎂 Aniversariantes do período</div></div><div id="dashboardBirthdaysList"></div></div>`);
+    const b=$('dashboardBirthdaysPeriod'); if(ai&&b){ dash.appendChild(b); dash.appendChild(ai); }
+  }
+  function renderClientesEntradaSaidaFixed(){ const box=$('chartClientesEntradaSaida'); if(!box)return; const f=filterRange(); const clients=(window.DB?.clients||[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente); const entradas=clients.filter(c=>dateInRange(clientCreated(c),f.from,f.to)).length; const saidas=clients.filter(c=>norm(c.status).includes('inativo')&&dateInRange(clientExit(c),f.from,f.to)).length; const max=Math.max(entradas,saidas,1); box.innerHTML=`<div class="mini-bar-row entrada"><div class="mini-bar-label">Entradas</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${Math.max(3,entradas/max*100)}%"></div></div><div class="mini-bar-value">${entradas}</div></div><div class="mini-bar-row saida"><div class="mini-bar-label">Saídas</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${Math.max(3,saidas/max*100)}%"></div></div><div class="mini-bar-value">${saidas}</div></div>`; }
+  function renderProducaoPieFixed(){ const box=$('chartProducaoMateriaisPizza'); if(!box)return; const f=typeof dashFilters==='function'?dashFilters():{}; const all=allDemands().filter(d=>!f.cliente||String(d.cliente||'')===f.cliente); const pubs=all.filter(d=>typeof isPublicacaoDemanda==='function'?isPublicacaoDemanda(d):true); const concl=(typeof dashboardFinalizedDemandList==='function'?dashboardFinalizedDemandList(pubs):pubs.filter(d=>typeof demandaFinalizadaParaIndicador==='function'?demandaFinalizadaParaIndicador(d):false)).length; const mes=(f.from||'').slice(0,7)||new Date().toISOString().slice(0,7); const metas=(window.DB?.metasAgencia||[]).filter(m=>String(m.mes||'').slice(0,7)===mes && (!f.cliente||String(m.cliente||m.clienteNome||'')===f.cliente)); const meta=metas.reduce((a,m)=>a+(+m.metaPosts||0),0); const total=meta||Math.max(concl,1); const pct=Math.min(100,Math.round(concl/total*100)); const deg=Math.round(pct*3.6); box.innerHTML=`<div class="pie-wrap"><div class="pie-donut" style="--pie-deg:${deg}deg"><strong>${pct}%</strong></div><div class="pie-legend"><span><b>${concl}</b> materiais concluídos no período</span><span><b>${meta||'Sem meta definida'}</b> meta de posts do mês</span><span><b>${Math.max((meta||0)-concl,0)}</b> restantes quando há meta</span></div></div>`; }
+  function parseDM(v){ const m=String(v||'').match(/(\d{1,2})[\/\-.](\d{1,2})/); return m?{d:+m[1],m:+m[2],label:String(m[1]).padStart(2,'0')+'/'+String(m[2]).padStart(2,'0')}:null; }
+  function annualDateInRange(day,month,from,to){ const a=new Date(from+'T00:00:00'), b=new Date(to+'T00:00:00'); if(isNaN(a)||isNaN(b))return false; for(let y=a.getFullYear();y<=b.getFullYear();y++){const d=new Date(y,month-1,day); if(d>=a&&d<=b)return true;} return false; }
+  function daysFromToday(day,month){ const today=new Date(); today.setHours(0,0,0,0); let d=new Date(today.getFullYear(),month-1,day); d.setHours(0,0,0,0); if(d<today)d=new Date(today.getFullYear()+1,month-1,day); return Math.round((d-today)/86400000); }
+  function renderBirthdaysFixed(){ const box=$('dashboardBirthdaysList'); if(!box)return; const f=filterRange(); const rows=[]; (window.DB?.clients||[]).forEach(c=>{ if(f.cliente&&String(c.nome||'')!==f.cliente)return; const emp=parseDM(c.anivEmp); if(emp&&annualDateInRange(emp.d,emp.m,f.from,f.to)) rows.push({tipo:'Empresa',nome:c.nome,cliente:c.nome,data:emp.label,dias:daysFromToday(emp.d,emp.m)}); String(c.colabs||c.colaboradores||'').split(/\n|\|/).forEach(line=>{ const m=parseDM(line); if(!m)return; const nome=String(line).replace(/(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.]\d{2,4})?/,'').replace(/[,;:\-–—]+/g,' ').trim()||'Colaborador'; if(annualDateInRange(m.d,m.m,f.from,f.to)) rows.push({tipo:'Colaborador',nome,cliente:c.nome,data:m.label,dias:daysFromToday(m.d,m.m)}); }); }); rows.sort((a,b)=>a.dias-b.dias); box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>`<div class="birthday-item-dash"><strong>${esc(r.tipo==='Empresa'?'🎂':'🎉')} ${esc(r.nome)}</strong><small>${esc(r.cliente)} • ${esc(r.data)} • ${r.dias===0?'hoje':r.dias+' dia(s)'}</small></div>`).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período filtrado.</div>'; }
+  function renderDashboardCRMSafe(){
+    ensureDashboardLayoutFixed();
+    const el=$('crmKpis');
+    try{
+      if(el){ const serv=typeof dashboardServiceList==='function'?dashboardServiceList(window.DB?.servicos||[]):(window.DB?.servicos||[]); const ativos360=typeof activeMarketingClients==='function'&&typeof dashboardClientList==='function'?dashboardClientList(activeMarketingClients()):[]; const fat360=ativos360.reduce((a,c)=>a+(+c.valor||0),0); const fatServ=serv.reduce((a,s)=>a+(+s.valorTotal||+s.valor||0),0); const recebido=serv.reduce((a,s)=>a+(typeof totalPagoServico==='function'?totalPagoServico(s):0),0); const ticket360=ativos360.length?fat360/ativos360.length:0; const acessos=(typeof dashboardLoginList==='function'?dashboardLoginList(window.DB?.loginLogs||[]):[]).length; el.innerHTML=`<div class="crm-card"><div class="label">Faturamento total</div><div class="value finance-sensitive" style="color:var(--green)">${typeof moedaBR==='function'?moedaBR(fat360+fatServ):fat360+fatServ}</div><div class="sub">360º + serviços avulsos no filtro</div></div><div class="crm-card"><div class="label">Recebido em serviços</div><div class="value finance-sensitive" style="color:var(--orange)">${typeof moedaBR==='function'?moedaBR(recebido):recebido}</div><div class="sub">pagamentos registrados</div></div><div class="crm-card"><div class="label">Ticket médio 360º</div><div class="value finance-sensitive" style="color:var(--blue)">${typeof moedaBR==='function'?moedaBR(ticket360):ticket360}</div><div class="sub">${ativos360.length} cliente(s) ativo(s)</div></div><div class="crm-card" onclick="openAcessosDashboardModal&&openAcessosDashboardModal()" style="cursor:pointer"><div class="label">Acessos no período</div><div class="value">${acessos}</div><div class="sub">clique para ver clientes/equipe</div></div>`; }
+    }catch(e){ if(el) el.innerHTML='<div class="dashboard-error-note">Erro ao carregar indicadores financeiros: '+esc(e.message)+'</div>'; console.warn(e); }
+    const concl = typeof dashboardFinalizedDemandList==='function'?dashboardFinalizedDemandList(allDemands()):allDemands();
+    try{ if(typeof renderLineChartProdCliente==='function') renderLineChartProdCliente(concl); }catch(e){ const b=$('chartProdMesCliente'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar produções por cliente: '+esc(e.message)+'</div>'; console.warn(e); }
+    try{ if(typeof renderBarChartTipoDia==='function') renderBarChartTipoDia(concl); }catch(e){ const b=$('chartProdTipoDia'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar produções por tipo: '+esc(e.message)+'</div>'; console.warn(e); }
+    try{ if(typeof renderTicketServico==='function') renderTicketServico(); }catch(e){ const b=$('ticketServicoBox'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar ticket médio: '+esc(e.message)+'</div>'; console.warn(e); }
+    try{ renderClientesEntradaSaidaFixed(); renderProducaoPieFixed(); renderBirthdaysFixed(); }catch(e){ console.warn(e); }
+    try{ if(typeof applyDashboardPrivacyState==='function') applyDashboardPrivacyState(); }catch(e){}
+  }
+  window.renderDashboardCRM = function(){ renderDashboardCRMSafe(); };
+  window.refreshDashboardVisuals = function(){ ensureDashboardLayoutFixed(); renderClientesEntradaSaidaFixed(); renderProducaoPieFixed(); renderBirthdaysFixed(); try{ if(typeof applyDashboardPrivacyState==='function')applyDashboardPrivacyState(); }catch(e){} };
+  const oldDash = window._renderDashAdminInterna;
+  if(oldDash && !window.__dashboardRescueFinal){
+    window.__dashboardRescueFinal = true;
+    window._renderDashAdminInterna = function(){
+      let r;
+      try{ r = oldDash.apply(this, arguments); }catch(e){ console.error('Dashboard interrompido; aplicando renderização de resgate:', e); const k=$('a-dash-kpis'); if(k&&!k.innerHTML) k.innerHTML='<div class="dashboard-error-note">O dashboard encontrou erro nos indicadores principais. Recarregue os dados ou confira o console.</div>'; }
+      try{ renderDashboardCRMSafe(); if(typeof renderDashboardAIAnalises==='function') renderDashboardAIAnalises(); }catch(e){ console.warn(e); }
+      return r;
+    };
+  }
   document.addEventListener('change', e=>{ if(e.target && ['aprovTipoPreview','aprovUnifiedData','aprovUnifiedHora','aprovMetaFormato'].includes(e.target.id)) setTimeout(updateApprovalDynamicFields,20); });
   setTimeout(()=>{ ensureModernApprovalControls(); ensureDashboardLayoutFixed(); renderDashboardCRMSafe(); }, 1000);
 })();
@@ -7595,8 +7713,207 @@ body.light-theme #gerarAprovacaoModal .modal{
 
 <script id="dashboard-data-fallback-final-js">
 (function(){
-  // Neutralizado: o dashboard agora tem um único dono em dashboard-final-fix-js.
-  window.__dashboardDataFallbackFinalNeutralized = true;
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  const norm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const isoDate = d => {
+    if(!d) return '';
+    const s = String(d).trim();
+    if(!s) return '';
+    if(/^\d{2}\/\d{2}\/\d{4}/.test(s)){
+      const m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
+    }
+    if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+    const dt = new Date(s);
+    if(!isNaN(dt.getTime())) return dt.toISOString().slice(0,10);
+    return '';
+  };
+  const idDate = d => {
+    const n = Number(d && d.id);
+    if(n > 1000000000000){ try { return new Date(n).toISOString().slice(0,10); } catch(e){} }
+    return '';
+  };
+  function filterRange(){
+    const f = (typeof window.dashFilters === 'function') ? window.dashFilters() : {};
+    return { cliente: f.cliente || '', from: f.from || '', to: f.to || '' };
+  }
+  function dateInRange(date, from, to){
+    const ds = isoDate(date);
+    if(!ds) return false;
+    if(from && ds < from) return false;
+    if(to && ds > to) return false;
+    return true;
+  }
+  function allDemands(){ return [...(window.DB?.demands || []), ...(window.DB?.clientDemands || [])]; }
+  function isExcludedDemand(d){
+    const s = norm([d.arquivada, d.excluida, d.removida, d.deletada, d.cancelada, d.status].join(' '));
+    return s.includes('excluid') || s.includes('removid') || s.includes('deletad') || s.includes('cancelad');
+  }
+  function statusOf(d){ return d.status_producao || d.lista_trello || d.status || d.etapa || ''; }
+  function finalizedStatus(d){
+    const s = norm(statusOf(d));
+    return s.includes('conclu') || s.includes('finaliz') || s.includes('aguardando aprov') || s.includes('aguardando cliente') || s.includes('validacao') || s.includes('validação');
+  }
+  function publicationDemand(d){
+    if(typeof window.isPublicacaoDemanda === 'function') return window.isPublicacaoDemanda(d);
+    const v = norm([d.publicacao, d.ePublicacao, d.isPublicacao, d.tipoPublicacao].join(' '));
+    return v.includes('sim') || v.includes('true') || v.includes('public');
+  }
+  function dashboardCompletionDate(d){
+    const candidates = [
+      d.dataFinalizacaoProducao, d.dataAguardandoAprovacao, d.dataConclusao,
+      d.concluidoEm, d.finalizadoEm, d.aprovadoEm, d.updatedAt, d.atualizadoEm,
+      d.dataAtualizacao, d.data, d.prazo, d.criadoEm, d.createdAt, d.dataCriacao,
+      idDate(d)
+    ];
+    for(const c of candidates){ const v = isoDate(c); if(v) return v; }
+    const f = filterRange();
+    return f.from || new Date().toISOString().slice(0,10);
+  }
+  window.dashboardCompletionDate = dashboardCompletionDate;
+  window.demFinishDateRef = function(d){ return dashboardCompletionDate(d); };
+  window.demDateRef = function(d){ return dashboardCompletionDate(d); };
+  window.demBucketRef = function(d, mode){ const ref = dashboardCompletionDate(d); return mode === 'day' ? ref : ref.slice(0,7); };
+  window.dashboardFinalizedDemandList = function(list){
+    const f = filterRange();
+    return (list || []).filter(d => {
+      if(!d || isExcludedDemand(d)) return false;
+      if(f.cliente && String(d.cliente || '') !== f.cliente) return false;
+      if(!finalizedStatus(d)) return false;
+      return dateInRange(dashboardCompletionDate(d), f.from, f.to);
+    });
+  };
+  window.prodConcluidas = function(){ return window.dashboardFinalizedDemandList(allDemands()); };
+
+  function ensureDashboardBlocks(){
+    const dash = $('a-dash');
+    const crm = $('a-dash-crm');
+    if(!dash || !crm) return;
+    const oldClientTable = $('dashClientTable');
+    if(oldClientTable){ const card = oldClientTable.closest('.card'); if(card) card.remove(); }
+    const grid = crm.querySelector('.g2') || crm;
+    if(!$('#dashboardVisualCharts')){
+      grid.insertAdjacentHTML('afterend', `<div class="dashboard-chart-grid" id="dashboardVisualCharts">
+        <div class="dashboard-extra-chart"><div class="chart-title"><span>Entrada vs saída de clientes</span></div><div id="chartClientesEntradaSaida"></div><div class="chart-sub">Entradas usam data de cadastro. Saídas usam data de inativação/encerramento quando existir.</div></div>
+        <div class="dashboard-extra-chart"><div class="chart-title"><span>Produção de materiais</span></div><div id="chartProducaoMateriaisPizza"></div><div class="chart-sub">Conta materiais em Aguardando aprovação, Aguardando cliente e Concluído. Demandas antigas sem data operacional usam prazo/criação como fallback.</div></div>
+      </div>`);
+    }
+    const ai = $('dashboardAiCard');
+    if(!$('#dashboardBirthdaysPeriod')) dash.insertAdjacentHTML('beforeend', `<div class="card dashboard-birthdays-card" id="dashboardBirthdaysPeriod"><div class="ct"><div class="ct-left"><div class="ctd"></div>Aniversariantes do período</div></div><div id="dashboardBirthdaysList"></div></div>`);
+    const birthday = $('dashboardBirthdaysPeriod');
+    if(ai && birthday){ dash.appendChild(birthday); dash.appendChild(ai); }
+  }
+  function chartColor(i){ return (typeof window.chartColor === 'function') ? window.chartColor(i) : ['#e8541a','#4a9eff','#2ecc71','#f1c40f','#9b59b6','#e74c3c'][i%6]; }
+  function fmtBRDate(iso){ return iso ? `${iso.slice(8,10)}/${iso.slice(5,7)}/${iso.slice(0,4)}` : 'sem data'; }
+  function bucketItems(){
+    const f = filterRange();
+    if(f.from || f.to){
+      const out=[];
+      const start = f.from ? new Date(f.from+'T00:00:00') : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      const end = f.to ? new Date(f.to+'T00:00:00') : new Date();
+      if(!isNaN(start) && !isNaN(end) && start <= end){
+        let cur = new Date(start), guard = 0;
+        while(cur <= end && guard < 70){
+          out.push(`${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`);
+          cur.setDate(cur.getDate()+1); guard++;
+        }
+      }
+      if(out.length > 1) return { mode:'day', items:out };
+    }
+    if(typeof window.dashboardMonths === 'function') return { mode:'month', items: window.dashboardMonths() };
+    return { mode:'month', items: [] };
+  }
+  window.renderLineChartProdCliente = function(list){
+    const box = $('chartProdMesCliente');
+    const leg = $('legendProdMesCliente');
+    if(!box) return;
+    const baseList = (list && list.length) ? list : window.dashboardFinalizedDemandList(allDemands());
+    const listOk = (baseList || []).filter(d => finalizedStatus(d));
+    if(!listOk.length){
+      box.innerHTML = '<div class="crm-chart-empty">Sem produções finalizadas no período filtrado. Ajuste o período ou confira se as demandas têm status de aprovação/conclusão.</div>';
+      if(leg) leg.innerHTML = '';
+      return;
+    }
+    const buckets = bucketItems();
+    let labels = buckets.items.length ? buckets.items : [...new Set(listOk.map(d => buckets.mode === 'day' ? dashboardCompletionDate(d) : dashboardCompletionDate(d).slice(0,7)))].sort();
+    if(!labels.length) labels = [new Date().toISOString().slice(0,10)];
+    const totals = {};
+    listOk.forEach(d => { const c = String(d.cliente || 'Sem cliente').trim(); totals[c] = (totals[c] || 0) + 1; });
+    const clientes = Object.keys(totals).sort((a,b)=>(totals[b]||0)-(totals[a]||0)).slice(0,10);
+    const val = (c,b) => listOk.filter(d => String(d.cliente || 'Sem cliente').trim() === c && (buckets.mode === 'day' ? dashboardCompletionDate(d) : dashboardCompletionDate(d).slice(0,7)) === b).length;
+    const max = Math.max(1, ...clientes.flatMap(c => labels.map(b => val(c,b))));
+    const W=820,H=280,p=50,usableW=W-p*2;
+    const xFor=i => labels.length <= 1 ? W/2 : p + i * usableW / (labels.length - 1);
+    const yFor=v => H-p-(v/max)*(H-p*2);
+    const tickStep = Math.max(1, Math.ceil(labels.length/12));
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Produções por período por cliente">`;
+    svg += `<line class="axis-line" x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}"/>`;
+    labels.forEach((b,i) => { const x=xFor(i); const lab=buckets.mode === 'day' ? b.slice(8) : b.slice(5); svg += `<line x1="${x}" y1="${p}" x2="${x}" y2="${H-p}" stroke="rgba(140,120,100,.09)"/>${(i%tickStep===0||i===labels.length-1)?`<text class="chart-label" x="${x}" y="${H-14}" text-anchor="middle">${lab}</text>`:''}`; });
+    clientes.forEach((c,ci)=>{
+      const pts = labels.map((b,i)=>[xFor(i), yFor(val(c,b)), val(c,b), b]);
+      const color=chartColor(ci), safe=esc(c), total=totals[c]||0;
+      svg += `<polyline class="chart-clickable" data-series="${safe}" data-msg="${safe}: ${total} produção(ões)" points="${pts.map(pt=>pt[0]+','+pt[1]).join(' ')}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      svg += pts.map(pt=>`<g class="chart-clickable" data-series="${safe}" data-msg="${safe}: ${pt[2]} em ${fmtBRDate(buckets.mode==='day'?pt[3]:pt[3]+'-01')}"><circle cx="${pt[0]}" cy="${pt[1]}" r="${pt[2]>0?6:3.8}" fill="${color}" stroke="var(--card)" stroke-width="2"></circle>${pt[2]>0?`<text class="chart-value-label" x="${pt[0]+8}" y="${pt[1]-6}" text-anchor="start">${pt[2]}</text>`:''}</g>`).join('');
+    });
+    svg += '</svg>'; box.innerHTML = svg;
+    if(typeof window.dashToggleSeries === 'function') box.querySelectorAll('[data-series]').forEach(el=>el.addEventListener('click',function(){ window.dashToggleSeries(this,this.dataset.series,this.getAttribute('data-msg')||this.dataset.series); }));
+    if(leg){ leg.innerHTML = clientes.map((c,i)=>`<span data-series="${esc(c)}" data-msg="${esc(c)}: ${totals[c]||0} produção(ões)"><i class="crm-dot" style="background:${chartColor(i)}"></i>${esc(c)}</span>`).join('') + '<div class="chart-hint">Clique em linha, ponto ou legenda para destacar.</div>'; if(typeof window.dashToggleSeries === 'function') leg.querySelectorAll('[data-series]').forEach(el=>el.addEventListener('click',function(){ window.dashToggleSeries(this,this.dataset.series,this.getAttribute('data-msg')||this.dataset.series); })); }
+  };
+  window.renderBarChartTipoDia = function(list){
+    const box = $('chartProdTipoDia'); const leg = $('legendProdTipoDia'); if(!box) return;
+    const listOk = ((list && list.length) ? list : window.dashboardFinalizedDemandList(allDemands())).filter(d => finalizedStatus(d));
+    const days = [...new Set(listOk.map(d => dashboardCompletionDate(d)).filter(Boolean))].sort().slice(-14);
+    const tipos = [...new Set(listOk.map(d => String(d.tipo || d.tipoDemanda || 'Outro')).filter(Boolean))].slice(0,8);
+    if(!days.length || !tipos.length){ box.innerHTML='<div class="crm-chart-empty">Sem dados por tipo no período filtrado.</div>'; if(leg) leg.innerHTML=''; return; }
+    const max = Math.max(1, ...days.map(day => listOk.filter(d => dashboardCompletionDate(d) === day).length));
+    const W=760,H=260,p=44,bw=(W-p*2)/(days.length||1);
+    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Produções por tipo de serviço por dia">`;
+    svg += `<line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="rgba(140,120,100,.18)"/>`;
+    days.forEach((day,di)=>{ let y=H-p; const total=listOk.filter(d=>dashboardCompletionDate(d)===day).length; tipos.forEach((t,ti)=>{ const q=listOk.filter(d=>dashboardCompletionDate(d)===day && String(d.tipo || d.tipoDemanda || 'Outro')===t).length; const h=(q/max)*(H-p*2); if(q){ const msg=`${t}: ${q} em ${fmtBRDate(day)}`; svg+=`<rect class="chart-clickable" data-series="${esc(t)}" data-msg="${esc(msg)}" x="${p+di*bw+5}" y="${y-h}" width="${Math.max(5,bw-10)}" height="${h}" fill="${chartColor(ti)}"></rect>`; y-=h; }}); if(total) svg+=`<text class="chart-value-label" x="${p+di*bw+bw/2}" y="${Math.max(20,y-8)}" text-anchor="middle">${total}</text>`; svg+=`<text class="chart-label" x="${p+di*bw+bw/2}" y="${H-12}" text-anchor="middle">${day.slice(8)}</text>`; });
+    svg+='</svg>'; box.innerHTML=svg;
+    if(typeof window.dashToggleSeries === 'function') box.querySelectorAll('[data-series]').forEach(el=>el.addEventListener('click',function(){ window.dashToggleSeries(this,this.dataset.series,this.getAttribute('data-msg')||this.dataset.series); }));
+    if(leg){ leg.innerHTML = tipos.map((t,i)=>`<span data-series="${esc(t)}" data-msg="${esc(t)}"><i class="crm-dot" style="background:${chartColor(i)}"></i>${esc(t)}</span>`).join('') + '<div class="chart-hint">Clique em uma barra ou legenda para destacar.</div>'; if(typeof window.dashToggleSeries === 'function') leg.querySelectorAll('[data-series]').forEach(el=>el.addEventListener('click',function(){ window.dashToggleSeries(this,this.dataset.series,this.getAttribute('data-msg')||this.dataset.series); })); }
+  };
+  function renderExtraCharts(){
+    ensureDashboardBlocks();
+    const f = filterRange();
+    const list = window.dashboardFinalizedDemandList(allDemands());
+    try{ window.renderLineChartProdCliente(list); }catch(e){ const b=$('chartProdMesCliente'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar produções por cliente: '+esc(e.message)+'</div>'; }
+    try{ window.renderBarChartTipoDia(list); }catch(e){ const b=$('chartProdTipoDia'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar produções por tipo: '+esc(e.message)+'</div>'; }
+    try{ if(typeof window.renderTicketServico === 'function') window.renderTicketServico(); }catch(e){ const b=$('ticketServicoBox'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar ticket médio: '+esc(e.message)+'</div>'; }
+    const pie=$('chartProducaoMateriaisPizza');
+    if(pie){
+      const pubs = allDemands().filter(d => (!f.cliente || String(d.cliente||'') === f.cliente) && publicationDemand(d));
+      const done = window.dashboardFinalizedDemandList(pubs).length;
+      const mes = (f.from || new Date().toISOString()).slice(0,7);
+      const meta = (window.DB?.metasAgencia || []).filter(m => String(m.mes||'').slice(0,7) === mes && (!f.cliente || String(m.cliente||m.clienteNome||'') === f.cliente)).reduce((a,m)=>a+(+m.metaPosts||0),0);
+      const base = meta || Math.max(done,1);
+      const pct = Math.min(100, Math.round(done/base*100));
+      pie.innerHTML = `<div class="pie-wrap"><div class="pie-donut" style="--pie-deg:${pct*3.6}deg"><strong>${pct}%</strong></div><div class="pie-legend"><span><b>${done}</b> materiais concluídos no período</span><span><b>${meta || 'Sem meta definida'}</b> meta de posts do mês</span><span><b>${Math.max((meta||0)-done,0)}</b> restantes quando há meta</span></div></div>`;
+    }
+    const birth=$('dashboardBirthdaysList');
+    if(birth && typeof window.renderBirthdaysFixed === 'function') { try{ window.renderBirthdaysFixed(); }catch(e){} }
+  }
+  const oldCRM = window.renderDashboardCRM;
+  window.renderDashboardCRM = function(){
+    try{ if(oldCRM) oldCRM.apply(this, arguments); }catch(e){ console.warn('renderDashboardCRM original falhou:', e); }
+    renderExtraCharts();
+    try{ if(typeof window.applyDashboardPrivacyState === 'function') window.applyDashboardPrivacyState(); }catch(e){}
+  };
+  const oldDash = window._renderDashAdminInterna;
+  if(oldDash && !window.__dashboardDataFallbackFinal){
+    window.__dashboardDataFallbackFinal = true;
+    window._renderDashAdminInterna = function(){
+      let r;
+      try{ r = oldDash.apply(this, arguments); }catch(e){ console.error('Dashboard principal falhou:', e); }
+      setTimeout(renderExtraCharts, 30);
+      return r;
+    };
+  }
+  window.refreshDashboardVisuals = function(){ renderExtraCharts(); };
+  document.addEventListener('change', e => { if(e.target && ['dashCliente','dashFrom','dashTo'].includes(e.target.id)) setTimeout(renderExtraCharts,80); });
+  setTimeout(renderExtraCharts, 900);
 })();
 </script>
 
@@ -7672,7 +7989,6 @@ body.light-theme #gerarAprovacaoModal .modal{
     const dash=$('a-dash'), crm=$('a-dash-crm'); if(!dash || !crm) return;
     document.querySelectorAll('#dashboardVisualCharts').forEach((el,i)=>{ if(i>0) el.remove(); });
     document.querySelectorAll('#dashboardBirthdaysPeriod').forEach((el,i)=>{ if(i>0) el.remove(); });
-    ['chartClientesEntradaSaida','chartProducaoMateriaisPizza','dashboardBirthdaysList'].forEach(id=>{ document.querySelectorAll('#'+id).forEach((el,i)=>{ if(i>0){ const host=el.closest('#dashboardVisualCharts,#dashboardBirthdaysPeriod'); if(host) host.remove(); else el.remove(); } }); });
     const oldTbl=$('dashClientTable'); if(oldTbl){ const card=oldTbl.closest('.card'); if(card) card.remove(); }
     const privacy=dash.querySelector('.dashboard-privacy-actions'); if(privacy) privacy.style.display='none';
     if(!$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin', `<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div class="dashboard-final-note">Visão do período filtrado. O botão fica junto desta área.</div></div><button class="btn-edit" onclick="toggleDashboardFinancialBlur&&toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div>`);
@@ -7748,12 +8064,12 @@ body.light-theme #gerarAprovacaoModal .modal{
   window.renderTicketServico = renderTicket;
   function renderClientFlow(){
     const box=$('chartClientesEntradaSaida'); if(!box) return; const f=filterRange(); const clients=(window.DB?.clients||[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente);
-    const created=c=>isoDate(c.criadoEm||c.dataCadastro||c.createdAt||c.dataEntrada||c.inicio); const exited=c=>isoDate(c.dataSaida||c.dataInativacao||c.encerradoEm||c.canceladoEm||c.contratoFim);
+    const created=c=>isoDate(c.criadoEm||c.dataCadastro||c.createdAt||c.dataEntrada||c.inicio||c.contratoIni); const exited=c=>isoDate(c.dataSaida||c.dataInativacao||c.encerradoEm||c.canceladoEm||c.contratoFim);
     const ent=clients.filter(c=>inRange(created(c),f.from,f.to)).length; const sai=clients.filter(c=>norm(c.status).includes('inativo')&&inRange(exited(c),f.from,f.to)).length; const max=Math.max(1,ent,sai);
     box.innerHTML=`<div class="dash-mini-bars"><div class="dash-mini-bar"><div class="dash-mini-label">Entradas</div><div class="dash-mini-track"><div class="dash-mini-fill" style="width:${Math.max(3,ent/max*100)}%"></div></div><div class="dash-mini-value">${ent}</div></div><div class="dash-mini-bar saida"><div class="dash-mini-label">Saídas</div><div class="dash-mini-track"><div class="dash-mini-fill" style="width:${Math.max(3,sai/max*100)}%"></div></div><div class="dash-mini-value">${sai}</div></div></div>`;
   }
   function renderProductionPie(){
-    const box=$('chartProducaoMateriaisPizza'); if(!box) return; const f=filterRange(); const pubs=allDemands().filter(d=>(!f.cliente||String(d.cliente||'')===f.cliente)&&isPublication(d)); const done=finalizedList(pubs).length; const mes=(f.from||new Date().toISOString()).slice(0,7); const meta=(window.DB?.metasAgencia||[]).filter(m=>String(m.mes||'').slice(0,7)===mes && (!f.cliente||String(m.cliente||m.clienteNome||'')===f.cliente)).reduce((a,m)=>a+(+m.metaPosts||0),0); const base=meta||Math.max(1,done); const pct=Math.min(100,Math.round(done/base*100));
+    const box=$('chartProducaoMateriaisPizza'); if(!box) return; const f=filterRange(); const pubs=allDemands().filter(d=>(!f.cliente||String(d.cliente||'')===f.cliente)&&isPublication(d)); const done=finalizedList(pubs).length; const mes=(f.from||new Date().toISOString()).slice(0,7); const cliId=f.cliente?String(((window.DB?.clients||[]).find(c=>String(c.nome||'')===f.cliente)||{}).id||''):''; const meta=(window.DB?.metasAgencia||[]).filter(m=>String(m.mes||'').slice(0,7)===mes && (!f.cliente||String(m.cliente||m.clienteNome||'')===f.cliente||(cliId&&String(m.clienteId||'')===cliId))).reduce((a,m)=>a+(+m.metaPosts||0),0); const base=meta||Math.max(1,done); const pct=Math.min(100,Math.round(done/base*100));
     box.innerHTML=`<div class="dash-pie-wrap"><div class="dash-pie" style="--pie-deg:${pct*3.6}deg"><strong>${pct}%</strong></div><div class="dash-pie-legend"><span><b>${done}</b> materiais concluídos</span><span><b>${meta||'Sem meta definida'}</b> meta do mês</span><span><b>${Math.max((meta||0)-done,0)}</b> restantes quando há meta</span></div></div>`;
   }
   function parseDM(v){ const m=String(v||'').match(/(\d{1,2})[\/.-](\d{1,2})/); return m?{d:+m[1],m:+m[2],label:String(m[1]).padStart(2,'0')+'/'+String(m[2]).padStart(2,'0')}:null; }
