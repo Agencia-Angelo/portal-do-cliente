@@ -7103,5 +7103,183 @@ body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:
 .dashboard-recent-grid>.card{min-width:0}
 @media(max-width:860px){.dashboard-recent-grid{grid-template-columns:1fr!important}}
 </style>
+
+
+
+<script id="meta-strict-client-patch">
+(function(){
+  const $ = id => document.getElementById(id);
+  const norm = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const esc = v => String(v??'').replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const selectedValues = id => { const el=$(id); return el ? Array.from(el.selectedOptions).map(o=>o.value) : []; };
+
+  function metaClientHasConnectedChannel(cliente){
+    const cn = norm(cliente);
+    return (window.DB?.metaCanais||[]).some(c => {
+      if(norm(c.cliente)!==cn) return false;
+      const st = norm(c.status);
+      const okStatus = !st || st.includes('conect') || st.includes('ativo');
+      return okStatus && String(c.instagramBusinessId||c.igUserId||'').trim() && String(c.accessToken||'').trim();
+    });
+  }
+
+  function currentAprovClient(){
+    const demId = String($('aprovDemandaId')?.value||'');
+    const d = [...(window.DB?.demands||[]), ...(window.DB?.clientDemands||[])].find(x=>String(x.id)===demId);
+    return d?.cliente || '';
+  }
+
+  function ensureMetaStrictFields(){
+    const fields = $('aprovMetaFields');
+    if(fields && !$('aprovMetaSafeInfo')){
+      const summary = $('aprovMetaSummary')?.closest('.fg2');
+      const html = `<div class="fg2" id="aprovMetaSafeRow"><div id="aprovMetaSafeInfo" style="font-size:11px;color:var(--muted);line-height:1.45">Verificando canal Meta do cliente.</div></div>`;
+      if(summary) summary.insertAdjacentHTML('beforebegin', html); else fields.insertAdjacentHTML('beforeend', html);
+    }
+
+    const pubModal = $('metaPublicacaoModal');
+    if(pubModal && !$('metaPubSafeInfo')){
+      const target = $('metaPubArquivoUrl')?.closest('.fg2') || $('metaPubObs')?.closest('.fg2');
+      const html = `<div class="fg2" id="metaPubSafeRow"><div id="metaPubSafeInfo" style="font-size:11px;color:var(--muted);line-height:1.45">Para publicar, o cliente precisa ter canal Meta conectado.</div></div>`;
+      if(target) target.insertAdjacentHTML('afterend', html); else pubModal.querySelector('.modal')?.insertAdjacentHTML('beforeend', html);
+      $('metaPubCliente')?.addEventListener('change', updateMetaPubSafeInfo);
+      $('metaPubStatus')?.addEventListener('change', updateMetaPubSafeInfo);
+    }
+  }
+
+  function updateMetaSafeInfo(){
+    ensureMetaStrictFields();
+    const info = $('aprovMetaSafeInfo');
+    if(!info) return;
+    const cliente = currentAprovClient();
+    const has = metaClientHasConnectedChannel(cliente);
+    if(has){
+      info.innerHTML = `Canal Meta conectado para <strong>${esc(cliente||'cliente')}</strong>. A publicação usará somente as credenciais desse cliente.`;
+      info.style.color = 'var(--green)';
+    }else{
+      info.innerHTML = `Bloqueio de segurança: <strong>${esc(cliente||'cliente')}</strong> não tem canal Meta conectado. Conecte o canal em <strong>Publicações Meta → Canais conectados</strong> antes de gerar uma aprovação com publicação automática.`;
+      info.style.color = 'var(--red)';
+    }
+  }
+
+  function updateMetaPubSafeInfo(){
+    ensureMetaStrictFields();
+    const info = $('metaPubSafeInfo');
+    if(!info) return;
+    const cliente = $('metaPubCliente')?.value || '';
+    const has = metaClientHasConnectedChannel(cliente);
+    if(has){
+      info.innerHTML = `Canal Meta conectado para <strong>${esc(cliente||'cliente')}</strong>.`;
+      info.style.color = 'var(--green)';
+    }else{
+      info.innerHTML = `Cliente sem canal Meta conectado. Publicações em fila/agendadas serão bloqueadas até conectar o canal do cliente.`;
+      info.style.color = 'var(--red)';
+    }
+  }
+
+  const oldToggleAprovMetaFields = window.toggleAprovMetaFields;
+  window.toggleAprovMetaFields = function(){
+    const r = oldToggleAprovMetaFields ? oldToggleAprovMetaFields.apply(this, arguments) : undefined;
+    setTimeout(updateMetaSafeInfo, 20);
+    return r;
+  };
+
+  const oldGetAprovMetaPayload = window.getAprovMetaPayload;
+  window.getAprovMetaPayload = function(){
+    ensureMetaStrictFields();
+    const payload = oldGetAprovMetaPayload ? oldGetAprovMetaPayload.apply(this, arguments) : {publicarAutomaticamente:'NAO'};
+    if(String(payload.publicarAutomaticamente||'').toUpperCase()==='SIM'){
+      payload.usarContaTeste = 'NAO';
+    }
+    return payload;
+  };
+
+  const oldGerarLinkAprovacaoStrict = window.gerarLinkAprovacao;
+  if(oldGerarLinkAprovacaoStrict && !window.__metaStrictGerarPatch){
+    window.__metaStrictGerarPatch = true;
+    window.gerarLinkAprovacao = async function(){
+      ensureMetaStrictFields();
+      if($('aprovMetaAuto')?.checked){
+        updateMetaSafeInfo();
+        const cliente = currentAprovClient();
+        if(!metaClientHasConnectedChannel(cliente)){
+          showToast('⚠️ Este cliente não tem canal Meta conectado. Conecte o canal em Publicações Meta antes de publicar automaticamente.', 'var(--red)');
+          return;
+        }
+      }
+      return oldGerarLinkAprovacaoStrict.apply(this, arguments);
+    };
+  }
+
+  const oldOpenAprovModalStrict = window.abrirModalGerarAprovacao;
+  if(oldOpenAprovModalStrict && !window.__metaStrictOpenAprovPatch){
+    window.__metaStrictOpenAprovPatch = true;
+    window.abrirModalGerarAprovacao = async function(){
+      const r = await oldOpenAprovModalStrict.apply(this, arguments);
+      setTimeout(()=>{ ensureMetaStrictFields(); updateMetaSafeInfo(); }, 120);
+      return r;
+    };
+  }
+
+  const oldOpenMetaPublicacaoModalStrict = window.openMetaPublicacaoModal;
+  if(oldOpenMetaPublicacaoModalStrict && !window.__metaStrictOpenPubPatch){
+    window.__metaStrictOpenPubPatch = true;
+    window.openMetaPublicacaoModal = function(id){
+      const r = oldOpenMetaPublicacaoModalStrict.apply(this, arguments);
+      setTimeout(()=>{ ensureMetaStrictFields(); updateMetaPubSafeInfo(); }, 40);
+      return r;
+    };
+  }
+
+  window.saveMetaPublicacaoManual = async function(){
+    ensureMetaStrictFields();
+    const data = $('metaPubData')?.value || '';
+    const hora = $('metaPubHora')?.value || '09:00';
+    const cliente = $('metaPubCliente')?.value || '';
+    const status = $('metaPubStatus')?.value || 'Rascunho';
+    const statusPublicavel = ['Na fila de publicação','Agendado','Erro na publicação'].includes(status);
+    if(statusPublicavel && !metaClientHasConnectedChannel(cliente)){
+      showToast('⚠️ Cliente sem canal Meta conectado. Salve como Rascunho ou conecte o canal antes de colocar em fila/agendamento.', 'var(--red)');
+      return;
+    }
+    const row = {
+      id:$('metaPubId')?.value || nid(),
+      cliente,
+      canais:selectedValues('metaPubCanais').join(','),
+      formato:$('metaPubFormato')?.value || '',
+      status,
+      titulo:($('metaPubTitulo')?.value || '').trim(),
+      legenda:($('metaPubLegenda')?.value || '').trim(),
+      arquivoUrl:($('metaPubArquivoUrl')?.value || '').trim(),
+      dataPublicacao:data ? (data+'T'+hora) : '',
+      usarContaTeste:'NAO',
+      obs:($('metaPubObs')?.value || '').trim(),
+      criadoEm:new Date().toISOString()
+    };
+    showLoading('Salvando publicação Meta…');
+    try{
+      const r = await sheetsSave('Meta_Publicacoes', row, 'admin');
+      if(!r || r.ok===false) throw new Error(r?.msg || 'Erro');
+      const ix = (window.DB.metaPublicacoes||[]).findIndex(x=>String(x.id)===String(row.id));
+      if(ix>=0) window.DB.metaPublicacoes[ix]=row; else window.DB.metaPublicacoes.push(row);
+      hideLoading(); closeModal('metaPublicacaoModal');
+      if(typeof renderMetaModule==='function') renderMetaModule();
+      showToast('✅ Publicação salva.');
+    }catch(e){ hideLoading(); showToast('❌ '+e.message, 'var(--red)'); }
+  };
+
+  document.addEventListener('change', e => {
+    if(e.target && ['aprovMetaAuto','aprovMetaCanais','aprovMetaFormato','aprovMetaData','aprovMetaHora'].includes(e.target.id)) setTimeout(updateMetaSafeInfo, 20);
+  });
+  setTimeout(()=>{ ensureMetaStrictFields(); updateMetaSafeInfo(); updateMetaPubSafeInfo(); }, 1200);
+})();
+</script>
+
+<style id="meta-strict-client-css">
+#aprovMetaSafeRow,#metaPubSafeRow{border:1px solid var(--border);background:rgba(255,255,255,.025);border-radius:12px;padding:10px 11px;margin-top:8px}
+body.light-theme #aprovMetaSafeRow,body.light-theme #metaPubSafeRow{background:rgba(0,0,0,.025)}
+</style>
+
+
 </body>
 </html>
