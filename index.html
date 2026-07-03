@@ -7655,6 +7655,214 @@ body.light-theme #gerarAprovacaoModal .modal{
   };
 })();
 </script>
- 
+
+
+
+<script id="dashboard-data-fallback-final-js">
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  const norm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const isoDate = d => {
+    if(!d) return '';
+    const s = String(d).trim();
+    if(!s) return '';
+    if(/^\d{2}\/\d{2}\/\d{4}/.test(s)){
+      const m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
+    }
+    if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+    const dt = new Date(s);
+    if(!isNaN(dt.getTime())) return dt.toISOString().slice(0,10);
+    return '';
+  };
+  const idDate = d => {
+    const n = Number(d && d.id);
+    if(n > 1000000000000){ try { return new Date(n).toISOString().slice(0,10); } catch(e){} }
+    return '';
+  };
+  function filterRange(){
+    const f = (typeof window.dashFilters === 'function') ? window.dashFilters() : {};
+    return { cliente: f.cliente || '', from: f.from || '', to: f.to || '' };
+  }
+  function dateInRange(date, from, to){
+    const ds = isoDate(date);
+    if(!ds) return false;
+    if(from && ds < from) return false;
+    if(to && ds > to) return false;
+    return true;
+  }
+  function allDemands(){ return [...(window.DB?.demands || []), ...(window.DB?.clientDemands || [])]; }
+  function isExcludedDemand(d){
+    const s = norm([d.arquivada, d.excluida, d.removida, d.deletada, d.cancelada, d.status].join(' '));
+    return s.includes('excluid') || s.includes('removid') || s.includes('deletad') || s.includes('cancelad');
+  }
+  function statusOf(d){ return d.status_producao || d.lista_trello || d.status || d.etapa || ''; }
+  function finalizedStatus(d){
+    const s = norm(statusOf(d));
+    return s.includes('conclu') || s.includes('finaliz') || s.includes('aguardando aprov') || s.includes('aguardando cliente') || s.includes('validacao') || s.includes('validação');
+  }
+  function publicationDemand(d){
+    if(typeof window.isPublicacaoDemanda === 'function') return window.isPublicacaoDemanda(d);
+    const v = norm([d.publicacao, d.ePublicacao, d.isPublicacao, d.tipoPublicacao].join(' '));
+    return v.includes('sim') || v.includes('true') || v.includes('public');
+  }
+  function dashboardCompletionDate(d){
+    const candidates = [
+      d.dataFinalizacaoProducao, d.dataAguardandoAprovacao, d.dataConclusao,
+      d.concluidoEm, d.finalizadoEm, d.aprovadoEm, d.updatedAt, d.atualizadoEm,
+      d.dataAtualizacao, d.data, d.prazo, d.criadoEm, d.createdAt, d.dataCriacao,
+      idDate(d)
+    ];
+    for(const c of candidates){ const v = isoDate(c); if(v) return v; }
+    const f = filterRange();
+    return f.from || new Date().toISOString().slice(0,10);
+  }
+  window.dashboardCompletionDate = dashboardCompletionDate;
+  window.demFinishDateRef = function(d){ return dashboardCompletionDate(d); };
+  window.demDateRef = function(d){ return dashboardCompletionDate(d); };
+  window.demBucketRef = function(d, mode){ const ref = dashboardCompletionDate(d); return mode === 'day' ? ref : ref.slice(0,7); };
+  window.dashboardFinalizedDemandList = function(list){
+    const f = filterRange();
+    return (list || []).filter(d => {
+      if(!d || isExcludedDemand(d)) return false;
+      if(f.cliente && String(d.cliente || '') !== f.cliente) return false;
+      if(!finalizedStatus(d)) return false;
+      return dateInRange(dashboardCompletionDate(d), f.from, f.to);
+    });
+  };
+  window.prodConcluidas = function(){ return window.dashboardFinalizedDemandList(allDemands()); };
+
+  function ensureDashboardBlocks(){
+    const dash = $('a-dash');
+    const crm = $('a-dash-crm');
+    if(!dash || !crm) return;
+    const oldClientTable = $('dashClientTable');
+    if(oldClientTable){ const card = oldClientTable.closest('.card'); if(card) card.remove(); }
+    const grid = crm.querySelector('.g2') || crm;
+    if(!$('#dashboardVisualCharts')){
+      grid.insertAdjacentHTML('afterend', `<div class="dashboard-chart-grid" id="dashboardVisualCharts">
+        <div class="dashboard-extra-chart"><div class="chart-title"><span>Entrada vs saída de clientes</span></div><div id="chartClientesEntradaSaida"></div><div class="chart-sub">Entradas usam data de cadastro. Saídas usam data de inativação/encerramento quando existir.</div></div>
+        <div class="dashboard-extra-chart"><div class="chart-title"><span>Produção de materiais</span></div><div id="chartProducaoMateriaisPizza"></div><div class="chart-sub">Conta materiais em Aguardando aprovação, Aguardando cliente e Concluído. Demandas antigas sem data operacional usam prazo/criação como fallback.</div></div>
+      </div>`);
+    }
+    const ai = $('dashboardAiCard');
+    if(!$('#dashboardBirthdaysPeriod')) dash.insertAdjacentHTML('beforeend', `<div class="card dashboard-birthdays-card" id="dashboardBirthdaysPeriod"><div class="ct"><div class="ct-left"><div class="ctd"></div>Aniversariantes do período</div></div><div id="dashboardBirthdaysList"></div></div>`);
+    const birthday = $('dashboardBirthdaysPeriod');
+    if(ai && birthday){ dash.appendChild(birthday); dash.appendChild(ai); }
+  }
+  function chartColor(i){ return (typeof window.chartColor === 'function') ? window.chartColor(i) : ['#e8541a','#4a9eff','#2ecc71','#f1c40f','#9b59b6','#e74c3c'][i%6]; }
+  function fmtBRDate(iso){ return iso ? `${iso.slice(8,10)}/${iso.slice(5,7)}/${iso.slice(0,4)}` : 'sem data'; }
+  function bucketItems(){
+    const f = filterRange();
+    if(f.from || f.to){
+      const out=[];
+      const start = f.from ? new Date(f.from+'T00:00:00') : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      const end = f.to ? new Date(f.to+'T00:00:00') : new Date();
+      if(!isNaN(start) && !isNaN(end) && start <= end){
+        let cur = new Date(start), guard = 0;
+        while(cur <= end && guard < 70){
+          out.push(`${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`);
+          cur.setDate(cur.getDate()+1); guard++;
+        }
+      }
+      if(out.length > 1) return { mode:'day', items:out };
+    }
+    if(typeof window.dashboardMonths === 'function') return { mode:'month', items: window.dashboardMonths() };
+    return { mode:'month', items: [] };
+  }
+  window.renderLineChartProdCliente = function(list){
+    const box = $('chartProdMesCliente');
+    const leg = $('legendProdMesCliente');
+    if(!box) return;
+    const baseList = (list && list.length) ? list : window.dashboardFinalizedDemandList(allDemands());
+    const listOk = (baseList || []).filter(d => finalizedStatus(d));
+    if(!listOk.length){
+      box.innerHTML = '<div class="crm-chart-empty">Sem produções finalizadas no período filtrado. Ajuste o período ou confira se as demandas têm status de aprovação/conclusão.</div>';
+      if(leg) leg.innerHTML = '';
+      return;
+    }
+    const buckets = bucketItems();
+    let labels = buckets.items.length ? buckets.items : [...new Set(listOk.map(d => buckets.mode === 'day' ? dashboardCompletionDate(d) : dashboardCompletionDate(d).slice(0,7)))].sort();
+    if(!labels.length) labels = [new Date().toISOString().slice(0,10)];
+    const totals = {};
+    listOk.forEach(d => { const c = String(d.cliente || 'Sem cliente').trim(); totals[c] = (totals[c] || 0) + 1; });
+    const clientes = Object.keys(totals).sort((a,b)=>(totals[b]||0)-(totals[a]||0)).slice(0,10);
+    const val = (c,b) => listOk.filter(d => String(d.cliente || 'Sem cliente').trim() === c && (buckets.mode === 'day' ? dashboardCompletionDate(d) : dashboardCompletionDate(d).slice(0,7)) === b).length;
+    const max = Math.max(1, ...clientes.flatMap(c => labels.map(b => val(c,b))));
+    const W=820,H=280,p=50,usableW=W-p*2;
+    const xFor=i => labels.length <= 1 ? W/2 : p + i * usableW / (labels.length - 1);
+    const yFor=v => H-p-(v/max)*(H-p*2);
+    const tickStep = Math.max(1, Math.ceil(labels.length/12));
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Produções por período por cliente">`;
+    svg += `<line class="axis-line" x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}"/>`;
+    labels.forEach((b,i) => { const x=xFor(i); const lab=buckets.mode === 'day' ? b.slice(8) : b.slice(5); svg += `<line x1="${x}" y1="${p}" x2="${x}" y2="${H-p}" stroke="rgba(140,120,100,.09)"/>${(i%tickStep===0||i===labels.length-1)?`<text class="chart-label" x="${x}" y="${H-14}" text-anchor="middle">${lab}</text>`:''}`; });
+    clientes.forEach((c,ci)=>{
+      const pts = labels.map((b,i)=>[xFor(i), yFor(val(c,b)), val(c,b), b]);
+      const color=chartColor(ci), safe=esc(c), total=totals[c]||0;
+      svg += `<polyline class="chart-clickable" data-series="${safe}" data-msg="${safe}: ${total} produção(ões)" points="${pts.map(pt=>pt[0]+','+pt[1]).join(' ')}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      svg += pts.map(pt=>`<g class="chart-clickable" data-series="${safe}" data-msg="${safe}: ${pt[2]} em ${fmtBRDate(buckets.mode==='day'?pt[3]:pt[3]+'-01')}"><circle cx="${pt[0]}" cy="${pt[1]}" r="${pt[2]>0?6:3.8}" fill="${color}" stroke="var(--card)" stroke-width="2"></circle>${pt[2]>0?`<text class="chart-value-label" x="${pt[0]+8}" y="${pt[1]-6}" text-anchor="start">${pt[2]}</text>`:''}</g>`).join('');
+    });
+    svg += '</svg>'; box.innerHTML = svg;
+    if(typeof window.dashToggleSeries === 'function') box.querySelectorAll('[data-series]').forEach(el=>el.addEventListener('click',function(){ window.dashToggleSeries(this,this.dataset.series,this.getAttribute('data-msg')||this.dataset.series); }));
+    if(leg){ leg.innerHTML = clientes.map((c,i)=>`<span data-series="${esc(c)}" data-msg="${esc(c)}: ${totals[c]||0} produção(ões)"><i class="crm-dot" style="background:${chartColor(i)}"></i>${esc(c)}</span>`).join('') + '<div class="chart-hint">Clique em linha, ponto ou legenda para destacar.</div>'; if(typeof window.dashToggleSeries === 'function') leg.querySelectorAll('[data-series]').forEach(el=>el.addEventListener('click',function(){ window.dashToggleSeries(this,this.dataset.series,this.getAttribute('data-msg')||this.dataset.series); })); }
+  };
+  window.renderBarChartTipoDia = function(list){
+    const box = $('chartProdTipoDia'); const leg = $('legendProdTipoDia'); if(!box) return;
+    const listOk = ((list && list.length) ? list : window.dashboardFinalizedDemandList(allDemands())).filter(d => finalizedStatus(d));
+    const days = [...new Set(listOk.map(d => dashboardCompletionDate(d)).filter(Boolean))].sort().slice(-14);
+    const tipos = [...new Set(listOk.map(d => String(d.tipo || d.tipoDemanda || 'Outro')).filter(Boolean))].slice(0,8);
+    if(!days.length || !tipos.length){ box.innerHTML='<div class="crm-chart-empty">Sem dados por tipo no período filtrado.</div>'; if(leg) leg.innerHTML=''; return; }
+    const max = Math.max(1, ...days.map(day => listOk.filter(d => dashboardCompletionDate(d) === day).length));
+    const W=760,H=260,p=44,bw=(W-p*2)/(days.length||1);
+    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Produções por tipo de serviço por dia">`;
+    svg += `<line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="rgba(140,120,100,.18)"/>`;
+    days.forEach((day,di)=>{ let y=H-p; const total=listOk.filter(d=>dashboardCompletionDate(d)===day).length; tipos.forEach((t,ti)=>{ const q=listOk.filter(d=>dashboardCompletionDate(d)===day && String(d.tipo || d.tipoDemanda || 'Outro')===t).length; const h=(q/max)*(H-p*2); if(q){ const msg=`${t}: ${q} em ${fmtBRDate(day)}`; svg+=`<rect class="chart-clickable" data-series="${esc(t)}" data-msg="${esc(msg)}" x="${p+di*bw+5}" y="${y-h}" width="${Math.max(5,bw-10)}" height="${h}" fill="${chartColor(ti)}"></rect>`; y-=h; }}); if(total) svg+=`<text class="chart-value-label" x="${p+di*bw+bw/2}" y="${Math.max(20,y-8)}" text-anchor="middle">${total}</text>`; svg+=`<text class="chart-label" x="${p+di*bw+bw/2}" y="${H-12}" text-anchor="middle">${day.slice(8)}</text>`; });
+    svg+='</svg>'; box.innerHTML=svg;
+    if(typeof window.dashToggleSeries === 'function') box.querySelectorAll('[data-series]').forEach(el=>el.addEventListener('click',function(){ window.dashToggleSeries(this,this.dataset.series,this.getAttribute('data-msg')||this.dataset.series); }));
+    if(leg){ leg.innerHTML = tipos.map((t,i)=>`<span data-series="${esc(t)}" data-msg="${esc(t)}"><i class="crm-dot" style="background:${chartColor(i)}"></i>${esc(t)}</span>`).join('') + '<div class="chart-hint">Clique em uma barra ou legenda para destacar.</div>'; if(typeof window.dashToggleSeries === 'function') leg.querySelectorAll('[data-series]').forEach(el=>el.addEventListener('click',function(){ window.dashToggleSeries(this,this.dataset.series,this.getAttribute('data-msg')||this.dataset.series); })); }
+  };
+  function renderExtraCharts(){
+    ensureDashboardBlocks();
+    const f = filterRange();
+    const list = window.dashboardFinalizedDemandList(allDemands());
+    try{ window.renderLineChartProdCliente(list); }catch(e){ const b=$('chartProdMesCliente'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar produções por cliente: '+esc(e.message)+'</div>'; }
+    try{ window.renderBarChartTipoDia(list); }catch(e){ const b=$('chartProdTipoDia'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar produções por tipo: '+esc(e.message)+'</div>'; }
+    try{ if(typeof window.renderTicketServico === 'function') window.renderTicketServico(); }catch(e){ const b=$('ticketServicoBox'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar ticket médio: '+esc(e.message)+'</div>'; }
+    const pie=$('chartProducaoMateriaisPizza');
+    if(pie){
+      const pubs = allDemands().filter(d => (!f.cliente || String(d.cliente||'') === f.cliente) && publicationDemand(d));
+      const done = window.dashboardFinalizedDemandList(pubs).length;
+      const mes = (f.from || new Date().toISOString()).slice(0,7);
+      const meta = (window.DB?.metasAgencia || []).filter(m => String(m.mes||'').slice(0,7) === mes && (!f.cliente || String(m.cliente||m.clienteNome||'') === f.cliente)).reduce((a,m)=>a+(+m.metaPosts||0),0);
+      const base = meta || Math.max(done,1);
+      const pct = Math.min(100, Math.round(done/base*100));
+      pie.innerHTML = `<div class="pie-wrap"><div class="pie-donut" style="--pie-deg:${pct*3.6}deg"><strong>${pct}%</strong></div><div class="pie-legend"><span><b>${done}</b> materiais concluídos no período</span><span><b>${meta || 'Sem meta definida'}</b> meta de posts do mês</span><span><b>${Math.max((meta||0)-done,0)}</b> restantes quando há meta</span></div></div>`;
+    }
+    const birth=$('dashboardBirthdaysList');
+    if(birth && typeof window.renderBirthdaysFixed === 'function') { try{ window.renderBirthdaysFixed(); }catch(e){} }
+  }
+  const oldCRM = window.renderDashboardCRM;
+  window.renderDashboardCRM = function(){
+    try{ if(oldCRM) oldCRM.apply(this, arguments); }catch(e){ console.warn('renderDashboardCRM original falhou:', e); }
+    renderExtraCharts();
+    try{ if(typeof window.applyDashboardPrivacyState === 'function') window.applyDashboardPrivacyState(); }catch(e){}
+  };
+  const oldDash = window._renderDashAdminInterna;
+  if(oldDash && !window.__dashboardDataFallbackFinal){
+    window.__dashboardDataFallbackFinal = true;
+    window._renderDashAdminInterna = function(){
+      let r;
+      try{ r = oldDash.apply(this, arguments); }catch(e){ console.error('Dashboard principal falhou:', e); }
+      setTimeout(renderExtraCharts, 30);
+      return r;
+    };
+  }
+  window.refreshDashboardVisuals = function(){ renderExtraCharts(); };
+  document.addEventListener('change', e => { if(e.target && ['dashCliente','dashFrom','dashTo'].includes(e.target.id)) setTimeout(renderExtraCharts,80); });
+  setTimeout(renderExtraCharts, 900);
+})();
+</script>
+
 </body>
 </html>
