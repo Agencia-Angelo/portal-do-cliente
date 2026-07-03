@@ -7281,5 +7281,380 @@ body.light-theme #aprovMetaSafeRow,body.light-theme #metaPubSafeRow{background:r
 </style>
 
 
+
+
+<style id="approval-modern-dashboard-fix-css">
+/* Painel moderno de geração de aprovação + Meta */
+#gerarAprovacaoModal .modal{
+  max-width:860px!important;
+  border-radius:28px!important;
+  padding:0!important;
+  overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035)),var(--card)!important;
+  box-shadow:0 30px 90px rgba(0,0,0,.34)!important;
+}
+body.theme-light #gerarAprovacaoModal .modal,
+body.light-theme #gerarAprovacaoModal .modal{
+  background:linear-gradient(180deg,#fffaf4 0%,#fff6ed 42%,#f7fafc 100%)!important;
+  box-shadow:0 28px 80px rgba(117,76,34,.22)!important;
+}
+.approval-modern-shell{padding:22px clamp(16px,3vw,28px) 24px}
+.approval-modern-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:22px clamp(16px,3vw,28px);background:linear-gradient(135deg,rgba(232,84,26,.22),rgba(255,139,64,.08),rgba(255,255,255,.035));border-bottom:1px solid var(--border)}
+.approval-modern-title{font-size:18px;font-weight:950;letter-spacing:-.02em;color:var(--text);display:flex;gap:10px;align-items:center}.approval-modern-title span{width:34px;height:34px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),#ffb36f);color:white;box-shadow:0 12px 24px rgba(232,84,26,.24)}
+.approval-modern-sub{font-size:12px;color:var(--muted);line-height:1.45;margin-top:5px;max-width:560px}.approval-close-x{border:0;background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:12px;cursor:pointer;font-weight:900}
+.approval-modern-section{border:1px solid var(--border);background:rgba(255,255,255,.035);border-radius:20px;padding:16px;margin-bottom:14px}.approval-modern-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:13px;font-weight:900;color:var(--text)}.approval-modern-section-title small{font-size:11px;color:var(--muted);font-weight:600}
+.approval-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.approval-choice{position:relative;display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,.035);cursor:pointer;transition:.18s}.approval-choice:hover{transform:translateY(-1px);border-color:rgba(232,84,26,.42)}.approval-choice input{display:none}.approval-choice .dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(150,150,160,.45);box-shadow:inset 0 0 0 4px transparent}.approval-choice strong{font-size:13px}.approval-choice small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.25}.approval-choice:has(input:checked){border-color:rgba(232,84,26,.75);background:linear-gradient(135deg,rgba(232,84,26,.18),rgba(255,179,111,.075))}.approval-choice:has(input:checked) .dot{border-color:var(--orange);box-shadow:inset 0 0 0 4px var(--card);background:var(--orange)}
+.approval-auto-panel{display:none;margin-top:12px}.approval-auto-panel.show{display:block}.approval-social-icons{display:flex;gap:10px;flex-wrap:wrap}.approval-social-icon{width:58px;height:52px;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,.04);display:grid;place-items:center;cursor:pointer;filter:grayscale(1);opacity:.62;transition:.2s;position:relative}.approval-social-icon svg{width:28px;height:28px;stroke:var(--text);fill:none;stroke-width:1.8}.approval-social-icon[data-channel="Facebook"] svg{stroke-width:0;fill:var(--text)}.approval-social-icon.active{filter:none;opacity:1;border-color:rgba(232,84,26,.8);background:linear-gradient(135deg,rgba(232,84,26,.20),rgba(255,255,255,.06));box-shadow:0 14px 30px rgba(232,84,26,.15)}.approval-social-icon.active[data-channel="Instagram"] svg{stroke:#e8541a}.approval-social-icon.active[data-channel="Facebook"] svg{fill:#1877f2}.approval-social-icon small{position:absolute;bottom:-18px;font-size:9px;color:var(--muted);white-space:nowrap}
+.approval-format-pills{display:flex;gap:8px;flex-wrap:wrap}.approval-format-pill{border:1px solid var(--border);background:rgba(255,255,255,.035);color:var(--text);border-radius:99px;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer}.approval-format-pill.active{background:linear-gradient(135deg,var(--orange),#ff9a56);border-color:transparent;color:white}.approval-date-row{display:grid;grid-template-columns:1fr 120px;gap:10px}.approval-meta-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.approval-meta-grid .fg2 label{font-size:11px}.approval-story-mode #aprovLegendaWrap,.approval-story-mode #aprovHashtagWrap{display:none!important}.approval-non-publication #approvalPublicationDetails{display:none!important}.approval-non-publication #aprovMetaBox{display:none!important}.approval-non-automatic #aprovMetaFields{display:none!important}.approval-form-hidden-date{display:none!important}.approval-inline-note{font-size:11px;color:var(--muted);line-height:1.45;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:13px;padding:10px;margin-top:10px}.approval-inline-note strong{color:var(--orange)}#aprovMetaSummary{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:14px;padding:11px;line-height:1.45}.meta-config-box{border:0!important;background:transparent!important;padding:0!important}
+#gerarAprovacaoModal .section-sep{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border:0;margin:16px 0 9px;padding:0}
+@media(max-width:760px){#gerarAprovacaoModal .modal{max-width:96vw!important;max-height:92vh;overflow:auto}.approval-modern-head{padding:18px 15px}.approval-modern-shell{padding:16px 14px}.approval-choice-grid,.approval-meta-grid,.approval-date-row{grid-template-columns:1fr}.approval-social-icon{width:52px;height:48px}.approval-social-icons{padding-bottom:18px}.modal-btns{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--border);padding-top:10px}}
+
+/* Dashboard robusto e responsivo */
+.dashboard-error-note{border:1px solid rgba(231,76,60,.25);background:rgba(231,76,60,.08);color:var(--red);border-radius:14px;padding:11px 12px;font-size:12px;margin:10px 0}.crm-chart-empty{min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;border:1px dashed var(--border);border-radius:14px}.dashboard-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.dashboard-extra-chart{border:1px solid var(--border);border-radius:20px;background:rgba(255,255,255,.035);padding:16px}.chart-title{font-size:13px;font-weight:900;margin-bottom:12px}.chart-sub{font-size:10.5px;color:var(--muted);margin-top:10px;line-height:1.35}.mini-bar-row{display:grid;grid-template-columns:92px 1fr 42px;gap:10px;align-items:center;margin:12px 0}.mini-bar-label{font-size:11px;color:var(--muted);font-weight:800}.mini-bar-track{height:14px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:99px;overflow:hidden}.mini-bar-fill{height:100%;background:linear-gradient(90deg,var(--orange),#ffb36f);border-radius:99px}.mini-bar-row.saida .mini-bar-fill{background:linear-gradient(90deg,#8b8f98,#c5c7cc)}.mini-bar-value{font-size:13px;font-weight:900;text-align:right}.pie-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.pie-donut{--pie-deg:0deg;width:142px;height:142px;border-radius:50%;background:conic-gradient(var(--orange) 0deg,var(--orange) var(--pie-deg),rgba(150,150,160,.18) var(--pie-deg),rgba(150,150,160,.18) 360deg);display:grid;place-items:center;position:relative}.pie-donut:after{content:'';position:absolute;width:88px;height:88px;border-radius:50%;background:var(--card)}.pie-donut strong{position:relative;z-index:1;font-size:28px}.pie-legend{display:grid;gap:8px;font-size:12px;color:var(--muted)}.pie-legend b{color:var(--text)}.birthday-list-dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.birthday-item-dash{border:1px solid var(--border);border-radius:14px;padding:11px;background:rgba(255,255,255,.035)}.birthday-item-dash strong{font-size:12px}.birthday-item-dash small{display:block;color:var(--muted);font-size:10.5px;margin-top:4px}
+@media(max-width:860px){.dashboard-chart-grid,.birthday-list-dash{grid-template-columns:1fr}.dashboard-extra-chart{padding:13px}.pie-wrap{justify-content:center}.pie-legend{width:100%}}
+</style>
+
+<script id="approval-modern-dashboard-fix-js">
+(function(){
+  const $ = id => document.getElementById(id);
+  const norm = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const esc = v => { try { return escapeHtml(String(v??'')); } catch(e){ return String(v??'').replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m]||m)); } };
+  const allDemands = () => [...(window.DB?.demands||[]), ...(window.DB?.clientDemands||[])];
+
+  function ensureOneScheduleRow(){
+    if(typeof renderAprovAgendamentos==='function'){
+      const current = typeof collectAprovAgendamentos==='function' ? collectAprovAgendamentos() : [];
+      renderAprovAgendamentos(current.length ? [current[0]] : [{}]);
+    }
+    const rows = Array.from(document.querySelectorAll('#aprovAgendamentos .approval-schedule-row'));
+    rows.slice(1).forEach(r=>r.remove());
+  }
+  function syncUnifiedDateToHidden(){
+    const d = $('aprovUnifiedData')?.value || '';
+    const h = $('aprovUnifiedHora')?.value || '09:00';
+    ensureOneScheduleRow();
+    const row = document.querySelector('#aprovAgendamentos .approval-schedule-row');
+    if(row){
+      const data = row.querySelector('[data-ag-data]');
+      const hora = row.querySelector('[data-ag-hora]');
+      if(data) data.value = d;
+      if(hora) hora.value = h;
+    }
+    const md = $('aprovMetaData'), mh = $('aprovMetaHora');
+    if(md) md.value = d;
+    if(mh) mh.value = h;
+    if(typeof updateAprovMetaSummaryModern==='function') updateAprovMetaSummaryModern();
+  }
+  function syncHiddenDateToUnified(){
+    ensureOneScheduleRow();
+    const row = document.querySelector('#aprovAgendamentos .approval-schedule-row');
+    const d = row?.querySelector('[data-ag-data]')?.value || $('aprovMetaData')?.value || '';
+    const h = row?.querySelector('[data-ag-hora]')?.value || $('aprovMetaHora')?.value || '09:00';
+    if($('aprovUnifiedData')) $('aprovUnifiedData').value = d;
+    if($('aprovUnifiedHora')) $('aprovUnifiedHora').value = h;
+    if($('aprovMetaData')) $('aprovMetaData').value = d;
+    if($('aprovMetaHora')) $('aprovMetaHora').value = h;
+  }
+
+  function connectedChannel(cliente){
+    const cn = norm(cliente);
+    return (window.DB?.metaCanais||[]).find(c => {
+      if(norm(c.cliente)!==cn) return false;
+      const st = norm(c.status);
+      if(st && !st.includes('conect') && !st.includes('ativo')) return false;
+      return String(c.instagramBusinessId||c.igUserId||'').trim() && String(c.accessToken||'').trim();
+    });
+  }
+  function currentApprovalClient(){
+    const id = String($('aprovDemandaId')?.value||'');
+    const d = allDemands().find(x=>String(x.id)===id);
+    return d?.cliente || '';
+  }
+  window.portalMetaClienteTemCanalConectado = cliente => !!connectedChannel(cliente);
+
+  function wrapBaseFields(){
+    const modal = $('gerarAprovacaoModal'); if(!modal) return;
+    const m = modal.querySelector('.modal'); if(!m || m.dataset.modernized==='1') return;
+    m.dataset.modernized='1';
+    const h3 = m.querySelector('h3');
+    if(h3){
+      h3.insertAdjacentHTML('beforebegin', `<div class="approval-modern-head"><div><div class="approval-modern-title"><span>↗</span>Gerar aprovação</div><div class="approval-modern-sub">Configure o material, a autorização do cliente e, quando houver, o agendamento automático na Meta.</div></div><button class="approval-close-x" type="button" onclick="closeModal('gerarAprovacaoModal')">×</button></div><div class="approval-modern-shell" id="approvalModernShell"></div>`);
+      h3.style.display='none';
+      const shell=$('approvalModernShell');
+      const nodes=[]; let n=h3.nextSibling;
+      while(n){ const next=n.nextSibling; shell.appendChild(n); n=next; }
+    }
+    const shell=$('approvalModernShell');
+    const materiais=$('aprovItensSelecionados');
+    if(materiais && !materiais.closest('.approval-modern-section')){
+      const sep = materiais.previousElementSibling?.previousElementSibling?.classList?.contains('section-sep') ? materiais.previousElementSibling.previousElementSibling : null;
+    }
+    // Marca wrappers para legenda/hashtags/data originais.
+    $('aprovLegenda')?.closest('.fg2')?.setAttribute('id','aprovLegendaWrap');
+    $('aprovHashtags')?.closest('.fg2')?.setAttribute('id','aprovHashtagWrap');
+    $('aprovAgendamentos')?.closest('.fg2')?.classList.add('approval-form-hidden-date');
+    const addDateBtn = $('aprovAgendamentos')?.nextElementSibling; if(addDateBtn) addDateBtn.style.display='none';
+  }
+
+  function ensureModernApprovalControls(){
+    wrapBaseFields();
+    const shell = $('approvalModernShell'); if(!shell) return;
+    if(!$('approvalDecisionPanel')){
+      const target = $('aprovItensSelecionados') || $('aprovTipoPreview')?.closest('.fr') || shell.firstChild;
+      const html = `<div class="approval-modern-section" id="approvalDecisionPanel">
+        <div class="approval-modern-section-title"><span>Tipo de entrega</span><small>Os campos mudam conforme a escolha.</small></div>
+        <div class="approval-choice-grid">
+          <label class="approval-choice"><input type="radio" name="approvalIsPublication" id="aprovIsPublicacaoSim" value="SIM" checked><span class="dot"></span><span><strong>É publicação</strong><small>Material para rede social, com preview de feed, story, reels ou carrossel.</small></span></label>
+          <label class="approval-choice"><input type="radio" name="approvalIsPublication" id="aprovIsPublicacaoNao" value="NAO"><span class="dot"></span><span><strong>Não é publicação</strong><small>Material gráfico, PDF, documento, peça interna ou outro arquivo para aprovação.</small></span></label>
+        </div>
+        <div id="approvalPublicationDetails" style="margin-top:12px">
+          <div class="approval-date-row"><div class="fg2"><label>Data de publicação/uso</label><input type="date" id="aprovUnifiedData"></div><div class="fg2"><label>Hora</label><input id="aprovUnifiedHora" maxlength="5" placeholder="09:00" oninput="formatHoraAprovInput(this)"></div></div>
+          <div class="approval-inline-note">Use uma única data aqui. Ela será usada como data prevista da aprovação e, se a publicação automática estiver ativa, como data de publicação na Meta.</div>
+        </div>
+      </div>`;
+      (target?.parentNode || shell).insertBefore(document.createRange().createContextualFragment(html), target || shell.firstChild);
+      ['aprovUnifiedData','aprovUnifiedHora'].forEach(id=>$(id)?.addEventListener('input', syncUnifiedDateToHidden));
+      document.querySelectorAll('input[name="approvalIsPublication"]').forEach(el=>el.addEventListener('change', updateApprovalDynamicFields));
+    }
+    ensureAprovMetaBoxModern();
+    syncHiddenDateToUnified();
+    updateApprovalDynamicFields();
+  }
+
+  function ensureAprovMetaBoxModern(){
+    const obs = $('aprovObservacoes'); if(!obs) return;
+    let box = $('aprovMetaBox');
+    if(!box){
+      obs.closest('.fg2').insertAdjacentHTML('afterend', `<div class="approval-modern-section" id="aprovMetaBox"><div class="approval-modern-section-title"><span>Automação Meta</span><small>Disponível apenas para publicações.</small></div><div class="approval-choice-grid"><label class="approval-choice"><input type="radio" name="aprovMetaAutoChoice" id="aprovMetaAutoNao" value="NAO" checked><span class="dot"></span><span><strong>Sem postagem automática</strong><small>O cliente aprova, mas a publicação fica manual.</small></span></label><label class="approval-choice"><input type="radio" name="aprovMetaAutoChoice" id="aprovMetaAutoSim" value="SIM"><span class="dot"></span><span><strong>Postagem automática</strong><small>Após aprovação, entra na fila/agendamento da Meta.</small></span></label></div><input type="checkbox" id="aprovMetaAuto" style="display:none"><div id="aprovMetaFields" class="approval-auto-panel"><div class="approval-meta-grid"><div class="fg2"><label>Redes sociais</label><div class="approval-social-icons" id="aprovMetaChannelIcons"><button type="button" class="approval-social-icon" data-channel="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"></rect><circle cx="12" cy="12" r="3.6"></circle><circle cx="17" cy="7" r="1"></circle></svg><small>Instagram</small></button><button type="button" class="approval-social-icon" data-channel="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M14.4 8H17V4h-3.1C10.6 4 9 6 9 8.9V11H6v4h3v5h4v-5h3.1l.6-4H13V9.3c0-.8.3-1.3 1.4-1.3Z"></path></svg><small>Facebook</small></button></div><select id="aprovMetaCanais" multiple style="display:none"><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option></select></div><div class="fg2"><label>Formato</label><div class="approval-format-pills" id="aprovMetaFormatPills"><button type="button" class="approval-format-pill active" data-format="Feed">Feed</button><button type="button" class="approval-format-pill" data-format="Stories">Story</button><button type="button" class="approval-format-pill" data-format="Reels">Reels</button><button type="button" class="approval-format-pill" data-format="Carrossel">Carrossel</button></div><select id="aprovMetaFormato" style="display:none"><option>Feed</option><option>Stories</option><option>Reels</option><option>Carrossel</option><option>Outro</option></select></div></div><div class="fg2" id="aprovMetaSafeRow"><div id="aprovMetaSafeInfo" style="font-size:11px;color:var(--muted);line-height:1.45">Verificando canal Meta do cliente.</div></div><div class="fg2"><label>Conferência antes de enviar ao cliente</label><div class="aprov-meta-summary" id="aprovMetaSummary">Selecione rede, formato e confirme a data.</div></div><input type="date" id="aprovMetaData" style="display:none"><input id="aprovMetaHora" style="display:none"></div></div>`);
+      box = $('aprovMetaBox');
+    }else{
+      // Substitui o bloco antigo se ele existir.
+      if(!$('aprovMetaChannelIcons')){
+        box.outerHTML = '';
+        return ensureAprovMetaBoxModern();
+      }
+    }
+    document.querySelectorAll('input[name="aprovMetaAutoChoice"]').forEach(el=>el.addEventListener('change',()=>{ $('aprovMetaAuto').checked = $('aprovMetaAutoSim')?.checked; updateApprovalDynamicFields(); }));
+    document.querySelectorAll('#aprovMetaChannelIcons .approval-social-icon').forEach(btn=>{ if(btn.dataset.bound==='1') return; btn.dataset.bound='1'; btn.addEventListener('click',()=>{ btn.classList.toggle('active'); syncChannelIconsToSelect(); updateAprovMetaSummaryModern(); updateMetaSafeInfoModern(); }); });
+    document.querySelectorAll('#aprovMetaFormatPills .approval-format-pill').forEach(btn=>{ if(btn.dataset.bound==='1') return; btn.dataset.bound='1'; btn.addEventListener('click',()=>{ document.querySelectorAll('#aprovMetaFormatPills .approval-format-pill').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); if($('aprovMetaFormato')) $('aprovMetaFormato').value = btn.dataset.format || 'Feed'; const tp=$('aprovTipoPreview'); if(tp){ const map={Feed:'feed',Stories:'story',Reels:'reels',Carrossel:'carrossel'}; tp.value=map[btn.dataset.format]||'feed'; } updateApprovalDynamicFields(); }); });
+  }
+
+  function syncChannelIconsToSelect(){
+    const active = Array.from(document.querySelectorAll('#aprovMetaChannelIcons .approval-social-icon.active')).map(b=>b.dataset.channel);
+    const sel = $('aprovMetaCanais'); if(sel) Array.from(sel.options).forEach(o=>o.selected = active.includes(o.value));
+  }
+  function selectedChannels(){ return Array.from($('aprovMetaCanais')?.selectedOptions||[]).map(o=>o.value); }
+  window.updateAprovMetaSummaryModern = function(){
+    const box = $('aprovMetaSummary'); if(!box) return;
+    const chans = selectedChannels().join(', ') || 'nenhuma rede';
+    const fmt = $('aprovMetaFormato')?.value || 'Feed';
+    const data = $('aprovUnifiedData')?.value || $('aprovMetaData')?.value || 'sem data';
+    const hora = $('aprovUnifiedHora')?.value || $('aprovMetaHora')?.value || 'sem hora';
+    box.innerHTML = `Cliente aprovará autorizando publicação automática em <strong>${esc(chans)}</strong>, formato <strong>${esc(fmt)}</strong>, para <strong>${esc(data)} ${esc(hora)}</strong>.`;
+  }
+  function updateMetaSafeInfoModern(){
+    const info = $('aprovMetaSafeInfo'); if(!info) return;
+    const cliente = currentApprovalClient();
+    const ok = !!connectedChannel(cliente);
+    if(ok){ info.innerHTML = `Canal Meta conectado para <strong>${esc(cliente||'cliente')}</strong>. A publicação usará somente as credenciais desse cliente.`; info.style.color='var(--green)'; }
+    else{ info.innerHTML = `Bloqueio de segurança: <strong>${esc(cliente||'cliente')}</strong> não tem canal Meta conectado. Conecte o canal antes de gerar aprovação com postagem automática.`; info.style.color='var(--red)'; }
+  }
+  function isPublication(){ return $('aprovIsPublicacaoSim')?.checked !== false; }
+  function isStoryFormat(){ const a = $('aprovMetaFormato')?.value || ''; const b = $('aprovTipoPreview')?.value || ''; return norm(a).includes('storie') || norm(a).includes('story') || norm(b).includes('story'); }
+  window.updateApprovalDynamicFields = function(){
+    const modal = $('gerarAprovacaoModal'); if(!modal) return;
+    const pub = isPublication();
+    const auto = $('aprovMetaAutoSim')?.checked === true;
+    if($('aprovMetaAuto')) $('aprovMetaAuto').checked = pub && auto;
+    modal.classList.toggle('approval-non-publication', !pub);
+    modal.classList.toggle('approval-non-automatic', !auto);
+    const fields = $('aprovMetaFields'); if(fields) fields.classList.toggle('show', pub && auto);
+    const typePreview = $('aprovTipoPreview')?.closest('.fr'); if(typePreview) typePreview.style.display = pub ? '' : 'none';
+    const story = pub && isStoryFormat();
+    modal.classList.toggle('approval-story-mode', story);
+    if(story){ if($('aprovLegenda')) $('aprovLegenda').value=''; if($('aprovHashtags')) $('aprovHashtags').value=''; }
+    syncUnifiedDateToHidden();
+    updateAprovMetaSummaryModern();
+    updateMetaSafeInfoModern();
+  }
+
+  const oldOpen = window.abrirModalGerarAprovacao;
+  if(oldOpen && !window.__approvalModernOpenPatch){
+    window.__approvalModernOpenPatch = true;
+    window.abrirModalGerarAprovacao = async function(){
+      const r = await oldOpen.apply(this, arguments);
+      setTimeout(()=>{ ensureModernApprovalControls(); syncHiddenDateToUnified(); updateApprovalDynamicFields(); }, 60);
+      return r;
+    };
+  }
+  // Garante que scripts antigos que chamam ensureAprovMetaBox recebam o painel moderno.
+  window.ensureAprovMetaBoxModern = ensureAprovMetaBoxModern;
+
+  const oldGetPayload = window.getAprovMetaPayload;
+  window.getAprovMetaPayload = function(){
+    ensureModernApprovalControls();
+    if(!$('aprovMetaAuto')?.checked) return {publicarAutomaticamente:'NAO'};
+    const canais = selectedChannels();
+    const data = $('aprovUnifiedData')?.value || $('aprovMetaData')?.value || '';
+    const hora = $('aprovUnifiedHora')?.value || $('aprovMetaHora')?.value || '09:00';
+    const formato = $('aprovMetaFormato')?.value || 'Feed';
+    return {
+      publicarAutomaticamente:'SIM',
+      canais:canais.join(','),
+      formato,
+      dataPublicacao:data ? (data+'T'+hora) : '',
+      horaPublicacao:hora,
+      legenda: isStoryFormat() ? '' : ($('aprovLegenda')?.value || ''),
+      hashtags: isStoryFormat() ? '' : ($('aprovHashtags')?.value || ''),
+      perfilInstagram:$('aprovPerfil')?.value || '',
+      usarContaTeste:'NAO'
+    };
+  };
+  const oldGerar = window.gerarLinkAprovacao;
+  if(oldGerar && !window.__approvalModernGerarPatch){
+    window.__approvalModernGerarPatch = true;
+    window.gerarLinkAprovacao = async function(){
+      ensureModernApprovalControls();
+      syncUnifiedDateToHidden();
+      if($('aprovMetaAuto')?.checked){
+        const cliente = currentApprovalClient();
+        if(!connectedChannel(cliente)){ showToast('⚠️ Este cliente não tem canal Meta conectado. O link com postagem automática não será gerado.', 'var(--red)'); return; }
+        if(!selectedChannels().length){ showToast('⚠️ Selecione pelo menos uma rede social.', 'var(--red)'); return; }
+        if(!$('aprovUnifiedData')?.value){ showToast('⚠️ Informe a data da publicação.', 'var(--red)'); return; }
+        if(!isStoryFormat() && !$('aprovLegenda')?.value.trim()){ showToast('⚠️ Informe a legenda para Feed/Reels/Carrossel.', 'var(--red)'); return; }
+      }
+      return oldGerar.apply(this, arguments);
+    };
+  }
+
+  // Dashboard robusto: renderiza cada bloco isoladamente para um erro não travar o restante.
+  function filterRange(){ const f=typeof dashFilters==='function'?dashFilters():{}; const now=new Date(); const start=f.from||`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`; const end=f.to||new Date(now.getFullYear(),now.getMonth()+1,0).toISOString().slice(0,10); return {from:start,to:end,cliente:f.cliente||''}; }
+  function dateInRange(v,from,to){ if(!v) return false; const s=String(v).slice(0,10); return (!from||s>=from)&&(!to||s<=to); }
+  function clientCreated(c){ return String(c.criadoEm||c.dataCadastro||c.createdAt||c.dataEntrada||c.inicio||'').slice(0,10); }
+  function clientExit(c){ return String(c.dataSaida||c.dataInativacao||c.encerradoEm||c.canceladoEm||c.contratoFim||'').slice(0,10); }
+  function ensureDashboardLayoutFixed(){
+    const dash=$('a-dash'); if(!dash) return;
+    const crm=$('a-dash-crm'); const ai=$('dashboardAiCard');
+    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div>`);
+    const oldBtn=$('btnToggleFinanceBlur'); if(oldBtn) oldBtn.style.display='none';
+    const aiBtn=$('btnToggleDashAI'); if(ai&&aiBtn&&!ai.querySelector('#btnToggleDashAI')){ const actions=ai.querySelector('.dash-ai-actions')||ai; actions.insertBefore(aiBtn, actions.firstChild); }
+    const crmG2=crm?.querySelector('.g2'); if(crmG2 && !$('dashboardVisualCharts')) crmG2.insertAdjacentHTML('afterend',`<div class="dashboard-chart-grid" id="dashboardVisualCharts"><div class="dashboard-extra-chart"><div class="chart-title"><span>Entrada vs saída de clientes</span></div><div id="chartClientesEntradaSaida"></div><div class="chart-sub">Entradas usam data de cadastro. Saídas usam data de saída/inativação/encerramento.</div></div><div class="dashboard-extra-chart"><div class="chart-title"><span>Produção de materiais</span></div><div id="chartProducaoMateriaisPizza"></div><div class="chart-sub">Materiais em Aguardando aprovação, Aguardando cliente e Concluído entram como finalizados.</div></div></div>`);
+    if(!$('dashboardBirthdaysPeriod')) dash.insertAdjacentHTML('beforeend',`<div class="card dashboard-birthdays-card" id="dashboardBirthdaysPeriod"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎂 Aniversariantes do período</div></div><div id="dashboardBirthdaysList"></div></div>`);
+    const b=$('dashboardBirthdaysPeriod'); if(ai&&b){ dash.appendChild(b); dash.appendChild(ai); }
+  }
+  function renderClientesEntradaSaidaFixed(){ const box=$('chartClientesEntradaSaida'); if(!box)return; const f=filterRange(); const clients=(window.DB?.clients||[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente); const entradas=clients.filter(c=>dateInRange(clientCreated(c),f.from,f.to)).length; const saidas=clients.filter(c=>norm(c.status).includes('inativo')&&dateInRange(clientExit(c),f.from,f.to)).length; const max=Math.max(entradas,saidas,1); box.innerHTML=`<div class="mini-bar-row entrada"><div class="mini-bar-label">Entradas</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${Math.max(3,entradas/max*100)}%"></div></div><div class="mini-bar-value">${entradas}</div></div><div class="mini-bar-row saida"><div class="mini-bar-label">Saídas</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${Math.max(3,saidas/max*100)}%"></div></div><div class="mini-bar-value">${saidas}</div></div>`; }
+  function renderProducaoPieFixed(){ const box=$('chartProducaoMateriaisPizza'); if(!box)return; const f=typeof dashFilters==='function'?dashFilters():{}; const all=allDemands().filter(d=>!f.cliente||String(d.cliente||'')===f.cliente); const pubs=all.filter(d=>typeof isPublicacaoDemanda==='function'?isPublicacaoDemanda(d):true); const concl=(typeof dashboardFinalizedDemandList==='function'?dashboardFinalizedDemandList(pubs):pubs.filter(d=>typeof demandaFinalizadaParaIndicador==='function'?demandaFinalizadaParaIndicador(d):false)).length; const mes=(f.from||'').slice(0,7)||new Date().toISOString().slice(0,7); const metas=(window.DB?.metasAgencia||[]).filter(m=>String(m.mes||'').slice(0,7)===mes && (!f.cliente||String(m.cliente||m.clienteNome||'')===f.cliente)); const meta=metas.reduce((a,m)=>a+(+m.metaPosts||0),0); const total=meta||Math.max(concl,1); const pct=Math.min(100,Math.round(concl/total*100)); const deg=Math.round(pct*3.6); box.innerHTML=`<div class="pie-wrap"><div class="pie-donut" style="--pie-deg:${deg}deg"><strong>${pct}%</strong></div><div class="pie-legend"><span><b>${concl}</b> materiais concluídos no período</span><span><b>${meta||'Sem meta definida'}</b> meta de posts do mês</span><span><b>${Math.max((meta||0)-concl,0)}</b> restantes quando há meta</span></div></div>`; }
+  function parseDM(v){ const m=String(v||'').match(/(\d{1,2})[\/\-.](\d{1,2})/); return m?{d:+m[1],m:+m[2],label:String(m[1]).padStart(2,'0')+'/'+String(m[2]).padStart(2,'0')}:null; }
+  function annualDateInRange(day,month,from,to){ const a=new Date(from+'T00:00:00'), b=new Date(to+'T00:00:00'); if(isNaN(a)||isNaN(b))return false; for(let y=a.getFullYear();y<=b.getFullYear();y++){const d=new Date(y,month-1,day); if(d>=a&&d<=b)return true;} return false; }
+  function daysFromToday(day,month){ const today=new Date(); today.setHours(0,0,0,0); let d=new Date(today.getFullYear(),month-1,day); d.setHours(0,0,0,0); if(d<today)d=new Date(today.getFullYear()+1,month-1,day); return Math.round((d-today)/86400000); }
+  function renderBirthdaysFixed(){ const box=$('dashboardBirthdaysList'); if(!box)return; const f=filterRange(); const rows=[]; (window.DB?.clients||[]).forEach(c=>{ if(f.cliente&&String(c.nome||'')!==f.cliente)return; const emp=parseDM(c.anivEmp); if(emp&&annualDateInRange(emp.d,emp.m,f.from,f.to)) rows.push({tipo:'Empresa',nome:c.nome,cliente:c.nome,data:emp.label,dias:daysFromToday(emp.d,emp.m)}); String(c.colabs||c.colaboradores||'').split(/\n|\|/).forEach(line=>{ const m=parseDM(line); if(!m)return; const nome=String(line).replace(/(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.]\d{2,4})?/,'').replace(/[,;:\-–—]+/g,' ').trim()||'Colaborador'; if(annualDateInRange(m.d,m.m,f.from,f.to)) rows.push({tipo:'Colaborador',nome,cliente:c.nome,data:m.label,dias:daysFromToday(m.d,m.m)}); }); }); rows.sort((a,b)=>a.dias-b.dias); box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>`<div class="birthday-item-dash"><strong>${esc(r.tipo==='Empresa'?'🎂':'🎉')} ${esc(r.nome)}</strong><small>${esc(r.cliente)} • ${esc(r.data)} • ${r.dias===0?'hoje':r.dias+' dia(s)'}</small></div>`).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período filtrado.</div>'; }
+  function renderDashboardCRMSafe(){
+    ensureDashboardLayoutFixed();
+    const el=$('crmKpis');
+    try{
+      if(el){ const serv=typeof dashboardServiceList==='function'?dashboardServiceList(window.DB?.servicos||[]):(window.DB?.servicos||[]); const ativos360=typeof activeMarketingClients==='function'&&typeof dashboardClientList==='function'?dashboardClientList(activeMarketingClients()):[]; const fat360=ativos360.reduce((a,c)=>a+(+c.valor||0),0); const fatServ=serv.reduce((a,s)=>a+(+s.valorTotal||+s.valor||0),0); const recebido=serv.reduce((a,s)=>a+(typeof totalPagoServico==='function'?totalPagoServico(s):0),0); const ticket360=ativos360.length?fat360/ativos360.length:0; const acessos=(typeof dashboardLoginList==='function'?dashboardLoginList(window.DB?.loginLogs||[]):[]).length; el.innerHTML=`<div class="crm-card"><div class="label">Faturamento total</div><div class="value finance-sensitive" style="color:var(--green)">${typeof moedaBR==='function'?moedaBR(fat360+fatServ):fat360+fatServ}</div><div class="sub">360º + serviços avulsos no filtro</div></div><div class="crm-card"><div class="label">Recebido em serviços</div><div class="value finance-sensitive" style="color:var(--orange)">${typeof moedaBR==='function'?moedaBR(recebido):recebido}</div><div class="sub">pagamentos registrados</div></div><div class="crm-card"><div class="label">Ticket médio 360º</div><div class="value finance-sensitive" style="color:var(--blue)">${typeof moedaBR==='function'?moedaBR(ticket360):ticket360}</div><div class="sub">${ativos360.length} cliente(s) ativo(s)</div></div><div class="crm-card" onclick="openAcessosDashboardModal&&openAcessosDashboardModal()" style="cursor:pointer"><div class="label">Acessos no período</div><div class="value">${acessos}</div><div class="sub">clique para ver clientes/equipe</div></div>`; }
+    }catch(e){ if(el) el.innerHTML='<div class="dashboard-error-note">Erro ao carregar indicadores financeiros: '+esc(e.message)+'</div>'; console.warn(e); }
+    const concl = typeof dashboardFinalizedDemandList==='function'?dashboardFinalizedDemandList(allDemands()):allDemands();
+    try{ if(typeof renderLineChartProdCliente==='function') renderLineChartProdCliente(concl); }catch(e){ const b=$('chartProdMesCliente'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar produções por cliente: '+esc(e.message)+'</div>'; console.warn(e); }
+    try{ if(typeof renderBarChartTipoDia==='function') renderBarChartTipoDia(concl); }catch(e){ const b=$('chartProdTipoDia'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar produções por tipo: '+esc(e.message)+'</div>'; console.warn(e); }
+    try{ if(typeof renderTicketServico==='function') renderTicketServico(); }catch(e){ const b=$('ticketServicoBox'); if(b)b.innerHTML='<div class="dashboard-error-note">Erro ao carregar ticket médio: '+esc(e.message)+'</div>'; console.warn(e); }
+    try{ renderClientesEntradaSaidaFixed(); renderProducaoPieFixed(); renderBirthdaysFixed(); }catch(e){ console.warn(e); }
+    try{ if(typeof applyDashboardPrivacyState==='function') applyDashboardPrivacyState(); }catch(e){}
+  }
+  window.renderDashboardCRM = function(){ renderDashboardCRMSafe(); };
+  window.refreshDashboardVisuals = function(){ ensureDashboardLayoutFixed(); renderClientesEntradaSaidaFixed(); renderProducaoPieFixed(); renderBirthdaysFixed(); try{ if(typeof applyDashboardPrivacyState==='function')applyDashboardPrivacyState(); }catch(e){} };
+  const oldDash = window._renderDashAdminInterna;
+  if(oldDash && !window.__dashboardRescueFinal){
+    window.__dashboardRescueFinal = true;
+    window._renderDashAdminInterna = function(){
+      let r;
+      try{ r = oldDash.apply(this, arguments); }catch(e){ console.error('Dashboard interrompido; aplicando renderização de resgate:', e); const k=$('a-dash-kpis'); if(k&&!k.innerHTML) k.innerHTML='<div class="dashboard-error-note">O dashboard encontrou erro nos indicadores principais. Recarregue os dados ou confira o console.</div>'; }
+      try{ renderDashboardCRMSafe(); if(typeof renderDashboardAIAnalises==='function') renderDashboardAIAnalises(); }catch(e){ console.warn(e); }
+      return r;
+    };
+  }
+  document.addEventListener('change', e=>{ if(e.target && ['aprovTipoPreview','aprovUnifiedData','aprovUnifiedHora','aprovMetaFormato'].includes(e.target.id)) setTimeout(updateApprovalDynamicFields,20); });
+  setTimeout(()=>{ ensureModernApprovalControls(); ensureDashboardLayoutFixed(); renderDashboardCRMSafe(); }, 1000);
+})();
+</script>
+
+
+
+<script id="approval-final-generate-override-js">
+(function(){
+  const $ = id => document.getElementById(id);
+  const norm = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  function isStory(){ const a=$('aprovMetaFormato')?.value||''; const b=$('aprovTipoPreview')?.value||''; return norm(a).includes('storie')||norm(a).includes('story')||norm(b).includes('story'); }
+  function selectedChannels(){ return Array.from($('aprovMetaCanais')?.selectedOptions||[]).map(o=>o.value); }
+  function currentClient(){ const id=String($('aprovDemandaId')?.value||''); const d=[...(window.DB?.demands||[]),...(window.DB?.clientDemands||[])].find(x=>String(x.id)===id); return d?.cliente||''; }
+  function connected(cliente){ if(typeof window.portalMetaClienteTemCanalConectado==='function') return window.portalMetaClienteTemCanalConectado(cliente); const n=norm(cliente); return (window.DB?.metaCanais||[]).some(c=>norm(c.cliente)===n && String(c.instagramBusinessId||c.igUserId||'').trim() && String(c.accessToken||'').trim() && (!norm(c.status)||norm(c.status).includes('conect')||norm(c.status).includes('ativo'))); }
+  window.gerarLinkAprovacao = async function(){
+    if(typeof ensureAprovMetaBoxModern==='function') ensureAprovMetaBoxModern();
+    if(typeof updateApprovalDynamicFields==='function') updateApprovalDynamicFields();
+    const tipoPreview=$('aprovTipoPreview')?.value || 'feed';
+    const perfilIg=($('aprovPerfil')?.value || '').trim();
+    const story=isStory();
+    const legenda=story ? '' : (($('aprovLegenda')?.value || '').trim());
+    const hashtags=story ? '' : (($('aprovHashtags')?.value || '').trim());
+    const obs=($('aprovObservacoes')?.value || '').trim();
+    const linkManual=($('aprovLinkManual')?.value || '').trim();
+    const auto=$('aprovMetaAuto')?.checked===true;
+    const clienteAtual=currentClient();
+    if(auto){
+      if(!connected(clienteAtual)){ showToast('⚠️ Este cliente não tem canal Meta conectado. O link com postagem automática não será gerado.', 'var(--red)'); return; }
+      if(!selectedChannels().length){ showToast('⚠️ Selecione pelo menos uma rede social.', 'var(--red)'); return; }
+      if(!($('aprovUnifiedData')?.value || $('aprovMetaData')?.value)){ showToast('⚠️ Informe a data da publicação.', 'var(--red)'); return; }
+      if(!story && !legenda){ showToast('⚠️ Informe a legenda para Feed/Reels/Carrossel.', 'var(--red)'); return; }
+    }
+    let arquivosSel=[];
+    try { arquivosSel = _aprovArquivos.filter((_,i)=>$('arqCk_'+i)?.checked); } catch(e) { arquivosSel=[]; }
+    if(linkManual){
+      const idMatch=linkManual.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      const d=[...(window.DB?.demands||[]),...(window.DB?.clientDemands||[])].find(x=>String(x.id)===String($('aprovDemandaId')?.value));
+      arquivosSel.push({fileId:idMatch?idMatch[1]:'',nome:'Link manual',tipo:linkManual.match(/\.(mp4|mov|avi)/i)?'video':'outro',thumbUrl:idMatch?'https://drive.google.com/thumbnail?id='+idMatch[1]+'&sz=w800':'',webViewLink:linkManual,demandaId:d?.id||'',trelloCardId:d?.trello_card_id||'',titulo:d?.titulo||'',cliente:d?.cliente||'',statusAnteriorAprovacao:d?.lista_trello||d?.status_producao||d?.status||'',trilhaAnteriorAprovacao:d?.trilha_producao||(typeof getTrilhaDemanda==='function'?getTrilhaDemanda(d):'')});
+    }
+    if(!arquivosSel.length){ showToast('⚠️ Selecione ao menos um arquivo ou adicione um link manual.','var(--red)'); return; }
+    const itens = typeof buildItensAprovacaoParaEnvio==='function' ? buildItensAprovacaoParaEnvio(arquivosSel,tipoPreview) : [];
+    const first=itens[0]||{};
+    const aprovClienteLogo=typeof clienteByName==='function' ? (clienteByName(first.cliente||'')||{}) : {};
+    const ag = typeof collectAprovAgendamentos==='function' ? collectAprovAgendamentos() : [];
+    const metaPayload = typeof getAprovMetaPayload==='function' ? getAprovMetaPayload() : {publicarAutomaticamente:'NAO'};
+    showLoading('Gerando link de aprovação…');
+    try{
+      const r=await sheetsPost({
+        action:'gerarLinkAprovacao',
+        demandaId:first.demandaId||'',
+        trelloCardId:first.trelloCardId||'',
+        cliente:first.cliente||clienteAtual||'',
+        titulo:itens.length>1?`${itens.length} materiais para aprovação`:(first.titulo||''),
+        tipoPreview,
+        perfilInstagram:perfilIg,
+        legenda:legenda+(hashtags?'\n'+hashtags:''),
+        hashtags,
+        dataPrevista:(ag[0]?.dataHora||metaPayload.dataPublicacao||''),
+        agendamentos:ag,
+        metaPublicacao:metaPayload,
+        obs,
+        statusAnteriorAprovacao:first.statusAnteriorAprovacao||'',
+        trilhaAnteriorAprovacao:first.trilhaAnteriorAprovacao||'',
+        logoCliente:aprovClienteLogo.logoCliente||aprovClienteLogo.logo||'',
+        logoClienteFileId:aprovClienteLogo.logoClienteFileId||aprovClienteLogo.logoFileId||'',
+        arquivos:arquivosSel,
+        itens
+      });
+      hideLoading();
+      if(!r.ok){ showToast('❌ '+(r.msg||'Erro'),'var(--red)'); return; }
+      const base=window.location.origin+window.location.pathname;
+      const linkFinal=base+'?page=aprovacao&token='+r.token;
+      if($('aprovUrlGerada')) $('aprovUrlGerada').value=linkFinal;
+      if($('aprovLinkGeradoBox')) $('aprovLinkGeradoBox').style.display='block';
+      if(window.showAprovLinkCenterModal) showAprovLinkCenterModal(linkFinal);
+      if(typeof syncAll==='function') await syncAll(false);
+      showToast('✅ Link gerado!');
+    }catch(e){ hideLoading(); showToast('❌ '+e.message,'var(--red)'); }
+  };
+})();
+</script>
+
 </body>
 </html>
