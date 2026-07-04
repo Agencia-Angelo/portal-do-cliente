@@ -8813,6 +8813,36 @@ body.light-theme #gerarAprovacaoModal .modal{
     aplicarFiltro();
   };
 
+  // Auto-checagem: loga o que a camada está enxergando (aparece no console F12)
+  window.__dashSelfCheck = function(){
+    const all=allDemands();
+    const fin=all.filter(d=>d&&!isExcluded(d)&&isFinalized(d));
+    const f=activeFilter();
+    const noPer=fin.filter(d=>inRange(completionDate(d),f.from,f.to));
+    console.log('%c[Dashboard SelfCheck]','color:#e8541a;font-weight:bold',{
+      filtroAtivo:f,
+      DB_clients:(window.DB?.clients||[]).length,
+      DB_demands:(window.DB?.demands||[]).length,
+      DB_clientDemands:(window.DB?.clientDemands||[]).length,
+      DB_servicos:(window.DB?.servicos||[]).length,
+      totalDemandas:all.length,
+      finalizadas:fin.length,
+      finalizadasNoPeriodo:noPer.length,
+      exemploStatus:all.slice(0,3).map(d=>({status:d.status,status_producao:d.status_producao,lista_trello:d.lista_trello,dataConclusao:d.dataConclusao}))
+    });
+    return {clients:(window.DB?.clients||[]).length, demandas:all.length, finalizadas:fin.length, noPeriodo:noPer.length, filtro:f};
+  };
+
+  // Re-render automático: observa quando o DB é populado (após loadAll/sync)
+  let _lastSig='';
+  function watchData(){
+    try{
+      const sig=[(window.DB?.clients||[]).length,(window.DB?.demands||[]).length,(window.DB?.clientDemands||[]).length,(window.DB?.servicos||[]).length].join(',');
+      if(sig!==_lastSig){ _lastSig=sig; if($('a-dash')){ renderAll(); window.__dashSelfCheck(); } }
+    }catch(e){}
+  }
+  setInterval(watchData, 1500);
+
   // Bootstrap
   function boot(){
     installFilterButton();
