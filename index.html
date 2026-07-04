@@ -1421,6 +1421,7 @@ let DB = {
   metaCanais:[], metaPublicacoes:[], metaLogs:[],
   nextId: 1000
 };
+try{ window.DB = DB; }catch(e){}
 const FALLBACK = {
   clients:[{id:1,nome:'Cliente Demo',ini:'D',emp:'Empresa Demo',plano:'Marketing 360°',status:'Ativo',drive:''}],
   demands:[], activities:[], indicadores:[], platData:[], topContents:[],
@@ -8489,10 +8490,13 @@ body.light-theme #gerarAprovacaoModal .modal{
 ═══════════════════════════════════════════════════════════════════ */
 (function(){
   const $ = id => document.getElementById(id);
+  // Garante que a camada use o MESMO objeto DB do resto do app
+  try{ if(typeof DB!=='undefined' && DB && window.DB!==DB) window.DB=DB; }catch(e){}
   const esc = v => { try { return escapeHtml(String(v ?? '')); } catch(e){ return String(v ?? '').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]||m)); } };
   const norm = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const money = v => (typeof moedaBR==='function') ? moedaBR(v) : ('R$ '+(+v||0).toLocaleString('pt-BR'));
-  const allDemands = () => [...(window.DB?.demands||[]), ...(window.DB?.clientDemands||[])];
+  const _db = () => { try{ if(typeof DB!=='undefined' && DB) return DB; }catch(e){} return window.DB||{}; };
+  const allDemands = () => [...(_db().demands||[]), ...(_db().clientDemands||[])];
 
   function isoDate(v){
     if(v===undefined||v===null||v==='') return '';
@@ -8546,11 +8550,11 @@ body.light-theme #gerarAprovacaoModal .modal{
     const semData=doCliente.filter(d=>!completionDate(d));
     const statusCount={};
     all.forEach(d=>{ const s=statusOf(d)||'(vazio)'; statusCount[s]=(statusCount[s]||0)+1; });
-    const clientes=(window.DB?.clients||[]);
+    const clientes=(_db().clients||[]);
     const com360=clientes.filter(c=>typeof clienteIs360==='function'?clienteIs360(c):norm(c.plano).includes('360'));
     const comContrato=com360.filter(c=>isoDate(c.contratoIni)).length;
-    const servicos=(window.DB?.servicos||[]);
-    return { f, total:all.length, finalizadas:finalizadas.length, doCliente:doCliente.length, noPeriodo:noPeriodo.length, semData:semData.length, statusCount, clientes:clientes.length, com360:com360.length, com360ComContrato:comContrato, servicos:servicos.length, logins:(window.DB?.loginLogs||[]).length, metas:(window.DB?.metasAgencia||[]).length };
+    const servicos=(_db().servicos||[]);
+    return { f, total:all.length, finalizadas:finalizadas.length, doCliente:doCliente.length, noPeriodo:noPeriodo.length, semData:semData.length, statusCount, clientes:clientes.length, com360:com360.length, com360ComContrato:comContrato, servicos:servicos.length, logins:(_db().loginLogs||[]).length, metas:(_db().metasAgencia||[]).length };
   }
   function renderDiagPanel(){
     let panel=$('dashDiagPanel');
@@ -8637,9 +8641,9 @@ body.light-theme #gerarAprovacaoModal .modal{
   function renderTicket(){
     const box=$('ticketServicoBox'); if(!box) return;
     const f=activeFilter();
-    const ativos360=(window.DB?.clients||[]).filter(c=>(typeof clienteIs360==='function'?clienteIs360(c):norm(c.plano).includes('360')) && !norm(c.status).includes('inativo') && (!f.cliente||String(c.nome||'')===f.cliente));
+    const ativos360=(_db().clients||[]).filter(c=>(typeof clienteIs360==='function'?clienteIs360(c):norm(c.plano).includes('360')) && !norm(c.status).includes('inativo') && (!f.cliente||String(c.nome||'')===f.cliente));
     const groups={'Assessoria de Marketing 360º':{total:ativos360.reduce((a,c)=>a+(+c.valor||0),0),qtd:ativos360.length}};
-    (window.DB?.servicos||[]).filter(s=>!f.cliente||String(s.cliente||'')===f.cliente).forEach(s=>{ const tipo=s.tipoServico||s.tipo||s.nome||'Outros serviços'; if(!groups[tipo]) groups[tipo]={total:0,qtd:0}; groups[tipo].total+=(+s.valorTotal||+s.valor||0); groups[tipo].qtd++; });
+    (_db().servicos||[]).filter(s=>!f.cliente||String(s.cliente||'')===f.cliente).forEach(s=>{ const tipo=s.tipoServico||s.tipo||s.nome||'Outros serviços'; if(!groups[tipo]) groups[tipo]={total:0,qtd:0}; groups[tipo].total+=(+s.valorTotal||+s.valor||0); groups[tipo].qtd++; });
     const rows=Object.entries(groups).map(([nome,v],i)=>({nome,qtd:v.qtd,ticket:v.qtd?v.total/v.qtd:0,color:chartColor(i)})).filter(r=>r.qtd>0).sort((a,b)=>b.ticket-a.ticket);
     if(!rows.length){ box.innerHTML='<div class="crm-chart-empty">Sem dados de ticket médio.</div>'; return; }
     const max=Math.max(1,...rows.map(r=>r.ticket));
@@ -8663,11 +8667,11 @@ body.light-theme #gerarAprovacaoModal .modal{
   function renderFinance(){
     const el=$('crmKpis'); if(!el) return;
     const f=activeFilter(); const semPeriodo=!f.from&&!f.to;
-    const clientes360=(window.DB?.clients||[]).filter(c=>(!f.cliente||String(c.nome||'')===f.cliente) && (typeof clienteIs360==='function'?clienteIs360(c):norm(c.plano).includes('360')));
+    const clientes360=(_db().clients||[]).filter(c=>(!f.cliente||String(c.nome||'')===f.cliente) && (typeof clienteIs360==='function'?clienteIs360(c):norm(c.plano).includes('360')));
     let fat360=0, semContrato=0;
     clientes360.forEach(c=>{ const mensal=+c.valor||0; const m=mesesAtivos(c,f.from,f.to); if(m===null){ fat360+=mensal; semContrato++; } else { fat360+=mensal*m; } });
     let recebidoServ=0;
-    (window.DB?.servicos||[]).filter(s=>!f.cliente||String(s.cliente||'')===f.cliente).forEach(s=>{
+    (_db().servicos||[]).filter(s=>!f.cliente||String(s.cliente||'')===f.cliente).forEach(s=>{
       let arr=[]; try{ arr=typeof pagamentosServicoArray==='function'?pagamentosServicoArray(s):JSON.parse(s.pagamentos||'[]'); }catch(e){ arr=[]; }
       arr.forEach(p=>{ const dt=isoDate(p.dataHora||p.data||p.vencimento); const ok=semPeriodo?true:(dt&&(!f.from||dt>=f.from)&&(!f.to||dt<=f.to)); if(ok) recebidoServ+=(+p.valor||0); });
     });
@@ -8675,7 +8679,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     const ativos=clientes360.filter(c=>!norm(c.status).includes('inativo'));
     const ticket=ativos.length?ativos.reduce((a,c)=>a+(+c.valor||0),0)/ativos.length:0;
     let acessos=0;
-    try{ acessos=(window.DB?.loginLogs||[]).filter(l=>{ if(f.cliente&&String(l.cliente||'')!==f.cliente) return false; const dt=isoDate(l.dataHora||l.data||l.criadoEm); return semPeriodo?true:(dt&&(!f.from||dt>=f.from)&&(!f.to||dt<=f.to)); }).length; }catch(e){}
+    try{ acessos=(_db().loginLogs||[]).filter(l=>{ if(f.cliente&&String(l.cliente||'')!==f.cliente) return false; const dt=isoDate(l.dataHora||l.data||l.criadoEm); return semPeriodo?true:(dt&&(!f.from||dt>=f.from)&&(!f.to||dt<=f.to)); }).length; }catch(e){}
     const periodoTxt=semPeriodo?'todo o histórico':`${f.from||'início'} a ${f.to||'hoje'}`;
     const nota=semContrato>0?` · ${semContrato} sem data de contrato`:'';
     el.innerHTML=`
@@ -8690,7 +8694,7 @@ body.light-theme #gerarAprovacaoModal .modal{
   function renderClientFlow(){
     const box=$('chartClientesEntradaSaida'); if(!box) return;
     const f=activeFilter(); const semPeriodo=!f.from&&!f.to;
-    const clients=(window.DB?.clients||[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente);
+    const clients=(_db().clients||[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente);
     const created=c=>isoDate(c.criadoEm||c.dataCadastro||c.createdAt||c.dataEntrada||c.inicio||c.contratoIni);
     const exited=c=>isoDate(c.dataSaida||c.dataInativacao||c.encerradoEm||c.canceladoEm||c.contratoFim);
     const ent=clients.filter(c=>semPeriodo?true:inRange(created(c),f.from,f.to)).length;
@@ -8704,8 +8708,8 @@ body.light-theme #gerarAprovacaoModal .modal{
     const pubs=allDemands().filter(d=>(!f.cliente||String(d.cliente||'')===f.cliente) && (typeof isPublicacaoDemanda==='function'?isPublicacaoDemanda(d):true));
     const done=pubs.filter(d=>!isExcluded(d)&&isFinalized(d)&&(inRange(completionDate(d),f.from,f.to)||(!f.from&&!f.to))).length;
     const mes=(f.from||new Date().toISOString()).slice(0,7);
-    const cliId=f.cliente?String(((window.DB?.clients||[]).find(c=>String(c.nome||'')===f.cliente)||{}).id||''):'';
-    const meta=(window.DB?.metasAgencia||[]).filter(m=>String(m.mes||'').slice(0,7)===mes && (!f.cliente||String(m.cliente||m.clienteNome||'')===f.cliente||(cliId&&String(m.clienteId||'')===cliId))).reduce((a,m)=>a+(+m.metaPosts||0),0);
+    const cliId=f.cliente?String(((_db().clients||[]).find(c=>String(c.nome||'')===f.cliente)||{}).id||''):'';
+    const meta=(_db().metasAgencia||[]).filter(m=>String(m.mes||'').slice(0,7)===mes && (!f.cliente||String(m.cliente||m.clienteNome||'')===f.cliente||(cliId&&String(m.clienteId||'')===cliId))).reduce((a,m)=>a+(+m.metaPosts||0),0);
     const base=meta||Math.max(1,done); const pct=Math.min(100,Math.round(done/base*100));
     box.innerHTML=`<div class="dash-pie-wrap"><div class="dash-pie" style="--pie-deg:${pct*3.6}deg"><strong>${pct}%</strong></div><div class="dash-pie-legend"><span><b>${done}</b> materiais finalizados</span><span><b>${meta||'Sem meta definida'}</b> meta do mês</span><span><b>${Math.max((meta||0)-done,0)}</b> restantes</span></div></div>`;
   }
@@ -8715,7 +8719,7 @@ body.light-theme #gerarAprovacaoModal .modal{
   function renderBirthdays(){
     const box=$('dashboardBirthdaysList'); if(!box) return;
     const f=activeFilter(); const rows=[];
-    (window.DB?.clients||[]).forEach(c=>{ if(f.cliente&&String(c.nome||'')!==f.cliente) return;
+    (_db().clients||[]).forEach(c=>{ if(f.cliente&&String(c.nome||'')!==f.cliente) return;
       const emp=parseDM(c.anivEmp); if(emp&&annualInRange(emp.d,emp.m,f.from,f.to)) rows.push({tipo:'Empresa',nome:c.nome,cliente:c.nome,data:emp.label,dias:daysFromToday(emp.d,emp.m)});
       String(c.colabs||c.colaboradores||'').split(/\n|\|/).forEach(line=>{ const m=parseDM(line); if(!m)return; const nome=String(line).replace(/(20\d{2})-\d{1,2}-\d{1,2}/,'').replace(/(\d{1,2})[\/.-](\d{1,2})(?:[\/.-]\d{2,4})?/,'').replace(/[,;:\-–—]+/g,' ').trim()||'Colaborador'; if(annualInRange(m.d,m.m,f.from,f.to)) rows.push({tipo:'Colaborador',nome,cliente:c.nome,data:m.label,dias:daysFromToday(m.d,m.m)}); }); });
     rows.sort((a,b)=>a.dias-b.dias);
@@ -8821,23 +8825,23 @@ body.light-theme #gerarAprovacaoModal .modal{
     const noPer=fin.filter(d=>inRange(completionDate(d),f.from,f.to));
     console.log('%c[Dashboard SelfCheck]','color:#e8541a;font-weight:bold',{
       filtroAtivo:f,
-      DB_clients:(window.DB?.clients||[]).length,
-      DB_demands:(window.DB?.demands||[]).length,
-      DB_clientDemands:(window.DB?.clientDemands||[]).length,
-      DB_servicos:(window.DB?.servicos||[]).length,
+      DB_clients:(_db().clients||[]).length,
+      DB_demands:(_db().demands||[]).length,
+      DB_clientDemands:(_db().clientDemands||[]).length,
+      DB_servicos:(_db().servicos||[]).length,
       totalDemandas:all.length,
       finalizadas:fin.length,
       finalizadasNoPeriodo:noPer.length,
       exemploStatus:all.slice(0,3).map(d=>({status:d.status,status_producao:d.status_producao,lista_trello:d.lista_trello,dataConclusao:d.dataConclusao}))
     });
-    return {clients:(window.DB?.clients||[]).length, demandas:all.length, finalizadas:fin.length, noPeriodo:noPer.length, filtro:f};
+    return {clients:(_db().clients||[]).length, demandas:all.length, finalizadas:fin.length, noPeriodo:noPer.length, filtro:f};
   };
 
   // Re-render automático: observa quando o DB é populado (após loadAll/sync)
   let _lastSig='';
   function watchData(){
     try{
-      const sig=[(window.DB?.clients||[]).length,(window.DB?.demands||[]).length,(window.DB?.clientDemands||[]).length,(window.DB?.servicos||[]).length].join(',');
+      const sig=[(_db().clients||[]).length,(_db().demands||[]).length,(_db().clientDemands||[]).length,(_db().servicos||[]).length].join(',');
       if(sig!==_lastSig){ _lastSig=sig; if($('a-dash')){ renderAll(); window.__dashSelfCheck(); } }
     }catch(e){}
   }
