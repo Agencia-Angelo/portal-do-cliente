@@ -7055,7 +7055,7 @@ body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:
   function ensureDashboardLayout(){
     const dash=$('a-dash'); if(!dash)return;
     const ai=$('dashboardAiCard'); const crm=$('a-dash-crm');
-    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><div style="display:flex;gap:8px"><button class="btn-edit" onclick="dashDiag&&dashDiag()" title="Checagem de dados dos gráficos">🔎 Diagnóstico</button><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div></div>`);
+    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div>`);
     const finBtn=$('btnToggleFinanceBlur'), finIn=$('btnToggleFinanceBlurInline'); if(finBtn&&finIn) finBtn.style.display='none';
     const aiBtn=$('btnToggleDashAI'); if(ai && aiBtn && !ai.querySelector('#btnToggleDashAI')){ const actions=ai.querySelector('.dash-ai-actions')||ai; actions.insertBefore(aiBtn,actions.firstChild); aiBtn.style.display='inline-flex'; }
     const tbl=$('dashClientTable'); if(tbl){ const card=tbl.closest('.card'); if(card) card.remove(); }
@@ -7596,7 +7596,7 @@ body.light-theme #gerarAprovacaoModal .modal{
   function ensureDashboardLayoutFixed(){
     const dash=$('a-dash'); if(!dash) return;
     const crm=$('a-dash-crm'); const ai=$('dashboardAiCard');
-    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><div style="display:flex;gap:8px"><button class="btn-edit" onclick="dashDiag&&dashDiag()" title="Checagem de dados dos gráficos">🔎 Diagnóstico</button><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div></div>`);
+    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div>`);
     const oldBtn=$('btnToggleFinanceBlur'); if(oldBtn) oldBtn.style.display='none';
     const aiBtn=$('btnToggleDashAI'); if(ai&&aiBtn&&!ai.querySelector('#btnToggleDashAI')){ const actions=ai.querySelector('.dash-ai-actions')||ai; actions.insertBefore(aiBtn, actions.firstChild); }
     const crmG2=crm?.querySelector('.g2'); if(crmG2 && !$('dashboardVisualCharts')) crmG2.insertAdjacentHTML('afterend',`<div class="dashboard-chart-grid" id="dashboardVisualCharts"><div class="dashboard-extra-chart"><div class="chart-title"><span>Entrada vs saída de clientes</span></div><div id="chartClientesEntradaSaida"></div><div class="chart-sub">Entradas usam data de cadastro. Saídas usam data de saída/inativação/encerramento.</div></div><div class="dashboard-extra-chart"><div class="chart-title"><span>Produção de materiais</span></div><div id="chartProducaoMateriaisPizza"></div><div class="chart-sub">Materiais em Aguardando aprovação, Aguardando cliente e Concluído entram como finalizados.</div></div></div>`);
@@ -7999,7 +7999,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     document.querySelectorAll('#dashboardBirthdaysPeriod').forEach((el,i)=>{ if(i>0) el.remove(); });
     const oldTbl=$('dashClientTable'); if(oldTbl){ const card=oldTbl.closest('.card'); if(card) card.remove(); }
     const privacy=dash.querySelector('.dashboard-privacy-actions'); if(privacy) privacy.style.display='none';
-    if(!$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin', `<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div class="dashboard-final-note">Visão do período filtrado. O botão fica junto desta área.</div></div><div style="display:flex;gap:8px"><button class="btn-edit" onclick="dashDiag&&dashDiag()" title="Checagem de dados dos gráficos">🔎 Diagnóstico</button><button class="btn-edit" onclick="toggleDashboardFinancialBlur&&toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div></div>`);
+    if(!$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin', `<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div class="dashboard-final-note">Visão do período filtrado. O botão fica junto desta área.</div></div><button class="btn-edit" onclick="toggleDashboardFinancialBlur&&toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div>`);
     const g2=crm.querySelector(':scope > .g2') || crm.querySelector('.g2');
     if(g2 && !$('dashboardVisualCharts')) g2.insertAdjacentHTML('afterend', `<div class="dashboard-chart-grid" id="dashboardVisualCharts"><div class="dashboard-extra-chart"><div class="chart-title">Entrada vs saída de clientes</div><div id="chartClientesEntradaSaida"></div><div class="dashboard-final-note">Entradas usam data de cadastro. Saídas usam data de inativação/encerramento quando existir.</div></div><div class="dashboard-extra-chart"><div class="chart-title">Produção de materiais</div><div id="chartProducaoMateriaisPizza"></div><div class="dashboard-final-note">Conta materiais em Aguardando aprovação, Aguardando cliente e Concluído.</div></div></div>`);
     if(!$('dashboardBirthdaysPeriod')) dash.insertAdjacentHTML('beforeend', `<div class="card dashboard-birthdays-card" id="dashboardBirthdaysPeriod"><div class="ct"><div class="ct-left"><div class="ctd"></div>🎂 Aniversariantes do período</div></div><div id="dashboardBirthdaysList"></div></div>`);
@@ -8095,23 +8095,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     const data=finalizedList(allDemands()); renderLine(data); renderTypeBars(data); renderTicket(); renderClientFlow(); renderProductionPie(); renderBirthdays(); try{ if(typeof applyDashboardPrivacyState==='function') applyDashboardPrivacyState(); }catch(e){};
   }
   // ─── Garante o botão de diagnóstico mesmo se o cabeçalho já foi criado por outra camada ───
-  window.ensureDashDiagButton = function(){
-    try{
-      var head = document.getElementById('crmFinanceHead');
-      if(!head || head.querySelector('[data-diag-btn]')) return;
-      var btn = document.createElement('button');
-      btn.className = 'btn-edit';
-      btn.setAttribute('data-diag-btn','1');
-      btn.title = 'Checagem de dados dos gráficos';
-      btn.textContent = '🔎 Diagnóstico';
-      btn.onclick = function(){ if(window.dashDiag) window.dashDiag(); };
-      var right = head.querySelector('div[style*="display:flex"]') || head.lastElementChild;
-      if(right && right.tagName==='DIV'){ right.insertBefore(btn, right.firstChild); }
-      else { head.appendChild(btn); }
-    }catch(e){ console.warn('ensureDashDiagButton:', e); }
-  };
-  document.addEventListener('click', function(e){ var t=e.target; if(t && t.closest && t.closest('.ani')) setTimeout(window.ensureDashDiagButton, 400); });
-  setInterval(function(){ if(document.getElementById('crmFinanceHead')) window.ensureDashDiagButton(); }, 2500);
+  window.ensureDashDiagButton = function(){ /* desativado: o cabeçalho já traz o botão; camada final controla */ };
 
   // ─── Diagnóstico do dashboard: rode dashDiag() no console (F12) ───
   window.dashDiag = function(){
@@ -8181,9 +8165,11 @@ body.light-theme #gerarAprovacaoModal .modal{
     const d=new Date(s); return isNaN(d.getTime())?'':d.toISOString().slice(0,10);
   }
   function statusOf(d){ return d?.status_producao||d?.lista_trello||d?.status||d?.etapa||''; }
+  // Junta TODOS os campos de status — se qualquer um indicar finalização, conta.
+  function allStatusText(d){ return [d?.status_producao,d?.lista_trello,d?.status,d?.etapa].map(x=>norm(x)).join(' | '); }
   function isExcluded(d){ const s=norm([d?.arquivada,d?.excluida,d?.removida,d?.deletada].join(' ')); return s.includes('sim')||s.includes('excluid')||s.includes('removid')||s.includes('deletad'); }
   function isFinalized(d){
-    const s=norm(statusOf(d));
+    const s=allStatusText(d);
     return s.includes('conclu')||s.includes('finaliz')||s.includes('aguardando aprov')||s.includes('aguardando cliente')
       ||s.includes('validacao')||s.includes('validação')||s.includes('publicad')||s.includes('postad')||s.includes('entregue')||s.includes('aprovado');
   }
@@ -8470,6 +8456,374 @@ body.light-theme #gerarAprovacaoModal .modal{
   // Primeira renderização
   setTimeout(renderAllDashboard, 1500);
   document.addEventListener('click', e=>{ const t=e.target; if(t&&t.closest&&t.closest('.ani')) setTimeout(renderAllDashboard, 500); });
+})();
+</script>
+
+
+<style id="dashboard-authority-css">
+.dash-filter-actions{display:flex;gap:8px;align-items:center;margin-top:11px;flex-wrap:wrap}
+.dash-btn-filtrar{background:linear-gradient(135deg,var(--orange),#ff9a56)!important;border:none!important;color:#fff!important;border-radius:10px;padding:10px 22px!important;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 10px 22px rgba(232,84,26,.24);transition:.16s}
+.dash-btn-filtrar:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.dash-btn-filtrar:active{transform:translateY(0)}
+.dash-filter-dirty{outline:2px solid var(--orange);outline-offset:2px;border-radius:10px}
+.dash-filter-pending-note{font-size:11px;color:var(--orange);font-weight:800;display:none;align-items:center;gap:5px}
+.dash-filter-pending-note.show{display:inline-flex}
+.dash-diag-panel{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:13px 15px;margin:12px 0;font-size:12px;line-height:1.6;display:none}
+.dash-diag-panel.show{display:block}
+.dash-diag-panel h4{font-size:12px;font-weight:900;margin-bottom:8px;color:var(--orange)}
+.dash-diag-panel table{width:100%;border-collapse:collapse;font-size:11px}
+.dash-diag-panel td{padding:3px 6px;border-bottom:1px solid var(--border)}
+.dash-diag-panel td:last-child{text-align:right;font-weight:800}
+.dash-diag-warn{color:var(--red);font-weight:800}
+.dash-diag-ok{color:var(--green);font-weight:800}
+</style>
+
+<script id="dashboard-authority-final-js">
+/* ═══════════════════════════════════════════════════════════════════
+   CAMADA DE AUTORIDADE FINAL DO DASHBOARD
+   Substitui e coordena todas as renderizações anteriores.
+   - Botão "Filtrar" (aplica só ao clicar)
+   - Diagnóstico único e visível na tela
+   - Remove elementos duplicados
+   - Financeiro por mês ativo + serviços pagos no período
+═══════════════════════════════════════════════════════════════════ */
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = v => { try { return escapeHtml(String(v ?? '')); } catch(e){ return String(v ?? '').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]||m)); } };
+  const norm = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const money = v => (typeof moedaBR==='function') ? moedaBR(v) : ('R$ '+(+v||0).toLocaleString('pt-BR'));
+  const allDemands = () => [...(window.DB?.demands||[]), ...(window.DB?.clientDemands||[])];
+
+  function isoDate(v){
+    if(v===undefined||v===null||v==='') return '';
+    if(v instanceof Date && !isNaN(v)) return v.toISOString().slice(0,10);
+    const s=String(v).trim();
+    let m=s.match(/(20\d{2})[-/](\d{1,2})[-/](\d{1,2})/); if(m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+    m=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d{2})/); if(m) return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
+    const d=new Date(s); return isNaN(d.getTime())?'':d.toISOString().slice(0,10);
+  }
+  function statusOf(d){ return d?.status_producao||d?.lista_trello||d?.status||d?.etapa||''; }
+  // Junta TODOS os campos de status — se qualquer um indicar finalização, conta.
+  function allStatusText(d){ return [d?.status_producao,d?.lista_trello,d?.status,d?.etapa].map(x=>norm(x)).join(' | '); }
+  function isExcluded(d){ const s=norm(String(d?.arquivada||'')); return s==='sim'||s==='true'; }
+  function isFinalized(d){
+    const s=allStatusText(d);
+    return s.includes('conclu')||s.includes('finaliz')||s.includes('aguardando aprov')||s.includes('aguardando cliente')
+      ||s.includes('validacao')||s.includes('validação')||s.includes('publicad')||s.includes('postad')||s.includes('entregue')||s.includes('aprovado');
+  }
+  function completionDate(d){
+    // Campos REAIS da aba Demandas (Sheets), em ordem de prioridade:
+    const cands=[d?.dataConclusao, d?.concluido_em, d?.concluidoEm, d?.dataFinalizacaoProducao, d?.dataInicioProducao, d?.prazo, d?.criadoEm, d?.updatedAt, d?.atualizadoEm, d?.data, d?.calEventId&&null];
+    for(const x of cands){ const v=isoDate(x); if(v) return v; }
+    return '';
+  }
+  function chartColor(i){ const c=['#e8541a','#4a9eff','#2ecc71','#f1c40f','#9b59b6','#e74c3c','#16a085','#34495e','#ff7f50','#3498db']; return c[i%c.length]; }
+  function inRange(date,from,to){ const d=isoDate(date); if(!d) return false; if(from&&d<from) return false; if(to&&d>to) return false; return true; }
+
+  // ─── FILTRO: aplicado só ao clicar em "Filtrar" ───
+  const applied = { cliente:'', from:'', to:'' };
+  function readControls(){ return { cliente:$('dashCliente')?.value||'', from:$('dashFrom')?.value||'', to:$('dashTo')?.value||'' }; }
+  function activeFilter(){ return { ...applied }; }
+
+  // ─── Dados finalizados conforme filtro aplicado ───
+  let lastFallback=false;
+  function finalizedList(){
+    const f=activeFilter();
+    const base=allDemands().filter(d=>d && !isExcluded(d) && isFinalized(d) && (!f.cliente||String(d.cliente||'')===f.cliente));
+    let out=base.filter(d=>inRange(completionDate(d), f.from, f.to));
+    lastFallback=false;
+    if(!out.length && base.length && (f.from||f.to)){ out=base; lastFallback=true; }
+    return out;
+  }
+
+  /* ═══ DIAGNÓSTICO VISÍVEL ═══ */
+  function buildDiagnostico(){
+    const f=activeFilter();
+    const all=allDemands();
+    const finalizadas=all.filter(d=>d && !isExcluded(d) && isFinalized(d));
+    const doCliente=finalizadas.filter(d=>!f.cliente||String(d.cliente||'')===f.cliente);
+    const noPeriodo=doCliente.filter(d=>inRange(completionDate(d),f.from,f.to));
+    const semData=doCliente.filter(d=>!completionDate(d));
+    const statusCount={};
+    all.forEach(d=>{ const s=statusOf(d)||'(vazio)'; statusCount[s]=(statusCount[s]||0)+1; });
+    const clientes=(window.DB?.clients||[]);
+    const com360=clientes.filter(c=>typeof clienteIs360==='function'?clienteIs360(c):norm(c.plano).includes('360'));
+    const comContrato=com360.filter(c=>isoDate(c.contratoIni)).length;
+    const servicos=(window.DB?.servicos||[]);
+    return { f, total:all.length, finalizadas:finalizadas.length, doCliente:doCliente.length, noPeriodo:noPeriodo.length, semData:semData.length, statusCount, clientes:clientes.length, com360:com360.length, com360ComContrato:comContrato, servicos:servicos.length, logins:(window.DB?.loginLogs||[]).length, metas:(window.DB?.metasAgencia||[]).length };
+  }
+  function renderDiagPanel(){
+    let panel=$('dashDiagPanel');
+    if(!panel){
+      const crm=$('a-dash-crm'); if(!crm) return;
+      panel=document.createElement('div'); panel.id='dashDiagPanel'; panel.className='dash-diag-panel';
+      crm.insertBefore(panel, crm.firstChild);
+    }
+    const d=buildDiagnostico();
+    const periodo = (!d.f.from&&!d.f.to)?'todo o histórico':`${d.f.from||'início'} → ${d.f.to||'hoje'}`;
+    const statusRows=Object.entries(d.statusCount).sort((a,b)=>b[1]-a[1]).map(([s,n])=>{
+      const fin=isFinalized({status:s}); return `<tr><td>${esc(s)} ${fin?'<span class="dash-diag-ok">(conta)</span>':'<span style="color:var(--muted)">(não conta)</span>'}</td><td>${n}</td></tr>`;
+    }).join('');
+    const alerta = d.noPeriodo===0
+      ? (d.finalizadas===0
+          ? '<div class="dash-diag-warn">⚠️ Nenhuma demanda tem status finalizado. Marque demandas como "Concluído" ou "Aguardando aprovação" para aparecerem nos gráficos.</div>'
+          : '<div class="dash-diag-warn">⚠️ Existem '+d.finalizadas+' demanda(s) finalizada(s), mas nenhuma cai no período filtrado. Clique em "Todo o histórico".</div>')
+      : '<div class="dash-diag-ok">✅ '+d.noPeriodo+' demanda(s) finalizada(s) no período — os gráficos devem exibir dados.</div>';
+    panel.innerHTML=`<h4>🔎 Diagnóstico do dashboard — ${esc(periodo)}</h4>
+      ${alerta}
+      <table style="margin-top:8px">
+        <tr><td>Total de demandas</td><td>${d.total}</td></tr>
+        <tr><td>Finalizadas (qualquer data)</td><td>${d.finalizadas}</td></tr>
+        <tr><td>Finalizadas do cliente filtrado</td><td>${d.doCliente}</td></tr>
+        <tr><td>Finalizadas DENTRO do período</td><td>${d.noPeriodo}</td></tr>
+        <tr><td>Finalizadas sem nenhuma data</td><td>${d.semData}</td></tr>
+        <tr><td>Clientes 360º (c/ data de contrato)</td><td>${d.com360ComContrato}/${d.com360}</td></tr>
+        <tr><td>Serviços · Logins · Metas</td><td>${d.servicos} · ${d.logins} · ${d.metas}</td></tr>
+      </table>
+      <div style="margin-top:8px;font-weight:800">Status encontrados nas demandas:</div>
+      <table>${statusRows||'<tr><td>nenhum</td><td>0</td></tr>'}</table>`;
+    console.log('[Dashboard] Diagnóstico:', d);
+  }
+  window.dashDiag = function(){ const p=$('dashDiagPanel'); renderDiagPanel(); if(p||$('dashDiagPanel')) $('dashDiagPanel').classList.toggle('show'); };
+
+  /* ═══ GRÁFICO 1: linha ═══ */
+  function renderLine(){
+    const box=$('chartProdMesCliente'), leg=$('legendProdMesCliente'); if(!box) return;
+    const data=finalizedList();
+    if(!data.length){ box.innerHTML='<div class="crm-chart-empty">Sem produções finalizadas para o filtro atual. Clique em 🔎 Diagnóstico para ver o motivo.</div>'; if(leg)leg.innerHTML=''; return; }
+    const f=activeFilter();
+    let mode='month';
+    if(f.from&&f.to){ const a=new Date(f.from),b=new Date(f.to); const dd=(b-a)/86400000; if(dd>=0&&dd<=45) mode='day'; }
+    const keyOf=d=>{ const cd=completionDate(d); return mode==='day'?cd:cd.slice(0,7); };
+    let labels=[...new Set(data.map(keyOf).filter(Boolean))].sort();
+    if(!labels.length) labels=[new Date().toISOString().slice(0,mode==='day'?10:7)];
+    const totals={}; data.forEach(d=>{ const c=String(d.cliente||'Sem cliente').trim(); totals[c]=(totals[c]||0)+1; });
+    const clientes=Object.keys(totals).sort((a,b)=>totals[b]-totals[a]).slice(0,8);
+    const val=(c,b)=>data.filter(d=>String(d.cliente||'Sem cliente').trim()===c && keyOf(d)===b).length;
+    const max=Math.max(1,...clientes.flatMap(c=>labels.map(b=>val(c,b))));
+    const W=820,H=280,p=48,uw=W-p*2;
+    const x=i=>labels.length<=1?W/2:p+i*uw/(labels.length-1), y=v=>H-p-(v/max)*(H-p*2);
+    const tick=Math.max(1,Math.ceil(labels.length/10));
+    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img"><line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="rgba(140,120,100,.18)"/>`;
+    labels.forEach((b,i)=>{ if(i%tick===0||i===labels.length-1){ const xx=x(i); svg+=`<text class="chart-label" x="${xx}" y="${H-13}" text-anchor="middle">${mode==='day'?b.slice(8)+'/'+b.slice(5,7):b.slice(5)+'/'+b.slice(2,4)}</text>`; } });
+    clientes.forEach((c,ci)=>{ const pts=labels.map((b,i)=>[x(i),y(val(c,b)),val(c,b)]); const color=chartColor(ci);
+      svg+=`<polyline points="${pts.map(pt=>pt[0]+','+pt[1]).join(' ')}" fill="none" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      pts.forEach(pt=>{ svg+=`<circle cx="${pt[0]}" cy="${pt[1]}" r="${pt[2]>0?5.5:3}" fill="${color}" stroke="var(--card)" stroke-width="2"><title>${esc(c)}: ${pt[2]}</title></circle>`; if(pt[2]>0) svg+=`<text class="chart-value-label" x="${pt[0]+7}" y="${pt[1]-6}">${pt[2]}</text>`; }); });
+    svg+='</svg>'; box.innerHTML=svg;
+    if(leg) leg.innerHTML=clientes.map((c,i)=>`<span><i class="crm-dot" style="background:${chartColor(i)}"></i>${esc(c)} · ${totals[c]}</span>`).join('')+(lastFallback?'<div class="chart-hint">⚠️ Nada no período — exibindo todo o histórico.</div>':'');
+  }
+
+  /* ═══ GRÁFICO 2: barras ═══ */
+  function renderTypeBars(){
+    const box=$('chartProdTipoDia'), leg=$('legendProdTipoDia'); if(!box) return;
+    const data=finalizedList();
+    if(!data.length){ box.innerHTML='<div class="crm-chart-empty">Sem dados por tipo. Veja 🔎 Diagnóstico.</div>'; if(leg)leg.innerHTML=''; return; }
+    const dayOf=d=>completionDate(d);
+    const days=[...new Set(data.map(dayOf).filter(Boolean))].sort().slice(-14);
+    const tipos=[...new Set(data.map(d=>String(d.tipo||d.tipoDemanda||'Outro')).filter(Boolean))].slice(0,8);
+    if(!days.length||!tipos.length){ box.innerHTML='<div class="crm-chart-empty">Datas ou tipos insuficientes.</div>'; if(leg)leg.innerHTML=''; return; }
+    const max=Math.max(1,...days.map(day=>data.filter(d=>dayOf(d)===day).length));
+    const W=760,H=260,p=44,bw=(W-p*2)/(days.length||1);
+    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img"><line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="rgba(140,120,100,.18)"/>`;
+    days.forEach((day,di)=>{ let yy=H-p; const total=data.filter(d=>dayOf(d)===day).length;
+      tipos.forEach((t,ti)=>{ const q=data.filter(d=>dayOf(d)===day && String(d.tipo||d.tipoDemanda||'Outro')===t).length; if(q){ const h=(q/max)*(H-p*2); svg+=`<rect x="${p+di*bw+5}" y="${yy-h}" width="${Math.max(5,bw-10)}" height="${h}" fill="${chartColor(ti)}"><title>${esc(t)}: ${q}</title></rect>`; yy-=h; } });
+      if(total) svg+=`<text class="chart-value-label" x="${p+di*bw+bw/2}" y="${Math.max(20,yy-8)}" text-anchor="middle">${total}</text>`;
+      svg+=`<text class="chart-label" x="${p+di*bw+bw/2}" y="${H-12}" text-anchor="middle">${day.slice(8)}/${day.slice(5,7)}</text>`; });
+    svg+='</svg>'; box.innerHTML=svg;
+    if(leg) leg.innerHTML=tipos.map((t,i)=>`<span><i class="crm-dot" style="background:${chartColor(i)}"></i>${esc(t)}</span>`).join('');
+  }
+
+  /* ═══ Ticket médio por serviço ═══ */
+  function renderTicket(){
+    const box=$('ticketServicoBox'); if(!box) return;
+    const f=activeFilter();
+    const ativos360=(window.DB?.clients||[]).filter(c=>(typeof clienteIs360==='function'?clienteIs360(c):norm(c.plano).includes('360')) && !norm(c.status).includes('inativo') && (!f.cliente||String(c.nome||'')===f.cliente));
+    const groups={'Assessoria de Marketing 360º':{total:ativos360.reduce((a,c)=>a+(+c.valor||0),0),qtd:ativos360.length}};
+    (window.DB?.servicos||[]).filter(s=>!f.cliente||String(s.cliente||'')===f.cliente).forEach(s=>{ const tipo=s.tipoServico||s.tipo||s.nome||'Outros serviços'; if(!groups[tipo]) groups[tipo]={total:0,qtd:0}; groups[tipo].total+=(+s.valorTotal||+s.valor||0); groups[tipo].qtd++; });
+    const rows=Object.entries(groups).map(([nome,v],i)=>({nome,qtd:v.qtd,ticket:v.qtd?v.total/v.qtd:0,color:chartColor(i)})).filter(r=>r.qtd>0).sort((a,b)=>b.ticket-a.ticket);
+    if(!rows.length){ box.innerHTML='<div class="crm-chart-empty">Sem dados de ticket médio.</div>'; return; }
+    const max=Math.max(1,...rows.map(r=>r.ticket));
+    box.innerHTML=`<div>${rows.map(r=>`<div class="ticket-chart-row"><div class="ticket-name">${esc(r.nome)}</div><div class="ticket-bar-track"><div class="ticket-bar-fill" style="width:${Math.max(4,Math.round(r.ticket/max*100))}%;background:${r.color}"></div></div><div class="ticket-value">${money(r.ticket)}</div></div>`).join('')}</div>`;
+  }
+
+  /* ═══ FINANCEIRO ═══ */
+  function mesesAtivos(cli, from, to){
+    const ini=isoDate(cli.contratoIni||cli.dataEntrada||cli.inicio||cli.criadoEm);
+    if(!ini) return null;
+    const inativo=norm(cli.status).includes('inativo');
+    const fimContrato=isoDate(cli.contratoFim||cli.dataSaida||cli.dataInativacao||cli.encerradoEm||cli.canceladoEm);
+    const hoje=new Date();
+    let ativoAte=inativo&&fimContrato?new Date(fimContrato+'T00:00:00'):hoje;
+    let ativoDe=new Date(ini+'T00:00:00');
+    if(from){const fx=new Date(from+'T00:00:00');if(ativoDe<fx)ativoDe=fx;}
+    if(to){const tx=new Date(to+'T00:00:00');if(ativoAte>tx)ativoAte=tx;}
+    if(ativoAte<ativoDe) return 0;
+    return Math.max(0,(ativoAte.getFullYear()-ativoDe.getFullYear())*12+(ativoAte.getMonth()-ativoDe.getMonth())+1);
+  }
+  function renderFinance(){
+    const el=$('crmKpis'); if(!el) return;
+    const f=activeFilter(); const semPeriodo=!f.from&&!f.to;
+    const clientes360=(window.DB?.clients||[]).filter(c=>(!f.cliente||String(c.nome||'')===f.cliente) && (typeof clienteIs360==='function'?clienteIs360(c):norm(c.plano).includes('360')));
+    let fat360=0, semContrato=0;
+    clientes360.forEach(c=>{ const mensal=+c.valor||0; const m=mesesAtivos(c,f.from,f.to); if(m===null){ fat360+=mensal; semContrato++; } else { fat360+=mensal*m; } });
+    let recebidoServ=0;
+    (window.DB?.servicos||[]).filter(s=>!f.cliente||String(s.cliente||'')===f.cliente).forEach(s=>{
+      let arr=[]; try{ arr=typeof pagamentosServicoArray==='function'?pagamentosServicoArray(s):JSON.parse(s.pagamentos||'[]'); }catch(e){ arr=[]; }
+      arr.forEach(p=>{ const dt=isoDate(p.dataHora||p.data||p.vencimento); const ok=semPeriodo?true:(dt&&(!f.from||dt>=f.from)&&(!f.to||dt<=f.to)); if(ok) recebidoServ+=(+p.valor||0); });
+    });
+    const fatTotal=fat360+recebidoServ;
+    const ativos=clientes360.filter(c=>!norm(c.status).includes('inativo'));
+    const ticket=ativos.length?ativos.reduce((a,c)=>a+(+c.valor||0),0)/ativos.length:0;
+    let acessos=0;
+    try{ acessos=(window.DB?.loginLogs||[]).filter(l=>{ if(f.cliente&&String(l.cliente||'')!==f.cliente) return false; const dt=isoDate(l.dataHora||l.data||l.criadoEm); return semPeriodo?true:(dt&&(!f.from||dt>=f.from)&&(!f.to||dt<=f.to)); }).length; }catch(e){}
+    const periodoTxt=semPeriodo?'todo o histórico':`${f.from||'início'} a ${f.to||'hoje'}`;
+    const nota=semContrato>0?` · ${semContrato} sem data de contrato`:'';
+    el.innerHTML=`
+      <div class="crm-card"><div class="label">Faturamento total</div><div class="value finance-sensitive" style="color:var(--green)">${money(fatTotal)}</div><div class="sub">recorrência + serviços · ${periodoTxt}</div></div>
+      <div class="crm-card"><div class="label">Recorrência 360º</div><div class="value finance-sensitive" style="color:var(--blue)">${money(fat360)}</div><div class="sub">mensalidades por mês ativo${nota}</div></div>
+      <div class="crm-card"><div class="label">Recebido em serviços</div><div class="value finance-sensitive" style="color:var(--orange)">${money(recebidoServ)}</div><div class="sub">pagamentos no período</div></div>
+      <div class="crm-card" onclick="openAcessosDashboardModal&&openAcessosDashboardModal()" style="cursor:pointer"><div class="label">Acessos</div><div class="value">${acessos}</div><div class="sub">${ativos.length} ativo(s) · ticket ${money(ticket)}</div></div>`;
+    try{ if(typeof applyDashboardPrivacyState==='function') applyDashboardPrivacyState(); }catch(e){}
+  }
+
+  /* ═══ Entrada vs saída + Pizza + Aniversários ═══ */
+  function renderClientFlow(){
+    const box=$('chartClientesEntradaSaida'); if(!box) return;
+    const f=activeFilter(); const semPeriodo=!f.from&&!f.to;
+    const clients=(window.DB?.clients||[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente);
+    const created=c=>isoDate(c.criadoEm||c.dataCadastro||c.createdAt||c.dataEntrada||c.inicio||c.contratoIni);
+    const exited=c=>isoDate(c.dataSaida||c.dataInativacao||c.encerradoEm||c.canceladoEm||c.contratoFim);
+    const ent=clients.filter(c=>semPeriodo?true:inRange(created(c),f.from,f.to)).length;
+    const sai=clients.filter(c=>norm(c.status).includes('inativo')&&(semPeriodo||inRange(exited(c),f.from,f.to))).length;
+    const max=Math.max(1,ent,sai);
+    box.innerHTML=`<div class="dash-mini-bars"><div class="dash-mini-bar"><div class="dash-mini-label">Entradas</div><div class="dash-mini-track"><div class="dash-mini-fill" style="width:${Math.max(3,ent/max*100)}%"></div></div><div class="dash-mini-value">${ent}</div></div><div class="dash-mini-bar saida"><div class="dash-mini-label">Saídas</div><div class="dash-mini-track"><div class="dash-mini-fill" style="width:${Math.max(3,sai/max*100)}%"></div></div><div class="dash-mini-value">${sai}</div></div></div>`;
+  }
+  function renderPie(){
+    const box=$('chartProducaoMateriaisPizza'); if(!box) return;
+    const f=activeFilter();
+    const pubs=allDemands().filter(d=>(!f.cliente||String(d.cliente||'')===f.cliente) && (typeof isPublicacaoDemanda==='function'?isPublicacaoDemanda(d):true));
+    const done=pubs.filter(d=>!isExcluded(d)&&isFinalized(d)&&(inRange(completionDate(d),f.from,f.to)||(!f.from&&!f.to))).length;
+    const mes=(f.from||new Date().toISOString()).slice(0,7);
+    const cliId=f.cliente?String(((window.DB?.clients||[]).find(c=>String(c.nome||'')===f.cliente)||{}).id||''):'';
+    const meta=(window.DB?.metasAgencia||[]).filter(m=>String(m.mes||'').slice(0,7)===mes && (!f.cliente||String(m.cliente||m.clienteNome||'')===f.cliente||(cliId&&String(m.clienteId||'')===cliId))).reduce((a,m)=>a+(+m.metaPosts||0),0);
+    const base=meta||Math.max(1,done); const pct=Math.min(100,Math.round(done/base*100));
+    box.innerHTML=`<div class="dash-pie-wrap"><div class="dash-pie" style="--pie-deg:${pct*3.6}deg"><strong>${pct}%</strong></div><div class="dash-pie-legend"><span><b>${done}</b> materiais finalizados</span><span><b>${meta||'Sem meta definida'}</b> meta do mês</span><span><b>${Math.max((meta||0)-done,0)}</b> restantes</span></div></div>`;
+  }
+  function parseDM(v){ const s=String(v||'').trim(); let m=s.match(/^(20\d{2})-(\d{1,2})-(\d{1,2})/); if(m) return {d:+m[3],m:+m[2],label:String(m[3]).padStart(2,'0')+'/'+String(m[2]).padStart(2,'0')}; m=s.match(/(\d{1,2})[\/.-](\d{1,2})/); return m?{d:+m[1],m:+m[2],label:String(m[1]).padStart(2,'0')+'/'+String(m[2]).padStart(2,'0')}:null; }
+  function annualInRange(d,mo,from,to){ if(!from&&!to) return true; const a=new Date(from+'T00:00:00'),b=new Date(to+'T00:00:00'); for(let y=a.getFullYear();y<=b.getFullYear();y++){ const x=new Date(y,mo-1,d); if(x>=a&&x<=b) return true; } return false; }
+  function daysFromToday(d,mo){ const t=new Date(); t.setHours(0,0,0,0); let x=new Date(t.getFullYear(),mo-1,d); if(x<t) x=new Date(t.getFullYear()+1,mo-1,d); return Math.round((x-t)/86400000); }
+  function renderBirthdays(){
+    const box=$('dashboardBirthdaysList'); if(!box) return;
+    const f=activeFilter(); const rows=[];
+    (window.DB?.clients||[]).forEach(c=>{ if(f.cliente&&String(c.nome||'')!==f.cliente) return;
+      const emp=parseDM(c.anivEmp); if(emp&&annualInRange(emp.d,emp.m,f.from,f.to)) rows.push({tipo:'Empresa',nome:c.nome,cliente:c.nome,data:emp.label,dias:daysFromToday(emp.d,emp.m)});
+      String(c.colabs||c.colaboradores||'').split(/\n|\|/).forEach(line=>{ const m=parseDM(line); if(!m)return; const nome=String(line).replace(/(20\d{2})-\d{1,2}-\d{1,2}/,'').replace(/(\d{1,2})[\/.-](\d{1,2})(?:[\/.-]\d{2,4})?/,'').replace(/[,;:\-–—]+/g,' ').trim()||'Colaborador'; if(annualInRange(m.d,m.m,f.from,f.to)) rows.push({tipo:'Colaborador',nome,cliente:c.nome,data:m.label,dias:daysFromToday(m.d,m.m)}); }); });
+    rows.sort((a,b)=>a.dias-b.dias);
+    box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>`<div class="birthday-item-dash"><strong>${r.tipo==='Empresa'?'🎂':'🎉'} ${esc(r.nome)}</strong><small>${esc(r.cliente)} • ${esc(r.data)} • ${r.dias===0?'hoje 🎉':'em '+r.dias+' dia(s)'}</small></div>`).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período. Use "Todo o histórico" para ver todos.</div>';
+  }
+
+  /* ═══ LIMPEZA DE DUPLICADOS ═══ */
+  function cleanDuplicates(){
+    // Remove cabeçalhos financeiros duplicados, mantém o primeiro
+    const heads=document.querySelectorAll('#a-dash-crm #crmFinanceHead, #a-dash #crmFinanceHead');
+    for(let i=1;i<heads.length;i++) heads[i].remove();
+    // Remove botões de diagnóstico duplicados dentro do cabeçalho
+    const head=$('crmFinanceHead');
+    if(head){
+      const diagBtns=head.querySelectorAll('[data-diag-btn],button');
+      const seen=new Set();
+      head.querySelectorAll('button').forEach(b=>{ const t=(b.textContent||'').trim(); if(t.includes('Diagnóstico')){ if(seen.has('diag')) b.remove(); else seen.add('diag'); } });
+    }
+    // Charts duplicados de entrada/pizza/aniversário
+    ['dashboardVisualCharts','dashboardBirthdaysPeriod'].forEach(id=>{ const els=document.querySelectorAll('#'+id); for(let i=1;i<els.length;i++) els[i].remove(); });
+  }
+
+  /* ═══ CICLO ÚNICO ═══ */
+  let rendering=false;
+  function renderAll(){
+    if(rendering) return; rendering=true;
+    try{
+      cleanDuplicates();
+      renderFinance();
+      renderLine(); renderTypeBars(); renderTicket();
+      renderClientFlow(); renderPie(); renderBirthdays();
+      if($('dashDiagPanel') && $('dashDiagPanel').classList.contains('show')) renderDiagPanel();
+    }catch(e){ console.error('[Dashboard] erro no ciclo:', e); }
+    rendering=false;
+  }
+
+  // Sobrescreve TODAS as entradas de render com o ciclo único
+  window.renderDashboardCRM = renderAll;
+  window.refreshDashboardVisuals = renderAll;
+  window.dashboardFourPanels = renderAll;
+  window.renderLineChartProdCliente = renderLine;
+  window.renderBarChartTipoDia = renderTypeBars;
+  window.renderTicketServico = renderTicket;
+  window.renderDashboardBirthdaysPeriod = renderBirthdays;
+
+  /* ═══ BOTÃO FILTRAR ═══ */
+  function markDirty(){
+    const cur=readControls(); const dirty=cur.cliente!==applied.cliente||cur.from!==applied.from||cur.to!==applied.to;
+    const note=$('dashFilterPendingNote'); if(note) note.classList.toggle('show',dirty);
+    const btn=$('dashBtnFiltrar'); if(btn) btn.classList.toggle('dash-filter-dirty',dirty);
+  }
+  function aplicarFiltro(){
+    const cur=readControls(); applied.cliente=cur.cliente; applied.from=cur.from; applied.to=cur.to;
+    markDirty(); renderAll();
+    const p=$('dashDiagPanel'); if(p&&p.classList.contains('show')) renderDiagPanel();
+  }
+  window.aplicarFiltroDashboard = aplicarFiltro;
+
+  function installFilterButton(){
+    const grid=document.querySelector('.dashboard-filter-grid'); if(!grid) return;
+    // Neutraliza o onchange automático dos controles
+    ['dashCliente','dashFrom','dashTo'].forEach(id=>{ const el=$(id); if(el){ el.onchange=null; el.addEventListener('change',markDirty); el.addEventListener('input',markDirty); } });
+    // Remove o botão "Limpar filtros" antigo e recria a barra de ação
+    let actions=$('dashFilterActions');
+    if(!actions){
+      actions=document.createElement('div'); actions.id='dashFilterActions'; actions.className='dash-filter-actions';
+      const presets=$('dashPeriodPresets');
+      (presets?presets.parentNode:grid.parentNode).insertBefore(actions, presets?presets.nextSibling:null);
+    }
+    actions.innerHTML=`<button type="button" id="dashBtnFiltrar" class="dash-btn-filtrar" onclick="aplicarFiltroDashboard()">Filtrar</button>
+      <button type="button" class="btn-edit" onclick="limparFiltroDashboard()">Limpar</button>
+      <button type="button" class="btn-edit" onclick="dashDiag()">🔎 Diagnóstico</button>
+      <span class="dash-filter-pending-note" id="dashFilterPendingNote">● alterações não aplicadas — clique em Filtrar</span>`;
+  }
+  window.limparFiltroDashboard = function(){
+    if($('dashCliente')) $('dashCliente').value='';
+    if($('dashFrom')) $('dashFrom').value='';
+    if($('dashTo')) $('dashTo').value='';
+    document.querySelectorAll('#dashPeriodPresets button').forEach(b=>b.classList.remove('active'));
+    const tudo=document.querySelector('#dashPeriodPresets [data-preset="tudo"]'); if(tudo) tudo.classList.add('active');
+    aplicarFiltro();
+  };
+
+  // Presets aplicam direto (já é uma ação intencional de clique)
+  window.setDashPeriodPreset = function(preset, btn){
+    const now=new Date(); const y=now.getFullYear(), mo=now.getMonth(); const iso=d=>d.toISOString().slice(0,10);
+    const fromEl=$('dashFrom'), toEl=$('dashTo'); if(!fromEl||!toEl) return;
+    if(preset==='mes'){ fromEl.value=iso(new Date(y,mo,1)); toEl.value=iso(new Date(y,mo+1,0)); }
+    else if(preset==='3m'){ fromEl.value=iso(new Date(y,mo-2,1)); toEl.value=iso(new Date(y,mo+1,0)); }
+    else if(preset==='6m'){ fromEl.value=iso(new Date(y,mo-5,1)); toEl.value=iso(new Date(y,mo+1,0)); }
+    else if(preset==='ano'){ fromEl.value=iso(new Date(y,0,1)); toEl.value=iso(new Date(y,11,31)); }
+    else if(preset==='tudo'){ fromEl.value=''; toEl.value=''; }
+    document.querySelectorAll('#dashPeriodPresets button').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    aplicarFiltro();
+  };
+
+  // Bootstrap
+  function boot(){
+    installFilterButton();
+    // filtro inicial = o que estiver nos controles (mês atual por padrão)
+    const cur=readControls(); applied.cliente=cur.cliente; applied.from=cur.from; applied.to=cur.to;
+    renderAll();
+  }
+  document.addEventListener('click', e=>{ const t=e.target; if(t&&t.closest&&t.closest('.ani')){ setTimeout(()=>{ if($('a-dash')?.classList.contains('active')){ installFilterButton(); renderAll(); } }, 400); } });
+  setTimeout(boot, 1600);
+  // Uma única passada de limpeza tardia, sem intervalo infinito
+  setTimeout(cleanDuplicates, 2500);
 })();
 </script>
 
