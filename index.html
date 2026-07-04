@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -7047,7 +7047,7 @@ body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:
   function ensureDashboardLayout(){
     const dash=$('a-dash'); if(!dash)return;
     const ai=$('dashboardAiCard'); const crm=$('a-dash-crm');
-    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div>`);
+    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><div style="display:flex;gap:8px"><button class="btn-edit" onclick="dashDiag&&dashDiag()" title="Checagem de dados dos gráficos">🔎 Diagnóstico</button><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div></div>`);
     const finBtn=$('btnToggleFinanceBlur'), finIn=$('btnToggleFinanceBlurInline'); if(finBtn&&finIn) finBtn.style.display='none';
     const aiBtn=$('btnToggleDashAI'); if(ai && aiBtn && !ai.querySelector('#btnToggleDashAI')){ const actions=ai.querySelector('.dash-ai-actions')||ai; actions.insertBefore(aiBtn,actions.firstChild); aiBtn.style.display='inline-flex'; }
     const tbl=$('dashClientTable'); if(tbl){ const card=tbl.closest('.card'); if(card) card.remove(); }
@@ -7588,7 +7588,7 @@ body.light-theme #gerarAprovacaoModal .modal{
   function ensureDashboardLayoutFixed(){
     const dash=$('a-dash'); if(!dash) return;
     const crm=$('a-dash-crm'); const ai=$('dashboardAiCard');
-    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div>`);
+    if(crm && !$('crmFinanceHead')) crm.insertAdjacentHTML('afterbegin',`<div class="dashboard-section-head" id="crmFinanceHead"><div><div class="ct-left" style="font-weight:900"><div class="ctd"></div>Indicadores financeiros e operacionais</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Visão visual do período filtrado.</div></div><div style="display:flex;gap:8px"><button class="btn-edit" onclick="dashDiag&&dashDiag()" title="Checagem de dados dos gráficos">🔎 Diagnóstico</button><button class="btn-edit" onclick="toggleDashboardFinancialBlur()" id="btnToggleFinanceBlurInline">Ocultar faturamento</button></div></div>`);
     const oldBtn=$('btnToggleFinanceBlur'); if(oldBtn) oldBtn.style.display='none';
     const aiBtn=$('btnToggleDashAI'); if(ai&&aiBtn&&!ai.querySelector('#btnToggleDashAI')){ const actions=ai.querySelector('.dash-ai-actions')||ai; actions.insertBefore(aiBtn, actions.firstChild); }
     const crmG2=crm?.querySelector('.g2'); if(crmG2 && !$('dashboardVisualCharts')) crmG2.insertAdjacentHTML('afterend',`<div class="dashboard-chart-grid" id="dashboardVisualCharts"><div class="dashboard-extra-chart"><div class="chart-title"><span>Entrada vs saída de clientes</span></div><div id="chartClientesEntradaSaida"></div><div class="chart-sub">Entradas usam data de cadastro. Saídas usam data de saída/inativação/encerramento.</div></div><div class="dashboard-extra-chart"><div class="chart-title"><span>Produção de materiais</span></div><div id="chartProducaoMateriaisPizza"></div><div class="chart-sub">Materiais em Aguardando aprovação, Aguardando cliente e Concluído entram como finalizados.</div></div></div>`);
@@ -8086,6 +8086,25 @@ body.light-theme #gerarAprovacaoModal .modal{
     const el=$('crmKpis'); if(el){ const f=filterRange(); const serv=(window.DB?.servicos||[]).filter(s=>!f.cliente||String(s.cliente||'')===f.cliente); const ativos=(typeof activeMarketingClients==='function'?activeMarketingClients():[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente); const fat360=ativos.reduce((a,c)=>a+(+c.valor||0),0); const fatServ=serv.reduce((a,s)=>a+(+s.valorTotal||+s.valor||0),0); const recebido=serv.reduce((a,s)=>a+(typeof totalPagoServico==='function'?totalPagoServico(s):0),0); const ticket=ativos.length?fat360/ativos.length:0; const acessos=(typeof dashboardLoginList==='function'?dashboardLoginList(window.DB?.loginLogs||[]):[]).length; el.innerHTML=`<div class="crm-card"><div class="label">Faturamento total</div><div class="value finance-sensitive" style="color:var(--green)">${typeof moedaBR==='function'?moedaBR(fat360+fatServ):fat360+fatServ}</div><div class="sub">360º + serviços avulsos</div></div><div class="crm-card"><div class="label">Recebido em serviços</div><div class="value finance-sensitive" style="color:var(--orange)">${typeof moedaBR==='function'?moedaBR(recebido):recebido}</div><div class="sub">pagamentos registrados</div></div><div class="crm-card"><div class="label">Ticket médio 360º</div><div class="value finance-sensitive" style="color:var(--blue)">${typeof moedaBR==='function'?moedaBR(ticket):ticket}</div><div class="sub">${ativos.length} cliente(s)</div></div><div class="crm-card" onclick="openAcessosDashboardModal&&openAcessosDashboardModal()" style="cursor:pointer"><div class="label">Acessos no período</div><div class="value">${acessos}</div><div class="sub">clique para ver clientes/equipe</div></div>`; }
     const data=finalizedList(allDemands()); renderLine(data); renderTypeBars(data); renderTicket(); renderClientFlow(); renderProductionPie(); renderBirthdays(); try{ if(typeof applyDashboardPrivacyState==='function') applyDashboardPrivacyState(); }catch(e){};
   }
+  // ─── Garante o botão de diagnóstico mesmo se o cabeçalho já foi criado por outra camada ───
+  window.ensureDashDiagButton = function(){
+    try{
+      var head = document.getElementById('crmFinanceHead');
+      if(!head || head.querySelector('[data-diag-btn]')) return;
+      var btn = document.createElement('button');
+      btn.className = 'btn-edit';
+      btn.setAttribute('data-diag-btn','1');
+      btn.title = 'Checagem de dados dos gráficos';
+      btn.textContent = '🔎 Diagnóstico';
+      btn.onclick = function(){ if(window.dashDiag) window.dashDiag(); };
+      var right = head.querySelector('div[style*="display:flex"]') || head.lastElementChild;
+      if(right && right.tagName==='DIV'){ right.insertBefore(btn, right.firstChild); }
+      else { head.appendChild(btn); }
+    }catch(e){ console.warn('ensureDashDiagButton:', e); }
+  };
+  document.addEventListener('click', function(e){ var t=e.target; if(t && t.closest && t.closest('.ani')) setTimeout(window.ensureDashDiagButton, 400); });
+  setInterval(function(){ if(document.getElementById('crmFinanceHead')) window.ensureDashDiagButton(); }, 2500);
+
   // ─── Diagnóstico do dashboard: rode dashDiag() no console (F12) ───
   window.dashDiag = function(){
     const f=filterRange();
