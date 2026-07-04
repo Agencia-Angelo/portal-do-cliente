@@ -8350,12 +8350,126 @@ body.light-theme #gerarAprovacaoModal .modal{
     document.querySelectorAll('#dashPeriodPresets button').forEach(b=>b.classList.remove('active'));
     if(btn) btn.classList.add('active');
     if(typeof window.renderDashAdmin==='function') window.renderDashAdmin();
-    setTimeout(renderFourPanels, 60);
+    setTimeout(renderAllDashboard, 60);
   };
 
+  /* ── BLOCO FINANCEIRO — respeita o filtro de período ──
+     Regra de negócio (definida pelo dono da agência):
+       • Faturamento 360º = para cada cliente 360º, conta 1 mensalidade
+         por mês em que ele esteve ATIVO dentro do período filtrado.
+         (contratoIni → contratoFim, ou hoje se ainda ativo)
+       • Serviços avulsos = soma dos PAGAMENTOS efetivamente registrados
+         (aba Servicos, campo pagamentos[].valor) com data dentro do período.
+       • Sem período (Todo o histórico): soma tudo que já foi registrado.  */
+  function ym(d){ const v=isoDate(d); return v?v.slice(0,7):''; }
+  function mesesAtivosNoPeriodo(cli, from, to){
+    // Retorna quantos meses (YYYY-MM) o cliente esteve ativo dentro de [from,to].
+    const ini = isoDate(cli.contratoIni||cli.dataEntrada||cli.inicio||cli.criadoEm);
+    if(!ini) return null; // sem data de início não dá para projetar recorrência
+    const inativo = norm(cli.status).includes('inativo');
+    const fimContrato = isoDate(cli.contratoFim||cli.dataSaida||cli.dataInativacao||cli.encerradoEm||cli.canceladoEm);
+    const hoje = new Date();
+    // Limite superior de atividade do cliente
+    let ativoAte = inativo && fimContrato ? new Date(fimContrato+'T00:00:00') : hoje;
+    let ativoDe = new Date(ini+'T00:00:00');
+    // Interseção com o período do filtro (se houver)
+    if(from){ const f=new Date(from+'T00:00:00'); if(ativoDe<f) ativoDe=f; }
+    if(to){ const t=new Date(to+'T00:00:00'); if(ativoAte>t) ativoAte=t; }
+    if(ativoAte<ativoDe) return 0;
+    // Conta meses-calendário entre ativoDe e ativoAte (inclusivo)
+    let meses=(ativoAte.getFullYear()-ativoDe.getFullYear())*12 + (ativoAte.getMonth()-ativoDe.getMonth()) + 1;
+    return Math.max(0, meses);
+  }
+  function pagamentosNoPeriodo(serv, from, to){
+    let total=0;
+    (window.DB?.servicos||[]).filter(s=>!filterRange().cliente||String(s.cliente||'')===filterRange().cliente).forEach(s=>{
+      let arr=[]; try{ arr=typeof pagamentosServicoArray==='function'?pagamentosServicoArray(s):(JSON.parse(s.pagamentos||'[]')); }catch(e){ arr=[]; }
+      arr.forEach(p=>{
+        const dt=isoDate(p.dataHora||p.data||p.vencimento);
+        const noPeriodo = (!from&&!to) ? true : (dt && (!from||dt>=from) && (!to||dt<=to));
+        if(noPeriodo) total += (+p.valor||0);
+      });
+    });
+    return total;
+  }
+  function renderFinanceKPIs(){
+    const el=$('crmKpis'); if(!el) return;
+    const f=filterRange();
+    const semPeriodo = !f.from && !f.to;
+
+    // Clientes 360º (usa helpers existentes se houver)
+    let clientes360=[];
+    if(typeof activeMarketingClients==='function' && typeof window.__allMarketing360!=='function'){
+      // activeMarketingClients() já traz só ativos; para histórico precisamos de todos os 360º.
+      clientes360=(window.DB?.clients||[]).filter(c=>{
+        if(f.cliente && String(c.nome||'')!==f.cliente) return false;
+        if(typeof clienteIs360==='function') return clienteIs360(c);
+        return norm(c.plano).includes('360');
+      });
+    } else {
+      clientes360=(window.DB?.clients||[]).filter(c=>(!f.cliente||String(c.nome||'')===f.cliente) && (typeof clienteIs360==='function'?clienteIs360(c):norm(c.plano).includes('360')));
+    }
+
+    // Faturamento 360º = Σ (mensalidade × meses ativos no período)
+    let fat360=0, semDataContrato=0;
+    clientes360.forEach(c=>{
+      const mensal=+c.valor||0;
+      const meses=mesesAtivosNoPeriodo(c, f.from, f.to);
+      if(meses===null){
+        // Sem data de contrato: conta 1 mensalidade (fallback) e sinaliza
+        fat360+=mensal; semDataContrato++;
+      } else {
+        fat360+=mensal*meses;
+      }
+    });
+
+    // Serviços avulsos = pagamentos registrados no período
+    const recebidoServ = pagamentosNoPeriodo(null, f.from, f.to);
+    const fatTotal = fat360 + recebidoServ;
+
+    // Ticket médio 360º = mensalidade média dos clientes 360º ativos
+    const ativos360 = clientes360.filter(c=>!norm(c.status).includes('inativo'));
+    const ticket = ativos360.length ? ativos360.reduce((a,c)=>a+(+c.valor||0),0)/ativos360.length : 0;
+
+    // Acessos no período
+    let acessos=0;
+    try{
+      acessos=(window.DB?.loginLogs||[]).filter(l=>{
+        if(f.cliente && String(l.cliente||'')!==f.cliente) return false;
+        const dt=isoDate(l.dataHora||l.data||l.criadoEm);
+        return semPeriodo ? true : (dt && (!f.from||dt>=f.from) && (!f.to||dt<=f.to));
+      }).length;
+    }catch(e){ acessos=0; }
+
+    const money = v => (typeof moedaBR==='function') ? moedaBR(v) : ('R$ '+(+v||0).toLocaleString('pt-BR'));
+    const periodoTxt = semPeriodo ? 'todo o histórico' : `${f.from||'início'} a ${f.to||'hoje'}`;
+    const nota360 = semDataContrato>0 ? ` · ${semDataContrato} cliente(s) sem data de contrato (contados como 1 mês)` : '';
+
+    el.innerHTML=`
+      <div class="crm-card"><div class="label">Faturamento total</div><div class="value finance-sensitive" style="color:var(--green)">${money(fatTotal)}</div><div class="sub">mensalidades 360º + serviços recebidos · ${periodoTxt}</div></div>
+      <div class="crm-card"><div class="label">Recorrência 360º</div><div class="value finance-sensitive" style="color:var(--blue)">${money(fat360)}</div><div class="sub">mensalidades por mês ativo${nota360}</div></div>
+      <div class="crm-card"><div class="label">Recebido em serviços</div><div class="value finance-sensitive" style="color:var(--orange)">${money(recebidoServ)}</div><div class="sub">pagamentos registrados no período</div></div>
+      <div class="crm-card" onclick="openAcessosDashboardModal&&openAcessosDashboardModal()" style="cursor:pointer"><div class="label">Acessos no período</div><div class="value">${acessos}</div><div class="sub">${ativos360.length} cliente(s) 360º ativo(s) · ticket ${money(ticket)}</div></div>`;
+    try{ if(typeof applyDashboardPrivacyState==='function') applyDashboardPrivacyState(); }catch(e){}
+  }
+  window.renderFinanceKPIs = renderFinanceKPIs;
+
+  // Ciclo completo: 4 painéis + financeiro
+  function renderAllDashboard(){
+    renderFourPanels();
+    try{ renderFinanceKPIs(); }catch(e){ console.warn('renderFinanceKPIs',e); }
+  }
+  window.dashboardFourPanels = renderAllDashboard;
+
+  // Reencadeia o CRM para chamar o ciclo completo
+  const _crmPrev = window.renderDashboardCRM;
+  window.renderDashboardCRM = function(){ if(typeof _crmPrev==='function'){ try{ _crmPrev.apply(this,arguments); }catch(e){} } setTimeout(renderAllDashboard, 30); };
+  const _refPrev = window.refreshDashboardVisuals;
+  window.refreshDashboardVisuals = function(){ if(typeof _refPrev==='function'){ try{ _refPrev.apply(this,arguments); }catch(e){} } setTimeout(renderAllDashboard, 30); };
+
   // Primeira renderização
-  setTimeout(renderFourPanels, 1500);
-  document.addEventListener('click', e=>{ const t=e.target; if(t&&t.closest&&t.closest('.ani')) setTimeout(renderFourPanels, 500); });
+  setTimeout(renderAllDashboard, 1500);
+  document.addEventListener('click', e=>{ const t=e.target; if(t&&t.closest&&t.closest('.ani')) setTimeout(renderAllDashboard, 500); });
 })();
 </script>
 
