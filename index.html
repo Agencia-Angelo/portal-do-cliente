@@ -680,7 +680,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
        style="width:42px;height:42px;object-fit:contain;border-radius:10px;">
   <div class="login-brand" style="margin-bottom:0;">Agência Ângelo</div>
 </div>
-<div class="login-sub">Portal do Cliente</div><div class="field"><label>Usuário</label><input id="lu" type="text" placeholder="usuario ou admin"/></div><div class="field"><label>Senha</label><input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div><button class="btn-primary" onclick="doLogin()">Entrar</button><div class="err" id="lerr">Usuário ou senha incorretos.</div></div></div>
+<div class="login-sub">Portal do Cliente</div><div class="field"><label>Usuário</label><input id="lu" type="text" placeholder="usuário"/></div><div class="field"><label>Senha</label><input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div><button class="btn-primary" onclick="doLogin()">Entrar</button><div class="err" id="lerr">Usuário ou senha incorretos.</div></div></div>
 
 <!-- ═══════════════════════════════════════════════════
      PÁGINA PÚBLICA DE APROVAÇÃO
@@ -1017,7 +1017,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
   <div class="modal-btns"><button class="btn-save" onclick="saveEquipeUser()">Salvar</button><button class="btn-cancel" onclick="closeModal('equipeModal')">Cancelar</button><button class="btn-danger" id="btnDeleteEquipe" onclick="deleteEquipeUser()" style="display:none">Remover</button></div>
 </div></div>
 <div class="modal-bg" id="urlModal"><div class="modal"><h3>⚙️ Configurar Apps Script</h3><div class="info-box">Cole a URL do Apps Script publicado como App da Web.</div><div class="fg2"><label>URL</label><input id="urlInput" placeholder="https://script.google.com/macros/s/.../exec"/></div><div id="urlStatus" style="font-size:12px;margin-bottom:8px"></div><div class="modal-btns"><button class="btn-save" onclick="salvarUrl()">Salvar</button><button class="btn-cancel" onclick="closeModal('urlModal')">Cancelar</button><button class="btn-danger" onclick="removerUrl()">Remover</button></div></div></div>
-<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><input type="hidden" id="mPlano" value=""><div class="fr"><div class="fg2"><label>Serviços contratados</label><select id="mServicos" multiple size="5" class="client-select service-multi" onchange="onClientServicesChange()" style="display:none"></select><div id="mServicosChips" class="service-chip-grid"></div><div class="mini-select-note">Clique nos serviços para marcar ou desmarcar. Clientes 360º incluem todos os outros serviços.</div></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fr"><div class="fg2"><label>Instagram / @ do cliente</label><input id="mInstagram" placeholder="@cliente"/></div><div class="fg2"><label>Periodicidade de pagamento</label><select id="mFreqPagamento"><option value="Mensal">Mensal</option><option value="Quinzenal">Quinzenal</option><option value="Semestral">Semestral</option><option value="Anual">Anual</option><option value="Personalizado">Personalizado</option></select></div></div><div class="fr"><div class="fg2"><label>Próximo pagamento / 1º vencimento</label><input id="mDataPagamento" type="date"/></div><div class="fg2"><label>2º vencimento, se quinzenal</label><input id="mDataPagamento2" type="date"/></div></div><div class="fg2"><label>Observações de pagamento</label><input id="mObsPagamento" placeholder="Ex.: paga todo dia 5 e 20; contrato semestral; combinar antes da emissão"/></div><div class="section-sep">Marca do cliente</div><div class="fr"><div class="fg2"><label>Logomarca do cliente</label><div class="client-logo-actions"><div class="client-logo-preview" id="mLogoPreviewBox">Sem logo</div><button type="button" class="btn-edit" onclick="document.getElementById('mLogoFileIn').click()">Enviar logo</button><button type="button" class="btn-rm" onclick="limparLogoClienteTemp()">Remover</button></div><input type="file" id="mLogoFileIn" class="file-hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="clientLogoFileSelect(this.files)"><div id="mLogoFileName" style="font-size:11px;color:var(--green);margin-top:6px"></div><div class="mini-select-note">Tamanho recomendado: 800 × 800 px, em PNG sem fundo ou SVG. Mínimo ideal: 400 × 400 px. A visualização usa proporção automática e não corta a marca.</div></div><div class="fg2"><label>Link da logomarca</label><input id="mLogoCliente" placeholder="URL ou link do Drive" oninput="updateClientLogoPreviewFromFields()"/><div class="mini-select-note">Opcional. Se fizer upload, o link será preenchido automaticamente.</div></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor Mensal (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/><div class="mini-select-note">Esse aniversário aparece na aba Alertas e também no sininho quando estiver próximo.</div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
+<div class="modal-bg" id="clientModal"><div class="modal"><h3 id="clientModalTitle">Novo Cliente</h3><input type="hidden" id="editClientIdx" value="-1"/><div class="section-sep">Dados Básicos</div><div class="fr"><div class="fg2"><label>Nome</label><input id="mNome"/></div><div class="fg2"><label>Usuário</label><input id="mUser"/></div></div><div class="fr"><div class="fg2"><label>Senha</label><input id="mPass"/></div><div class="fg2"><label>Empresa</label><input id="mEmp"/></div></div><input type="hidden" id="mPlano" value=""><div class="fr"><div class="fg2"><label>Serviços contratados</label><select id="mServicos" multiple size="5" class="client-select service-multi" onchange="onClientServicesChange()" style="display:none"></select><div id="mServicosChips" class="service-chip-grid"></div><div class="mini-select-note">Clique nos serviços para marcar ou desmarcar. Clientes 360º incluem todos os outros serviços.</div></div><div class="fg2"><label>Status</label><select id="mStatus"><option>Ativo</option><option>Inativo</option><option>Negociação</option></select></div></div><div class="fr"><div class="fg2"><label>Instagram / @ do cliente</label><input id="mInstagram" placeholder="@cliente"/></div><div class="fg2"><label>Periodicidade de pagamento</label><select id="mFreqPagamento"><option value="Mensal">Mensal</option><option value="Quinzenal">Quinzenal</option><option value="Semestral">Semestral</option><option value="Anual">Anual</option><option value="Personalizado">Personalizado</option></select></div></div><div class="fr"><div class="fg2"><label>Próximo pagamento / 1º vencimento</label><input id="mDataPagamento" type="date"/></div><div class="fg2"><label>2º vencimento, se quinzenal</label><input id="mDataPagamento2" type="date"/></div></div><div class="fg2"><label>Observações de pagamento</label><input id="mObsPagamento" placeholder="Ex.: paga todo dia 5 e 20; contrato semestral; combinar antes da emissão"/></div><div class="section-sep">Marca do cliente</div><div class="fr"><div class="fg2"><label>Logomarca do cliente</label><div class="client-logo-actions"><div class="client-logo-preview" id="mLogoPreviewBox">Sem logo</div><button type="button" class="btn-edit" onclick="document.getElementById('mLogoFileIn').click()">Enviar logo</button><button type="button" class="btn-rm" onclick="limparLogoClienteTemp()">Remover</button></div><input type="file" id="mLogoFileIn" class="file-hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="clientLogoFileSelect(this.files)"><div id="mLogoFileName" style="font-size:11px;color:var(--green);margin-top:6px"></div><div class="mini-select-note">Tamanho recomendado: 800 × 800 px, em PNG sem fundo ou SVG. Mínimo ideal: 400 × 400 px. A visualização usa proporção automática e não corta a marca.</div></div><div class="fg2"><label>Link da logomarca</label><input id="mLogoCliente" placeholder="URL ou link do Drive" oninput="updateClientLogoPreviewFromFields()"/><div class="mini-select-note">Opcional. Se fizer upload, o link será preenchido automaticamente.</div></div></div><div class="fg2"><label>ID Pasta Google Drive</label><input id="mDrive" placeholder="ID da pasta"/></div><div class="section-sep">📄 Contrato</div><div class="fr"><div class="fg2"><label>Início</label><input id="mContratoIni" type="date"/></div><div class="fg2"><label>Fim</label><input id="mContratoFim" type="date"/></div></div><div class="fr"><div class="fg2"><label>Renovação</label><input id="mRenovacao" type="date"/></div><div class="fg2"><label>Valor do pagamento (R$)</label><input id="mValor" type="number"/></div></div><div class="fg2"><label>Upload Contrato</label><div class="upload-zone" style="padding:14px;margin-bottom:4px" id="contratoUpZone" onclick="document.getElementById('contratoFileIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="contratoFileDrop(event)"><p style="margin:0">📎 Arraste ou <strong>clique</strong></p></div><input type="file" id="contratoFileIn" class="file-hidden" onchange="contratoFileSelect(this.files)"><div id="contratoFileName" style="font-size:11px;color:var(--green);margin-top:4px"></div></div><div class="section-sep">🎂 Aniversários</div><div class="fg2"><label>Aniversário da Empresa</label><input id="mAnivEmp" type="date"/><div class="mini-select-note">Esse aniversário aparece na aba Alertas e também no sininho quando estiver próximo.</div></div><div class="fg2"><label>Colaboradores (Nome, DD/MM — um por linha)</label><textarea id="mColabs" style="min-height:80px"></textarea></div><div class="section-sep">📊 Score do Cliente</div><div class="fr"><div class="fg2"><label>Score Geral (0-100)</label><input id="mScoreGeral" type="number" min="0" max="100" placeholder="78"/></div><div class="fg2"><label>Score Respostas (%)</label><input id="mScoreRespostas" type="number" min="0" max="100" placeholder="92"/></div></div><div class="fr"><div class="fg2"><label>Score Aprovações (%)</label><input id="mScoreAprovacoes" type="number" min="0" max="100" placeholder="85"/></div><div class="fg2"><label>Score Reuniões (%)</label><input id="mScoreReunioes" type="number" min="0" max="100" placeholder="100"/></div></div><div class="section-sep" id="usersSection">👥 Usuários deste cliente</div><div id="usersList" style="margin-bottom:10px"><div style="color:var(--muted);font-size:11px;padding:10px">Salve o cliente antes de adicionar usuários.</div></div><button id="btnAddUser" onclick="openUserModal()" class="btn-add" style="font-size:11px;display:none">+ Adicionar Usuário</button><div class="modal-btns"><button class="btn-save" onclick="saveClient()">Salvar</button><button class="btn-cancel" onclick="closeModal('clientModal')">Cancelar</button><button class="btn-danger" id="btnDeleteClient" onclick="deleteClient()" style="display:none">Remover</button></div></div></div>
 <div class="modal-bg" id="aDemandModal"><div class="modal"><h3 id="aDemandModalTitle">Nova Demanda</h3><input type="hidden" id="aDemEditId" value=""><div class="fg2"><label>Cliente</label><select id="aDemCliente" class="client-select" onchange="updateDemandServiceSelects()"></select></div><div class="fr"><div class="fg2"><label>Título</label><input id="aDemTit"/></div><div class="fg2"><label>Tipo</label><select id="aDemTip" onchange="onADemTipoChange(this.value)"><option>Arte / Design</option><option>Vídeo / Reels</option><option>Edição de Vídeo</option><option>Gravação</option><option>Roteiro</option><option>Estratégia</option><option>Relatório</option><option>Ideia</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Prazo</label><input id="aDemPra" type="date"/></div><div class="fg2"><label>Prioridade</label><select id="aDemPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div><div class="fg2"><label>Status / Coluna</label><select id="aDemStatus">
   <option>Aguardando Info</option>
   <option>Em produção</option>
@@ -8651,19 +8651,54 @@ body.light-theme #gerarAprovacaoModal .modal{
   }
 
   /* ═══ FINANCEIRO ═══ */
-  function mesesAtivos(cli, from, to){
+  // Nº de VENCIMENTOS de um cliente dentro do período, conforme a periodicidade de pagamento.
+  // O valor do cliente (c.valor) é o valor de CADA pagamento, não uma mensalidade fixa.
+  function contarVencimentos(cli, from, to){
     const ini=isoDate(cli.contratoIni||cli.dataEntrada||cli.inicio||cli.criadoEm);
-    if(!ini) return null;
+    if(!ini) return null; // sem data de contrato → tratamento especial no chamador
     const inativo=norm(cli.status).includes('inativo');
     const fimContrato=isoDate(cli.contratoFim||cli.dataSaida||cli.dataInativacao||cli.encerradoEm||cli.canceladoEm);
     const hoje=new Date();
     let ativoAte=inativo&&fimContrato?new Date(fimContrato+'T00:00:00'):hoje;
     let ativoDe=new Date(ini+'T00:00:00');
-    if(from){const fx=new Date(from+'T00:00:00');if(ativoDe<fx)ativoDe=fx;}
-    if(to){const tx=new Date(to+'T00:00:00');if(ativoAte>tx)ativoAte=tx;}
-    if(ativoAte<ativoDe) return 0;
-    return Math.max(0,(ativoAte.getFullYear()-ativoDe.getFullYear())*12+(ativoAte.getMonth()-ativoDe.getMonth())+1);
+    // Âncora dos vencimentos: data de pagamento informada, senão o início do contrato
+    const ancora=isoDate(cli.dataPagamento)||ini;
+    const freq=norm(cli.freqPagamento||cli.periodicidadePagamento||'mensal');
+    // passo em meses entre vencimentos; quinzenal é tratado à parte (2x/mês)
+    let passoMeses=1;
+    if(freq.includes('quinzen')) passoMeses=0;          // marcador: 2 por mês
+    else if(freq.includes('mensal')) passoMeses=1;
+    else if(freq.includes('bimestral')) passoMeses=2;
+    else if(freq.includes('trimestral')) passoMeses=3;
+    else if(freq.includes('semestral')) passoMeses=6;
+    else if(freq.includes('anual')) passoMeses=12;
+    else passoMeses=1; // padrão/personalizado = mensal
+    // Janela efetiva = interseção [ativoDe, ativoAte] com [from, to]
+    let jDe=new Date(ativoDe), jAte=new Date(ativoAte);
+    if(from){const fx=new Date(from+'T00:00:00'); if(jDe<fx) jDe=fx;}
+    if(to){const tx=new Date(to+'T00:00:00'); if(jAte>tx) jAte=tx;}
+    if(jAte<jDe) return 0;
+    // Quinzenal: conta 2 vencimentos por mês-calendário na janela
+    if(passoMeses===0){
+      let meses=(jAte.getFullYear()-jDe.getFullYear())*12+(jAte.getMonth()-jDe.getMonth())+1;
+      return Math.max(0,meses*2);
+    }
+    // Demais: gera datas de vencimento a partir da âncora e conta as que caem na janela
+    const anc=new Date(ancora+'T00:00:00');
+    // Retrocede/avança a âncora para o primeiro vencimento <= jAte e >= (jDe - passo)
+    let venc=new Date(anc);
+    // Alinha o primeiro vencimento não muito antes da janela
+    while(venc> jDe){ venc.setMonth(venc.getMonth()-passoMeses); }
+    let count=0, guard=0;
+    while(venc<=jAte && guard<600){
+      if(venc>=jDe && venc>=ativoDe && venc<=ativoAte) count++;
+      venc.setMonth(venc.getMonth()+passoMeses);
+      guard++;
+    }
+    return count;
   }
+  // compat: nome antigo aponta para a nova lógica
+  function mesesAtivos(cli, from, to){ return contarVencimentos(cli, from, to); }
   function renderFinance(){
     const el=$('crmKpis'); if(!el) return;
     const f=activeFilter(); const semPeriodo=!f.from&&!f.to;
@@ -8684,7 +8719,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     const nota=semContrato>0?` · ${semContrato} sem data de contrato`:'';
     el.innerHTML=`
       <div class="crm-card"><div class="label">Faturamento total</div><div class="value finance-sensitive" style="color:var(--green)">${money(fatTotal)}</div><div class="sub">recorrência + serviços · ${periodoTxt}</div></div>
-      <div class="crm-card"><div class="label">Recorrência 360º</div><div class="value finance-sensitive" style="color:var(--blue)">${money(fat360)}</div><div class="sub">mensalidades por mês ativo${nota}</div></div>
+      <div class="crm-card"><div class="label">Recebido de clientes 360º</div><div class="value finance-sensitive" style="color:var(--blue)">${money(fat360)}</div><div class="sub">por vencimento no período${nota}</div></div>
       <div class="crm-card"><div class="label">Recebido em serviços</div><div class="value finance-sensitive" style="color:var(--orange)">${money(recebidoServ)}</div><div class="sub">pagamentos no período</div></div>
       <div class="crm-card" onclick="openAcessosDashboardModal&&openAcessosDashboardModal()" style="cursor:pointer"><div class="label">Acessos</div><div class="value">${acessos}</div><div class="sub">${ativos.length} ativo(s) · ticket ${money(ticket)}</div></div>`;
     try{ if(typeof applyDashboardPrivacyState==='function') applyDashboardPrivacyState(); }catch(e){}
@@ -8861,6 +8896,99 @@ body.light-theme #gerarAprovacaoModal .modal{
 })();
 </script>
 
+
+<style id="premium-forms-responsive-css">
+/* ═══════════════════════════════════════════════════════════════════
+   VISUAL PREMIUM + RESPONSIVO PARA MODAIS DE CADASTRO
+   Aplica-se a: cliente, demanda, serviço, reunião, indicador, meta, etc.
+   Não altera lógica — só estética e responsividade.
+═══════════════════════════════════════════════════════════════════ */
+.modal-bg{padding:20px;backdrop-filter:blur(6px);background:rgba(8,6,16,.62)!important}
+.modal{
+  border-radius:22px!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(232,84,26,.06), transparent 45%),
+    linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012)),
+    var(--card)!important;
+  box-shadow:0 30px 80px rgba(0,0,0,.5), 0 2px 0 rgba(255,255,255,.05) inset!important;
+  max-height:90vh; overflow-y:auto;
+  scrollbar-width:thin; scrollbar-color:rgba(232,84,26,.4) transparent;
+}
+.modal::-webkit-scrollbar{width:8px}
+.modal::-webkit-scrollbar-thumb{background:rgba(232,84,26,.38);border-radius:99px}
+.modal::-webkit-scrollbar-track{background:transparent}
+.modal h3{
+  font-size:18px!important;font-weight:900!important;letter-spacing:-.3px;
+  padding-bottom:14px;margin-bottom:18px!important;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:-28px;background:linear-gradient(180deg,var(--card),rgba(30,27,48,.96));
+  z-index:3;padding-top:4px;
+}
+/* Section separators viram "chips" premium */
+.modal .section-sep{
+  font-size:11px!important;font-weight:900!important;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--orange)!important;margin:20px 0 12px!important;
+  display:flex;align-items:center;gap:9px;border:none!important;padding:0!important;
+}
+.modal .section-sep::before{content:'';width:5px;height:16px;border-radius:6px;background:linear-gradient(180deg,var(--orange),#ffb36f);box-shadow:0 4px 10px rgba(232,84,26,.35)}
+.modal .section-sep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+/* Campos: inputs, selects e textareas mais sofisticados */
+.modal .fg2 label{font-size:10.5px!important;font-weight:800!important;letter-spacing:.5px;color:var(--muted)!important;text-transform:uppercase;margin-bottom:6px!important}
+.modal .fg2 input,.modal .fg2 select,.modal .fg2 textarea,
+.modal input[type=text],.modal input[type=date],.modal input[type=number],.modal input[type=email],.modal input[type=password],.modal input[type=month],.modal select,.modal textarea{
+  border-radius:11px!important;
+  border:1px solid var(--border)!important;
+  background:var(--card2)!important;
+  padding:11px 13px!important;font-size:13.5px!important;
+  transition:border-color .16s, box-shadow .16s, background .16s!important;
+}
+.modal .fg2 input:focus,.modal .fg2 select:focus,.modal .fg2 textarea:focus,
+.modal input:focus,.modal select:focus,.modal textarea:focus{
+  border-color:var(--orange)!important;
+  box-shadow:0 0 0 3px rgba(232,84,26,.16)!important;
+  background:rgba(232,84,26,.03)!important;outline:none!important;
+}
+.modal .fr{gap:14px!important}
+.modal .fg2{margin-bottom:13px!important}
+/* Botões do rodapé fixos e destacados */
+.modal .modal-btns{
+  position:sticky;bottom:-28px;z-index:3;
+  background:linear-gradient(0deg,var(--card) 65%,transparent);
+  padding:16px 0 4px!important;margin-top:20px!important;
+  border-top:1px solid var(--border);gap:10px!important;
+}
+.modal .btn-save{
+  border-radius:12px!important;padding:12px 26px!important;font-weight:900!important;font-size:13.5px!important;
+  background:linear-gradient(135deg,var(--orange),#ff9a56)!important;border:none!important;
+  box-shadow:0 12px 26px rgba(232,84,26,.3)!important;transition:.16s!important;
+}
+.modal .btn-save:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.modal .btn-cancel{border-radius:12px!important;padding:12px 20px!important;font-weight:800!important}
+.modal .btn-danger{border-radius:12px!important;padding:12px 20px!important;font-weight:800!important}
+/* Chips de serviço mais refinados */
+.service-chip-grid{gap:8px!important}
+/* RESPONSIVO: telas pequenas */
+@media(max-width:640px){
+  .modal-bg{padding:0!important;align-items:flex-end!important}
+  .modal{
+    width:100%!important;max-width:100%!important;
+    border-radius:22px 22px 0 0!important;max-height:94vh!important;
+    padding:22px 18px 18px!important;
+    animation:modalSlideUp .28s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes modalSlideUp{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  .modal .fr{grid-template-columns:1fr!important}
+  .modal h3{top:-22px;font-size:16px!important}
+  .modal .modal-btns{bottom:-18px;flex-wrap:wrap}
+  .modal .modal-btns button{flex:1;min-width:calc(50% - 5px);min-height:46px}
+  .modal .btn-danger{min-width:100%!important;order:3}
+}
+@media(max-width:400px){
+  .modal{padding:18px 14px 14px!important}
+  .modal .modal-btns button{min-width:100%}
+}
+</style>
 
 </body>
 </html>
