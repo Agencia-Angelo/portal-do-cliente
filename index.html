@@ -913,6 +913,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
   <div class="g2">
     <div class="crm-chart-wrap"><div class="ct"><div class="ct-left"><div class="ctd"></div>Produções por período por cliente</div></div><div class="crm-chart" id="chartProdMesCliente"></div><div class="crm-legend" id="legendProdMesCliente"></div></div>
     <div class="crm-chart-wrap"><div class="ct"><div class="ct-left"><div class="ctd"></div>Produções por tipo de serviço por dia</div></div><div class="crm-chart" id="chartProdTipoDia"></div><div class="crm-legend" id="legendProdTipoDia"></div></div>
+    <div class="crm-chart-wrap" style="grid-column:1/-1"><div class="ct"><div class="ct-left"><div class="ctd"></div>Materiais finalizados por dia</div></div><div class="crm-chart" id="chartMateriaisDia"></div><div class="crm-legend" id="legendMateriaisDia"></div></div>
   </div>
   <div class="crm-chart-wrap"><div class="ct"><div class="ct-left"><div class="ctd"></div>Ticket médio por serviço</div></div><div id="ticketServicoBox"></div></div>
 </div>
@@ -3958,6 +3959,7 @@ function _renderDashAdminInterna(){
   const mesRef = f.from ? f.from.slice(0,7) : `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
   const periodoLabel = (f.from||f.to) ? 'no período' : 'no mês';
   const concluidosPeriodo = dashboardFinalizedDemandList(allPublicacoes).length;
+  const materiaisProduzidos = dashboardFinalizedDemandList(dashDem).length;
   const metasDoMes = (DB.metasAgencia||[]).filter(m=>String(m.mes||'')===mesRef && (!f.cliente || String(m.cliente||m.clienteNome||'')===f.cliente || String(m.clienteId||'')===''));
   const metaTotalMes = metasDoMes.reduce((acc,m)=>acc+(+m.metaPosts||0), 0);
   const pctConcluido = metaTotalMes>0 ? Math.round((concluidosPeriodo/metaTotalMes)*100) : 0;
@@ -3983,6 +3985,11 @@ function _renderDashAdminInterna(){
       <div class="kl">Posts Concluídos ${periodoLabel}</div>
       <div class="kv" style="color:${pctConcluido>=75?'var(--green)':pctConcluido>=50?'var(--yellow)':'var(--red)'}">${pctConcluido}%</div>
       <div class="kc">${concluidosPeriodo}/${metaTotalMes||'?'} posts</div>
+    </div>
+    <div class="kcard" onclick="aGoTo('a-demands')">
+      <div class="kl">Materiais produzidos ${periodoLabel}</div>
+      <div class="kv" style="color:var(--blue)">${materiaisProduzidos}</div>
+      <div class="kc">todas as demandas finalizadas</div>
     </div>
     <div class="kcard" onclick="aGoTo('a-campanhas')">
       <div class="kl">Campanhas Ativas</div>
@@ -7942,7 +7949,15 @@ body.light-theme #gerarAprovacaoModal .modal{
   .crm-chart-empty{min-height:116px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--border);border-radius:14px;padding:18px;line-height:1.5}
   .dash-mini-bars{display:grid;gap:11px}.dash-mini-bar{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center}.dash-mini-label{font-size:11px;color:var(--muted);font-weight:900}.dash-mini-track{height:16px;background:rgba(130,110,90,.12);border-radius:999px;overflow:hidden;border:1px solid var(--border)}.dash-mini-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--orange),#ffb16f)}.dash-mini-bar.saida .dash-mini-fill{background:linear-gradient(90deg,#8e939b,#c9ccd2)}.dash-mini-value{text-align:right;font-size:13px;font-weight:950;color:var(--text)}
   .dash-pie-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.dash-pie{--pie-deg:0deg;width:136px;height:136px;border-radius:50%;background:conic-gradient(var(--orange) 0deg,var(--orange) var(--pie-deg),rgba(145,145,155,.2) var(--pie-deg),rgba(145,145,155,.2) 360deg);position:relative;display:grid;place-items:center;flex:0 0 auto}.dash-pie:after{content:'';position:absolute;width:86px;height:86px;border-radius:50%;background:var(--card)}.dash-pie strong{position:relative;z-index:1;font-size:26px;color:var(--text)}.dash-pie-legend{display:grid;gap:7px;font-size:12px;color:var(--muted)}.dash-pie-legend b{color:var(--text)}
-  .birthday-list-dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.birthday-item-dash{border:1px solid var(--border);background:var(--card2);border-radius:13px;padding:11px 12px}.birthday-item-dash strong{display:block;font-size:12px;color:var(--text)}.birthday-item-dash small{display:block;margin-top:4px;font-size:10.5px;color:var(--muted)}
+  .birthday-list-dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.birthday-item-dash{position:relative;border:1px solid var(--border);background:var(--card2);border-radius:13px;padding:11px 12px 11px 14px;overflow:hidden}.birthday-item-dash::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}.birthday-item-dash strong{display:block;font-size:12px;color:var(--text)}.birthday-item-dash small{display:block;margin-top:4px;font-size:10.5px;color:var(--muted)}
+.birthday-item-dash .bd-tag{display:inline-block;font-size:9px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:20px;margin-bottom:5px}
+.birthday-item-dash.bd-empresa::before{background:linear-gradient(180deg,var(--orange),#ffb36f)}
+.birthday-item-dash.bd-empresa{background:linear-gradient(135deg,rgba(232,84,26,.09),var(--card2))}
+.birthday-item-dash.bd-empresa .bd-tag{background:rgba(232,84,26,.16);color:var(--orange)}
+.birthday-item-dash.bd-colab::before{background:linear-gradient(180deg,#9b59b6,#c39bd3)}
+.birthday-item-dash.bd-colab{background:linear-gradient(135deg,rgba(155,89,182,.09),var(--card2))}
+.birthday-item-dash.bd-colab .bd-tag{background:rgba(155,89,182,.16);color:#c39bd3}
+.birthday-item-dash.bd-hoje{box-shadow:0 0 0 2px var(--green),0 8px 20px rgba(46,204,113,.2)}
   @media(max-width:860px){.dashboard-chart-grid,.birthday-list-dash{grid-template-columns:1fr}.dash-mini-bar{grid-template-columns:86px 1fr 40px}.dash-pie-wrap{justify-content:center}.dash-pie-legend{width:100%}.crm-chart{min-height:210px}.crm-chart-wrap,.dashboard-extra-chart,.dashboard-birthdays-card,.dash-ai-card{padding:13px!important}}
 </style>
 <script id="dashboard-final-fix-js">
@@ -8070,6 +8085,7 @@ body.light-theme #gerarAprovacaoModal .modal{
   }
   window.renderLineChartProdCliente = renderLine;
   window.renderBarChartTipoDia = renderTypeBars;
+  window.renderMateriaisDia = renderMateriaisDia;
   window.renderTicketServico = renderTicket;
   function renderClientFlow(){
     const box=$('chartClientesEntradaSaida'); if(!box) return; const f=filterRange(); const clients=(window.DB?.clients||[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente);
@@ -8087,7 +8103,7 @@ body.light-theme #gerarAprovacaoModal .modal{
   function renderBirthdays(){
     const box=$('dashboardBirthdaysList'); if(!box) return; const f=filterRange(); const rows=[];
     (window.DB?.clients||[]).forEach(c=>{ if(f.cliente&&String(c.nome||'')!==f.cliente) return; const emp=parseDM(c.anivEmp); if(emp&&annualInRange(emp.d,emp.m,f.from,f.to)) rows.push({tipo:'Empresa',nome:c.nome,cliente:c.nome,data:emp.label,dias:daysFromToday(emp.d,emp.m)}); String(c.colabs||c.colaboradores||'').split(/\n|\|/).forEach(line=>{ const m=parseDM(line); if(!m)return; const nome=String(line).replace(/(\d{1,2})[\/.-](\d{1,2})(?:[\/.-]\d{2,4})?/,'').replace(/[,;:\-–—]+/g,' ').trim()||'Colaborador'; if(annualInRange(m.d,m.m,f.from,f.to)) rows.push({tipo:'Colaborador',nome,cliente:c.nome,data:m.label,dias:daysFromToday(m.d,m.m)}); }); });
-    rows.sort((a,b)=>a.dias-b.dias); box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>`<div class="birthday-item-dash"><strong>${r.tipo==='Empresa'?'🎂':'🎉'} ${esc(r.nome)}</strong><small>${esc(r.cliente)} • ${esc(r.data)} • ${r.dias===0?'hoje':r.dias+' dia(s)'}</small></div>`).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período filtrado.</div>';
+    rows.sort((a,b)=>a.dias-b.dias); box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>{const isEmp=r.tipo==='Empresa';const cls='birthday-item-dash '+(isEmp?'bd-empresa':'bd-colab')+(r.dias===0?' bd-hoje':'');const tag=isEmp?'🏢 Empresa':'👤 Colaborador';return `<div class="${cls}"><span class="bd-tag">${tag}</span><strong>${isEmp?'🎂':'🎉'} ${esc(r.nome)}</strong><small>${esc(r.cliente)} • ${esc(r.data)} • ${r.dias===0?'hoje 🎉':'em '+r.dias+' dia(s)'}</small></div>`;}).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período filtrado.</div>';
   }
   window.renderDashboardBirthdaysPeriod = renderBirthdays;
   function renderCRM(){
@@ -8292,7 +8308,7 @@ body.light-theme #gerarAprovacaoModal .modal{
       const emp=parseDM(c.anivEmp); if(emp&&annualInRange(emp.d,emp.m,f.from,f.to)) rows.push({tipo:'Empresa',nome:c.nome,cliente:c.nome,data:emp.label,dias:daysFromToday(emp.d,emp.m)});
       String(c.colabs||c.colaboradores||'').split(/\n|\|/).forEach(line=>{ const m=parseDM(line); if(!m)return; const nome=String(line).replace(/(20\d{2})-\d{1,2}-\d{1,2}/,'').replace(/(\d{1,2})[\/.-](\d{1,2})(?:[\/.-]\d{2,4})?/,'').replace(/[,;:\-–—]+/g,' ').trim()||'Colaborador'; if(annualInRange(m.d,m.m,f.from,f.to)) rows.push({tipo:'Colaborador',nome,cliente:c.nome,data:m.label,dias:daysFromToday(m.d,m.m)}); }); });
     rows.sort((a,b)=>a.dias-b.dias);
-    box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>`<div class="birthday-item-dash"><strong>${r.tipo==='Empresa'?'🎂':'🎉'} ${esc(r.nome)}</strong><small>${esc(r.cliente)} • ${esc(r.data)} • ${r.dias===0?'hoje 🎉':'em '+r.dias+' dia(s)'}</small></div>`).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período filtrado. Dica: use "Todo o histórico" ou amplie as datas para ver todos.</div>';
+    box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>{const isEmp=r.tipo==='Empresa';const cls='birthday-item-dash '+(isEmp?'bd-empresa':'bd-colab')+(r.dias===0?' bd-hoje':'');const tag=isEmp?'🏢 Empresa':'👤 Colaborador';return `<div class="${cls}"><span class="bd-tag">${tag}</span><strong>${isEmp?'🎂':'🎉'} ${esc(r.nome)}</strong><small>${esc(r.cliente)} • ${esc(r.data)} • ${r.dias===0?'hoje 🎉':'em '+r.dias+' dia(s)'}</small></div>`;}).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período filtrado. Dica: use "Todo o histórico" ou amplie as datas para ver todos.</div>';
   }
 
   /* ── Realce ao clicar (reaproveita dashToggleSeries se existir) ── */
@@ -8315,6 +8331,7 @@ body.light-theme #gerarAprovacaoModal .modal{
   // Exporta com prioridade máxima
   window.renderLineChartProdCliente = renderLine;
   window.renderBarChartTipoDia = renderTypeBars;
+  window.renderMateriaisDia = renderMateriaisDia;
   window.renderDashboardBirthdaysPeriod = renderBirthdays;
   window.dashboardFourPanels = renderFourPanels;
 
@@ -8637,6 +8654,35 @@ body.light-theme #gerarAprovacaoModal .modal{
     if(leg) leg.innerHTML=tipos.map((t,i)=>`<span><i class="crm-dot" style="background:${chartColor(i)}"></i>${esc(t)}</span>`).join('');
   }
 
+  /* ═══ GRÁFICO: Materiais finalizados por dia (todas as demandas finalizadas) ═══ */
+  function renderMateriaisDia(){
+    const box=$('chartMateriaisDia'), leg=$('legendMateriaisDia'); if(!box) return;
+    const data=finalizedList(); // todas finalizadas do filtro (Concluído + Aguardando aprovação)
+    if(!data.length){ box.innerHTML='<div class="crm-chart-empty">Sem materiais finalizados no período. Clique em 🔎 Diagnóstico.</div>'; if(leg)leg.innerHTML=''; return; }
+    const dayOf=d=>completionDate(d);
+    const porDia={};
+    data.forEach(d=>{ const k=dayOf(d); if(k) porDia[k]=(porDia[k]||0)+1; });
+    let dias=Object.keys(porDia).sort().slice(-30); // últimos 30 dias com produção
+    if(!dias.length){ box.innerHTML='<div class="crm-chart-empty">Materiais sem data para posicionar no gráfico.</div>'; if(leg)leg.innerHTML=''; return; }
+    const max=Math.max(1,...dias.map(k=>porDia[k]));
+    const W=820,H=260,p=44,bw=(W-p*2)/(dias.length||1);
+    const total=data.length; const media=(total/dias.length);
+    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Materiais finalizados por dia">`;
+    svg+=`<line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="rgba(140,120,100,.18)"/>`;
+    // linha de média
+    const yMed=H-p-(media/max)*(H-p*2);
+    svg+=`<line x1="${p}" y1="${yMed}" x2="${W-p}" y2="${yMed}" stroke="var(--orange)" stroke-width="1.4" stroke-dasharray="5 5" opacity=".55"><title>Média: ${media.toFixed(1)}/dia</title></line>`;
+    const tick=Math.max(1,Math.ceil(dias.length/12));
+    dias.forEach((k,i)=>{ const q=porDia[k]; const h=(q/max)*(H-p*2); const x=p+i*bw; const barW=Math.max(6,bw-8);
+      svg+=`<rect x="${x+4}" y="${H-p-h}" width="${barW}" height="${h}" rx="4" fill="url(#matGrad)"><title>${k.slice(8)}/${k.slice(5,7)}: ${q} material(is)</title></rect>`;
+      if(q>0) svg+=`<text class="chart-value-label" x="${x+bw/2}" y="${H-p-h-6}" text-anchor="middle">${q}</text>`;
+      if(i%tick===0||i===dias.length-1) svg+=`<text class="chart-label" x="${x+bw/2}" y="${H-13}" text-anchor="middle">${k.slice(8)}/${k.slice(5,7)}</text>`;
+    });
+    svg+=`<defs><linearGradient id="matGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9eff"/><stop offset="100%" stop-color="#2d6fb8"/></linearGradient></defs>`;
+    svg+='</svg>'; box.innerHTML=svg;
+    if(leg) leg.innerHTML=`<span><b>${total}</b> materiais finalizados no período</span><span style="margin-left:14px">📊 média de <b>${media.toFixed(1)}</b>/dia (linha tracejada)</span>`;
+  }
+
   /* ═══ Ticket médio por serviço ═══ */
   function renderTicket(){
     const box=$('ticketServicoBox'); if(!box) return;
@@ -8758,7 +8804,7 @@ body.light-theme #gerarAprovacaoModal .modal{
       const emp=parseDM(c.anivEmp); if(emp&&annualInRange(emp.d,emp.m,f.from,f.to)) rows.push({tipo:'Empresa',nome:c.nome,cliente:c.nome,data:emp.label,dias:daysFromToday(emp.d,emp.m)});
       String(c.colabs||c.colaboradores||'').split(/\n|\|/).forEach(line=>{ const m=parseDM(line); if(!m)return; const nome=String(line).replace(/(20\d{2})-\d{1,2}-\d{1,2}/,'').replace(/(\d{1,2})[\/.-](\d{1,2})(?:[\/.-]\d{2,4})?/,'').replace(/[,;:\-–—]+/g,' ').trim()||'Colaborador'; if(annualInRange(m.d,m.m,f.from,f.to)) rows.push({tipo:'Colaborador',nome,cliente:c.nome,data:m.label,dias:daysFromToday(m.d,m.m)}); }); });
     rows.sort((a,b)=>a.dias-b.dias);
-    box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>`<div class="birthday-item-dash"><strong>${r.tipo==='Empresa'?'🎂':'🎉'} ${esc(r.nome)}</strong><small>${esc(r.cliente)} • ${esc(r.data)} • ${r.dias===0?'hoje 🎉':'em '+r.dias+' dia(s)'}</small></div>`).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período. Use "Todo o histórico" para ver todos.</div>';
+    box.innerHTML=rows.length?`<div class="birthday-list-dash">${rows.map(r=>{const isEmp=r.tipo==='Empresa';const cls='birthday-item-dash '+(isEmp?'bd-empresa':'bd-colab')+(r.dias===0?' bd-hoje':'');const tag=isEmp?'🏢 Empresa':'👤 Colaborador';return `<div class="${cls}"><span class="bd-tag">${tag}</span><strong>${isEmp?'🎂':'🎉'} ${esc(r.nome)}</strong><small>${esc(r.cliente)} • ${esc(r.data)} • ${r.dias===0?'hoje 🎉':'em '+r.dias+' dia(s)'}</small></div>`;}).join('')}</div>`:'<div style="color:var(--muted);font-size:12px">Nenhum aniversário no período. Use "Todo o histórico" para ver todos.</div>';
   }
 
   /* ═══ LIMPEZA DE DUPLICADOS ═══ */
@@ -8784,7 +8830,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     try{
       cleanDuplicates();
       renderFinance();
-      renderLine(); renderTypeBars(); renderTicket();
+      renderLine(); renderTypeBars(); renderMateriaisDia(); renderTicket();
       renderClientFlow(); renderPie(); renderBirthdays();
       if($('dashDiagPanel') && $('dashDiagPanel').classList.contains('show')) renderDiagPanel();
     }catch(e){ console.error('[Dashboard] erro no ciclo:', e); }
@@ -8797,6 +8843,7 @@ body.light-theme #gerarAprovacaoModal .modal{
   window.dashboardFourPanels = renderAll;
   window.renderLineChartProdCliente = renderLine;
   window.renderBarChartTipoDia = renderTypeBars;
+  window.renderMateriaisDia = renderMateriaisDia;
   window.renderTicketServico = renderTicket;
   window.renderDashboardBirthdaysPeriod = renderBirthdays;
 
@@ -8987,6 +9034,67 @@ body.light-theme #gerarAprovacaoModal .modal{
 @media(max-width:400px){
   .modal{padding:18px 14px 14px!important}
   .modal .modal-btns button{min-width:100%}
+}
+</style>
+
+<style id="kanban-premium-css">
+/* ═══════════════════════════════════════════════════════════════════
+   KANBAN PREMIUM — visual moderno, sem alterar lógica de drag&drop
+═══════════════════════════════════════════════════════════════════ */
+.kanban-wrap{gap:16px!important;padding-bottom:18px!important}
+.kanban-col{
+  min-width:290px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008)),var(--card2)!important;
+  border:1px solid rgba(255,255,255,.06)!important;
+  border-radius:16px!important;padding:14px 12px!important;
+  box-shadow:0 6px 20px rgba(0,0,0,.18)!important;
+  transition:box-shadow .2s, transform .2s!important;
+}
+.kanban-col.drag-over{
+  border-color:var(--orange)!important;
+  box-shadow:0 0 0 2px rgba(232,84,26,.35),0 12px 30px rgba(232,84,26,.15)!important;
+  transform:translateY(-2px);
+}
+.kanban-col-header{padding-bottom:10px!important;margin-bottom:12px!important;border-bottom:none!important;position:relative}
+.kanban-col-header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,currentColor,transparent);opacity:.4}
+.kanban-col-title{font-size:11.5px!important;font-weight:900!important;letter-spacing:.7px!important}
+.kanban-col-count{
+  background:rgba(255,255,255,.06)!important;border:1px solid var(--border)!important;
+  font-weight:800!important;min-width:24px;text-align:center;
+}
+.kanban-card{
+  background:linear-gradient(180deg,var(--card),rgba(30,27,48,.7))!important;
+  border:1px solid var(--border)!important;
+  border-left:3px solid var(--orange)!important;
+  border-radius:12px!important;padding:13px 14px!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.16)!important;
+  transition:transform .16s, box-shadow .16s, border-color .16s!important;
+}
+.kanban-card:hover{
+  transform:translateY(-3px) scale(1.01)!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.3)!important;
+  border-left-color:#ff9a56!important;
+}
+.kanban-card.dragging{opacity:.5!important;transform:rotate(2deg) scale(1.02)!important;box-shadow:0 20px 44px rgba(0,0,0,.4)!important}
+.kanban-card-title{font-size:13px!important;font-weight:800!important;line-height:1.35!important;margin-bottom:7px!important}
+.kanban-card-meta{font-size:10.5px!important;color:var(--muted)!important;margin-bottom:9px!important}
+.kanban-card-foot{gap:6px!important}
+.kanban-card-foot .b{border-radius:7px!important;font-weight:800!important;font-size:9.5px!important;padding:3px 8px!important}
+.kanban-col-empty{
+  border:1.5px dashed var(--border)!important;border-radius:11px!important;
+  padding:26px 10px!important;font-size:11px!important;opacity:.7;
+}
+/* Trilhas (Estratégia/Design/Audiovisual) com cabeçalho premium */
+#a-dem-kanban .card,#c-dem-kanban .card{
+  border-radius:18px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--card)!important;
+}
+/* Mobile: cards um pouco mais compactos e colunas com snap */
+@media(max-width:768px){
+  .kanban-wrap{gap:12px!important;scroll-snap-type:x mandatory}
+  .kanban-col{min-width:84vw!important;max-width:84vw!important;scroll-snap-align:start;border-radius:14px!important}
+  .kanban-card{padding:13px!important}
+  .kanban-card:hover{transform:none!important}
 }
 </style>
 
