@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -7088,9 +7088,9 @@ body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:
   function ensureMetaModule(){
     if(!window.aTitles) window.aTitles={}; window.aTitles['a-meta']='Publicações Meta';
     const nav=document.querySelector('.admin-sidebar nav'); if(nav&&!document.querySelector('[data-nav-meta]')){ const item=document.createElement('div'); item.className='ani'; item.setAttribute('data-nav-meta','1'); item.onclick=function(){aNav('a-meta',this);}; item.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h7M7 16h4"/></svg><span>Publicações Meta</span>'; const equipe=document.querySelector('[onclick*="a-equipe"]'); nav.insertBefore(item,equipe||null); }
-    const content=document.querySelector('.admin-content'); if(content&&!$('a-meta')){ content.insertAdjacentHTML('beforeend',`<div class="asec" id="a-meta"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap"><div><div style="font-size:14px;font-weight:900">Publicações Meta</div><div style="font-size:12px;color:var(--muted);margin-top:3px">Conexões, calendário, fila e histórico de publicações automáticas após aprovação.</div></div><button class="btn-add" onclick="openMetaPublicacaoModal()">+ Criar publicação</button></div><div class="meta-module-grid"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Canais conectados</div><button class="btn-edit" onclick="openMetaCanalModal()">+ Conectar</button></div><div id="metaCanaisBox" class="meta-connection-grid"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Fila e histórico Meta</div></div><div id="metaPublicacoesBox" class="meta-post-list"></div></div></div><div class="card" style="margin-top:16px"><div class="ct"><div class="ct-left"><div class="ctd"></div>Calendário de publicações</div></div><div id="metaCalendarBox"></div></div></div>`); }
+    const content=document.querySelector('.admin-content'); if(content&&!$('a-meta')){ content.insertAdjacentHTML('beforeend',`<div class="asec" id="a-meta"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap"><div><div style="font-size:14px;font-weight:900">Publicações Meta</div><div style="font-size:12px;color:var(--muted);margin-top:3px">Conexões, calendário, fila e histórico de publicações automáticas após aprovação.</div></div><button class="btn-add" onclick="openMetaPublicacaoModal()">+ Criar publicação</button></div><div class="meta-module-grid"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Canais conectados</div></div><div id="metaCanaisBox" class="meta-connection-grid"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Fila e histórico Meta</div></div><div id="metaPublicacoesBox" class="meta-post-list"></div></div></div><div class="card" style="margin-top:16px"><div class="ct"><div class="ct-left"><div class="ctd"></div>Calendário de publicações</div></div><div id="metaCalendarBox"></div></div></div>`); }
   }
-  window.renderMetaModule=function(){ ensureMetaModule(); const canais=$('metaCanaisBox'), posts=$('metaPublicacoesBox'), cal=$('metaCalendarBox'); if(canais){ const arr=DB.metaCanais||[]; canais.innerHTML=arr.length?arr.map(c=>`<div class="meta-connection-card ${String(c.status||'').toLowerCase().includes('conect')?'connected':''}"><div class="meta-connection-title"><span>${esc2(c.cliente||'Cliente')}</span><span class="meta-status-pill ${String(c.status||'').toLowerCase().includes('conect')?'ok':''}">${esc2(c.status||'Pendente')}</span></div><div style="font-size:12px;color:var(--muted);line-height:1.55">Instagram: ${esc2(c.instagramPerfil||c.instagramBusinessId||'—')}<br>Facebook: ${esc2(c.facebookPageName||c.facebookPageId||'—')}</div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn-edit" onclick="openMetaCanalModal('${esc2(c.id)}')">Editar</button></div></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Nenhum canal conectado. Cadastre as contas por cliente.</div>'; } if(posts){ const arr=(DB.metaPublicacoes||[]).slice().sort((a,b)=>String(b.criadoEm||b.dataPublicacao||'').localeCompare(String(a.criadoEm||a.dataPublicacao||''))).slice(0,30); posts.innerHTML=arr.length?arr.map(p=>`<div class="meta-post-item"><div><strong>${esc2(p.titulo||'Publicação')}</strong><small>${esc2(p.cliente||'')} • ${esc2(p.formato||'')} • ${esc2(p.canais||'')}</small></div><div><span class="meta-status-pill">${esc2(p.status||'Rascunho')}</span></div><div><small>${esc2((p.dataPublicacao||'').replace('T',' '))}</small></div><button class="btn-edit" onclick="openMetaPublicacaoModal('${esc2(p.id)}')">Ver</button></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Nenhuma publicação Meta salva.</div>'; } if(cal){ const grouped={}; (DB.metaPublicacoes||[]).forEach(p=>{const d=String(p.dataPublicacao||p.criadoEm||'').slice(0,10)||'Sem data'; if(!grouped[d])grouped[d]=[]; grouped[d].push(p);}); const days=Object.keys(grouped).sort().slice(0,12); cal.innerHTML=days.length?days.map(d=>`<div class="dash-row-item"><div style="flex:1"><strong>${esc2(fmtDate?fmtDate(d):d)}</strong><div style="font-size:11px;color:var(--muted);margin-top:4px">${grouped[d].map(p=>esc2(p.cliente||'')+' · '+esc2(p.status||'')).join('<br>')}</div></div></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Sem publicações agendadas.</div>'; }};
+  window.renderMetaModule=function(){ ensureMetaModule(); const canais=$('metaCanaisBox'), posts=$('metaPublicacoesBox'), cal=$('metaCalendarBox'); if(canais){ const arr=DB.metaCanais||[]; canais.innerHTML=arr.length?arr.map(c=>`<div class="meta-connection-card ${String(c.status||'').toLowerCase().includes('conect')?'connected':''}"><div class="meta-connection-title"><span>${esc2(c.cliente||'Cliente')}</span><span class="meta-status-pill ${String(c.status||'').toLowerCase().includes('conect')?'ok':''}">${esc2(c.status||'Pendente')}</span></div><div style="font-size:12px;color:var(--muted);line-height:1.55">Instagram: ${esc2(c.instagramPerfil||c.instagramBusinessId||'—')}<br>Facebook: ${esc2(c.facebookPageName||c.facebookPageId||'—')}</div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn-edit" onclick="openMetaCanalModal('${esc2(c.id)}')">Editar</button><button class="btn-edit" style="color:var(--red);border-color:rgba(231,76,60,.3)" onclick="desconectarCanalMeta('${esc2(c.id)}','${esc2(c.cliente)}')">Desconectar</button></div></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Nenhum canal conectado. Cadastre as contas por cliente.</div>'; } if(posts){ const arr=(DB.metaPublicacoes||[]).slice().sort((a,b)=>String(b.criadoEm||b.dataPublicacao||'').localeCompare(String(a.criadoEm||a.dataPublicacao||''))).slice(0,30); posts.innerHTML=arr.length?arr.map(p=>`<div class="meta-post-item"><div><strong>${esc2(p.titulo||'Publicação')}</strong><small>${esc2(p.cliente||'')} • ${esc2(p.formato||'')} • ${esc2(p.canais||'')}</small></div><div><span class="meta-status-pill">${esc2(p.status||'Rascunho')}</span></div><div><small>${esc2((p.dataPublicacao||'').replace('T',' '))}</small></div><button class="btn-edit" onclick="openMetaPublicacaoModal('${esc2(p.id)}')">Ver</button></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Nenhuma publicação Meta salva.</div>'; } if(cal){ const grouped={}; (DB.metaPublicacoes||[]).forEach(p=>{const d=String(p.dataPublicacao||p.criadoEm||'').slice(0,10)||'Sem data'; if(!grouped[d])grouped[d]=[]; grouped[d].push(p);}); const days=Object.keys(grouped).sort().slice(0,12); cal.innerHTML=days.length?days.map(d=>`<div class="dash-row-item"><div style="flex:1"><strong>${esc2(fmtDate?fmtDate(d):d)}</strong><div style="font-size:11px;color:var(--muted);margin-top:4px">${grouped[d].map(p=>esc2(p.cliente||'')+' · '+esc2(p.status||'')).join('<br>')}</div></div></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Sem publicações agendadas.</div>'; }};
   function ensureMetaModals(){ if($('metaCanalModal'))return; document.body.insertAdjacentHTML('beforeend',`<div class="modal-bg" id="metaCanalModal"><div class="modal" style="max-width:640px"><h3>Canal Meta do cliente</h3><input type="hidden" id="metaCanalId"><div class="fg2"><label>Cliente</label><select id="metaCanalCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Instagram Business ID</label><input id="metaCanalIgId" placeholder="ID da conta profissional"></div><div class="fg2"><label>Perfil Instagram</label><input id="metaCanalIgPerfil" placeholder="@perfil"></div></div><div class="fr"><div class="fg2"><label>Facebook Page ID</label><input id="metaCanalFbId"></div><div class="fg2"><label>Nome da Página</label><input id="metaCanalFbNome"></div></div><div class="fg2"><label>Access token / observação segura</label><input id="metaCanalToken" placeholder="Opcional. Preferencialmente manter em propriedades/ambiente seguro."></div><div class="fg2"><label>Status</label><select id="metaCanalStatus"><option>Conectado</option><option>Pendente autorização</option><option>Token expirado</option><option>Desconectado</option></select></div><div class="modal-btns"><button class="btn-save" onclick="saveMetaCanal()">Salvar</button><button class="btn-cancel" onclick="closeModal('metaCanalModal')">Fechar</button></div></div></div><div class="modal-bg" id="metaPublicacaoModal"><div class="modal" style="max-width:720px"><h3>Publicação Meta</h3><input type="hidden" id="metaPubId"><div class="fr"><div class="fg2"><label>Cliente</label><select id="metaPubCliente" class="client-select"></select></div><div class="fg2"><label>Status</label><select id="metaPubStatus"><option>Rascunho</option><option>Aguardando aprovação</option><option>Aprovado pelo cliente</option><option>Na fila de publicação</option><option>Agendado</option><option>Publicado</option><option>Erro na publicação</option></select></div></div><div class="fr"><div class="fg2"><label>Canais</label><select id="metaPubCanais" multiple size="2"><option>Instagram</option><option>Facebook</option></select></div><div class="fg2"><label>Formato</label><select id="metaPubFormato"><option>Feed</option><option>Stories</option><option>Reels</option><option>Carrossel</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Data de publicação</label><input id="metaPubData" type="date"></div><div class="fg2"><label>Hora</label><input id="metaPubHora" placeholder="09:00" maxlength="5"></div></div><div class="fg2"><label>Título</label><input id="metaPubTitulo"></div><div class="fg2"><label>Legenda</label><textarea id="metaPubLegenda" style="min-height:90px"></textarea></div><div class="fg2"><label>URL/arquivo final</label><input id="metaPubArquivoUrl" placeholder="URL pública ou link do Drive"></div><div class="fg2"><label>Observações/log</label><textarea id="metaPubObs"></textarea></div><div class="modal-btns"><button class="btn-save" onclick="saveMetaPublicacaoManual()">Salvar</button><button class="btn-cancel" onclick="closeModal('metaPublicacaoModal')">Fechar</button></div></div></div>`); }
   function setSelectOptions(id){ const el=$(id); if(!el)return; const val=el.value; el.innerHTML=(DB.clients||[]).map(c=>`<option value="${esc2(c.nome||'')}">${esc2(c.nome||'')}</option>`).join(''); if(val)el.value=val; }
   window.openMetaCanalModal=function(id){ ensureMetaModals(); setSelectOptions('metaCanalCliente'); const c=(DB.metaCanais||[]).find(x=>String(x.id)===String(id))||{}; ['Id','IgId','IgPerfil','FbId','FbNome','Token'].forEach(()=>{}); $('metaCanalId').value=c.id||''; $('metaCanalCliente').value=c.cliente||$('metaCanalCliente').value; $('metaCanalIgId').value=c.instagramBusinessId||''; $('metaCanalIgPerfil').value=c.instagramPerfil||''; $('metaCanalFbId').value=c.facebookPageId||''; $('metaCanalFbNome').value=c.facebookPageName||''; $('metaCanalToken').value=c.accessToken||''; $('metaCanalStatus').value=c.status||'Conectado'; $('metaCanalModal').classList.add('show'); };
@@ -9254,18 +9254,76 @@ body.light-theme #gerarAprovacaoModal .modal{
         alert('Não foi possível iniciar a conexão: ' + (r?.msg || 'verifique se META_APP_ID e META_APP_SECRET estão nas Propriedades do Script.'));
         return;
       }
-      // Abre a autorização da Meta numa nova aba
-      window.open(r.url, '_blank', 'width=600,height=760');
-      // Avisa o usuário para recarregar após autorizar
-      setTimeout(()=>{
-        if(confirm('Depois de autorizar na janela da Meta, clique em OK para atualizar os canais conectados.')){
-          if(typeof syncAll==='function') syncAll(false).then(()=>{ if(window.renderMetaModule) window.renderMetaModule(); });
-          else if(window.renderMetaModule) window.renderMetaModule();
-        }
-      }, 1500);
+      // Abre a autorização da Meta numa nova janela
+      const authWin = window.open(r.url, '_blank', 'width=600,height=760');
+      if(!authWin){ alert('O navegador bloqueou a janela pop-up. Libere pop-ups para este site e tente novamente.'); return; }
+      // Mostra painel fixo aguardando o retorno (não some sozinho)
+      mostrarPainelAguardandoMeta(cliente);
     }catch(e){
       if(typeof hideLoading==='function') hideLoading();
       alert('Erro: ' + e.message);
+    }
+  };
+
+  // Desconecta um canal Meta (remove a linha em Meta_Canais)
+  window.desconectarCanalMeta = async function(id, cliente){
+    if(!confirm('Desconectar o canal Meta de "'+cliente+'"?\n\nIsso remove o Instagram/Facebook conectado. Você poderá reconectar depois.')) return;
+    if(typeof showLoading==='function') showLoading('Desconectando…');
+    try{
+      const r = await sheetsPost({ action:'deleteRow', aba:'Meta_Canais', id });
+      if(typeof hideLoading==='function') hideLoading();
+      if(r && r.ok){
+        if(typeof syncAll==='function') await syncAll(false);
+        if(window.renderMetaModule) window.renderMetaModule();
+        showToast('Canal de '+cliente+' desconectado.', 'var(--muted)');
+      } else {
+        alert('Não foi possível desconectar: ' + (r?.msg||'erro'));
+      }
+    }catch(e){
+      if(typeof hideLoading==='function') hideLoading();
+      alert('Erro: '+e.message);
+    }
+  };
+
+  // Painel fixo que aguarda o usuário concluir a autorização na janela da Meta
+  window.mostrarPainelAguardandoMeta = function(cliente){
+    let p = document.getElementById('metaAguardandoPainel');
+    if(!p){
+      p = document.createElement('div');
+      p.id = 'metaAguardandoPainel';
+      p.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:var(--card);border:1px solid var(--orange);border-radius:14px;padding:16px 20px;box-shadow:0 18px 50px rgba(0,0,0,.4);max-width:420px;width:calc(100% - 40px);display:flex;flex-direction:column;gap:10px';
+      document.body.appendChild(p);
+    }
+    p.innerHTML = `
+      <div style="font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px">
+        <span style="width:9px;height:9px;border-radius:50%;background:var(--orange);animation:pulse 1.2s infinite"></span>
+        Conectando "${cliente}" ao Instagram
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5">Autorize na janela da Meta que abriu. Quando terminar e ela fechar, clique no botão abaixo.</div>
+      <div style="display:flex;gap:8px">
+        <button onclick="atualizarCanaisMetaAgora('${cliente}')" style="flex:1;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);border:none;color:#fff;padding:10px;border-radius:9px;font-weight:800;cursor:pointer">✅ Já autorizei — atualizar</button>
+        <button onclick="document.getElementById('metaAguardandoPainel').remove()" style="background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:10px 14px;border-radius:9px;font-weight:700;cursor:pointer">Fechar</button>
+      </div>`;
+  };
+
+  // Recarrega os dados e verifica se o canal do cliente foi conectado
+  window.atualizarCanaisMetaAgora = async function(cliente){
+    const painel = document.getElementById('metaAguardandoPainel');
+    if(painel) painel.querySelector('button').textContent = 'Atualizando…';
+    try{
+      if(typeof syncAll==='function') await syncAll(false);
+      if(window.renderMetaModule) window.renderMetaModule();
+      const canal = (window.DB?.metaCanais||[]).find(c=>String(c.cliente||'').toLowerCase()===String(cliente||'').toLowerCase());
+      if(painel) painel.remove();
+      if(canal && String(canal.status||'').toLowerCase().includes('conect')){
+        if(canal.instagramPerfil) showToast('✅ '+cliente+' conectado: '+canal.instagramPerfil, 'var(--green)');
+        else showToast('⚠️ '+cliente+' conectado, mas sem Instagram Business vinculado.', 'var(--yellow)');
+      } else {
+        showToast('Ainda não encontrei a conexão. Se você autorizou, aguarde alguns segundos e clique em atualizar novamente.', 'var(--yellow)');
+      }
+    }catch(e){
+      if(painel) painel.remove();
+      alert('Erro ao atualizar: '+e.message);
     }
   };
 
