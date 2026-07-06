@@ -9230,6 +9230,7 @@ body.light-theme #gerarAprovacaoModal .modal{
 <script id="meta-oauth-connect-btn-js">
 (function(){
   const $ = id => document.getElementById(id);
+  const esc = v => { try { return (window.escapeHtml||window.esc2)(String(v??'')); } catch(e){ return String(v??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]||m)); } };
 
   // Abre o fluxo OAuth: pede o cliente, chama o backend para gerar a URL de autorização e abre em nova aba.
   window.conectarInstagramOAuth = async function(clientePre){
@@ -9391,7 +9392,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     const btn = document.createElement('button');
     btn.className = 'btn-add';
     btn.setAttribute('data-oauth-btn','1');
-    btn.style.cssText = 'font-size:11px;padding:5px 12px;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);border:none;color:#fff;font-weight:800';
+    btn.style.cssText = 'font-size:12px;padding:8px 16px;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);border:none!important;outline:none;color:#fff;font-weight:800;border-radius:10px;box-shadow:0 6px 16px rgba(220,39,67,.3)';
     btn.innerHTML = '🔗 Conectar Instagram';
     btn.onclick = ()=> window.conectarInstagramOAuth();
     ct.appendChild(btn);
@@ -9491,5 +9492,11 @@ body.light-theme [style*="rgba(30,27,48"]{
 }
 </style>
 
+<style id="oauth-btn-fix-css">
+button[data-oauth-btn]{border:none!important;outline:none!important}
+body.light-theme button[data-oauth-btn]{border:none!important}
+/* botões do modal de conexão sem contorno escuro */
+#modalConexaoMeta .btn-save{border:none!important}
+</style>
 </body>
 </html>
