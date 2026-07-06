@@ -8085,7 +8085,6 @@ body.light-theme #gerarAprovacaoModal .modal{
   }
   window.renderLineChartProdCliente = renderLine;
   window.renderBarChartTipoDia = renderTypeBars;
-  window.renderMateriaisDia = renderMateriaisDia;
   window.renderTicketServico = renderTicket;
   function renderClientFlow(){
     const box=$('chartClientesEntradaSaida'); if(!box) return; const f=filterRange(); const clients=(window.DB?.clients||[]).filter(c=>!f.cliente||String(c.nome||'')===f.cliente);
@@ -8331,7 +8330,6 @@ body.light-theme #gerarAprovacaoModal .modal{
   // Exporta com prioridade máxima
   window.renderLineChartProdCliente = renderLine;
   window.renderBarChartTipoDia = renderTypeBars;
-  window.renderMateriaisDia = renderMateriaisDia;
   window.renderDashboardBirthdaysPeriod = renderBirthdays;
   window.dashboardFourPanels = renderFourPanels;
 
