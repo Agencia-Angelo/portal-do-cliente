@@ -7088,7 +7088,7 @@ body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:
   function ensureMetaModule(){
     if(!window.aTitles) window.aTitles={}; window.aTitles['a-meta']='Publicações Meta';
     const nav=document.querySelector('.admin-sidebar nav'); if(nav&&!document.querySelector('[data-nav-meta]')){ const item=document.createElement('div'); item.className='ani'; item.setAttribute('data-nav-meta','1'); item.onclick=function(){aNav('a-meta',this);}; item.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h7M7 16h4"/></svg><span>Publicações Meta</span>'; const equipe=document.querySelector('[onclick*="a-equipe"]'); nav.insertBefore(item,equipe||null); }
-    const content=document.querySelector('.admin-content'); if(content&&!$('a-meta')){ content.insertAdjacentHTML('beforeend',`<div class="asec" id="a-meta"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap"><div><div style="font-size:14px;font-weight:900">Publicações Meta</div><div style="font-size:12px;color:var(--muted);margin-top:3px">Conexões, calendário, fila e histórico de publicações automáticas após aprovação.</div></div><button class="btn-add" onclick="openMetaPublicacaoModal()">+ Criar publicação</button></div><div class="meta-module-grid"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Canais conectados</div></div><div id="metaCanaisBox" class="meta-connection-grid"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Fila e histórico Meta</div></div><div id="metaPublicacoesBox" class="meta-post-list"></div></div></div><div class="card" style="margin-top:16px"><div class="ct"><div class="ct-left"><div class="ctd"></div>Calendário de publicações</div></div><div id="metaCalendarBox"></div></div></div>`); }
+    const content=document.querySelector('.admin-content'); if(content&&!$('a-meta')){ content.insertAdjacentHTML('beforeend',`<div class="asec" id="a-meta"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap"><div><div style="font-size:14px;font-weight:900">Publicações Meta</div><div style="font-size:12px;color:var(--muted);margin-top:3px">Conexões, calendário, fila e histórico de publicações automáticas após aprovação.</div></div></div><div class="meta-module-grid"><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Canais conectados</div></div><div id="metaCanaisBox" class="meta-connection-grid"></div></div><div class="card"><div class="ct"><div class="ct-left"><div class="ctd"></div>Fila e histórico Meta</div></div><div id="metaPublicacoesBox" class="meta-post-list"></div></div></div><div class="card" style="margin-top:16px"><div class="ct"><div class="ct-left"><div class="ctd"></div>Calendário de publicações</div></div><div id="metaCalendarBox"></div></div></div>`); }
   }
   window.renderMetaModule=function(){ ensureMetaModule(); const canais=$('metaCanaisBox'), posts=$('metaPublicacoesBox'), cal=$('metaCalendarBox'); if(canais){ const arr=DB.metaCanais||[]; canais.innerHTML=arr.length?arr.map(c=>`<div class="meta-connection-card ${String(c.status||'').toLowerCase().includes('conect')?'connected':''}"><div class="meta-connection-title"><span>${esc2(c.cliente||'Cliente')}</span><span class="meta-status-pill ${String(c.status||'').toLowerCase().includes('conect')?'ok':''}">${esc2(c.status||'Pendente')}</span></div><div style="font-size:12px;color:var(--muted);line-height:1.55">Instagram: ${esc2(c.instagramPerfil||c.instagramBusinessId||'—')}<br>Facebook: ${esc2(c.facebookPageName||c.facebookPageId||'—')}</div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn-edit" onclick="openMetaCanalModal('${esc2(c.id)}')">Editar</button><button class="btn-edit" style="color:var(--red);border-color:rgba(231,76,60,.3)" onclick="desconectarCanalMeta('${esc2(c.id)}','${esc2(c.cliente)}')">Desconectar</button></div></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Nenhum canal conectado. Cadastre as contas por cliente.</div>'; } if(posts){ const arr=(DB.metaPublicacoes||[]).slice().sort((a,b)=>String(b.criadoEm||b.dataPublicacao||'').localeCompare(String(a.criadoEm||a.dataPublicacao||''))).slice(0,30); posts.innerHTML=arr.length?arr.map(p=>`<div class="meta-post-item"><div><strong>${esc2(p.titulo||'Publicação')}</strong><small>${esc2(p.cliente||'')} • ${esc2(p.formato||'')} • ${esc2(p.canais||'')}</small></div><div><span class="meta-status-pill">${esc2(p.status||'Rascunho')}</span></div><div><small>${esc2((p.dataPublicacao||'').replace('T',' '))}</small></div><button class="btn-edit" onclick="openMetaPublicacaoModal('${esc2(p.id)}')">Ver</button></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Nenhuma publicação Meta salva.</div>'; } if(cal){ const grouped={}; (DB.metaPublicacoes||[]).forEach(p=>{const d=String(p.dataPublicacao||p.criadoEm||'').slice(0,10)||'Sem data'; if(!grouped[d])grouped[d]=[]; grouped[d].push(p);}); const days=Object.keys(grouped).sort().slice(0,12); cal.innerHTML=days.length?days.map(d=>`<div class="dash-row-item"><div style="flex:1"><strong>${esc2(fmtDate?fmtDate(d):d)}</strong><div style="font-size:11px;color:var(--muted);margin-top:4px">${grouped[d].map(p=>esc2(p.cliente||'')+' · '+esc2(p.status||'')).join('<br>')}</div></div></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Sem publicações agendadas.</div>'; }};
   function ensureMetaModals(){ if($('metaCanalModal'))return; document.body.insertAdjacentHTML('beforeend',`<div class="modal-bg" id="metaCanalModal"><div class="modal" style="max-width:640px"><h3>Canal Meta do cliente</h3><input type="hidden" id="metaCanalId"><div class="fg2"><label>Cliente</label><select id="metaCanalCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Instagram Business ID</label><input id="metaCanalIgId" placeholder="ID da conta profissional"></div><div class="fg2"><label>Perfil Instagram</label><input id="metaCanalIgPerfil" placeholder="@perfil"></div></div><div class="fr"><div class="fg2"><label>Facebook Page ID</label><input id="metaCanalFbId"></div><div class="fg2"><label>Nome da Página</label><input id="metaCanalFbNome"></div></div><div class="fg2"><label>Access token / observação segura</label><input id="metaCanalToken" placeholder="Opcional. Preferencialmente manter em propriedades/ambiente seguro."></div><div class="fg2"><label>Status</label><select id="metaCanalStatus"><option>Conectado</option><option>Pendente autorização</option><option>Token expirado</option><option>Desconectado</option></select></div><div class="modal-btns"><button class="btn-save" onclick="saveMetaCanal()">Salvar</button><button class="btn-cancel" onclick="closeModal('metaCanalModal')">Fechar</button></div></div></div><div class="modal-bg" id="metaPublicacaoModal"><div class="modal" style="max-width:720px"><h3>Publicação Meta</h3><input type="hidden" id="metaPubId"><div class="fr"><div class="fg2"><label>Cliente</label><select id="metaPubCliente" class="client-select"></select></div><div class="fg2"><label>Status</label><select id="metaPubStatus"><option>Rascunho</option><option>Aguardando aprovação</option><option>Aprovado pelo cliente</option><option>Na fila de publicação</option><option>Agendado</option><option>Publicado</option><option>Erro na publicação</option></select></div></div><div class="fr"><div class="fg2"><label>Canais</label><select id="metaPubCanais" multiple size="2"><option>Instagram</option><option>Facebook</option></select></div><div class="fg2"><label>Formato</label><select id="metaPubFormato"><option>Feed</option><option>Stories</option><option>Reels</option><option>Carrossel</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Data de publicação</label><input id="metaPubData" type="date"></div><div class="fg2"><label>Hora</label><input id="metaPubHora" placeholder="09:00" maxlength="5"></div></div><div class="fg2"><label>Título</label><input id="metaPubTitulo"></div><div class="fg2"><label>Legenda</label><textarea id="metaPubLegenda" style="min-height:90px"></textarea></div><div class="fg2"><label>URL/arquivo final</label><input id="metaPubArquivoUrl" placeholder="URL pública ou link do Drive"></div><div class="fg2"><label>Observações/log</label><textarea id="metaPubObs"></textarea></div><div class="modal-btns"><button class="btn-save" onclick="saveMetaPublicacaoManual()">Salvar</button><button class="btn-cancel" onclick="closeModal('metaPublicacaoModal')">Fechar</button></div></div></div>`); }
@@ -8967,7 +8967,7 @@ body.light-theme #gerarAprovacaoModal .modal{
   font-size:18px!important;font-weight:900!important;letter-spacing:-.3px;
   padding-bottom:14px;margin-bottom:18px!important;
   border-bottom:1px solid var(--border);
-  position:sticky;top:-28px;background:linear-gradient(180deg,var(--card),rgba(30,27,48,.96));
+  position:sticky;top:-28px;background:var(--card);
   z-index:3;padding-top:4px;
 }
 /* Section separators viram "chips" premium */
@@ -9061,7 +9061,7 @@ body.light-theme #gerarAprovacaoModal .modal{
   font-weight:800!important;min-width:24px;text-align:center;
 }
 .kanban-card{
-  background:linear-gradient(180deg,var(--card),rgba(30,27,48,.7))!important;
+  background:var(--card)!important;
   border:1px solid var(--border)!important;
   border-left:3px solid var(--orange)!important;
   border-radius:12px!important;padding:13px 14px!important;
@@ -9352,6 +9352,56 @@ body.light-theme #gerarAprovacaoModal .modal{
   setInterval(()=>{ if($('metaCanaisBox')) injectOAuthButton(); }, 3000);
 })();
 </script>
+
+<style id="light-theme-gradient-fixes">
+/* ═══════════════════════════════════════════════════════════════════
+   CORREÇÕES DE DEGRADÊ PARA O TEMA CLARO
+   No tema claro, degradês com branco translúcido ou preto ficam feios.
+   Aqui neutralizamos para superfícies limpas e suaves.
+═══════════════════════════════════════════════════════════════════ */
+body.light-theme .modal{
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(232,84,26,.05), transparent 45%),
+    var(--card)!important;
+  box-shadow:0 24px 60px rgba(80,60,40,.16), 0 2px 0 rgba(0,0,0,.02) inset!important;
+  border:1px solid var(--border)!important;
+}
+body.light-theme .modal h3{
+  background:var(--card)!important;
+}
+body.light-theme .modal .modal-btns{
+  background:linear-gradient(0deg,var(--card) 70%,transparent)!important;
+}
+body.light-theme #demFormWrap{
+  background:var(--card2)!important;
+}
+body.light-theme #aDemandModal .modal{
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(232,84,26,.05), transparent 45%),
+    var(--card)!important;
+}
+/* Cabeçalho/topo das demandas e cards no tema claro */
+body.light-theme .kanban-card{
+  background:var(--card)!important;
+  border-left-color:var(--orange)!important;
+}
+body.light-theme .kanban-col{
+  background:var(--card2)!important;
+}
+/* Cabeçalho sticky de modais premium */
+body.light-theme .modal h3{
+  border-bottom:1px solid var(--border);
+}
+/* Faixa superior de seções de cadastro (o "degradê preto" relatado) */
+body.light-theme .asec>.card,
+body.light-theme .card{
+  background:var(--card)!important;
+}
+/* Qualquer gradiente linear que escurece para roxo-escuro no topo */
+body.light-theme [style*="rgba(30,27,48"]{
+  background:var(--card)!important;
+}
+</style>
 
 </body>
 </html>
