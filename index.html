@@ -8871,7 +8871,6 @@ body.light-theme #gerarAprovacaoModal .modal{
     }
     actions.innerHTML=`<button type="button" id="dashBtnFiltrar" class="dash-btn-filtrar" onclick="aplicarFiltroDashboard()">Filtrar</button>
       <button type="button" class="btn-edit" onclick="limparFiltroDashboard()">Limpar</button>
-      <button type="button" class="btn-edit" onclick="dashDiag()">🔎 Diagnóstico</button>
       <span class="dash-filter-pending-note" id="dashFilterPendingNote">● alterações não aplicadas — clique em Filtrar</span>`;
   }
   window.limparFiltroDashboard = function(){
@@ -9234,16 +9233,72 @@ body.light-theme #gerarAprovacaoModal .modal{
 
   // Abre o fluxo OAuth: pede o cliente, chama o backend para gerar a URL de autorização e abre em nova aba.
   window.conectarInstagramOAuth = async function(clientePre){
-    const clientes = (window.DB?.clients||[]).map(c=>c.nome).filter(Boolean);
-    let cliente = clientePre || '';
-    if(!cliente){
-      cliente = prompt('Qual cliente você quer conectar ao Instagram?\n\nClientes: ' + (clientes.join(', ')||'(nenhum cadastrado)'));
-      if(!cliente) return;
+    // Abre modal bonito de seleção em vez do prompt do navegador
+    abrirModalConexaoMeta(clientePre||'');
+    return;
+  };
+
+  // Modal premium de conexão de rede social
+  window.abrirModalConexaoMeta = function(clientePre){
+    let m = document.getElementById('modalConexaoMeta');
+    if(!m){
+      m = document.createElement('div');
+      m.id = 'modalConexaoMeta';
+      m.className = 'modal-bg';
+      document.body.appendChild(m);
     }
-    // valida se existe
-    if(clientes.length && !clientes.some(c=>c.toLowerCase()===cliente.toLowerCase())){
-      if(!confirm('"'+cliente+'" não está na lista de clientes. Conectar mesmo assim?')) return;
-    }
+    const clientes = (window.DB?.clients||[]).map(c=>c.nome).filter(Boolean).sort();
+    m.innerHTML = `<div class="modal" style="max-width:460px">
+      <h3 style="display:flex;align-items:center;gap:9px"><span style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);-webkit-background-clip:text;background-clip:text;color:transparent">🔗 Conectar rede social</span></h3>
+      <div class="fg2">
+        <label>Cliente</label>
+        <select id="conexaoMetaCliente" class="client-select">
+          <option value="">Selecione o cliente…</option>
+          ${clientes.map(c=>`<option value="${esc(c)}" ${c===clientePre?'selected':''}>${esc(c)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="fg2">
+        <label>O que deseja conectar</label>
+        <div class="conexao-canal-grid">
+          <label class="conexao-canal-opt selected" data-canal="instagram">
+            <input type="checkbox" id="conexaoIG" checked>
+            <span class="conexao-canal-icon" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)">📷</span>
+            <span>Instagram</span>
+          </label>
+          <label class="conexao-canal-opt" data-canal="facebook">
+            <input type="checkbox" id="conexaoFB">
+            <span class="conexao-canal-icon" style="background:#1877f2">f</span>
+            <span>Facebook</span>
+          </label>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5">A autorização da Meta cobre os dois. Marque o que você usa para este cliente.</div>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-save" onclick="confirmarConexaoMeta()" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)">Conectar</button>
+        <button class="btn-cancel" onclick="closeModal('modalConexaoMeta')">Cancelar</button>
+      </div>
+    </div>`;
+    m.classList.add('show');
+    // toggle visual dos canais
+    m.querySelectorAll('.conexao-canal-opt').forEach(opt=>{
+      opt.addEventListener('click',e=>{
+        if(e.target.tagName!=='INPUT'){ const cb=opt.querySelector('input'); cb.checked=!cb.checked; }
+        setTimeout(()=>opt.classList.toggle('selected', opt.querySelector('input').checked),0);
+      });
+    });
+  };
+
+  window.confirmarConexaoMeta = async function(){
+    const cliente = document.getElementById('conexaoMetaCliente')?.value||'';
+    if(!cliente){ showToast('Selecione um cliente.','var(--red)'); return; }
+    const ig = document.getElementById('conexaoIG')?.checked;
+    const fb = document.getElementById('conexaoFB')?.checked;
+    if(!ig && !fb){ showToast('Marque Instagram e/ou Facebook.','var(--red)'); return; }
+    closeModal('modalConexaoMeta');
+    iniciarFluxoOAuthMeta(cliente);
+  };
+
+  async function iniciarFluxoOAuthMeta(cliente){
     if(typeof showLoading==='function') showLoading('Gerando link de autorização da Meta…');
     try{
       const r = await sheetsGet({ action:'iniciarConexaoMeta', cliente });
@@ -9400,6 +9455,39 @@ body.light-theme .card{
 /* Qualquer gradiente linear que escurece para roxo-escuro no topo */
 body.light-theme [style*="rgba(30,27,48"]{
   background:var(--card)!important;
+}
+</style>
+
+<style id="conexao-meta-e-mobile-css">
+/* Modal de conexão de rede social */
+.conexao-canal-grid{display:flex;gap:10px}
+.conexao-canal-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 10px;border:2px solid var(--border);border-radius:14px;cursor:pointer;transition:.16s;background:var(--card2)}
+.conexao-canal-opt input{display:none}
+.conexao-canal-opt.selected{border-color:var(--orange);background:rgba(232,84,26,.06);box-shadow:0 8px 20px rgba(232,84,26,.14)}
+.conexao-canal-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff}
+.conexao-canal-opt span:last-child{font-size:12px;font-weight:800}
+
+/* ═══ Insight IA — adaptação mobile (não cortar informações laterais) ═══ */
+@media(max-width:768px){
+  .ia-panel-grid{grid-template-columns:1fr!important;gap:12px!important}
+  .ia-card{width:100%!important;max-width:100%!important;box-sizing:border-box;overflow-wrap:break-word;word-break:break-word}
+  .ia-card h4{font-size:14px!important;line-height:1.35;overflow-wrap:break-word}
+  .ia-card p{font-size:12.5px!important;line-height:1.55;overflow-wrap:break-word;white-space:normal!important}
+  .ia-card .ia-meta{flex-wrap:wrap;white-space:normal!important;font-size:10.5px!important}
+  .ia-card-actions{flex-wrap:wrap;gap:8px}
+  .ia-card-actions button{flex:1;min-width:calc(50% - 4px);font-size:12px;padding:9px 10px}
+  .ia-collapse,.ia-collapse-body{max-width:100%;overflow-x:hidden}
+  .ia-collapse-body{padding:10px!important}
+  .info-box{font-size:12.5px!important;line-height:1.55;overflow-wrap:break-word;padding:12px!important}
+  .ia-toolbar{flex-direction:column;gap:10px}
+  .ia-toolbar .fg2{width:100%}
+  .ia-result-card,.ia-result-card *{max-width:100%;overflow-wrap:break-word;box-sizing:border-box}
+  #iaReviewModal .modal,#iaReviewBody{max-width:100%!important;overflow-x:hidden}
+  #iaReviewBody .fg2 input,#iaReviewBody .fg2 textarea{width:100%;box-sizing:border-box}
+}
+@media(max-width:420px){
+  .ia-card-actions button{min-width:100%}
+  .conexao-canal-icon{width:38px;height:38px;font-size:18px}
 }
 </style>
 
