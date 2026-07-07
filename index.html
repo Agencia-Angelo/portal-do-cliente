@@ -2098,7 +2098,37 @@ function readSliceAsBase64(slice){
     fr.readAsDataURL(slice);
   });
 }
-async function uploadFile(file, meta, onProgress){
+/* ═══════════════════════════════════════════════════
+   UPLOAD DIRETO PARA CLOUDFLARE R2 (mídias da Meta)
+═══════════════════════════════════════════════════ */
+async function uploadParaR2(file, onProgress){
+  // 1) pedir a URL assinada ao backend (reusa o helper sheetsPost)
+  const info = await sheetsPost({
+    action: 'r2_sign',
+    nome: file.name,
+    tipo: file.type || 'application/octet-stream'
+  });
+  if(!info || !info.ok) throw new Error(info && info.erro ? info.erro : 'Falha ao assinar upload no R2');
+
+  // 2) enviar o arquivo direto ao R2 via PUT (com progresso)
+  await new Promise((resolve, reject)=>{
+    const xhr = new XMLHttpRequest();
+    xhr.open('PUT', info.putUrl, true);
+    xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+    xhr.upload.onprogress = (ev)=>{
+      if(ev.lengthComputable && onProgress) onProgress(Math.round(ev.loaded/ev.total*100));
+    };
+    xhr.onload  = ()=> (xhr.status>=200 && xhr.status<300)
+      ? resolve()
+      : reject(new Error('R2 respondeu HTTP '+xhr.status));
+    xhr.onerror = ()=> reject(new Error('Erro de rede no upload (verifique o CORS do bucket)'));
+    xhr.send(file);
+  });
+
+  // 3) devolve o link público pronto para a Meta baixar
+  return info.publicUrl;
+}
+  async function uploadFile(file, meta, onProgress){
   const size=file.size;const mime=file.type||'application/octet-stream';
   onProgress&&onProgress(0,'Iniciando…');
   if(size<=SIMPLE_UPLOAD_LIMIT){
