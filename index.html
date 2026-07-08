@@ -1589,9 +1589,19 @@ async function atualizarCardTrello(row){
   }
 }
 async function loadAllFromSheets(){
+  // Guarda anti-corrida: captura a sessão no momento do pedido
+  const tokenNoPedido = sessionToken;
+  const roleNoPedido = currentUser?.role || '';
   const json = await sheetsGet({action:'loadAll'});
   if(!json.ok) throw new Error(json.msg||'Erro no Sheets');
+  // Se a sessão mudou enquanto a resposta viajava, descarta (evita sobrescrever com dados de outra sessão)
+  if(tokenNoPedido !== sessionToken){ console.warn('[loadAll] resposta descartada: sessão mudou durante o pedido'); return; }
+  // Se sou admin mas a resposta parece de sessão de cliente (1 cliente filtrado), descarta e avisa
   const d = json.data;
+  if(roleNoPedido==='admin' && (d.Clientes||[]).length===1 && (DB.clients||[]).length>1){
+    console.warn('[loadAll] resposta descartada: dados de sessão de cliente chegaram numa sessão admin (possível outra aba logada como cliente)');
+    return;
+  }
   const toInt = v => { const n=+v; return isNaN(n)?0:n; };
   DB.clients      = (d.Clientes    ||[]).map(r=>({...r, id:toInt(r.id)||r.id, valor:toInt(r.valor)}));
   DB.demands      = (d.Demandas    ||[]).filter(r=>!r.clientUser).map(r=>({...r, id:toInt(r.id)||r.id}));
@@ -2098,37 +2108,7 @@ function readSliceAsBase64(slice){
     fr.readAsDataURL(slice);
   });
 }
-/* ═══════════════════════════════════════════════════
-   UPLOAD DIRETO PARA CLOUDFLARE R2 (mídias da Meta)
-═══════════════════════════════════════════════════ */
-async function uploadParaR2(file, onProgress){
-  // 1) pedir a URL assinada ao backend (reusa o helper sheetsPost)
-  const info = await sheetsPost({
-    action: 'r2_sign',
-    nome: file.name,
-    tipo: file.type || 'application/octet-stream'
-  });
-  if(!info || !info.ok) throw new Error(info && info.erro ? info.erro : 'Falha ao assinar upload no R2');
-
-  // 2) enviar o arquivo direto ao R2 via PUT (com progresso)
-  await new Promise((resolve, reject)=>{
-    const xhr = new XMLHttpRequest();
-    xhr.open('PUT', info.putUrl, true);
-    xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
-    xhr.upload.onprogress = (ev)=>{
-      if(ev.lengthComputable && onProgress) onProgress(Math.round(ev.loaded/ev.total*100));
-    };
-    xhr.onload  = ()=> (xhr.status>=200 && xhr.status<300)
-      ? resolve()
-      : reject(new Error('R2 respondeu HTTP '+xhr.status));
-    xhr.onerror = ()=> reject(new Error('Erro de rede no upload (verifique o CORS do bucket)'));
-    xhr.send(file);
-  });
-
-  // 3) devolve o link público pronto para a Meta baixar
-  return info.publicUrl;
-}
-  async function uploadFile(file, meta, onProgress){
+async function uploadFile(file, meta, onProgress){
   const size=file.size;const mime=file.type||'application/octet-stream';
   onProgress&&onProgress(0,'Iniciando…');
   if(size<=SIMPLE_UPLOAD_LIMIT){
@@ -6487,7 +6467,7 @@ Concluído | concluido</textarea><div class="mini-select-note">Formato: Nome da 
   async function markFloatingChatRead(){try{const equipeUserId=chatTarget(); if(equipeUserId) await sheetsPost({action:'markChatEquipeRead',equipeUserId}); monitorFloatingChat();}catch(e){}}
   function notifyFinalChat(title,desc){try{if(window.playPortalPlin)playPortalPlin(); else {const ctx=new (window.AudioContext||window.webkitAudioContext)(); const o=ctx.createOscillator(),g=ctx.createGain(); o.frequency.value=1040;g.gain.value=.06;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.16);}}catch(e){} if(window.showToast)showToast('💬 '+title+': '+desc); if('Notification' in window&&Notification.permission==='granted'){try{new Notification(title,{body:desc,tag:'portal-chat-equipe'});}catch(e){}}}
   window.requestBrowserNotifPermission=window.requestBrowserNotifPermission||async function(){if(!('Notification'in window)){showToast('Este navegador não suporta notificação nativa.','var(--red)');return;} const p=await Notification.requestPermission(); showToast(p==='granted'?'✅ Avisos do navegador ativados.':'Permissão não ativada.');};
-  function startFloatPoll(){if(floatPollStarted)return; floatPollStarted=true; setInterval(monitorFloatingChat,30000); setTimeout(monitorFloatingChat,1200);} 
+  function startFloatPoll(){if(floatPollStarted)return; floatPollStarted=true; setInterval(monitorFloatingChat,60000); setTimeout(monitorFloatingChat,1200);} 
 
   function finalHooks(){try{ensureMercadoIABox(); buildFloatingChat(); startFloatPoll(); if(document.getElementById('a-kanban-config')?.classList.contains('active'))renderKanbanConfig();}catch(e){console.warn(e)}}
   const oldANav2=window.aNav; window.aNav=function(id,el){oldANav2&&oldANav2(id,el); if(id==='a-mercado')ensureMercadoIABox(); if(id==='a-kanban-config')setTimeout(renderKanbanConfig,50); finalHooks();};
@@ -8954,7 +8934,7 @@ body.light-theme #gerarAprovacaoModal .modal{
       if(sig!==_lastSig){ _lastSig=sig; if($('a-dash')){ renderAll(); window.__dashSelfCheck(); } }
     }catch(e){}
   }
-  setInterval(watchData, 1500);
+  setInterval(watchData, 4000);
 
   // Bootstrap
   function boot(){
@@ -9393,22 +9373,26 @@ body.light-theme #gerarAprovacaoModal .modal{
   // Recarrega os dados e verifica se o canal do cliente foi conectado
   window.atualizarCanaisMetaAgora = async function(cliente){
     const painel = document.getElementById('metaAguardandoPainel');
-    if(painel) painel.querySelector('button').textContent = 'Atualizando…';
-    try{
-      if(typeof syncAll==='function') await syncAll(false);
-      if(window.renderMetaModule) window.renderMetaModule();
-      const canal = (window.DB?.metaCanais||[]).find(c=>String(c.cliente||'').toLowerCase()===String(cliente||'').toLowerCase());
-      if(painel) painel.remove();
-      if(canal && String(canal.status||'').toLowerCase().includes('conect')){
+    const btn = painel ? painel.querySelector('button') : null;
+    const achaCanal = () => (window.DB?.metaCanais||[]).find(c=>String(c.cliente||'').toLowerCase()===String(cliente||'').toLowerCase() && String(c.status||'').toLowerCase().includes('conect'));
+    // Tenta até 4 vezes, dando tempo do backend gravar no Sheets
+    for(let tentativa=1; tentativa<=4; tentativa++){
+      if(btn) btn.textContent = 'Verificando… ('+tentativa+'/4)';
+      try{ if(typeof syncAll==='function') await syncAll(false); }catch(e){}
+      const canal = achaCanal();
+      if(canal){
+        if(window.renderMetaModule) window.renderMetaModule();
+        if(painel) painel.remove();
         if(canal.instagramPerfil) showToast('✅ '+cliente+' conectado: '+canal.instagramPerfil, 'var(--green)');
-        else showToast('⚠️ '+cliente+' conectado, mas sem Instagram Business vinculado.', 'var(--yellow)');
-      } else {
-        showToast('Ainda não encontrei a conexão. Se você autorizou, aguarde alguns segundos e clique em atualizar novamente.', 'var(--yellow)');
+        else showToast('⚠️ '+cliente+' conectado, mas sem Instagram Business vinculado. Vincule uma conta IG profissional à Página e reconecte.', 'var(--yellow)');
+        return;
       }
-    }catch(e){
-      if(painel) painel.remove();
-      alert('Erro ao atualizar: '+e.message);
+      if(tentativa<4) await new Promise(r=>setTimeout(r, 2500)); // espera 2.5s entre tentativas
     }
+    // Não achou após 4 tentativas
+    if(window.renderMetaModule) window.renderMetaModule();
+    if(btn){ btn.textContent = '✅ Já autorizei — atualizar'; }
+    showToast('Ainda não encontrei a conexão. Verifique se a aba Meta_Canais no Sheets recebeu a linha, ou recarregue a página (F5).', 'var(--yellow)');
   };
 
   // Injeta o botão "Conectar Instagram (automático)" no cabeçalho de Canais conectados
@@ -9435,7 +9419,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     setTimeout(injectOAuthButton, 40);
   };
   // Se a aba Meta já estiver aberta ao carregar
-  setInterval(()=>{ if($('metaCanaisBox')) injectOAuthButton(); }, 3000);
+  setInterval(()=>{ if($('metaCanaisBox')) injectOAuthButton(); }, 6000);
 })();
 </script>
 
