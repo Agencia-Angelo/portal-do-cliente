@@ -839,7 +839,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
        style="width:34px;height:34px;object-fit:contain;border-radius:8px;">
   <div style="font-size:14px;font-weight:900;color:var(--orange)">Agência Ângelo</div>
 </div>
-<div class="admin-badge" style="margin-left:auto">ADMIN</div></div>
+<div class="admin-badge" id="sbRoleBadge" style="margin-left:auto">ADMIN</div></div>
 <nav class="admin-nav">
 <div class="ani active" onclick="aNav('a-dash',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Dashboard</span></div>
 <div class="ani" onclick="aNav('a-clients',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Clientes</span></div>
@@ -862,8 +862,8 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
 <div class="ani" onclick="aNav('a-upload',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload</span></div>
 </nav>
 <div style="padding:14px 18px;border-top:1px solid var(--border)">
-<div style="font-size:12px;color:var(--muted)">Admin</div>
-<div style="font-size:13px;font-weight:700;margin:2px 0">Adson Ângelo</div>
+<div style="font-size:12px;color:var(--muted)" id="sbRoleLabel">Admin</div>
+<div style="font-size:13px;font-weight:700;margin:2px 0" id="sbUserName">Adson Ângelo</div>
 <button onclick="openUrlModal()" style="background:var(--orange);border:none;color:#fff;padding:7px 14px;border-radius:7px;font-size:12px;cursor:pointer;margin-top:8px;width:100%;font-weight:700">⚙️ Apps Script</button>
 <button onclick="syncAll(true)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:7px 14px;border-radius:7px;font-size:12px;cursor:pointer;margin-top:6px;width:100%">🔄 Sincronizar Sheets</button>
 <button onclick="doLogout()" style="background:none;border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:7px;font-size:12px;cursor:pointer;margin-top:6px;width:100%">Sair</button>
@@ -9930,6 +9930,73 @@ window.aprovInternaCopiarLink = function(){
   showToast('✅ Link copiado!');
 };
 </script>
+
+<script id="team-identity-and-kpi-fix-js">
+/* ═══════════════════════════════════════════════════════════════════
+   1) Nome e papel dinâmicos na sidebar (eram fixos "Adson Ângelo/ADMIN")
+   2) KPIs da equipe ocupando a largura toda (estavam espremidos em 1 coluna)
+═══════════════════════════════════════════════════════════════════ */
+(function(){
+  function aplicarIdentidadeSidebar(){
+    if(!window.currentUser) return;
+    const role = String(currentUser.role||'').toLowerCase();
+    const ehEquipe = role === 'equipe';
+    const nome = currentUser.nome || currentUser.user || '';
+    const funcao = currentUser.funcaoEquipe || currentUser.trilhasEquipe || '';
+
+    // Nome no rodapé
+    const elNome = document.getElementById('sbUserName');
+    if(elNome && nome) elNome.textContent = nome;
+
+    // Rótulo do papel no rodapé
+    const elRole = document.getElementById('sbRoleLabel');
+    if(elRole){
+      if(ehEquipe) elRole.textContent = funcao ? (funcao.charAt(0).toUpperCase()+funcao.slice(1)) : 'Equipe';
+      else if(role==='admin') elRole.textContent = 'Admin';
+    }
+
+    // Selo na sidebar
+    const badge = document.getElementById('sbRoleBadge');
+    if(badge){
+      if(ehEquipe){
+        badge.textContent = 'EQUIPE';
+        badge.style.borderColor='var(--blue)';
+        badge.style.color='var(--blue)';
+        badge.style.background='rgba(74,158,255,.13)';
+      } else if(role==='admin'){
+        badge.textContent = 'ADMIN';
+      }
+    }
+
+    // Esconder botões que só o admin deve ver
+    if(ehEquipe){
+      document.querySelectorAll('#adminApp button').forEach(b=>{
+        const t = (b.textContent||'').trim();
+        if(t.includes('Apps Script') || t.includes('Sincronizar Sheets')) b.style.display='none';
+      });
+    }
+  }
+
+  // Aplica após entrar (admin ou equipe) e após qualquer navegação
+  const _oldEnterAdmin = window.enterAdmin;
+  if(_oldEnterAdmin) window.enterAdmin = function(){ const r=_oldEnterAdmin.apply(this,arguments); setTimeout(aplicarIdentidadeSidebar,120); return r; };
+  const _oldEnterTeam = window.enterTeam;
+  if(_oldEnterTeam) window.enterTeam = async function(){ const r=await _oldEnterTeam.apply(this,arguments); setTimeout(aplicarIdentidadeSidebar,120); return r; };
+
+  window.aplicarIdentidadeSidebar = aplicarIdentidadeSidebar;
+  setTimeout(aplicarIdentidadeSidebar, 1500);
+  setTimeout(aplicarIdentidadeSidebar, 3500);
+})();
+</script>
+<style id="team-kpi-width-fix-css">
+/* O grid da equipe fica DENTRO de #a-dash-kpis (que é 4 colunas).
+   Sem isso, ele ocupa 1/4 da largura e os cards empilham. */
+#a-dash-kpis .team-dash-grid{grid-column:1 / -1!important;width:100%}
+#a-dash-kpis:has(.team-dash-grid){display:block!important}
+.team-dash-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px}
+@media(max-width:900px){.team-dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.team-dash-grid{grid-template-columns:1fr!important}}
+</style>
 
 </body>
 </html>
