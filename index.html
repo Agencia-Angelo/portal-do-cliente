@@ -934,9 +934,10 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
 <div class="asec" id="a-servicos"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Serviços de clientes de outros serviços</div><button onclick="openServicoModal()" class="btn-add">+ Novo Serviço</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fSvcCliente" onchange="renderAServicos()"><option value="">Todos os clientes ativos</option></select></div><div id="a-servicos-list"></div></div>
 <div class="asec" id="a-demands"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Demandas — kanban com drag & drop, ou visualização em calendário</div><button onclick="openADemandModal()" class="btn-add">+ Nova Demanda</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fDemCliente" onchange="renderADemands()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fDemFrom" onchange="renderADemands()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fDemTo" onchange="renderADemands()" style="min-width:150px"/><button onclick="document.getElementById('fDemFrom').value='';document.getElementById('fDemTo').value='';renderADemands()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div>
 <div id="teamChatDemandMount"></div>
-<div class="tabs" id="aDemViewTabs" style="margin-bottom:14px"><div class="tab active" onclick="setADemView('kanban',this)">📋 Kanban</div><div class="tab" onclick="setADemView('calendar',this)">📅 Calendário</div></div>
+<div class="tabs" id="aDemViewTabs" style="margin-bottom:14px"><div class="tab active" onclick="setADemView('kanban',this)">📋 Kanban</div><div class="tab" onclick="setADemView('calendar',this)">📅 Calendário</div><div class="tab" onclick="setADemView('arquivadas',this)">📦 Arquivadas</div></div>
 <div id="a-dem-kanban-view"><div class="kanban-wrap" id="a-dem-kanban"></div></div>
-<div id="a-dem-cal-view" style="display:none"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div><span id="aDemCalLabel"></span></div><div style="display:flex;gap:6px"><button onclick="changeADemCalMonth(-1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">‹</button><button onclick="changeADemCalMonth(1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">›</button></div></div><div class="cal-header"><div class="cal-hd">Dom</div><div class="cal-hd">Seg</div><div class="cal-hd">Ter</div><div class="cal-hd">Qua</div><div class="cal-hd">Qui</div><div class="cal-hd">Sex</div><div class="cal-hd">Sáb</div></div><div class="cal-grid" id="aDemCalGrid"></div></div></div></div>
+<div id="a-dem-cal-view" style="display:none"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div><span id="aDemCalLabel"></span></div><div style="display:flex;gap:6px"><button onclick="changeADemCalMonth(-1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">‹</button><button onclick="changeADemCalMonth(1)" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;cursor:pointer">›</button></div></div><div class="cal-header"><div class="cal-hd">Dom</div><div class="cal-hd">Seg</div><div class="cal-hd">Ter</div><div class="cal-hd">Qua</div><div class="cal-hd">Qui</div><div class="cal-hd">Sex</div><div class="cal-hd">Sáb</div></div><div class="cal-grid" id="aDemCalGrid"></div></div></div>
+<div id="a-dem-arq-view" style="display:none"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px"><div class="ct-left" style="font-size:14px;font-weight:700;display:flex;gap:8px"><div class="ctd" style="margin-top:5px"></div>Demandas arquivadas</div><div style="font-size:11px;color:var(--muted)">Concluídas há mais de 30 dias são arquivadas automaticamente todo dia</div></div><div class="history-list" id="aDemArqList"></div></div></div></div>
 <div class="asec" id="a-activities" style="display:none"><!-- Aba removida: tudo agora é Demandas --></div>
 
 <div class="asec" id="a-equipe">
@@ -5444,7 +5445,35 @@ function setADemView(view, btn){
   if(btn) btn.classList.add('active');
   document.getElementById('a-dem-kanban-view').style.display = view==='kanban' ? 'block' : 'none';
   document.getElementById('a-dem-cal-view').style.display = view==='calendar' ? 'block' : 'none';
+  document.getElementById('a-dem-arq-view').style.display = view==='arquivadas' ? 'block' : 'none';
   if(view==='calendar') renderADemCalendar();
+  if(view==='arquivadas') renderADemArquivadas();
+}
+function renderADemArquivadas(){
+  const f=getFilter('fDemCliente');
+  let list=[...DB.demands,...DB.clientDemands].filter(d=>isDemandaArquivada(d));
+  list = list.filter(d=>!f||d.cliente===f);
+  list = list.sort((a,b)=>String(b.dataConclusao||b.prazo||'').localeCompare(String(a.dataConclusao||a.prazo||'')));
+  const el=document.getElementById('aDemArqList');
+  if(!el) return;
+  el.innerHTML = list.map(d=>`<div class="history-item"><div><strong>${escapeHtml(d.titulo||'Sem título')}</strong><br><small>${escapeHtml(d.cliente||'')} • ${escapeHtml(d.tipo||'—')}</small></div><div><small>Concluída em</small><br><strong>${d.dataConclusao?fmtDate(d.dataConclusao):'—'}</strong></div><div><small>Status</small><br><span class="b bgr">${escapeHtml(d.status||'Concluído')}</span></div><div></div><div style="display:flex;gap:6px;justify-content:flex-end"><button class="btn-edit" onclick="detailDemanda('${d.id}')">Ver</button><button class="btn-edit" onclick="restaurarDemandaArquivada('${d.id}')">↩️ Restaurar</button></div></div>`).join('') || '<div style="color:var(--muted);font-size:12px;padding:18px;text-align:center">Nenhuma demanda arquivada no filtro.</div>';
+}
+async function restaurarDemandaArquivada(id){
+  if(!confirm('Restaurar esta demanda para o Kanban de Demandas?')) return;
+  const dem = [...DB.demands,...DB.clientDemands].find(d=>String(d.id)===String(id));
+  if(!dem) return;
+  dem.arquivada = '';
+  showLoading('Restaurando demanda…');
+  try{
+    await sheetsSave('Demandas', dem, 'admin');
+    hideLoading();
+    renderADemArquivadas();
+    renderADemands();
+    showToast('✅ Demanda restaurada!');
+  }catch(e){
+    hideLoading();
+    showToast('❌ '+(e.message||'Erro ao restaurar'),'var(--red)');
+  }
 }
 
 function renderDemCalGrid(gridId, labelId, year, month, demands){
