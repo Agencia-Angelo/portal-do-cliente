@@ -1632,7 +1632,10 @@ async function loadAllFromSheets(){
   DB.iaMercado    = (d.IA_Mercado ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
   DB.iaDashboardAnalises = (d.IA_Dashboard_Analises ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
   DB.metaCanais = (d.Meta_Canais ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
-  DB.metaPublicacoes = (d.Meta_Publicacoes ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
+  // O Sheets devolve datas como ISO em UTC ("...Z"); converte para o horário local (YYYY-MM-DDTHH:mm)
+  // para o formulário não somar +3h a cada salvamento.
+  const metaDtLocal = v => { const s=String(v||''); if(!/(Z|[+-]\d{2}:?\d{2})$/.test(s)||!s.includes('T')) return s; const t=new Date(s); if(isNaN(t.getTime())) return s; const z=n=>String(n).padStart(2,'0'); return t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate())+'T'+z(t.getHours())+':'+z(t.getMinutes()); };
+  DB.metaPublicacoes = (d.Meta_Publicacoes ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id, dataPublicacao:metaDtLocal(r.dataPublicacao)}));
   DB.metaLogs = (d.Meta_Logs ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
   DB.loginLogs    = (d.LoginLogs  ||[]).map(r=>({...r, id:r.id||toInt(r.id)||r.id}));
   if(currentUser && currentUser.role!=='admin'){
