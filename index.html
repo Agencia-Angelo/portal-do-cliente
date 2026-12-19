@@ -1597,6 +1597,7 @@ async function loadAllFromSheets(){
   const roleNoPedido = currentUser?.role || '';
   const json = await sheetsGet({action:'loadAll'});
   if(!json.ok) throw new Error(json.msg||'Erro no Sheets');
+  window.__ultimoLoadAll = json.data; // reaproveitado pelo patch de Kanban/Chat (evita 2ª chamada loadAll)
   // Se a sessão mudou enquanto a resposta viajava, descarta (evita sobrescrever com dados de outra sessão)
   if(tokenNoPedido !== sessionToken){ console.warn('[loadAll] resposta descartada: sessão mudou durante o pedido'); return; }
   // Se sou admin mas a resposta parece de sessão de cliente (1 cliente filtrado), descarta e avisa
@@ -6522,7 +6523,7 @@ Concluído | concluido</textarea><div class="mini-select-note">Formato: Nome da 
   const oldLoadAllFromSheets=window.loadAllFromSheets;
   window.loadAllFromSheets=async function(){
     await oldLoadAllFromSheets();
-    try{const json=await sheetsGet({action:'loadAll'}); if(json&&json.ok&&json.data){DB.kanbanConfig=(json.data.Kanban_Config||[]).map(r=>({...r})); DB.chatEquipe=(json.data.ChatEquipe||[]).map(r=>({...r}));}}
+    try{const json=window.__ultimoLoadAll?{ok:true,data:window.__ultimoLoadAll}:await sheetsGet({action:'loadAll'}); if(json&&json.ok&&json.data){DB.kanbanConfig=(json.data.Kanban_Config||[]).map(r=>({...r})); DB.chatEquipe=(json.data.ChatEquipe||[]).map(r=>({...r}));}}
     catch(e){console.warn('load dynamic cfg/chat',e)}
   };
   function slugifyTrail(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'';}
