@@ -2563,17 +2563,12 @@ function wireKanbanDragHandlers(wrap, items, itemType, lookupPool, trilhaDestino
       }
       showLoading('Movendo…');
       const aba = itemType==='demand' ? 'Demandas' : 'Atividades';
-      const r = await sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
-
-      let trelloResult = { ok: true };
-      if (itemType === 'demand' && currentUser.role === 'admin' && item.trello_card_id) {
-        trelloResult = await sheetsPost({
-          action: 'moverCardTrello',
-          cardId: item.trello_card_id,
-          novoStatus: newStatus,
-          trilha: targetTrilha
-        });
-      }
+      // Planilha e Trello em paralelo (antes eram em sequência: o tempo somava).
+      const pSalvar = sheetsSave(aba, item, currentUser.role==='admin' ? 'admin' : 'cliente');
+      const pTrello = (itemType === 'demand' && currentUser.role === 'admin' && item.trello_card_id)
+        ? sheetsPost({ action: 'moverCardTrello', cardId: item.trello_card_id, novoStatus: newStatus, trilha: targetTrilha })
+        : Promise.resolve({ ok: true });
+      const [r, trelloResult] = await Promise.all([pSalvar, pTrello].map(p => p.catch(e => ({ ok:false, msg:e.message }))));
       hideLoading();
 
       if((r && !r.ok) || (trelloResult && !trelloResult.ok)){
