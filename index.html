@@ -614,6 +614,18 @@ body.dark .dash-ai-history-item{background:rgba(255,255,255,.035);border-color:r
 @media(max-width:900px){.dash-ai-history-list{grid-template-columns:1fr;max-height:420px}.dash-ai-history-controls select{width:100%}}
 
 
+
+#restoPill{position:fixed;right:18px;bottom:18px;z-index:80000;background:var(--card,#1a1a2e);color:var(--text,#fff);border:1px solid var(--border,#333);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px #0005}
+#restoPill .rp-spin{width:12px;height:12px;border:2px solid var(--border,#444);border-top-color:var(--orange,#f26a21);border-radius:50%;animation:rpSpin .8s linear infinite}
+@keyframes rpSpin{to{transform:rotate(360deg)}}
+body.rest-loading :is(#a-indicadores,#a-relatorios,#a-mercado,#a-estrategias,#a-calendario,#a-metas,#a-historico)::before{content:"⟳ Carregando dados desta tela em segundo plano…";display:block;margin:0 0 12px;padding:9px 14px;border-radius:10px;background:#f26a2118;border:1px dashed #f26a2166;color:var(--orange,#f26a21);font-size:12px;font-weight:700}
+
+.crm-chart svg path[pathLength],.crm-chart svg path[data-series]{stroke-dasharray:1;stroke-dashoffset:1;animation:lineDraw 1.1s cubic-bezier(.4,0,.2,1) forwards;transition:stroke-width .25s ease,opacity .25s ease}
+@keyframes lineDraw{to{stroke-dashoffset:0}}
+.crm-chart svg circle{transform-box:fill-box;transform-origin:center;animation:dotPop .5s cubic-bezier(.34,1.56,.64,1) .7s backwards;transition:r .2s ease}
+@keyframes dotPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.crm-chart svg g.chart-clickable:hover circle{transform:scale(1.25)}
+@media (prefers-reduced-motion:reduce){.crm-chart svg path,.crm-chart svg circle{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}}
 </style>
 
 <style id="portal-final-refinements-css">
@@ -666,10 +678,10 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
 <div id="loadingOverlay">
   <div class="loading-card">
     <div class="spinner"></div>
-    <div class="loading-msg" id="loadingMsg">Carregando dados...</div><div id="loadingElapsed" style="font-size:12px;color:var(--muted);margin-top:4px;font-weight:700;font-variant-numeric:tabular-nums"></div>
+    <div class="loading-msg" id="loadingMsg">Carregando dados...</div><div id="loadingElapsed" style="display:none;font-size:12px;color:var(--muted);margin-top:4px;font-weight:700;font-variant-numeric:tabular-nums"></div>
     <div class="loading-progress-wrap" id="loadingProgressWrap">
       <div class="loading-progress-track"><div class="loading-progress-bar" id="loadingProgressBar"></div></div>
-      <div class="loading-progress-meta"><span id="loadingProgressStep">Preparando</span><span><span id="loadingProgressEta" style="margin-right:10px;color:var(--orange)"></span><span id="loadingProgressPct">0%</span></span></div>
+      <div class="loading-progress-meta" style="justify-content:space-between"><span id="loadingProgressStep" style="display:none">Preparando</span><span style="margin-left:auto"><span id="loadingProgressEta" style="margin-right:10px;color:var(--orange)"></span><span id="loadingProgressPct">0%</span></span></div>
     </div>
     <div class="loading-quote" id="loadingQuote"><strong>Marketing estratégico</strong><span id="loadingQuoteText"></span></div>
   </div>
@@ -1591,13 +1603,18 @@ async function atualizarCardTrello(row){
     return {ok:false, msg:e.message};
   }
 }
-async function loadAllFromSheets(){
+const REST_DB_KEYS=['relatorios','mercado','estrategias','calEvents','metas','platData','topContents','arquivos','indicadores','chatEquipe','iaReunioes','iaDemandas','iaConteudos','iaInsights','iaMercado','iaDashboardAnalises','metaPublicacoes','metaLogs','loginLogs'];
+const CORE_DB_KEYS=['clients','demands','clientDemands','activities','notifications','users','metasAgencia','servicos','reunioes','campanhas','metaCanais'];
+const REST_TABS=['Indicadores','Relatorios','Mercado','Estrategias','Calendario','Metas','PlatData','TopContents','Arquivos','Briefings','ChatEquipe','IA_Reunioes','IA_Demandas_Sugeridas','IA_Conteudos_Gerados','IA_Insights_Briefing','IA_Mercado','IA_Dashboard_Analises','Meta_Publicacoes','Meta_Logs','LoginLogs'];
+async function loadAllFromSheets(grupo){
+  // grupo: 'core' (essencial), 'resto' (segundo plano) ou vazio (tudo)
   // Guarda anti-corrida: captura a sessão no momento do pedido
   const tokenNoPedido = sessionToken;
   const roleNoPedido = currentUser?.role || '';
-  const json = await sheetsGet({action:'loadAll'});
+  const json = await sheetsGet(grupo?{action:'loadAll',grupo}:{action:'loadAll'});
   if(!json.ok) throw new Error(json.msg||'Erro no Sheets');
-  window.__ultimoLoadAll = json.data; // reaproveitado pelo patch de Kanban/Chat (evita 2ª chamada loadAll)
+  if(grupo==='resto'){ const prev=window.__ultimoLoadAll||{}; const m=Object.assign({},prev); REST_TABS.forEach(t=>{ if(json.data[t]!==undefined) m[t]=json.data[t]; }); window.__ultimoLoadAll=m; }
+  else window.__ultimoLoadAll = json.data; // reaproveitado pelo patch de Kanban/Chat (evita 2ª chamada loadAll)
   // Se a sessão mudou enquanto a resposta viajava, descarta (evita sobrescrever com dados de outra sessão)
   if(tokenNoPedido !== sessionToken){ console.warn('[loadAll] resposta descartada: sessão mudou durante o pedido'); return; }
   // Se sou admin mas a resposta parece de sessão de cliente (1 cliente filtrado), descarta e avisa
@@ -1607,6 +1624,7 @@ async function loadAllFromSheets(){
     return;
   }
   const toInt = v => { const n=+v; return isNaN(n)?0:n; };
+  const __keep={}; (grupo==='core'?REST_DB_KEYS:grupo==='resto'?CORE_DB_KEYS:[]).forEach(k=>{ __keep[k]=DB[k]; });
   DB.clients      = (d.Clientes    ||[]).map(r=>({...r, id:toInt(r.id)||r.id, valor:toInt(r.valor)}));
   DB.demands      = (d.Demandas    ||[]).filter(r=>!r.clientUser).map(r=>({...r, id:toInt(r.id)||r.id}));
   DB.clientDemands= (d.Demandas    ||[]).filter(r=>r.clientUser).map(r=>({...r, id:toInt(r.id)||r.id}));
@@ -1643,8 +1661,39 @@ async function loadAllFromSheets(){
     const ownClient = DB.clients.find(c=>String(c.id)===String(currentUser.clienteId)) || DB.clients.find(c=>String(c.nome||'')===String(currentUser.clientData?.nome||''));
     if(ownClient){ currentUser.clientData = {...(currentUser.clientData||{}), ...ownClient}; sessionStorage.setItem('portalUser', JSON.stringify(currentUser)); }
   }
+  Object.keys(__keep).forEach(k=>{ if(__keep[k]!==undefined) DB[k]=__keep[k]; });
   const all=[...DB.clients,...DB.demands,...DB.clientDemands,...DB.activities,...DB.indicadores,...DB.relatorios,...DB.mercado,...DB.estrategias,...DB.calEvents,...DB.campanhas,...DB.metas,...DB.platData,...DB.topContents,...DB.arquivos,...DB.notifications,...(DB.users||[]),...DB.servicos,...DB.reunioes,...(DB.metaCanais||[]),...(DB.metaPublicacoes||[])].map(x=>toInt(x.id));
   if(all.length) DB.nextId=Math.max(...all, DB.nextId)+1;
+}
+
+let __restoPromise=null;
+function setRestoCarregando(on){
+  DB.__restoCarregando=!!on;
+  document.body.classList.toggle('rest-loading',!!on);
+  let pill=document.getElementById('restoPill');
+  if(on&&!pill){ pill=document.createElement('div'); pill.id='restoPill'; pill.innerHTML='<span class="rp-spin"></span>Carregando demais dados…'; document.body.appendChild(pill); }
+  if(!on&&pill) pill.remove();
+}
+async function carregarRestoEmSegundoPlano(tentativa=1){
+  if(__restoPromise) return __restoPromise;
+  setRestoCarregando(true);
+  __restoPromise=(async()=>{
+    try{
+      await loadAllFromSheets('resto');
+      setRestoCarregando(false);
+      const role=String(currentUser?.role||'').toLowerCase();
+      if(role==='admin'||role==='equipe'){ try{ await renderAllAdmin(); }catch(e){console.warn('rerender resto',e)} }
+      else { try{ renderClientSections(); }catch(e){console.warn('rerender resto',e)} }
+      try{ updateNotifBadge(); }catch(e){}
+    }catch(e){
+      console.warn('[resto] falhou',e);
+      setRestoCarregando(false);
+      if(tentativa<2){ __restoPromise=null; setTimeout(()=>carregarRestoEmSegundoPlano(tentativa+1),2500); return; }
+      showBanner('⚠️ Alguns dados complementares (relatórios, indicadores, calendário…) não carregaram. <a href="#" onclick="__restoPromise=null;carregarRestoEmSegundoPlano();return false" style="color:inherit;text-decoration:underline">Tentar de novo</a>','warn',0);
+    }
+  })();
+  const r=__restoPromise; r.finally(()=>{ if(!DB.__restoCarregando) __restoPromise=null; });
+  return r;
 }
 function loadFallback(){
   Object.keys(FALLBACK).forEach(k=>{ DB[k]=JSON.parse(JSON.stringify(FALLBACK[k])); });
@@ -1727,7 +1776,7 @@ function startLoadingEta(seconds){
   _loadingEtaTimer = setInterval(function(){
     _loadingEtaSeconds--;
     if(_loadingEtaSeconds <= 0){
-      eta.textContent = 'quase lá…';
+      eta.textContent = '~1s';
       clearInterval(_loadingEtaTimer);
     } else {
       eta.textContent = '~' + _loadingEtaSeconds + 's';
@@ -1791,21 +1840,6 @@ function showLoading(m='Carregando…', opts={}){
       if(loadingCurrentProgress < limite) updateLoadingProgress(loadingCurrentProgress + incremento);
     }, 850);
   }
-  // Contador de segundos decorridos
-  try{
-    var elapsedEl = document.getElementById('loadingElapsed');
-    if(elapsedEl){
-      window.__loadingStart = Date.now();
-      clearInterval(window.__loadingElapsedTimer);
-      elapsedEl.textContent = '0,0s';
-      window.__loadingElapsedTimer = setInterval(function(){
-        var s = (Date.now() - window.__loadingStart)/1000;
-        elapsedEl.textContent = s.toFixed(1).replace('.',',') + 's';
-        if(s > 8) elapsedEl.style.color = 'var(--yellow)';
-        if(s > 20) elapsedEl.style.color = 'var(--red)';
-      }, 100);
-    }
-  }catch(e){}
   if(overlay) overlay.classList.add('show');
 }
 function hideLoading(){
@@ -1917,12 +1951,13 @@ async function loadAndEnter(){
   showLoading('Bem-vindo ao portal da Agência Ângelo', { welcome:true, progress:12, step:'Preparando seu ambiente' });
   try {
     updateLoadingProgress(34, 'Conectando ao banco de dados');
-    await loadAllFromSheets();
+    await loadAllFromSheets('core');
     updateLoadingProgress(76, 'Organizando informações');
   }
   catch(e){ loadFallback(); showBanner('⚠️ Dados locais — Sheets indisponível.','warn'); updateLoadingProgress(76, 'Usando dados locais'); }
   if(currentUser.role==='admin') enterAdmin();
   else enterClient();
+  carregarRestoEmSegundoPlano();
 }
 function enterClient(){
   applyPortalTheme();
@@ -3874,6 +3909,24 @@ function renderDashboardCRM(allDem, mesRef){
   renderBarChartTipoDia(concl);
   renderTicketServico();
 }
+
+// Curva suave (Catmull-Rom -> Bezier) sem ultrapassar o intervalo vertical dos pontos (não "afunda" abaixo do zero)
+function smoothPath(pts){
+  if(!pts||!pts.length) return '';
+  const P=pts.map(q=>[+q[0],+q[1]]);
+  if(P.length===1) return 'M'+P[0][0]+','+P[0][1];
+  if(P.length===2) return 'M'+P[0][0]+','+P[0][1]+' L'+P[1][0]+','+P[1][1];
+  const f=n=>Math.round(n*100)/100; let d='M'+f(P[0][0])+','+f(P[0][1]); const t=0.5;
+  for(let i=0;i<P.length-1;i++){
+    const p0=P[i-1]||P[i], p1=P[i], p2=P[i+1], p3=P[i+2]||P[i+1];
+    const lo=Math.min(p1[1],p2[1]), hi=Math.max(p1[1],p2[1]);
+    const c1y=Math.max(lo,Math.min(hi,p1[1]+(p2[1]-p0[1])*t/3*2/2));
+    const c2y=Math.max(lo,Math.min(hi,p2[1]-(p3[1]-p1[1])*t/3*2/2));
+    const c1x=p1[0]+(p2[0]-p0[0])*t/3*2/2, c2x=p2[0]-(p3[0]-p1[0])*t/3*2/2;
+    d+=' C'+f(Math.min(c1x,p2[0]))+','+f(c1y)+' '+f(Math.max(c2x,p1[0]))+','+f(c2y)+' '+f(p2[0])+','+f(p2[1]);
+  }
+  return d;
+}
 function chartColor(i){return ['#e8541a','#4a9eff','#2ecc71','#f1c40f','#9b59b6','#e74c3c','#1abc9c','#ff7f50','#8e44ad','#3498db'][i%10];}
 function lastMonths(n=6){const a=[];const d=new Date();for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);a.push(`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`);}return a;}
 function dateRangeDays(from,to,maxDays=62){
@@ -3925,7 +3978,7 @@ function renderLineChartProdCliente(list){
     const total=pts.reduce((a,b)=>a+b[2],0);
     const color=chartColor(ci);
     const safe=escapeHtml(c);
-    svg+=`<polyline class="chart-clickable" data-series="${safe}" data-msg="${safe}: ${total} produção(ões) no período" points="${pts.map(pt=>pt[0]+','+pt[1]).join(' ')}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    svg+=`<path class="chart-clickable" data-series="${safe}" data-msg="${safe}: ${total} produção(ões) no período" d="${smoothPath(pts)}" pathLength="1" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
     svg+=pts.map(pt=>`<g class="chart-clickable" data-series="${safe}" data-msg="${safe}: ${pt[2]} produção(ões) em ${labelFull(pt[3])}"><circle cx="${pt[0]}" cy="${pt[1]}" r="${pt[2]>0?6:3.8}" fill="${color}" stroke="var(--card)" stroke-width="2"><title>${safe}: ${pt[2]} produção(ões)</title></circle>${pt[2]>0?`<text class="chart-value-label" x="${pt[0]+8}" y="${pt[1]-6}" text-anchor="start">${pt[2]}</text>`:''}</g>`).join('');
   });
   svg+='</svg>';box.innerHTML=svg;
@@ -6425,9 +6478,10 @@ body.theme-light .approval-actions-min{background:#fffaf2!important;border-top:1
   const oldLoadAndEnter=window.loadAndEnter;
   window.loadAndEnter=async function(){
     showLoading('Bem-vindo ao portal da Agência Ângelo',{welcome:true,progress:12,step:'Preparando seu ambiente'});
-    try{updateLoadingProgress(34,'Conectando ao banco de dados'); await loadAllFromSheets(); updateLoadingProgress(76,'Organizando informações');}
+    try{updateLoadingProgress(34,'Conectando ao banco de dados'); await loadAllFromSheets('core'); updateLoadingProgress(76,'Organizando informações');}
     catch(e){loadFallback(); showBanner('⚠️ Dados locais — Sheets indisponível.','warn'); updateLoadingProgress(76,'Usando dados locais');}
     if(currentUser.role==='admin') enterAdmin(); else if(String(currentUser.role||'').toLowerCase()==='equipe') enterTeam(); else enterClient();
+    carregarRestoEmSegundoPlano();
   };
   const oldRenderADemands=window.renderADemands;
   window.renderADemands=function(){
@@ -6516,8 +6570,8 @@ Concluído | concluido</textarea><div class="mini-select-note">Formato: Nome da 
   if(!window.DB) window.DB={};
   DB.kanbanConfig=DB.kanbanConfig||[]; DB.chatEquipe=DB.chatEquipe||[];
   const oldLoadAllFromSheets=window.loadAllFromSheets;
-  window.loadAllFromSheets=async function(){
-    await oldLoadAllFromSheets();
+  window.loadAllFromSheets=async function(grupo){
+    await oldLoadAllFromSheets(grupo);
     try{const json=window.__ultimoLoadAll?{ok:true,data:window.__ultimoLoadAll}:await sheetsGet({action:'loadAll'}); if(json&&json.ok&&json.data){DB.kanbanConfig=(json.data.Kanban_Config||[]).map(r=>({...r})); DB.chatEquipe=(json.data.ChatEquipe||[]).map(r=>({...r}));}}
     catch(e){console.warn('load dynamic cfg/chat',e)}
   };
@@ -8036,7 +8090,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     clientes.forEach((c,ci)=>{
       const pts = labels.map((b,i)=>[xFor(i), yFor(val(c,b)), val(c,b), b]);
       const color=chartColor(ci), safe=esc(c), total=totals[c]||0;
-      svg += `<polyline class="chart-clickable" data-series="${safe}" data-msg="${safe}: ${total} produção(ões)" points="${pts.map(pt=>pt[0]+','+pt[1]).join(' ')}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      svg += `<path class="chart-clickable" data-series="${safe}" data-msg="${safe}: ${total} produção(ões)" d="${smoothPath(pts)}" pathLength="1" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
       svg += pts.map(pt=>`<g class="chart-clickable" data-series="${safe}" data-msg="${safe}: ${pt[2]} em ${fmtBRDate(buckets.mode==='day'?pt[3]:pt[3]+'-01')}"><circle cx="${pt[0]}" cy="${pt[1]}" r="${pt[2]>0?6:3.8}" fill="${color}" stroke="var(--card)" stroke-width="2"></circle>${pt[2]>0?`<text class="chart-value-label" x="${pt[0]+8}" y="${pt[1]-6}" text-anchor="start">${pt[2]}</text>`:''}</g>`).join('');
     });
     svg += '</svg>'; box.innerHTML = svg;
@@ -8222,7 +8276,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Produções por cliente">`;
     svg+=`<line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="rgba(140,120,100,.18)"/>`;
     labels.forEach((b,i)=>{ const xx=x(i); if(i%tick===0||i===labels.length-1) svg+=`<text class="chart-label" x="${xx}" y="${H-13}" text-anchor="middle">${mode==='day'?b.slice(8):b.slice(5)}</text>`; });
-    clientes.forEach((c,ci)=>{ const pts=labels.map((b,i)=>[x(i),y(val(c,b)),val(c,b),b]); const color=chartColor(ci); svg+=`<polyline data-series="${esc(c)}" class="chart-clickable" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`; pts.forEach(pt=>{ svg+=`<circle data-series="${esc(c)}" class="chart-clickable" cx="${pt[0]}" cy="${pt[1]}" r="${pt[2]>0?5.5:3.2}" fill="${color}" stroke="var(--card)" stroke-width="2"><title>${esc(c)}: ${pt[2]}</title></circle>`; if(pt[2]>0) svg+=`<text class="chart-value-label" x="${pt[0]+7}" y="${pt[1]-6}">${pt[2]}</text>`; }); });
+    clientes.forEach((c,ci)=>{ const pts=labels.map((b,i)=>[x(i),y(val(c,b)),val(c,b),b]); const color=chartColor(ci); svg+=`<path data-series="${esc(c)}" class="chart-clickable" d="${smoothPath(pts)}" pathLength="1" fill="none" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`; pts.forEach(pt=>{ svg+=`<circle data-series="${esc(c)}" class="chart-clickable" cx="${pt[0]}" cy="${pt[1]}" r="${pt[2]>0?5.5:3.2}" fill="${color}" stroke="var(--card)" stroke-width="2"><title>${esc(c)}: ${pt[2]}</title></circle>`; if(pt[2]>0) svg+=`<text class="chart-value-label" x="${pt[0]+7}" y="${pt[1]-6}">${pt[2]}</text>`; }); });
     svg+='</svg>'; box.innerHTML=svg;
     if(leg){ leg.innerHTML=clientes.map((c,i)=>`<span data-series="${esc(c)}"><i class="crm-dot" style="background:${chartColor(i)}"></i>${esc(c)} · ${totals[c]}</span>`).join('') + (window.__dashFinalFallback?'<div class="chart-hint">Sem data compatível no filtro; exibindo histórico disponível.</div>':'<div class="chart-hint">Clique para destacar.</div>'); }
     if(typeof window.dashToggleSeries==='function') document.querySelectorAll('#chartProdMesCliente [data-series],#legendProdMesCliente [data-series]').forEach(el=>el.addEventListener('click',function(){window.dashToggleSeries(this,this.dataset.series,this.dataset.series);}));
@@ -8405,7 +8459,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     clientes.forEach((c,ci)=>{
       const pts=labels.map((b,i)=>[x(i),y(val(c,b)),val(c,b)]);
       const color=chartColor(ci);
-      svg+=`<polyline class="chart-clickable" data-series="${esc(c)}" points="${pts.map(pt=>pt[0]+','+pt[1]).join(' ')}" fill="none" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      svg+=`<path class="chart-clickable" data-series="${esc(c)}" d="${smoothPath(pts)}" pathLength="1" fill="none" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
       pts.forEach(pt=>{ svg+=`<circle class="chart-clickable" data-series="${esc(c)}" cx="${pt[0]}" cy="${pt[1]}" r="${pt[2]>0?5.5:3}" fill="${color}" stroke="var(--card)" stroke-width="2"><title>${esc(c)}: ${pt[2]}</title></circle>`; if(pt[2]>0) svg+=`<text class="chart-value-label" x="${pt[0]+7}" y="${pt[1]-6}">${pt[2]}</text>`; });
     });
     svg+='</svg>'; box.innerHTML=svg;
@@ -8794,7 +8848,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     let svg=`<svg viewBox="0 0 ${W} ${H}" role="img"><line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="rgba(140,120,100,.18)"/>`;
     labels.forEach((b,i)=>{ if(i%tick===0||i===labels.length-1){ const xx=x(i); svg+=`<text class="chart-label" x="${xx}" y="${H-13}" text-anchor="middle">${mode==='day'?b.slice(8)+'/'+b.slice(5,7):b.slice(5)+'/'+b.slice(2,4)}</text>`; } });
     clientes.forEach((c,ci)=>{ const pts=labels.map((b,i)=>[x(i),y(val(c,b)),val(c,b)]); const color=chartColor(ci);
-      svg+=`<polyline points="${pts.map(pt=>pt[0]+','+pt[1]).join(' ')}" fill="none" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      svg+=`<path d="${smoothPath(pts)}" pathLength="1" fill="none" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
       pts.forEach(pt=>{ svg+=`<circle cx="${pt[0]}" cy="${pt[1]}" r="${pt[2]>0?5.5:3}" fill="${color}" stroke="var(--card)" stroke-width="2"><title>${esc(c)}: ${pt[2]}</title></circle>`; if(pt[2]>0) svg+=`<text class="chart-value-label" x="${pt[0]+7}" y="${pt[1]-6}">${pt[2]}</text>`; }); });
     svg+='</svg>'; box.innerHTML=svg;
     if(leg) leg.innerHTML=clientes.map((c,i)=>`<span><i class="crm-dot" style="background:${chartColor(i)}"></i>${esc(c)} · ${totals[c]}</span>`).join('')+(lastFallback?'<div class="chart-hint">⚠️ Nada no período — exibindo todo o histórico.</div>':'');
