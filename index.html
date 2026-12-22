@@ -649,6 +649,11 @@ body.novo-visual .kcard:hover,body.novo-visual .crm-card:hover{transform:transla
 body.novo-visual input,body.novo-visual select,body.novo-visual textarea{border-radius:10px}
 body.novo-visual .btn-primary,body.novo-visual .btn-orange{border-radius:10px}
 body.novo-visual .crm-chart svg path[pathLength]{stroke-width:3}
+
+/* Equipe: painel enxuto — só os indicadores da própria trilha (sem financeiro nem blocos do administrador) */
+body.role-equipe #a-dash > *:not(#a-dash-kpis):not(#a-dash-crm){display:none!important}
+body.role-equipe #a-dash-crm > *:not(:has(.team-status-list)){display:none!important}
+body.role-equipe #crmFinanceHead,body.role-equipe #btnToggleFinanceBlur{display:none!important}
 </style>
 
 <style id="portal-final-refinements-css">
@@ -1705,7 +1710,8 @@ async function carregarRestoEmSegundoPlano(tentativa=1){
       await loadAllFromSheets('resto');
       setRestoCarregando(false);
       const role=String(currentUser?.role||'').toLowerCase();
-      if(role==='admin'||role==='equipe'){ try{ await renderAllAdmin(); }catch(e){console.warn('rerender resto',e)} }
+      if(role==='equipe'){ try{ await renderAllTeam(); }catch(e){console.warn('rerender resto equipe',e)} }
+      else if(role==='admin'){ try{ await renderAllAdmin(); }catch(e){console.warn('rerender resto',e)} }
       else { try{ renderClientSections(); }catch(e){console.warn('rerender resto',e)} }
       try{ updateNotifBadge(); }catch(e){}
     }catch(e){
@@ -1731,6 +1737,7 @@ async function syncAll(manual=false){
     await loadAllFromSheets();
     updateLoadingProgress(72, 'Atualizando telas');
     if(currentUser?.role==='admin') renderAllAdmin();
+    else if(String(currentUser?.role||'').toLowerCase()==='equipe' && typeof renderAllTeam==='function') renderAllTeam();
     else renderClientSections();
     updateLoadingProgress(100, 'Sincronização concluída');
     await new Promise(resolve=>setTimeout(resolve, 280));
@@ -1939,7 +1946,7 @@ function applyTheme(mode){
   document.body.classList.toggle('theme-dark',m==='dark');
   document.querySelectorAll('[data-theme-label]').forEach(el=>el.textContent=m==='light'?'Claro':'Escuro');
 }
-function applyPortalTheme(){aplicarVisualNovo();applyTheme(getPortalTheme());document.body.classList.remove('view-login');}
+function applyPortalTheme(){document.body.classList.toggle('role-equipe',String(currentUser?.role||'').toLowerCase()==='equipe');aplicarVisualNovo();applyTheme(getPortalTheme());document.body.classList.remove('view-login');}
 function applyLoginTheme(){applyTheme('light');document.body.classList.add('view-login');}
 function applyApprovalTheme(){applyTheme('light');document.body.classList.remove('view-login');}
 function togglePortalTheme(){
