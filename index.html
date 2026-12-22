@@ -629,6 +629,26 @@ body.rest-loading :is(#a-indicadores,#a-relatorios,#a-mercado,#a-estrategias,#a-
 
 .approval-media-frame.drive-fallback{position:relative;display:block;width:100%;max-width:calc(78vh * var(--ar,.5625));margin:0 auto;aspect-ratio:var(--ar,.5625);overflow:hidden}
 .approval-media-frame.drive-fallback iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;max-width:none!important;min-height:0!important}
+
+/* ===== NOVO VISUAL (body.novo-visual) ===== */
+body.novo-visual{--bg:#0d0b18;--sidebar:#110f1f;--card:#17142a;--card2:#1e1a35;--border:#2a2644;--text:#f1efff;--muted:#9a96b8;--nv-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);--nv-band:linear-gradient(135deg,#c9440f,#e8541a);--nv-chip:rgba(232,84,26,.16)}
+body.novo-visual.theme-light{--bg:#f4f5f8;--sidebar:#ffffff;--card:#ffffff;--card2:#f9fafc;--border:#e6e8ef;--text:#1b1a2e;--muted:#6c7088;--nv-shadow:0 1px 2px rgba(19,17,31,.05),0 8px 24px rgba(19,17,31,.06);--nv-band:linear-gradient(135deg,#e8541a,#ff6b2b);--nv-chip:#fff3ec}
+body.novo-visual .sidebar,body.novo-visual .admin-sidebar{background:var(--sidebar)!important;border-right:1px solid var(--border);backdrop-filter:none}
+body.novo-visual .ni,body.novo-visual .ani{border-radius:10px;font-weight:600}
+body.novo-visual .ni:hover,body.novo-visual .ani:hover{background:var(--card2)}
+body.novo-visual .ni.active,body.novo-visual .ani.active{background:var(--nv-chip)!important;border-left:0!important;box-shadow:inset 3px 0 0 var(--orange);color:var(--orange)}
+body.novo-visual .ni.active .nl,body.novo-visual .ani.active{color:var(--orange)}
+body.novo-visual .topbar,body.novo-visual .admin-topbar{background:var(--nv-band)!important;border:0!important;color:#fff;box-shadow:0 6px 24px rgba(232,84,26,.18)}
+@media(min-width:761px){body.novo-visual .topbar,body.novo-visual .admin-topbar{padding:20px 30px}body.novo-visual .content,body.novo-visual .admin-content{padding:26px 30px}}
+body.novo-visual .topbar .page-title,body.novo-visual .admin-topbar .page-title{color:#fff!important;font-size:22px;letter-spacing:-.4px;text-shadow:none}
+body.novo-visual .topbar .notif,body.novo-visual .admin-topbar .notif,body.novo-visual .topbar .tbr>*,body.novo-visual .admin-topbar .tbr>*{border-color:rgba(255,255,255,.3)}
+body.novo-visual .topbar .notif,body.novo-visual .admin-topbar .notif{background:rgba(255,255,255,.16);color:#fff;border-radius:999px;backdrop-filter:blur(6px)}
+body.novo-visual .topbar .notif svg,body.novo-visual .admin-topbar .notif svg{stroke:#fff}
+body.novo-visual .card,body.novo-visual .kcard,body.novo-visual .crm-card,body.novo-visual .crm-chart-wrap{border-radius:14px;border:1px solid var(--border);box-shadow:var(--nv-shadow)}
+body.novo-visual .kcard:hover,body.novo-visual .crm-card:hover{transform:translateY(-2px)}
+body.novo-visual input,body.novo-visual select,body.novo-visual textarea{border-radius:10px}
+body.novo-visual .btn-primary,body.novo-visual .btn-orange{border-radius:10px}
+body.novo-visual .crm-chart svg path[pathLength]{stroke-width:3}
 </style>
 
 <style id="portal-final-refinements-css">
@@ -1904,14 +1924,22 @@ setDynamicFavicon(
   'https://drive.google.com/thumbnail?id=1Qq6HsayTVnmq_Cg9d5pue15Zk-T4QWQ1&sz=w64'
 );
 
-function getPortalTheme(){return localStorage.getItem('portalTheme') || 'dark';}
+// ===== Novo visual (inspirado em bancos/Mlabs) — prévia por ?visual=novo; desligar com ?visual=antigo =====
+(function(){ try{ const q=new URLSearchParams(location.search).get('visual'); if(q==='novo') localStorage.setItem('visualNovo','1'); else if(q==='antigo') localStorage.removeItem('visualNovo'); }catch(e){} })();
+function visualNovoAtivo(){ try{ return localStorage.getItem('visualNovo')==='1'; }catch(e){ return false; } }
+function aplicarVisualNovo(){ document.body.classList.toggle('novo-visual', visualNovoAtivo()); }
+function getPortalTheme(){
+  const salvo=localStorage.getItem('portalTheme'); if(salvo) return salvo;
+  if(visualNovoAtivo()){ try{ return window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'; }catch(e){} }
+  return 'dark';
+}
 function applyTheme(mode){
   const m=(mode==='light')?'light':'dark';
   document.body.classList.toggle('theme-light',m==='light');
   document.body.classList.toggle('theme-dark',m==='dark');
   document.querySelectorAll('[data-theme-label]').forEach(el=>el.textContent=m==='light'?'Claro':'Escuro');
 }
-function applyPortalTheme(){applyTheme(getPortalTheme());document.body.classList.remove('view-login');}
+function applyPortalTheme(){aplicarVisualNovo();applyTheme(getPortalTheme());document.body.classList.remove('view-login');}
 function applyLoginTheme(){applyTheme('light');document.body.classList.add('view-login');}
 function applyApprovalTheme(){applyTheme('light');document.body.classList.remove('view-login');}
 function togglePortalTheme(){
