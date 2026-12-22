@@ -10459,5 +10459,76 @@ window.aprovInternaCopiarLink = function(){
   }
 })();
 </script>
+
+<script>
+/* ═══ APROVAÇÃO (cliente): baixar arte/vídeo pelo Drive — antes de decidir e logo após aprovar ═══ */
+(function(){
+  const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  /* Prefere o link de download do Drive (serve vídeos grandes); sem fileId, usa o link que já existir */
+  window._driveDownloadUrl=function(a){
+    a=a||{};
+    if(a.fileId) return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(a.fileId)+'&export=download&confirm=t';
+    return a.url||a.publicUrl||a.webViewLink||a.link||'';
+  };
+  window.baixarMaterialAprovado=async function(i){
+    const it=_aprovItensAtivos[i]||{}; const arquivos=getAprovItemArquivos(it);
+    if(!arquivos.length){ showToast('Nenhum arquivo para baixar.','var(--yellow)'); return; }
+    showToast('⬇ Iniciando download de '+arquivos.length+' arquivo(s)…','var(--green)');
+    for(let k=0;k<arquivos.length;k++){
+      const a=arquivos[k]; const url=_driveDownloadUrl(a); if(!url) continue;
+      _dispararDownload(url,a.nome||('material_'+(i+1)+'_'+(k+1)));
+      await new Promise(r=>setTimeout(r,700));
+    }
+  };
+  /* Botão de baixar também enquanto o material está pendente */
+  const oAct=window._itemActionsHtml;
+  if(typeof oAct==='function'&&!window.__aprovDlAct){ window.__aprovDlAct=true;
+    window._itemActionsHtml=function(i){
+      const base=oAct.apply(this,arguments);
+      try{
+        const it=_aprovItensAtivos[i]||{}; const st=String(_viewItem(it,i).status||'pendente');
+        if(st!=='pendente'||!base||base.indexOf('approval-item-actions')<0) return base;
+        const arqs=getAprovItemArquivos(it).filter(a=>a&&(a.fileId||a.url||a.link));
+        if(!arqs.length) return base;
+        const rot=arqs.length===1?('⬇ Baixar '+(isVideoArquivo(arqs[0])?'o vídeo':isImagemArquivo(arqs[0])?'a arte':'o arquivo')):('⬇ Baixar os '+arqs.length+' arquivos');
+        const fn=arqs.length===1?`baixarArquivoAprovado(${i},0)`:`baixarMaterialAprovado(${i})`;
+        return base+`<div class="approval-item-actions" style="margin-top:8px"><button class="dl" onclick="${fn}" style="background:var(--card2);border:1px solid var(--border);color:var(--text);width:100%">${rot}</button></div>`;
+      }catch(err){ return base; }
+    };
+  }
+  /* Depois de aprovar, o material some da lista: oferece o download na hora */
+  const oToast=window.showToast;
+  if(typeof oToast==='function'&&!window.__aprovToastSpy){ window.__aprovToastSpy=true; window.showToast=function(m){ window.__ultToastAprov=m; return oToast.apply(this,arguments); }; }
+  function sheetDownload(titulo,arqs){
+    let s=document.getElementById('aprovPosDownload'); if(s) s.remove();
+    s=document.createElement('div'); s.id='aprovPosDownload';
+    s.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px';
+    s.innerHTML=`<div style="width:min(100%,460px);background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+      <div style="font-size:17px;font-weight:900;margin-bottom:4px">✅ Material aprovado!</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:14px">${esc(titulo||'')}<br>Quer baixar agora?</div>
+      <div style="display:grid;gap:8px">${arqs.map((a,k)=>`<button type="button" data-k="${k}" style="background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;font-size:14px;cursor:pointer">⬇ Baixar ${arqs.length>1?(isVideoArquivo(a)?'vídeo':isImagemArquivo(a)?'imagem':'arquivo')+' '+(k+1):(isVideoArquivo(a)?'o vídeo':isImagemArquivo(a)?'a arte':'o arquivo')}</button>`).join('')}
+      <button type="button" data-fechar="1" style="background:none;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:10px;cursor:pointer">Agora não</button></div></div>`;
+    s.addEventListener('click',ev=>{
+      const b=ev.target.closest('button'); if(ev.target===s){ s.remove(); return; } if(!b) return;
+      if(b.dataset.fechar){ s.remove(); return; }
+      const a=arqs[+b.dataset.k]; const url=_driveDownloadUrl(a); if(url){ showToast('⬇ Baixando…','var(--green)'); _dispararDownload(url,a.nome||'material'); }
+    });
+    document.body.appendChild(s);
+  }
+  const oEnv=window.enviarFeedbackMaterial;
+  if(typeof oEnv==='function'&&!window.__aprovDlEnv){ window.__aprovDlEnv=true;
+    window.enviarFeedbackMaterial=async function(itemIndex,decisao,comentario){
+      const it=_aprovItensAtivos[itemIndex||0]||{};
+      const arqs=getAprovItemArquivos(it).filter(a=>a&&(a.fileId||a.url||a.link)).map(a=>({...a})); const titulo=it.titulo||'';
+      window.__ultToastAprov=null;
+      const r=await oEnv.apply(this,arguments);
+      if(decisao==='aprovado'&&arqs.length){
+        setTimeout(()=>{ if(String(window.__ultToastAprov||'').indexOf('Aprovação enviada')>=0) sheetDownload(titulo,arqs); },700);
+      }
+      return r;
+    };
+  }
+})();
+</script>
 </body>
 </html>
