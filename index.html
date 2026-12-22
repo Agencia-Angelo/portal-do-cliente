@@ -6527,9 +6527,11 @@ body.theme-light .approval-actions-min{background:#fffaf2!important;border-top:1
       ni.style.display=allowed.includes(id)?'flex':'none';
     });
     document.querySelectorAll('#adminApp .asec').forEach(s=>{s.style.display=allowed.includes(s.id)?'':'none';});
-    const badge=document.querySelector('#adminApp .tbr div[style*="ADMIN"]'); if(badge){badge.textContent='EQUIPE'; badge.style.borderColor='var(--blue)'; badge.style.color='var(--blue)'; badge.style.background='rgba(74,158,255,.13)';}
+    const badge=document.querySelector('#adminApp .admin-topbar .tbr > div:last-child'); if(badge && !badge.classList.contains('notif')){badge.textContent='EQUIPE'+((window.currentUser&&currentUser.nome)?' · '+currentUser.nome:''); badge.style.borderColor='var(--blue)'; badge.style.color='var(--blue)'; badge.style.background='rgba(74,158,255,.13)';}
     const firstId=allowed[0]||'a-dash';
-    if(!document.getElementById(firstId)?.classList.contains('active')){
+    /* só leva à primeira aba se NENHUMA aba permitida estiver aberta (antes, qualquer clique era devolvido ao Dashboard) */
+    const algumaAtiva=allowed.some(id=>document.getElementById(id)?.classList.contains('active'));
+    if(!algumaAtiva){
       const nav=[...document.querySelectorAll('#adminApp .ani')].find(ni=>(ni.getAttribute('onclick')||'').includes("'"+firstId+"'"));
       if(nav) aNav(firstId,nav);
     }
