@@ -976,6 +976,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
 </div>
 <div class="asec" id="a-servicos"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Serviços de clientes de outros serviços</div><button onclick="openServicoModal()" class="btn-add">+ Novo Serviço</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fSvcCliente" onchange="renderAServicos()"><option value="">Todos os clientes ativos</option></select></div><div id="a-servicos-list"></div></div>
 <div class="asec" id="a-demands"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Demandas — kanban com drag & drop, ou visualização em calendário</div><button onclick="openADemandModal()" class="btn-add">+ Nova Demanda</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fDemCliente" onchange="renderADemands()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fDemFrom" onchange="renderADemands()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fDemTo" onchange="renderADemands()" style="min-width:150px"/><button onclick="document.getElementById('fDemFrom').value='';document.getElementById('fDemTo').value='';renderADemands()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div>
+<div id="avisosMount"></div>
 <div id="teamChatDemandMount"></div>
 <div class="tabs" id="aDemViewTabs" style="margin-bottom:14px"><div class="tab active" onclick="setADemView('kanban',this)">📋 Kanban</div><div class="tab" onclick="setADemView('calendar',this)">📅 Calendário</div><div class="tab" onclick="setADemView('agendados',this)">🗓️ Agendados (Meta)</div><div class="tab" onclick="setADemView('arquivadas',this)">📦 Arquivadas</div></div>
 <div id="a-dem-kanban-view"><div class="kanban-wrap" id="a-dem-kanban"></div></div>
@@ -10172,5 +10173,88 @@ window.aprovInternaCopiarLink = function(){
 @media(max-width:560px){.team-dash-grid{grid-template-columns:1fr!important}}
 </style>
 
+
+<script>
+/* ═══ MURAL DE AVISOS DA EQUIPE (geral + por trilha) ═══ */
+(function(){
+  const ESC_LABEL={geral:'📢 Geral',design:'🎨 Design',audiovisual:'🎬 Audiovisual',gestao:'🧭 Gestão'};
+  const TRAIL2ESC={designer:'design',design:'design',audiovisual:'audiovisual',gestao:'gestao'};
+  let avisos=[], escAtivo='geral', carregando=false, recolhido=false, carregadoEm=0;
+  const e=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const role=()=>String((window.currentUser&&currentUser.role)||'').toLowerCase();
+  const podeVer=()=>role()==='equipe'; /* só equipe: admin fica fora por enquanto */
+  function escoposVisiveis(){
+    if(role()==='admin') return ['geral','design','audiovisual','gestao'];
+    let t=[]; try{ t=(window.getTeamTrails?getTeamTrails():[]).map(x=>TRAIL2ESC[x]).filter(Boolean); }catch(_){}
+    return ['geral',...new Set(t)];
+  }
+  function fmt(v){ if(!v) return ''; const d=new Date(v); if(isNaN(d)) return ''; return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+  function euSou(a){ const u=window.currentUser||{}; return String(a.autorId||'')===String(u.id||u.email||''); }
+  async function carregar(force){
+    if(!podeVer()||carregando) return;
+    if(!force && Date.now()-carregadoEm<20000){ render(); return; }
+    carregando=true; render();
+    try{ const r=await sheetsPost({action:'loadAvisos'}); if(r&&r.ok){ avisos=r.avisos||[]; carregadoEm=Date.now(); } }catch(err){ console.warn('avisos',err); }
+    carregando=false; render();
+  }
+  function render(){
+    const m=document.getElementById('avisosMount'); if(!m) return;
+    if(!podeVer()){ m.innerHTML=''; return; }
+    const esc=escoposVisiveis(); if(!esc.includes(escAtivo)) escAtivo='geral';
+    const cont=k=>avisos.filter(a=>a.escopo===k).length;
+    const tabs=esc.map(k=>`<button type="button" onclick="avisosSetEsc('${k}')" style="border:1px solid var(--border);background:${k===escAtivo?'var(--orange)':'var(--card2)'};color:${k===escAtivo?'#fff':'var(--text)'};padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer">${ESC_LABEL[k]}${cont(k)?` · ${cont(k)}`:''}</button>`).join('');
+    const lista=avisos.filter(a=>a.escopo===escAtivo);
+    const itens=lista.length?lista.map(a=>{
+      const meu=euSou(a)||role()==='admin';
+      return `<div style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--card2);${String(a.fixado)==='SIM'?'border-left:4px solid var(--orange);':''}">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
+          <div style="font-weight:800;font-size:14px">${String(a.fixado)==='SIM'?'📌 ':''}${e(a.titulo||'Aviso')}</div>
+          <div style="font-size:11px;color:var(--muted)">${e(a.autor||'')} · ${fmt(a.criadoEm)}</div>
+        </div>
+        ${a.texto?`<div style="font-size:13px;margin-top:6px;white-space:pre-wrap;line-height:1.5">${e(a.texto)}</div>`:''}
+        ${meu?`<div style="margin-top:8px;display:flex;gap:12px;font-size:12px">${role()==='admin'?`<a href="javascript:void 0" onclick="avisosFixar('${e(a.id)}',${String(a.fixado)==='SIM'?'false':'true'})" style="color:var(--muted)">${String(a.fixado)==='SIM'?'Desafixar':'Fixar'}</a>`:''}<a href="javascript:void 0" onclick="avisosApagar('${e(a.id)}')" style="color:var(--red)">Apagar</a></div>`:''}
+      </div>`;}).join(''):`<div style="color:var(--muted);font-size:13px;padding:10px 2px">${carregando?'Carregando avisos…':'Nenhum aviso neste mural ainda.'}</div>`;
+    m.innerHTML=`<div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer" onclick="avisosToggle()">
+        <div style="font-size:14px;font-weight:800">📌 Avisos e observações da equipe</div>
+        <div style="font-size:12px;color:var(--muted)">${recolhido?'Mostrar ▾':'Ocultar ▴'}</div>
+      </div>
+      <div style="${recolhido?'display:none;':''}margin-top:12px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${tabs}</div>
+        <div style="display:grid;gap:8px;margin-bottom:12px">
+          <input id="avisoTitulo" maxlength="140" placeholder="Título (opcional)" style="width:100%">
+          <textarea id="avisoTexto" rows="3" maxlength="4000" placeholder="Escreva um aviso ou observação para ${escAtivo==='geral'?'toda a equipe':'a trilha '+e(ESC_LABEL[escAtivo]).replace(/^[^ ]+ /,'')}…" style="width:100%"></textarea>
+          <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            ${role()==='admin'?'<label style="font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center"><input type="checkbox" id="avisoFixar"> Fixar no topo</label>':'<span></span>'}
+            <button type="button" id="avisoBtn" class="btn-add" onclick="avisosPublicar()">Publicar aviso</button>
+          </div>
+        </div>
+        <div style="display:grid;gap:10px">${itens}</div>
+      </div></div>`;
+  }
+  window.avisosSetEsc=k=>{ escAtivo=k; render(); };
+  window.avisosToggle=()=>{ recolhido=!recolhido; render(); };
+  window.avisosPublicar=async function(){
+    const titulo=(document.getElementById('avisoTitulo')||{}).value||'', texto=(document.getElementById('avisoTexto')||{}).value||'';
+    if(!titulo.trim()&&!texto.trim()){ showToast('Escreva o aviso antes de publicar.','var(--red)'); return; }
+    const fixar=!!(document.getElementById('avisoFixar')||{}).checked, btn=document.getElementById('avisoBtn'); if(btn){btn.disabled=true;btn.textContent='Publicando…';}
+    try{ const r=await sheetsPost({action:'saveAviso',escopo:escAtivo,titulo,texto,fixado:fixar});
+      if(r&&r.ok){ showToast('Aviso publicado.'); await carregar(true); } else showToast((r&&r.msg)||'Não foi possível publicar.','var(--red)');
+    }catch(err){ showToast('Falha de conexão ao publicar.','var(--red)'); }
+    if(btn){btn.disabled=false;btn.textContent='Publicar aviso';}
+  };
+  window.avisosApagar=async function(id){
+    if(!confirm('Apagar este aviso?')) return;
+    try{ const r=await sheetsPost({action:'deleteAviso',id}); if(r&&r.ok){ avisos=avisos.filter(a=>a.id!==id); render(); showToast('Aviso apagado.'); } else showToast((r&&r.msg)||'Não foi possível apagar.','var(--red)'); }catch(err){ showToast('Falha de conexão.','var(--red)'); }
+  };
+  window.avisosFixar=async function(id,fixar){
+    const a=avisos.find(x=>x.id===id); if(!a) return;
+    try{ const r=await sheetsPost({action:'saveAviso',id,titulo:a.titulo,texto:a.texto,fixado:fixar}); if(r&&r.ok) carregar(true); }catch(err){}
+  };
+  window.avisosCarregar=carregar;
+  const old=window.aNav;
+  if(typeof old==='function'&&!window.__avisosNav){ window.__avisosNav=true; window.aNav=function(id){ const r=old.apply(this,arguments); if(id==='a-demands') setTimeout(()=>carregar(false),80); return r; }; }
+})();
+</script>
 </body>
 </html>
