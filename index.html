@@ -627,8 +627,8 @@ body.rest-loading :is(#a-indicadores,#a-relatorios,#a-mercado,#a-estrategias,#a-
 .crm-chart svg g.chart-clickable:hover circle{transform:scale(1.25)}
 @media (prefers-reduced-motion:reduce){.crm-chart svg path,.crm-chart svg circle{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}}
 
-.approval-media-frame.drive-fallback{position:relative;display:block;width:100%;max-width:calc(78vh * var(--ar,.5625));margin:0 auto;aspect-ratio:var(--ar,.5625)}
-.approval-media-frame.drive-fallback iframe{position:absolute;inset:0;width:100%!important;height:100%!important;min-height:0!important;border:0}
+.approval-media-frame.drive-fallback{position:relative;display:block;width:100%;max-width:calc(78vh * var(--ar,.5625));margin:0 auto;aspect-ratio:var(--ar,.5625);overflow:hidden}
+.approval-media-frame.drive-fallback iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;max-width:none!important;min-height:0!important}
 </style>
 
 <style id="portal-final-refinements-css">
@@ -6244,6 +6244,11 @@ function isVideoArquivo(a){ return a && (a.tipo==='video'||String(a.mimeType||''
 function isImagemArquivo(a){ return a && (a.tipo==='imagem'||String(a.mimeType||'').startsWith('image/')); }
 
 // Plano B do vídeo: player do Drive em caixa com a proporção do próprio vídeo (controles ficam rente à borda inferior)
+
+function vigiarVideoAprovacao(v){
+  clearTimeout(v.__vigia);
+  v.__vigia=setTimeout(function(){ if(v.isConnected && v.readyState<1 && v.parentElement && v.parentElement.style.display!=='none') ativarFallbackDriveVideo(v); },8000);
+}
 function ativarFallbackDriveVideo(v){
   try{
     const wrap=v.parentElement, ifr=wrap.nextElementSibling, frame=wrap.parentElement;
@@ -6251,15 +6256,26 @@ function ativarFallbackDriveVideo(v){
     frame.classList.add('drive-fallback');
     ifr.style.display='block';
     ifr.setAttribute('scrolling','no');
+    const W=720; // largura "virtual": o Drive desenha o player como se a caixa fosse larga
+    const ajustar=function(){
+      const ar=parseFloat(frame.style.getPropertyValue('--ar'))||0.5625;
+      const cw=frame.clientWidth||360; const k=cw/W;
+      ifr.style.setProperty('width',W+'px','important');
+      ifr.style.setProperty('height',(W/ar)+'px','important');
+      ifr.style.setProperty('transform','scale('+k+')','important');
+    };
+    ajustar();
+    if(window.ResizeObserver){ try{ new ResizeObserver(ajustar).observe(frame); }catch(e){} }
+    window.addEventListener('resize',ajustar);
     const m=String(ifr.getAttribute('src')||'').match(/\/d\/([^\/]+)\//);
     if(!m) return;
     const img=new Image();
-    img.onload=function(){ if(img.naturalWidth&&img.naturalHeight) frame.style.setProperty('--ar',(img.naturalWidth/img.naturalHeight).toFixed(4)); };
+    img.onload=function(){ if(img.naturalWidth&&img.naturalHeight) frame.style.setProperty('--ar',(img.naturalWidth/img.naturalHeight).toFixed(4)); ajustar(); };
     img.src='https://drive.google.com/thumbnail?id='+m[1]+'&sz=w400';
   }catch(e){ console.warn('fallback drive',e); }
 }
 function drivePreviewUrl(a){ return a && a.fileId ? `https://drive.google.com/file/d/${a.fileId}/preview` : ((a&&a.webViewLink)||(a&&a.link)||''); }
-function driveVideoUrl(a){ return a && a.fileId ? `https://drive.google.com/uc?export=download&id=${a.fileId}` : ((a&&a.webViewLink)||(a&&a.link)||''); }
+function driveVideoUrl(a){ return a && a.fileId ? `https://drive.usercontent.google.com/download?id=${a.fileId}&export=download&confirm=t` : ((a&&a.webViewLink)||(a&&a.link)||''); }
 function driveThumbUrl(a,sz='w1200'){ return (a&&a.thumbUrl)||((a&&a.fileId)?`https://drive.google.com/thumbnail?id=${a.fileId}&sz=${sz}`:drivePreviewUrl(a)); }
 function _buildApprovalItemHtml(it,i,aprov){
   const arquivos=getAprovItemArquivos(it);
@@ -6275,7 +6291,7 @@ function _buildMediaPreview(a,all){
     const vsrc=driveVideoUrl(a);
     const poster = a.capaUrl || (a.capaFileId?`https://drive.google.com/thumbnail?id=${a.capaFileId}&sz=w1200`:'') || '';
     const posterAttr = poster ? ` poster="${poster}"` : '';
-    return `<div class="approval-app-card"><div class="approval-media-frame video"><div class="approval-clean-video-wrap" onclick="toggleApprovalVideo(this)"><video playsinline preload="metadata"${posterAttr} src="${vsrc}" ontimeupdate="updateApprovalVideoProgress(this)" onloadedmetadata="updateApprovalVideoProgress(this)" onplay="this.closest('.approval-clean-video-wrap').classList.add('playing')" onpause="this.closest('.approval-clean-video-wrap').classList.remove('playing')" onended="this.load()" onerror="ativarFallbackDriveVideo(this)"></video><div class="approval-video-play">▶</div><div class="approval-video-progress"><span></span></div><div class="approval-video-time">0:00 / 0:00</div></div><iframe src="${src}" style="display:none;width:100%;min-height:360px;border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>${_socialActionsHtml()}</div>`;
+    return `<div class="approval-app-card"><div class="approval-media-frame video"><div class="approval-clean-video-wrap" onclick="toggleApprovalVideo(this)"><video playsinline preload="metadata"${posterAttr} src="${vsrc}" ontimeupdate="updateApprovalVideoProgress(this)" onloadedmetadata="updateApprovalVideoProgress(this)" onplay="this.closest('.approval-clean-video-wrap').classList.add('playing')" onpause="this.closest('.approval-clean-video-wrap').classList.remove('playing')" onended="this.load()" onloadstart="vigiarVideoAprovacao(this)" onerror="ativarFallbackDriveVideo(this)"></video><div class="approval-video-play">▶</div><div class="approval-video-progress"><span></span></div><div class="approval-video-time">0:00 / 0:00</div></div><iframe src="${src}" style="display:none;width:100%;min-height:360px;border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>${_socialActionsHtml()}</div>`;
   }
   if(isImagemArquivo(a)) return `<div class="approval-app-card"><div class="approval-media-frame image"><img src="${thumb}" alt="Material" loading="lazy"/></div>${_socialActionsHtml()}</div>`;
   return `<div class="approval-app-card"><div class="approval-media-frame document"><iframe src="${src}" allowfullscreen></iframe></div></div>`;
@@ -6555,7 +6571,7 @@ body.theme-light .approval-actions-min{background:#fffaf2!important;border-top:1
   window.updateApprovalVideoProgress=function(v){const wrap=v.closest('.approval-clean-video-wrap'); if(!wrap)return; const bar=wrap.querySelector('.approval-video-progress span'); const time=wrap.querySelector('.approval-video-time'); const pct=v.duration?(v.currentTime/v.duration*100):0; if(bar)bar.style.width=pct+'%'; if(time)time.textContent=formatVideoTime(v.currentTime)+' / '+formatVideoTime(v.duration||0); if(v.paused)wrap.classList.remove('playing'); else wrap.classList.add('playing');};
   const oldBuildMedia=window._buildMediaPreview;
   window._buildMediaPreview=function(a,all){
-    if(a && isVideoArquivo(a)){const vsrc=driveVideoUrl(a),src=drivePreviewUrl(a);const poster=a.capaUrl||(a.capaFileId?`https://drive.google.com/thumbnail?id=${a.capaFileId}&sz=w1200`:'')||'';const posterAttr=poster?` poster="${poster}"`:'';return `<div class="approval-app-card"><div class="approval-media-frame video"><div class="approval-clean-video-wrap" onclick="toggleApprovalVideo(this)"><video playsinline preload="metadata"${posterAttr} src="${vsrc}" ontimeupdate="updateApprovalVideoProgress(this)" onloadedmetadata="updateApprovalVideoProgress(this)" onplay="this.closest('.approval-clean-video-wrap').classList.add('playing')" onpause="this.closest('.approval-clean-video-wrap').classList.remove('playing')" onended="this.load()" onerror="ativarFallbackDriveVideo(this)"></video><div class="approval-video-play">▶</div><div class="approval-video-progress"><span></span></div><div class="approval-video-time">0:00 / 0:00</div></div><iframe src="${src}" style="display:none;width:100%;min-height:360px;border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>${_socialActionsHtml()}</div>`;}
+    if(a && isVideoArquivo(a)){const vsrc=driveVideoUrl(a),src=drivePreviewUrl(a);const poster=a.capaUrl||(a.capaFileId?`https://drive.google.com/thumbnail?id=${a.capaFileId}&sz=w1200`:'')||'';const posterAttr=poster?` poster="${poster}"`:'';return `<div class="approval-app-card"><div class="approval-media-frame video"><div class="approval-clean-video-wrap" onclick="toggleApprovalVideo(this)"><video playsinline preload="metadata"${posterAttr} src="${vsrc}" ontimeupdate="updateApprovalVideoProgress(this)" onloadedmetadata="updateApprovalVideoProgress(this)" onplay="this.closest('.approval-clean-video-wrap').classList.add('playing')" onpause="this.closest('.approval-clean-video-wrap').classList.remove('playing')" onended="this.load()" onloadstart="vigiarVideoAprovacao(this)" onerror="ativarFallbackDriveVideo(this)"></video><div class="approval-video-play">▶</div><div class="approval-video-progress"><span></span></div><div class="approval-video-time">0:00 / 0:00</div></div><iframe src="${src}" style="display:none;width:100%;min-height:360px;border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>${_socialActionsHtml()}</div>`;}
     return oldBuildMedia(a,all);
   };
   const oldRenderAprov=window._renderAprovContent;
