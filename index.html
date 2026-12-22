@@ -10256,5 +10256,161 @@ window.aprovInternaCopiarLink = function(){
   if(typeof old==='function'&&!window.__avisosNav){ window.__avisosNav=true; window.aNav=function(id){ const r=old.apply(this,arguments); if(id==='a-demands') setTimeout(()=>carregar(false),80); return r; }; }
 })();
 </script>
+
+<script>
+/* ═══ EQUIPE: pastas do Drive, vários arquivos por demanda e envio para aprovação ═══ */
+(function(){
+  const isTeam=()=>String((window.currentUser&&currentUser.role)||'').toLowerCase()==='equipe';
+  const e=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const cliAtual=()=>(document.getElementById('aDemCliente')||{}).value||'';
+  const LS='demDestino_';
+  let dest=null;            // {id,nome,caminho:[nomes]}
+  let pick={cliente:'',cam:[],pasta:null,pastas:[],arquivos:[],carregando:false};
+  let enviando=0;
+
+  /* ── Navegador de pastas ── */
+  function garantirModal(){
+    if(document.getElementById('drivePickerModal')) return;
+    const d=document.createElement('div'); d.className='modal-bg'; d.id='drivePickerModal'; d.style.zIndex='9999';
+    d.innerHTML='<div class="modal" style="max-width:560px"><h3 id="dpTitulo">Pastas do Drive</h3><div id="dpCaminho" style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.8"></div><div id="dpLista" style="max-height:300px;overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--card2);padding:6px"></div><div style="display:flex;gap:8px;margin-top:12px"><input id="dpNova" placeholder="Nome da nova pasta (ex.: MAIO)" maxlength="120" style="flex:1" onkeydown="if(event.key===\'Enter\')driveNovaPasta()"><button type="button" class="btn-add" onclick="driveNovaPasta()">+ Criar aqui</button></div><div class="mini-select-note" id="dpInfo"></div><div class="modal-btns" style="margin-top:14px"><button class="btn-save" type="button" onclick="driveUsarPasta()">Usar esta pasta</button><button class="btn-cancel" type="button" onclick="document.getElementById(\'drivePickerModal\').classList.remove(\'show\')">Cancelar</button></div></div>';
+    document.body.appendChild(d);
+  }
+  async function listar(pastaId){
+    pick.carregando=true; renderPicker();
+    try{
+      const r=await sheetsPost({action:'driveListar',cliente:pick.cliente,pastaId:pastaId||''});
+      if(r&&r.ok){ pick.pasta=r.pasta; pick.cam=r.caminho||[]; pick.pastas=r.pastas||[]; pick.arquivos=r.arquivos||[]; }
+      else showToast((r&&r.msg)||'Não foi possível abrir a pasta.','var(--red)');
+    }catch(err){ showToast('Falha de conexão com o Drive.','var(--red)'); }
+    pick.carregando=false; renderPicker();
+  }
+  function renderPicker(){
+    const c=document.getElementById('dpCaminho'), l=document.getElementById('dpLista'), i=document.getElementById('dpInfo'); if(!c) return;
+    document.getElementById('dpTitulo').textContent='Pastas de '+pick.cliente;
+    c.innerHTML=(pick.cam||[]).map((p,ix)=>`<a href="javascript:void 0" onclick="driveIr('${e(p.id)}')" style="color:${ix===pick.cam.length-1?'var(--text)':'var(--blue)'};font-weight:${ix===pick.cam.length-1?800:600}">${e(p.nome)}</a>`).join(' <span style="opacity:.5">›</span> ')||'…';
+    if(pick.carregando){ l.innerHTML='<div style="padding:16px;color:var(--muted);font-size:13px">Carregando…</div>'; return; }
+    const raiz=pick.cam.length<=1;
+    l.innerHTML=(pick.pastas.length?pick.pastas.map(p=>`<div style="display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;cursor:pointer" onmouseover="this.style.background='var(--card)'" onmouseout="this.style.background=''"><span style="flex:1;font-size:13px;font-weight:600" onclick="driveIr('${e(p.id)}')">📁 ${e(p.nome)}</span><a href="javascript:void 0" title="Enviar para a lixeira do Drive" onclick="driveExcluir('${e(p.id)}','${e(p.nome).replace(/'/g,'&#39;')}')" style="color:var(--red);font-size:12px">🗑</a></div>`).join(''):'<div style="padding:14px;color:var(--muted);font-size:13px">Nenhuma subpasta aqui.</div>');
+    i.textContent=(pick.arquivos.length?pick.arquivos.length+' arquivo(s) nesta pasta. ':'')+'Os arquivos da demanda serão enviados para a pasta aberta acima.';
+  }
+  window.driveIr=id=>listar(id);
+  window.driveAbrirPicker=async function(){
+    const cli=cliAtual(); if(!cli){ showToast('Escolha o cliente antes.','var(--red)'); return; }
+    garantirModal(); pick={cliente:cli,cam:[],pasta:null,pastas:[],arquivos:[],carregando:true};
+    document.getElementById('drivePickerModal').classList.add('show');
+    await listar(dest&&dest.cliente===cli?dest.id:'');
+    if(!pick.pasta) listar('');
+  };
+  window.driveNovaPasta=async function(){
+    const inp=document.getElementById('dpNova'), nome=(inp.value||'').trim(); if(!nome){ showToast('Digite o nome da pasta.','var(--red)'); return; }
+    try{ const r=await sheetsPost({action:'driveCriarPasta',cliente:pick.cliente,paiId:pick.pasta.id,nome});
+      if(r&&r.ok){ inp.value=''; showToast(r.jaExistia?'Essa pasta já existia, abrindo.':'Pasta criada.'); await listar(r.id); } else showToast((r&&r.msg)||'Não foi possível criar.','var(--red)');
+    }catch(err){ showToast('Falha de conexão.','var(--red)'); }
+  };
+  window.driveExcluir=async function(id,nome){
+    if(!confirm('Enviar a pasta "'+nome.replace(/&#39;/g,"'")+'" e tudo que há nela para a lixeira do Drive?\n(Dá para recuperar em até 30 dias.)')) return;
+    try{ const r=await sheetsPost({action:'driveExcluirPasta',cliente:pick.cliente,pastaId:id});
+      if(r&&r.ok){ showToast('Pasta enviada para a lixeira.'); if(dest&&dest.id===id) definirDestino(null); await listar(pick.pasta.id); } else showToast((r&&r.msg)||'Não foi possível excluir.','var(--red)');
+    }catch(err){ showToast('Falha de conexão.','var(--red)'); }
+  };
+  window.driveUsarPasta=function(){
+    if(!pick.pasta) return;
+    definirDestino({id:pick.pasta.id,nome:pick.pasta.nome,cliente:pick.cliente,caminho:pick.cam.map(x=>x.nome)});
+    document.getElementById('drivePickerModal').classList.remove('show');
+  };
+  function definirDestino(d){
+    dest=d; const el=document.getElementById('aDemDestinoTxt');
+    if(el) el.innerHTML=d?('📁 '+e(d.caminho.join(' › '))):'<span style="color:var(--muted)">Pasta do cliente (raiz)</span>';
+    try{ if(d) localStorage.setItem(LS+d.cliente,JSON.stringify(d)); else if(cliAtual()) localStorage.removeItem(LS+cliAtual()); }catch(_){}
+  }
+  function restaurarDestino(){
+    dest=null; try{ const v=localStorage.getItem(LS+cliAtual()); if(v) dest=JSON.parse(v); }catch(_){}
+    definirDestino(dest);
+  }
+
+  /* ── Bloco do modal da demanda (somente equipe) ── */
+  function montarBloco(){
+    const zone=document.getElementById('aDemUpZone'); if(!zone) return;
+    const velho=zone.closest('.fg2'); if(!velho) return;
+    let b=document.getElementById('aDemTeamUp');
+    if(!b){
+      b=document.createElement('div'); b.id='aDemTeamUp'; b.className='fg2';
+      b.innerHTML=`<label>Arquivos da demanda</label>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><div id="aDemDestinoTxt" style="flex:1;min-width:180px;font-size:13px;font-weight:700"></div><button type="button" class="btn-add" style="background:var(--card2);border:1px solid var(--border)" onclick="driveAbrirPicker()">Escolher / criar pasta</button></div>
+        <div class="upload-zone" style="padding:14px;margin-bottom:4px" id="aDemTeamZone" onclick="document.getElementById('aDemTeamIn').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="event.preventDefault();this.classList.remove('drag');demTeamEnviar(event.dataTransfer.files)"><p style="margin:0">📎 Arraste ou <strong>clique</strong> para enviar um ou vários arquivos</p></div>
+        <input type="file" id="aDemTeamIn" class="file-hidden" multiple onchange="demTeamEnviar(this.files);this.value=''">
+        <ul id="aDemTeamList" style="list-style:none;padding:0;margin:6px 0 0"></ul>
+        <div class="mini-select-note">Os arquivos vão direto para a pasta acima e ficam ligados a esta demanda. Para mudar o destino (ex.: ajuste da demanda de ontem), escolha outra pasta antes de enviar.</div>
+        <div style="margin-top:10px"><button type="button" class="btn-add" id="aDemBtnAprov" onclick="demTeamSalvarEAprovar()">📤 Salvar e enviar para aprovação</button></div>`;
+      velho.parentNode.insertBefore(b,velho.nextSibling);
+    }
+    const selCli=document.getElementById('aDemCliente'); if(selCli&&!selCli.dataset.destBound){ selCli.dataset.destBound='1'; selCli.addEventListener('change',()=>{ if(isTeam()) restaurarDestino(); }); }
+    velho.style.display=isTeam()?'none':''; b.style.display=isTeam()?'':'none';
+    document.getElementById('aDemTeamList').innerHTML='';
+  }
+  function demandaIdAtual(){
+    const ed=+document.getElementById('aDemEditId').value;
+    if(ed) return ed;
+    if(!window.__demIdPre) window.__demIdPre=nid();
+    return window.__demIdPre;
+  }
+  function tipoMime(m){ m=String(m||''); return m.startsWith('image/')?'imagem':m.startsWith('video/')?'video':m==='application/pdf'?'pdf':'documento'; }
+  window.demTeamEnviar=async function(files){
+    if(!files||!files.length) return;
+    const cli=clienteByName(cliAtual())||{};
+    const pastaId=(dest&&dest.cliente===cliAtual())?dest.id:cli.drive;
+    if(!pastaId){ showToast('Este cliente não tem pasta do Drive cadastrada.','var(--red)'); return; }
+    const ul=document.getElementById('aDemTeamList'), demId=demandaIdAtual();
+    for(const f of Array.from(files)){
+      const li=document.createElement('li'); li.style.cssText='display:flex;gap:8px;align-items:center;font-size:12px;padding:3px 0';
+      li.innerHTML=`<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📎 ${e(f.name)}</span><span class="st" style="color:var(--muted)">0%</span>`; ul.appendChild(li);
+      const st=li.querySelector('.st'); enviando++;
+      const up=await uploadFile(f,{folderId:pastaId,cliente:cli.nome||cliAtual(),clientUser:cli.user||'',tipo:'Material da Demanda',demandaId:demId},(p,s)=>{st.textContent=(s&&/erro/i.test(s))?s:(p+'%');});
+      enviando--;
+      if(up&&up.ok){
+        st.textContent='✅'; st.style.color='var(--green)';
+        DB.arquivos.push({id:'arq_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),nome:f.name,cliente:cliAtual(),link:up.link,fileId:up.fileId,tipo:'Material da Demanda',data:new Date().toISOString(),uploadedAt:new Date().toISOString(),clientUser:cli.user||'',mimeType:f.type,origemPortal:'SIM',visivelCliente:'SIM',demandaId:demId});
+        const li2=document.getElementById('aDemLink'); if(li2&&up.link) li2.value=li2.value?(li2.value+'\n'+up.link):up.link;
+      } else { st.textContent='❌ '+((up&&up.msg)||'falhou'); st.style.color='var(--red)'; }
+    }
+  };
+  window.demTeamSalvarEAprovar=async function(){
+    if(enviando>0){ showToast('Aguarde os envios terminarem.','var(--red)'); return; }
+    const ed=+document.getElementById('aDemEditId').value; const id=ed||window.__demIdPre||null;
+    await window.saveADemand();
+    const alvo=id&&[...DB.demands,...DB.clientDemands].find(d=>String(d.id)===String(id));
+    if(alvo) abrirModalGerarAprovacao(alvo.id); else showToast('Demanda salva. Abra-a para gerar o link de aprovação.');
+  };
+
+  /* ── Encaixes nas funções existentes ── */
+  const oOpen=window.openADemandModal;
+  if(typeof oOpen==='function'&&!window.__demTeamOpen){ window.__demTeamOpen=true;
+    window.openADemandModal=function(id){ window.__demIdPre=null; const r=oOpen.apply(this,arguments); if(isTeam()){ montarBloco(); restaurarDestino(); } else { const b=document.getElementById('aDemTeamUp'); if(b)b.style.display='none'; const zone=document.getElementById('aDemUpZone'); const v=zone&&zone.closest('.fg2'); if(v)v.style.display=''; } return r; };
+  }
+  const oSave=window.saveADemand;
+  if(typeof oSave==='function'&&!window.__demTeamSave){ window.__demTeamSave=true;
+    window.saveADemand=async function(){
+      if(!isTeam()) return oSave.apply(this,arguments);
+      const pre=window.__demIdPre, ed=document.getElementById('aDemEditId').value, _nid=window.nid;
+      if(!ed&&pre){ let usado=false; window.nid=function(){ if(!usado){usado=true;return pre;} return _nid.apply(this,arguments); }; }
+      try{ return await oSave.apply(this,arguments); } finally{ window.nid=_nid; window.__demIdPre=null; }
+    };
+  }
+  const oCarr=window.carregarArquivosParaAprovacao;
+  if(typeof oCarr==='function'&&!window.__demTeamAprov){ window.__demTeamAprov=true;
+    window.carregarArquivosParaAprovacao=async function(d,append){
+      const r=await oCarr.apply(this,arguments);
+      if(isTeam()&&d){
+        try{
+          const ja=new Set(_aprovArquivos.map(a=>String(a.fileId||'')));
+          const extra=(DB.arquivos||[]).filter(a=>String(a.demandaId)===String(d.id)&&a.fileId&&!ja.has(String(a.fileId))).map(a=>{const t=tipoMime(a.mimeType); return {nome:a.nome,tipo:t,fileId:a.fileId,link:a.link,url:a.link,thumbUrl:t==='imagem'?'https://drive.google.com/thumbnail?id='+a.fileId+'&sz=w200':'',demandaId:d.id,trelloCardId:d.trello_card_id||'',titulo:d.titulo||'',cliente:d.cliente||'',statusAnteriorAprovacao:d.lista_trello||d.status_producao||d.status||'',trilhaAnteriorAprovacao:d.trilha_producao||getTrilhaDemanda(d)};});
+          if(extra.length){ _aprovArquivos=[..._aprovArquivos,...extra]; renderListaArquivosAprov(_aprovArquivos); renderAprovItensSelecionados(); }
+        }catch(err){ console.warn('arquivos da demanda',err); }
+      }
+      return r;
+    };
+  }
+})();
+</script>
 </body>
 </html>
