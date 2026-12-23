@@ -10633,7 +10633,7 @@ window.aprovInternaCopiarLink = function(){
     const porMes=Array(12).fill(0); conc.forEach(d=>{const m=monthOf(d);if(m>=0)porMes[m]++});
     const max=Math.max(...porMes);
     const s={
-      demandasTotal:dem.length, entregues:conc.length,
+      periodo:(function(){const M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];const h=new Date(),y=+ano;let f=new Date(y,11,31);if(h.getFullYear()===y&&h<f)f=h;const ds=conc.map(d=>ref(d).slice(0,10)).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)&&x.slice(0,4)===String(ano)).sort();let i=new Date(y,0,1);if(ds.length)i=new Date(+ds[0].slice(0,4),+ds[0].slice(5,7)-1,+ds[0].slice(8,10));return i.getDate()+' de '+M[i.getMonth()]+' a '+f.getDate()+' de '+M[f.getMonth()]+' de '+y})(),      demandasTotal:dem.length, entregues:conc.length,
       porTipo:contar(conc,d=>d.tipo||'Outros').slice(0,6),
       porMes, mesTop:max>0?porMes.indexOf(max):-1,
       aprovados:conc.filter(d=>/arte|design|video|vídeo|reels|edi/.test(norm(d.tipo))).length,
@@ -10680,10 +10680,11 @@ window.aprovInternaCopiarLink = function(){
     const d=r.dados||{}, s=d.stats||{}, t=d.tipo||'cliente', ano=r.ano;
     const nome=r.cliente||'';
     const out=[];
+    const per=s.periodo||('1 de janeiro a 31 de dezembro de '+ano);
     const S=(g,html)=>out.push({g,html});
-    if(t==='cliente') S(0,`<div class="rt-kick">Retrospectiva ${esc(ano)}</div><div class="rt-h">${esc(nome)},<br>veja o seu ano com a Agência Ângelo</div><div class="rt-p">Um resumo do que construímos juntos.</div>`);
-    else if(t==='equipe') S(0,`<div class="rt-kick">Retrospectiva ${esc(ano)}</div><div class="rt-h">O ano da nossa equipe</div><div class="rt-p">Cada entrega é trabalho de gente que se importa.</div>`);
-    else S(0,`<div class="rt-kick">Retrospectiva ${esc(ano)}</div><div class="rt-h">O ano da Agência Ângelo</div><div class="rt-p">Tudo o que entregamos, juntos, em ${esc(ano)}.</div>`);
+    if(t==='cliente') S(0,`<div class="rt-kick">Retrospectiva ${esc(ano)}</div><div class="rt-h">${esc(nome)},<br>veja o seu ano com a Agência Ângelo</div><div class="rt-p">Um resumo do que construímos juntos.</div><div class="rt-p" style="font-size:13px;opacity:.8;margin-top:14px">📅 ${esc(per)}</div>`);
+    else if(t==='equipe') S(0,`<div class="rt-kick">Retrospectiva ${esc(ano)}</div><div class="rt-h">O ano da nossa equipe</div><div class="rt-p">Cada entrega é trabalho de gente que se importa.</div><div class="rt-p" style="font-size:13px;opacity:.8;margin-top:14px">📅 ${esc(per)}</div>`);
+    else S(0,`<div class="rt-kick">Retrospectiva ${esc(ano)}</div><div class="rt-h">O ano da Agência Ângelo</div><div class="rt-p">Tudo o que entregamos, juntos, em ${esc(ano)}.</div><div class="rt-p" style="font-size:13px;opacity:.8;margin-top:14px">📅 ${esc(per)}</div>`);
     if(s.entregues>0) S(1,`<div class="rt-kick">${t==='cliente'?'Em '+esc(ano)+' entregamos':'Entregas concluídas'}</div><div class="rt-big" data-count="${s.entregues}">0</div><div class="rt-p">${s.entregues===1?'material finalizado':'materiais finalizados'}${s.demandasTotal>s.entregues?' de '+s.demandasTotal+' solicitados':''}.</div>`);
     if((s.porTipo||[]).length) S(2,`<div class="rt-kick">O que mais produzimos</div><div class="rt-h">${esc(s.porTipo[0].nome)} ficou no topo</div>${bars(s.porTipo)}`);
     if(s.mesTop>=0){ const mx=Math.max(1,...s.porMes);
@@ -10831,7 +10832,7 @@ window.aprovInternaCopiarLink = function(){
       document.title='Retrospectiva '+r.retro.ano+' · Agência Ângelo';
       const ini=document.createElement('div'); ini.id='retroInicio';
       ini.style.cssText='position:fixed;inset:0;z-index:100055;background:linear-gradient(160deg,#ff7a1a,#e8541a 55%,#a3290a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;cursor:pointer';
-      ini.innerHTML=`<img src="${LOGO}" alt="" style="width:64px;height:64px;border-radius:16px;background:#fff;object-fit:contain;margin-bottom:22px"><div style="font-size:13px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;opacity:.9">Retrospectiva ${esc(r.retro.ano)}</div><div style="font-size:clamp(28px,8vw,44px);font-weight:900;line-height:1.1;margin:12px 0 26px;max-width:520px">${r.retro.dados&&r.retro.dados.tipo==='cliente'?esc(r.retro.cliente)+', preparamos algo para você':'Preparamos algo especial'}</div><button type="button" style="background:#fff;color:#e8541a;border:0;border-radius:999px;padding:14px 30px;font-size:16px;font-weight:900;cursor:pointer">Toque para começar</button>`;
+      ini.innerHTML=`<img src="${LOGO}" alt="" style="width:64px;height:64px;border-radius:16px;background:#fff;object-fit:contain;margin-bottom:22px"><div style="font-size:13px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;opacity:.9">Retrospectiva ${esc(r.retro.ano)}</div><div style="font-size:clamp(28px,8vw,44px);font-weight:900;line-height:1.1;margin:12px 0 26px;max-width:520px">${r.retro.dados&&r.retro.dados.tipo==='cliente'?esc(r.retro.cliente)+', preparamos algo para você':'Preparamos algo especial'}</div><div style="font-size:13px;opacity:.85;margin:-12px 0 24px">📅 ${esc((r.retro.dados&&r.retro.dados.stats&&r.retro.dados.stats.periodo)||('1 de janeiro a 31 de dezembro de '+r.retro.ano))}</div><button type="button" style="background:#fff;color:#e8541a;border:0;border-radius:999px;padding:14px 30px;font-size:16px;font-weight:900;cursor:pointer">Toque para começar</button>`;
       document.body.appendChild(ini);
       ini.onclick=()=>{ ini.remove(); retroAbrir(r.retro,{fechavel:false}); };
     }catch(e){ document.getElementById('retroMsg')?.remove(); msg('Não foi possível carregar. Tente novamente.'); }
