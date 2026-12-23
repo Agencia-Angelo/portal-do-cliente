@@ -903,6 +903,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
 <div class="ani" onclick="aNav('a-briefings',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Briefings</span></div>
 <div class="ani" onclick="aNav('a-alertas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>Alertas</span></div>
 <div class="ani" onclick="aNav('a-upload',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload</span></div>
+<div class="ani" id="retroNavItem" onclick="aNav('a-retro',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Retrospectiva</span></div>
 </nav>
 <div style="padding:14px 18px;border-top:1px solid var(--border)">
 <div style="font-size:12px;color:var(--muted)" id="sbRoleLabel">Admin</div>
@@ -975,6 +976,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
   <div class="card"><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Nome</th><th>Usuário</th><th>Contrato</th><th>Aniversários</th><th>Renovação</th><th>Drive</th><th>Ações</th></tr></thead><tbody id="clientTable"></tbody></table></div></div>
 </div>
 <div class="asec" id="a-servicos"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Serviços de clientes de outros serviços</div><button onclick="openServicoModal()" class="btn-add">+ Novo Serviço</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fSvcCliente" onchange="renderAServicos()"><option value="">Todos os clientes ativos</option></select></div><div id="a-servicos-list"></div></div>
+<div class="asec" id="a-retro"></div>
 <div class="asec" id="a-demands"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Demandas — kanban com drag & drop, ou visualização em calendário</div><button onclick="openADemandModal()" class="btn-add">+ Nova Demanda</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fDemCliente" onchange="renderADemands()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fDemFrom" onchange="renderADemands()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fDemTo" onchange="renderADemands()" style="min-width:150px"/><button onclick="document.getElementById('fDemFrom').value='';document.getElementById('fDemTo').value='';renderADemands()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div>
 <div id="avisosMount"></div>
 <div id="teamChatDemandMount"></div>
@@ -5182,6 +5184,10 @@ window.addEventListener('DOMContentLoaded', async ()=>{
   if (_uParams.get('page') === 'aprovacao') {
     applyApprovalTheme();
     await iniciarPaginaAprovacao(_uParams.get('token'));
+    return;
+  }
+  if (_uParams.get('page') === 'retrospectiva') {
+    await retroIniciarPublica(_uParams.get('rt'));
     return;
   }
   if (_uParams.get('page') === 'aprovacao-interna') {
@@ -10530,5 +10536,381 @@ window.aprovInternaCopiarLink = function(){
   }
 })();
 </script>
+<style id="retroCss">
+#retroViewer{position:fixed;inset:0;z-index:100050;background:#06060a;color:#fff;display:flex;align-items:center;justify-content:center;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.rt-frame{position:relative;width:100%;height:100%;max-width:460px;max-height:900px;display:flex;flex-direction:column;overflow:hidden;background:#0b0b10}
+@media (min-width:700px){.rt-frame{height:min(100vh - 32px,860px);border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.6)}}
+#retroViewer *{box-sizing:border-box}
+.rt-top{position:absolute;top:0;left:0;right:0;z-index:5;padding:12px 14px 0;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.rt-bars{display:flex;gap:4px}
+.rt-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;display:block}
+.rt-bars i b{display:block;height:100%;width:0;background:#fff}
+.rt-bars i.done b{width:100%}
+.rt-bar-tools{display:flex;justify-content:space-between;align-items:center;pointer-events:auto}
+.rt-brand{font-size:12px;font-weight:800;letter-spacing:.4px;opacity:.9;display:flex;align-items:center;gap:8px}
+.rt-brand img{width:22px;height:22px;border-radius:6px;object-fit:contain;background:#fff}
+.rt-btns{display:flex;gap:8px}
+.rt-btns button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.rt-stage{flex:1;position:relative;overflow:hidden}
+.rt-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:84px 28px 56px;opacity:0;transform:translateY(18px) scale(.985);transition:opacity .45s,transform .45s;pointer-events:none}
+.rt-slide.on{opacity:1;transform:none;pointer-events:auto}
+.rt-tap{position:absolute;top:70px;bottom:0;width:38%;z-index:4;cursor:pointer}
+.rt-tap.l{left:0}.rt-tap.r{right:0;width:62%}
+.rt-kick{font-size:13px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;opacity:.85;margin-bottom:14px}
+.rt-big{font-size:clamp(64px,22vw,150px);font-weight:900;line-height:1;letter-spacing:-2px}
+.rt-h{font-size:clamp(26px,7vw,46px);font-weight:900;line-height:1.1;max-width:640px}
+.rt-p{font-size:clamp(15px,4vw,19px);line-height:1.5;opacity:.92;max-width:520px;margin-top:14px}
+.rt-list{width:100%;max-width:460px;margin-top:22px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.rt-row{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px}
+.rt-row .nm{flex:0 0 38%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rt-row .tr{flex:1;height:14px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden}
+.rt-row .tr b{display:block;height:100%;width:0;border-radius:8px;background:#fff;transition:width 1s .2s}
+.rt-row .vl{flex:0 0 auto;min-width:28px;text-align:right}
+.rt-months{display:flex;align-items:flex-end;gap:6px;height:140px;width:100%;max-width:460px;margin-top:26px}
+.rt-months div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;font-weight:800;gap:5px}
+.rt-months div b{display:block;width:100%;border-radius:6px 6px 2px 2px;background:rgba(255,255,255,.35);height:0;transition:height 1s .2s}
+.rt-months div.top b{background:#fff}
+.rt-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px;max-width:520px}
+.rt-chip{background:rgba(255,255,255,.16);border-radius:16px;padding:12px 16px;font-weight:800;font-size:14px;text-align:left}
+.rt-chip small{display:block;font-size:11px;opacity:.8;font-weight:700;margin-top:2px}
+.rt-chip .v{font-size:24px;font-weight:900;line-height:1.1}
+.rt-g0{background:linear-gradient(160deg,#ff7a1a,#e8541a 55%,#a3290a)}
+.rt-g1{background:linear-gradient(160deg,#6a11cb,#2575fc)}
+.rt-g2{background:linear-gradient(160deg,#00b09b,#0f6f8f)}
+.rt-g3{background:linear-gradient(160deg,#f7971e,#b5179e)}
+.rt-g4{background:linear-gradient(160deg,#1d2b64,#7b2ff7)}
+.rt-g5{background:linear-gradient(160deg,#11998e,#38ef7d 140%)}
+#retroViewer.page{overflow-y:auto;background:#0b0b10}
+#retroViewer.page .rt-stage{overflow:visible;flex:none}
+#retroViewer.page .rt-slide{position:relative;inset:auto;opacity:1;transform:none;pointer-events:auto;min-height:92vh;padding:90px 24px 60px}
+#retroViewer.page .rt-bars,#retroViewer.page .rt-tap{display:none}
+#retroViewer.page .rt-top{position:sticky;background:linear-gradient(#0b0b10dd,#0b0b1000)}
+.rt-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+.rt-card h3{margin:0 0 10px;font-size:14px}
+.rt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.rt-in{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:9px 10px;color:var(--text);font-size:13px;font-family:inherit}
+.rt-lab{display:block;font-size:11px;font-weight:800;color:var(--muted);margin:10px 0 4px}
+.rt-sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rt-sum span{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800}
+.rt-sum span b{display:block;font-size:20px;color:var(--orange)}
+.rt-banner{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#ff7a1a,#e8541a);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:16px;cursor:pointer}
+.rt-banner .t{font-weight:900;font-size:16px}.rt-banner .s{font-size:12px;opacity:.92;margin-top:2px}
+.rt-banner button{margin-left:auto;background:#fff;color:#e8541a;border:0;border-radius:999px;padding:9px 16px;font-weight:900;cursor:pointer;white-space:nowrap}
+</style>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   RETROSPECTIVA (cliente · equipe · agência) — ferramenta nova e isolada
+   Admin calcula/edita → salva snapshot (aba "Retrospectivas") → link secreto
+   ou banner na área do cliente. Não toca aprovação nem fluxo Meta.
+   ═══════════════════════════════════════════════════════════════ */
+(function(){
+  const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const MESES_L=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const LOGO='https://drive.google.com/thumbnail?id=1Qq6HsayTVnmq_Cg9d5pue15Zk-T4QWQ1&sz=w180';
+  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const isConc=d=>/conclu/.test(norm(d.status||d.status_producao));
+  const ref=d=>String(d.dataConclusao||d.prazo||d.criadoEm||d.createdAt||'');
+  const yearOf=d=>ref(d).slice(0,4);
+  const monthOf=d=>{const m=parseInt(ref(d).slice(5,7),10);return m>=1&&m<=12?m-1:-1;};
+  const allDemands=()=>[...(window.DB?.demands||[]),...(window.DB?.clientDemands||[])];
+  const contar=(arr,fn)=>{const o={};arr.forEach(x=>{const k=fn(x);if(!k)return;o[k]=(o[k]||0)+1});return Object.entries(o).map(([nome,qtd])=>({nome,qtd})).sort((a,b)=>b.qtd-a.qtd)};
+  const isPub=p=>/^publicad/.test(norm(p.status));
+  const pubAno=(p,ano)=>String(p.dataPublicacao||p.aprovadoEm||'').slice(0,4)===String(ano);
+  const FMT={feed:'Posts',post:'Posts',reels:'Reels',reel:'Reels',story:'Stories',stories:'Stories',carrossel:'Carrosséis',carousel:'Carrosséis'};
+  const brl=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{maximumFractionDigits:0});
+  const fmtNome=f=>FMT[norm(f)]||(f?String(f):'Outros');
+
+  /* ── 1) CÁLCULO (a partir do que o portal já tem carregado) ── */
+  function calcular(tipo,cliente,clienteId,ano){
+    ano=String(ano);
+    let dem=allDemands().filter(d=>yearOf(d)===ano);
+    let pubs=(window.DB?.metaPublicacoes||[]).filter(p=>isPub(p)&&pubAno(p,ano));
+    if(tipo==='cliente'){
+      dem=dem.filter(d=>norm(d.cliente)===norm(cliente));
+      pubs=pubs.filter(p=>norm(p.cliente)===norm(cliente));
+    }
+    const conc=dem.filter(isConc);
+    const porMes=Array(12).fill(0); conc.forEach(d=>{const m=monthOf(d);if(m>=0)porMes[m]++});
+    const max=Math.max(...porMes);
+    const s={
+      demandasTotal:dem.length, entregues:conc.length,
+      porTipo:contar(conc,d=>d.tipo||'Outros').slice(0,6),
+      porMes, mesTop:max>0?porMes.indexOf(max):-1,
+      aprovados:conc.filter(d=>/arte|design|video|vídeo|reels|edi/.test(norm(d.tipo))).length,
+      publicacoes:{total:pubs.length, porFormato:contar(pubs,p=>fmtNome(p.formato)).slice(0,5)},
+      metricas:[], destaques:[]
+    };
+    if(tipo==='cliente'){
+      s.metricas=(window.DB?.indicadores||[]).filter(i=>norm(i.cliente)===norm(cliente)).slice(0,8)
+        .map(i=>({label:String(i.metrica||''),valor:String(i.valor||''),variacao:String(i.variacao||'')}));
+    }
+    if(tipo==='equipe'){
+      s.pessoas=contar(conc,d=>String(d.responsavel||'').trim()).slice(0,8);
+      s.topClientes=contar(conc,d=>d.cliente).slice(0,5);
+      s.mostrarPessoas=true;
+    }
+    if(tipo==='agencia'){
+      const cls=window.DB?.clients||[];
+      s.clientesTotal=cls.length;
+      const ativos=cls.filter(c=>/ativ/.test(norm(c.status))&&!/inativ/.test(norm(c.status)));
+      s.receitaMensal=ativos.reduce((t,c)=>t+(+c.valor||0),0);
+      s.ticketMedio=ativos.length?Math.round(s.receitaMensal/ativos.length):0;
+      s.receitaAno=s.receitaMensal*12;
+      s.clientesAtivos=ativos.length;
+      s.clientesNovos=cls.filter(c=>String(c.criadoEm||c.dataCadastro||c.createdAt||c.contratoIni||'').slice(0,4)===ano).length;
+      s.topClientes=contar(conc,d=>d.cliente).slice(0,5);
+      s.pessoas=contar(conc,d=>String(d.responsavel||'').trim()).slice(0,8);
+      s.mostrarPessoas=false;
+    }
+    return s;
+  }
+
+  /* ── 2) SLIDES ── */
+  function bars(lista,cor){
+    const mx=Math.max(1,...lista.map(x=>x.qtd));
+    return `<div class="rt-list">${lista.map(x=>`<div class="rt-row"><span class="nm">${esc(x.nome)}</span><span class="tr"><b data-w="${Math.round(x.qtd/mx*100)}"></b></span><span class="vl">${x.qtd}</span></div>`).join('')}</div>`;
+  }
+  function slides(r){
+    const d=r.dados||{}, s=d.stats||{}, t=d.tipo||'cliente', ano=r.ano;
+    const nome=r.cliente||'';
+    const out=[];
+    const S=(g,html)=>out.push({g,html});
+    if(t==='cliente') S(0,`<div class="rt-kick">Retrospectiva ${esc(ano)}</div><div class="rt-h">${esc(nome)},<br>veja o seu ano com a Agência Ângelo</div><div class="rt-p">Um resumo do que construímos juntos.</div>`);
+    else if(t==='equipe') S(0,`<div class="rt-kick">Retrospectiva ${esc(ano)}</div><div class="rt-h">O ano da nossa equipe</div><div class="rt-p">Cada entrega é trabalho de gente que se importa.</div>`);
+    else S(0,`<div class="rt-kick">Retrospectiva ${esc(ano)}</div><div class="rt-h">O ano da Agência Ângelo</div><div class="rt-p">Tudo o que entregamos, juntos, em ${esc(ano)}.</div>`);
+    if(s.entregues>0) S(1,`<div class="rt-kick">${t==='cliente'?'Em '+esc(ano)+' entregamos':'Entregas concluídas'}</div><div class="rt-big" data-count="${s.entregues}">0</div><div class="rt-p">${s.entregues===1?'material finalizado':'materiais finalizados'}${s.demandasTotal>s.entregues?' de '+s.demandasTotal+' solicitados':''}.</div>`);
+    if((s.porTipo||[]).length) S(2,`<div class="rt-kick">O que mais produzimos</div><div class="rt-h">${esc(s.porTipo[0].nome)} ficou no topo</div>${bars(s.porTipo)}`);
+    if(s.mesTop>=0){ const mx=Math.max(1,...s.porMes);
+      S(3,`<div class="rt-kick">Seu mês mais movimentado</div><div class="rt-h">${MESES_L[s.mesTop].replace(/^./,c=>c.toUpperCase())}</div><div class="rt-p">${s.porMes[s.mesTop]} entregas nesse mês.</div><div class="rt-months">${s.porMes.map((v,i)=>`<div class="${i===s.mesTop?'top':''}"><b data-h="${Math.round(v/mx*100)}"></b>${MESES[i]}</div>`).join('')}</div>`);
+    }
+    if(s.publicacoes&&s.publicacoes.total>0) S(5,`<div class="rt-kick">No ar</div><div class="rt-big" data-count="${s.publicacoes.total}">0</div><div class="rt-p">publicações feitas no Instagram em ${esc(ano)}.</div>${bars(s.publicacoes.porFormato||[])}`);
+    if((s.metricas||[]).length) S(1,`<div class="rt-kick">Seus resultados</div><div class="rt-h">Os números do seu ano</div><div class="rt-chips">${s.metricas.map(m=>`<div class="rt-chip"><div class="v">${esc(m.valor)}</div>${esc(m.label)}${m.variacao?`<small>${esc(m.variacao)}</small>`:''}</div>`).join('')}</div>`);
+    if(t==='agencia'){
+      const chips=[];
+      if(s.clientesTotal) chips.push(`<div class="rt-chip"><div class="v">${s.clientesTotal}</div>clientes atendidos</div>`);
+      if(s.clientesNovos) chips.push(`<div class="rt-chip"><div class="v">${s.clientesNovos}</div>novos clientes em ${esc(ano)}</div>`);
+      if(s.receitaMensal) chips.push(`<div class="rt-chip"><div class="v">${brl(s.receitaMensal)}</div>de receita mensal contratada</div>`);
+      if(s.ticketMedio) chips.push(`<div class="rt-chip"><div class="v">${brl(s.ticketMedio)}</div>ticket médio por cliente</div>`);
+      if(s.receitaAno) chips.push(`<div class="rt-chip"><div class="v">${brl(s.receitaAno)}</div>de receita estimada em ${esc(ano)}</div>`);
+      if(chips.length) S(4,`<div class="rt-kick">Nossa carteira</div><div class="rt-h">Crescemos juntos</div><div class="rt-chips">${chips.join('')}</div>`);
+    }
+    if((t==='agencia'||t==='equipe')&&(s.topClientes||[]).length) S(2,`<div class="rt-kick">Clientes com mais entregas</div><div class="rt-h">Onde mais trabalhamos</div>${bars(s.topClientes)}`);
+    if((t==='equipe'||t==='agencia')&&s.mostrarPessoas&&(s.pessoas||[]).length) S(5,`<div class="rt-kick">Quem fez acontecer</div><div class="rt-h">${t==='equipe'?'Nossos destaques de entrega':'Time em ação'}</div>${bars(s.pessoas)}`);
+    if((s.destaques||[]).length) S(3,`<div class="rt-kick">Destaques do ano</div><div class="rt-h">Momentos que marcaram</div><div class="rt-list" style="gap:14px">${s.destaques.map(x=>`<div class="rt-chip" style="width:100%">${esc(x)}</div>`).join('')}</div>`);
+    const quant=s.entregues>0?s.entregues:0;
+    let titulo,corpo,assin;
+    if(t==='cliente'){
+      titulo='Obrigado, '+esc(nome)+'.';
+      corpo=d.mensagem?esc(d.mensagem):('Em '+esc(ano)+', você confiou à Agência Ângelo a voz e a imagem da sua marca'+(quant?' — e juntos demos vida a '+quant+' materiais':'')+'. Cada ideia que saiu do papel só aconteceu porque você acreditou, aprovou, ajustou e caminhou ao nosso lado. Isso nunca passou despercebido por nós. Seguimos orgulhosos do que construímos e ainda mais animados com o que vem por aí. Que '+(Number(ano)+1)+' seja o seu melhor ano. Conte sempre com a gente.');
+      assin='Com carinho,<br>equipe Agência Ângelo';
+    } else if(t==='equipe'){
+      titulo='Obrigado, time.';
+      corpo=d.mensagem?esc(d.mensagem):('Por trás de cada entrega de '+esc(ano)+' existe dedicação, criatividade e muito capricho'+(quant?' — foram '+quant+' materiais finalizados':'')+'. Obrigado por vestir a camisa, por cuidar de cada detalhe e por fazer dos clientes parte da nossa história. Vamos juntos para '+(Number(ano)+1)+'.');
+      assin='Com gratidão,<br>Adson Ângelo';
+    } else {
+      titulo='Obrigado por '+esc(ano)+'.';
+      corpo=d.mensagem?esc(d.mensagem):('Foi um ano de trabalho, aprendizado e muitas entregas'+(quant?' — '+quant+' materiais finalizados':'')+'. Agradecemos a cada cliente que confiou na Agência Ângelo e a cada pessoa do time que fez isso acontecer. Seguimos juntos, com a mesma vontade, rumo a '+(Number(ano)+1)+'.');
+      assin='Agência Ângelo';
+    }
+    S(0,`<div class="rt-kick">Até o próximo capítulo</div><div class="rt-h">${titulo}</div><div class="rt-p" style="font-size:clamp(15px,4.2vw,18px);max-width:420px">${corpo}</div><div class="rt-p" style="font-weight:800;margin-top:22px;line-height:1.4">${assin}</div>`);
+    return out;
+  }
+
+  /* ── 3) VISUALIZADOR (story + página) ── */
+  let V=null;
+  function animar(el){
+    el.querySelectorAll('[data-count]').forEach(n=>{const to=+n.dataset.count,t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1100);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+    setTimeout(()=>{el.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');el.querySelectorAll('[data-h]').forEach(b=>b.style.height=Math.max(3,+b.dataset.h)+'%')},60);
+  }
+  window.retroFechar=function(){ if(V){clearInterval(V.timer);document.removeEventListener('keydown',V.key);} const v=document.getElementById('retroViewer'); if(v)v.remove(); V=null; document.body.style.overflow=''; };
+  window.retroAbrir=function(r,opts){
+    opts=opts||{}; retroFechar();
+    const sl=slides(r); if(!sl.length) return;
+        const el=document.createElement('div'); el.id='retroViewer';
+    el.innerHTML=`<div class="rt-frame"><div class="rt-top"><div class="rt-bars">${sl.map(()=>'<i><b></b></i>').join('')}</div>
+      <div class="rt-bar-tools"><div class="rt-brand"><img src="${LOGO}" alt="">Agência Ângelo</div>
+      <div class="rt-btns">${opts.fechavel===false?'':'<button type="button" id="rtClose">✕</button>'}</div></div></div>
+      <div class="rt-stage">${sl.map((x,i)=>`<section class="rt-slide rt-g${x.g}" data-i="${i}">${x.html}</section>`).join('')}</div>
+      <div class="rt-tap l" id="rtL"></div><div class="rt-tap r" id="rtR"></div></div>`;
+    document.body.appendChild(el); document.body.style.overflow='hidden';
+    V={i:0,n:sl.length,modo:'story',timer:null,el};
+    const slEls=[...el.querySelectorAll('.rt-slide')], segs=[...el.querySelectorAll('.rt-bars i')];
+    const ir=i=>{
+      if(i<0)i=0; if(i>=V.n){ i=V.n-1; clearInterval(V.timer); }
+      V.i=i;
+      slEls.forEach((s,k)=>{s.classList.toggle('on',k===i)});
+      segs.forEach((b,k)=>{b.classList.toggle('done',k<i);const f=b.firstElementChild;f.style.transition='none';f.style.width=k<i?'100%':'0';});
+      animar(slEls[i]);
+      const f=segs[i].firstElementChild; requestAnimationFrame(()=>{f.style.transition='width 6s linear';f.style.width='100%'});
+      clearInterval(V.timer); if(i<V.n-1) V.timer=setInterval(()=>ir(V.i+1),6000);
+    };
+    const c=el.querySelector('#rtClose'); if(c) c.onclick=retroFechar;
+    el.querySelector('#rtL').onclick=()=>ir(V.i-1);
+    el.querySelector('#rtR').onclick=()=>ir(V.i+1);
+    V.key=ev=>{ if(V.modo!=='story')return; if(ev.key==='ArrowRight'||ev.key===' ')ir(V.i+1); else if(ev.key==='ArrowLeft')ir(V.i-1); else if(ev.key==='Escape'&&opts.fechavel!==false)retroFechar(); };
+    document.addEventListener('keydown',V.key);
+    document.body.style.overflow='hidden'; ir(0);
+  };
+
+  /* ── 4) PÁGINA PÚBLICA (link secreto) ── */
+  window.retroIniciarPublica=async function(rt){
+    const login=document.getElementById('loginScreen'); if(login) login.style.display='none';
+    document.body.style.background='#0b0b10';
+    const msg=t=>{document.body.insertAdjacentHTML('beforeend',`<div id="retroMsg" style="position:fixed;inset:0;z-index:100060;background:#0b0b10;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-weight:800">${t}</div>`)};
+    msg('Carregando sua retrospectiva…');
+    try{
+      const r=await sheetsGet({action:'loadRetroPublica',rt:rt||''});
+      document.getElementById('retroMsg')?.remove();
+      if(!r.ok||!r.retro){ msg(esc(r.msg||'Esta retrospectiva não está disponível.')); return; }
+      document.title='Retrospectiva '+r.retro.ano+' · Agência Ângelo';
+      retroAbrir(r.retro,{fechavel:false});
+    }catch(e){ document.getElementById('retroMsg')?.remove(); msg('Não foi possível carregar. Tente novamente.'); }
+  };
+
+  /* ── 5) CLIENTE LOGADO: banner no início ── */
+  let clienteChecado=false;
+  window.retroClienteCheck=async function(){
+    try{
+      if(clienteChecado||typeof currentUser==='undefined'||!currentUser||currentUser.role==='admin'||currentUser.role==='equipe') return;
+      const host=document.getElementById('c-overview'); if(!host||document.getElementById('retroBanner')) return;
+      clienteChecado=true;
+      const r=await sheetsGet({action:'loadRetroCliente'});
+      if(!r.ok||!r.retro) return;
+      window.__retroCliente=r.retro;
+      const b=document.createElement('div'); b.className='rt-banner'; b.id='retroBanner';
+      b.innerHTML=`<div style="font-size:30px">🎬</div><div><div class="t">Sua retrospectiva ${esc(r.retro.ano)} está pronta</div><div class="s">Veja o que construímos juntos neste ano.</div></div><button type="button">Assistir</button>`;
+      b.onclick=()=>retroAbrir(window.__retroCliente,{fechavel:true});
+      host.insertBefore(b,host.firstChild);
+    }catch(e){}
+  };
+  const oCNav=window.cNav;
+  if(typeof oCNav==='function'&&!window.__retroCNav){window.__retroCNav=true;window.cNav=function(id){const r=oCNav.apply(this,arguments);if(id==='overview')retroClienteCheck();return r;};}
+  let tries=0;const iv=setInterval(()=>{tries++;const app=document.getElementById('clientApp');if(app&&app.offsetParent!==null){retroClienteCheck();}if(tries>40||clienteChecado)clearInterval(iv)},1500);
+
+  /* ── 6) ADMIN: tela de criação ── */
+  let lista=[], editando=null;
+  const linkDe=tok=>window.location.origin+window.location.pathname+'?page=retrospectiva&rt='+tok;
+  const $=id=>document.getElementById(id);
+  const kv=(o)=>Object.entries(o).map(([k,v])=>`<span>${k}<b>${v}</b></span>`).join('');
+
+  window.retroAdminRender=async function(){
+    const host=$('a-retro'); if(!host) return;
+    if(typeof currentUser!=='undefined'&&currentUser&&currentUser.role!=='admin'){host.innerHTML='<div class="rt-card">Apenas administradores.</div>';return;}
+    const clientes=(window.DB?.clients||[]).map(c=>`<option value="${esc(c.id)}">${esc(c.nome||c.empresa||c.id)}</option>`).join('');
+    const ano=new Date().getFullYear();
+    host.innerHTML=`<div style="font-size:14px;color:var(--muted);margin-bottom:14px">Crie a retrospectiva do ano para um cliente, para a equipe ou para a agência. Revise, pré-visualize e publique: o cliente recebe um link secreto e também vê na área dele.</div>
+    <div class="rt-card"><h3>1. O que você quer criar?</h3>
+      <div class="rt-grid">
+        <div><label class="rt-lab">Tipo</label><select class="rt-in" id="rtTipo"><option value="cliente">Cliente</option><option value="equipe">Equipe</option><option value="agencia">Agência (geral)</option></select></div>
+        <div id="rtCliWrap"><label class="rt-lab">Cliente</label><select class="rt-in" id="rtCli">${clientes}</select></div>
+        <div><label class="rt-lab">Ano</label><input class="rt-in" id="rtAno" type="number" value="${ano}"></div>
+      </div>
+      <button class="btn-save" style="margin-top:14px" onclick="retroCalcular()">📊 Calcular dados do ano</button></div>
+    <div id="rtEditor"></div>
+    <div class="rt-card"><h3>Retrospectivas salvas</h3><div id="rtLista" style="font-size:13px;color:var(--muted)">Carregando…</div></div>`;
+    $('rtTipo').onchange=()=>{$('rtCliWrap').style.display=$('rtTipo').value==='cliente'?'':'none'};
+    retroListar();
+  };
+  function nomeCliSel(){const o=$('rtCli');return o&&o.selectedOptions[0]?o.selectedOptions[0].textContent:'';}
+  window.retroCalcular=function(){
+    const tipo=$('rtTipo').value, ano=$('rtAno').value;
+    const cli=tipo==='cliente'?nomeCliSel():(tipo==='equipe'?'Equipe':'Agência Ângelo');
+    const cid=tipo==='cliente'?$('rtCli').value:'';
+    if(tipo==='cliente'&&!cli){showToast('Escolha um cliente.','var(--red)');return;}
+    const s=calcular(tipo,cli,cid,ano);
+    // se já existe salva, mantém edições de texto
+    const ja=lista.find(x=>String(x.ano)===String(ano)&&norm(x.cliente)===norm(cli));
+    editando={tipo,cliente:cli,clienteId:cid,ano,stats:s,titulo:ja?.titulo||'',mensagem:ja?.dados?.mensagem||'',publicado:ja?.publicado||'NAO',token:ja?.token||''};
+    if(ja&&ja.dados&&ja.dados.stats){ editando.stats.destaques=ja.dados.stats.destaques||[]; if(ja.dados.stats.mostrarPessoas!==undefined)editando.stats.mostrarPessoas=ja.dados.stats.mostrarPessoas; }
+    retroEditor();
+  };
+  function retroEditor(){
+    const e=editando; if(!e) return; const s=e.stats;
+    const resumo={'Demandas':s.demandasTotal,'Entregues':s.entregues,'Publicações':s.publicacoes.total};
+    if(e.tipo==='cliente') resumo['Métricas']=(s.metricas||[]).length;
+    if(e.tipo==='agencia'){ resumo['Clientes ativos']=s.clientesAtivos||0; resumo['Receita mensal']='R$ '+Number(s.receitaMensal||0).toLocaleString('pt-BR'); }
+    $('rtEditor').innerHTML=`<div class="rt-card"><h3>2. Revise: ${esc(e.cliente)} · ${esc(e.ano)}</h3>
+      <div class="rt-sum">${kv(resumo)}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">Tudo calculado com os dados que o portal já tem (demandas, publicações${e.tipo==='cliente'?', indicadores do cliente':''}${e.tipo==='agencia'?', carteira de clientes e valores contratados':''}). Demandas sem data (conclusão, prazo ou criação) ficam de fora.</div>
+      ${e.tipo==='equipe'||e.tipo==='agencia'?`<label class="rt-lab" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="rtPes" ${s.mostrarPessoas?'checked':''}> Mostrar entregas por pessoa</label>`:''}
+      ${e.tipo!=='cliente'?`<label class="rt-lab">Destaques do ano (opcional, um por linha)</label><textarea class="rt-in" id="rtDest" rows="3" placeholder="Lançamos o novo site&#10;Primeiro Reels com 100 mil views">${esc((s.destaques||[]).join('\n'))}</textarea>`:''}
+      <label class="rt-lab">Mensagem final de agradecimento (opcional: se vazio, usamos o texto padrão)</label><textarea class="rt-in" id="rtMsg" rows="3" placeholder="Deixe vazio para usar o texto de agradecimento padrão">${esc(e.mensagem)}</textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn-cancel" onclick="retroPrever()">👁 Pré-visualizar</button>
+        <button class="btn-cancel" onclick="retroSalvar('NAO')">💾 Salvar rascunho</button>
+        <button class="btn-save" onclick="retroSalvar('SIM')">🚀 Publicar e gerar link</button></div>
+      <div id="rtLinkBox" style="margin-top:12px"></div></div>`;
+    if(e.token&&e.publicado==='SIM') mostrarLink(e.token);
+  }
+  function coletar(){
+    const e=editando, s=e.stats;
+    if($('rtPes')) s.mostrarPessoas=$('rtPes').checked;
+    if($('rtDest')) s.destaques=$('rtDest').value.split('\n').map(x=>x.trim()).filter(Boolean);
+    e.mensagem=$('rtMsg').value.trim();
+    return {ano:String(e.ano),cliente:e.cliente,dados:{tipo:e.tipo,stats:s,mensagem:e.mensagem}};
+  }
+  window.retroPrever=function(){const o=coletar();retroAbrir({...o,cliente:editando.tipo==='cliente'?editando.cliente:'',dados:o.dados},{fechavel:true});};
+  function mostrarLink(tok){
+    const l=linkDe(tok);
+    $('rtLinkBox').innerHTML=`<label class="rt-lab">Link para enviar (também aparece na área do cliente)</label><div style="display:flex;gap:8px"><input class="rt-in" id="rtLinkIn" readonly value="${esc(l)}"><button class="btn-save" onclick="retroCopiar()">Copiar</button></div>`;
+  }
+  window.retroCopiar=function(){const el=$('rtLinkIn');el.select();try{navigator.clipboard.writeText(el.value)}catch(e){document.execCommand('copy')}showToast('✅ Link copiado!');};
+  window.retroSalvar=async function(pub){
+    const o=coletar(); const e=editando;
+    try{
+      showLoading&&showLoading(pub==='SIM'?'Publicando…':'Salvando…');
+      const r=await sheetsPost({action:'saveRetro',cliente:e.cliente,clienteId:e.clienteId,ano:o.ano,titulo:e.titulo||('Retrospectiva '+o.ano),dados:o.dados,publicado:pub});
+      hideLoading&&hideLoading();
+      if(!r.ok){showToast('❌ '+(r.msg||'Erro ao salvar'),'var(--red)');return;}
+      e.token=r.retro.token; e.publicado=r.retro.publicado;
+      showToast(pub==='SIM'?'✅ Publicada! Link gerado.':'✅ Rascunho salvo.');
+      if(pub==='SIM') mostrarLink(e.token); else $('rtLinkBox').innerHTML='';
+      retroListar();
+    }catch(err){hideLoading&&hideLoading();showToast('❌ '+err.message,'var(--red)');}
+  };
+  window.retroEditarSalva=function(id){
+    const x=lista.find(r=>r.id===id); if(!x) return;
+    const d=x.dados||{};
+    $('rtTipo').value=d.tipo||'cliente'; $('rtTipo').onchange();
+    if(d.tipo==='cliente'&&x.clienteId) $('rtCli').value=x.clienteId;
+    $('rtAno').value=x.ano;
+    editando={tipo:d.tipo||'cliente',cliente:x.cliente,clienteId:x.clienteId,ano:x.ano,stats:d.stats||calcular(d.tipo,x.cliente,x.clienteId,x.ano),titulo:x.titulo,mensagem:d.mensagem||'',publicado:x.publicado,token:x.token};
+    retroEditor(); $('rtEditor').scrollIntoView({behavior:'smooth'});
+  };
+  window.retroDespublicar=async function(id){
+    const x=lista.find(r=>r.id===id); if(!x) return;
+    if(!confirm('Despublicar? O link e o banner do cliente deixam de funcionar (dá para publicar de novo).')) return;
+    const r=await sheetsPost({action:'saveRetro',cliente:x.cliente,clienteId:x.clienteId,ano:x.ano,titulo:x.titulo,dados:x.dados,publicado:'NAO'});
+    showToast(r.ok?'Retrospectiva despublicada.':'❌ '+(r.msg||'Erro'),r.ok?undefined:'var(--red)'); retroListar();
+  };
+  window.retroVerSalva=function(id){const x=lista.find(r=>r.id===id);if(x)retroAbrir(x,{fechavel:true});};
+  window.retroCopiarSalva=function(id){const x=lista.find(r=>r.id===id);if(!x)return;try{navigator.clipboard.writeText(linkDe(x.token));showToast('✅ Link copiado!');}catch(e){prompt('Copie o link:',linkDe(x.token));}};
+  async function retroListar(){
+    const box=$('rtLista'); if(!box) return;
+    try{
+      const r=await sheetsPost({action:'listRetro'});
+      if(!r.ok){box.textContent=r.msg||'Não foi possível listar.';return;}
+      lista=r.retros||[];
+      box.innerHTML=lista.length?lista.map(x=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--border)">
+        <div style="flex:1;min-width:160px"><div style="font-weight:800;color:var(--text)">${esc(x.cliente)} · ${esc(x.ano)}</div>
+        <div style="font-size:11px">${x.publicado==='SIM'?'🟢 Publicada':'⚪ Rascunho'} · ${x.visualizacoes} visualizações</div></div>
+        <button class="btn-cancel" style="padding:6px 10px" onclick="retroVerSalva('${x.id}')">Ver</button>
+        <button class="btn-cancel" style="padding:6px 10px" onclick="retroEditarSalva('${x.id}')">Editar</button>
+        ${x.publicado==='SIM'?`<button class="btn-cancel" style="padding:6px 10px" onclick="retroCopiarSalva('${x.id}')">Copiar link</button><button class="btn-cancel" style="padding:6px 10px" onclick="retroDespublicar('${x.id}')">Despublicar</button>`:''}</div>`).join(''):'Nenhuma retrospectiva salva ainda.';
+    }catch(e){box.textContent='Erro: '+e.message;}
+  }
+
+  /* ligação com a navegação do admin */
+  if(window.aTitles) window.aTitles['a-retro']='Retrospectiva';
+  try{aTitles['a-retro']='Retrospectiva';}catch(e){}
+  const oANav=window.aNav;
+  if(typeof oANav==='function'&&!window.__retroANav){window.__retroANav=true;window.aNav=function(id){const r=oANav.apply(this,arguments);if(id==='a-retro')retroAdminRender();return r;};}
+  const oTeam=window.applyTeamAccessUI;
+  if(typeof oTeam==='function'&&!window.__retroTeam){window.__retroTeam=true;window.applyTeamAccessUI=function(){const r=oTeam.apply(this,arguments);const n=document.getElementById('retroNavItem');if(n&&typeof isTeamUser==='function'&&isTeamUser())n.style.display='none';return r;};}
+})();
+</script>
+
 </body>
 </html>
