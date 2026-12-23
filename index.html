@@ -10625,11 +10625,9 @@ window.aprovInternaCopiarLink = function(){
   /* ── 1) CÁLCULO (a partir do que o portal já tem carregado) ── */
   function calcular(tipo,cliente,clienteId,ano){
     ano=String(ano);
-    let dem=allDemands().filter(d=>yearOf(d)===ano);
-    let pubs=(window.DB?.metaPublicacoes||[]).filter(p=>isPub(p)&&pubAno(p,ano));
+    let dem=allDemands().filter(d=>yearOf(d)===ano||!ref(d).trim()); // sem data também entram no total
     if(tipo==='cliente'){
       dem=dem.filter(d=>norm(d.cliente)===norm(cliente));
-      pubs=pubs.filter(p=>norm(p.cliente)===norm(cliente));
     }
     const conc=dem.filter(isConc);
     const porMes=Array(12).fill(0); conc.forEach(d=>{const m=monthOf(d);if(m>=0)porMes[m]++});
@@ -10639,12 +10637,20 @@ window.aprovInternaCopiarLink = function(){
       porTipo:contar(conc,d=>d.tipo||'Outros').slice(0,6),
       porMes, mesTop:max>0?porMes.indexOf(max):-1,
       aprovados:conc.filter(d=>/arte|design|video|vídeo|reels|edi/.test(norm(d.tipo))).length,
-      publicacoes:{total:pubs.length, porFormato:contar(pubs,p=>fmtNome(p.formato)).slice(0,5)},
-      metricas:[], destaques:[]
+      destaques:[]
     };
+    // métricas reais do portal: reuniões realizadas no ano e tempo de parceria
+    const reun=(window.DB?.reunioes||[]).filter(r=>norm(r.status)==='realizada'&&String(r.dataHora||'').slice(0,4)===ano&&(tipo!=='cliente'||norm(r.cliente)===norm(cliente)));
+    s.reunioes=reun.length;
     if(tipo==='cliente'){
-      s.metricas=(window.DB?.indicadores||[]).filter(i=>norm(i.cliente)===norm(cliente)).slice(0,8)
-        .map(i=>({label:String(i.metrica||''),valor:String(i.valor||''),variacao:String(i.variacao||'')}));
+      const cl=(window.DB?.clients||[]).find(c=>String(c.id)===String(clienteId))||(window.DB?.clients||[]).find(c=>norm(c.nome||c.empresa)===norm(cliente));
+      const ini=cl?String(cl.contratoIni||cl.criadoEm||cl.dataCadastro||cl.createdAt||'').slice(0,10):'';
+      const d0=ini?new Date(ini+'T00:00:00'):null;
+      if(d0&&!isNaN(d0.getTime())&&d0.getFullYear()<=Number(ano)){
+        const fim=new Date(Math.min(Date.now(),new Date(Number(ano),11,31).getTime()));
+        const meses=Math.max(1,(fim.getFullYear()-d0.getFullYear())*12+fim.getMonth()-d0.getMonth());
+        s.parceriaMeses=meses; s.parceriaDesde=ini.slice(0,4)===''?'':ini;
+      }
     }
     if(tipo==='equipe'){
       s.pessoas=contar(conc,d=>String(d.responsavel||'').trim()).slice(0,8);
@@ -10685,10 +10691,15 @@ window.aprovInternaCopiarLink = function(){
     if(s.mesTop>=0){ const mx=Math.max(1,...s.porMes);
       S(3,`<div class="rt-kick">Seu mês mais movimentado</div><div class="rt-h">${MESES_L[s.mesTop].replace(/^./,c=>c.toUpperCase())}</div><div class="rt-p">${s.porMes[s.mesTop]} entregas nesse mês.</div><div class="rt-months">${s.porMes.map((v,i)=>`<div class="${i===s.mesTop?'top':''}"><b data-h="${Math.round(v/mx*100)}"></b>${MESES[i]}</div>`).join('')}</div>`);
     }
-    if(s.publicacoes&&s.publicacoes.total>0) S(5,`<div class="rt-kick">No ar</div><div class="rt-big" data-count="${s.publicacoes.total}">0</div><div class="rt-p">publicações feitas no Instagram em ${esc(ano)}.</div>${bars(s.publicacoes.porFormato||[])}`);
-    if((s.metricas||[]).length) S(1,`<div class="rt-kick">Seus resultados</div><div class="rt-h">Os números do seu ano</div><div class="rt-chips">${s.metricas.map(m=>`<div class="rt-chip"><div class="v">${esc(m.valor)}</div>${esc(m.label)}${m.variacao?`<small>${esc(m.variacao)}</small>`:''}</div>`).join('')}</div>`);
+    if(t==='cliente'&&(s.parceriaMeses||s.reunioes)){
+      const ch=[];
+      if(s.parceriaMeses){ const m=s.parceriaMeses, anos=Math.floor(m/12), rest=m%12; ch.push(`<div class="rt-chip"><div class="v">${m>=12?anos+(anos===1?' ano':' anos')+(rest?' e '+rest+(rest===1?' mês':' meses'):''):m+(m===1?' mês':' meses')}</div>de parceria com a Agência Ângelo</div>`); }
+      if(s.reunioes) ch.push(`<div class="rt-chip"><div class="v">${s.reunioes}</div>${s.reunioes===1?'reunião realizada':'reuniões realizadas'} em ${esc(ano)}</div>`);
+      S(4,`<div class="rt-kick">Lado a lado</div><div class="rt-h">Uma parceria que cresce</div><div class="rt-chips">${ch.join('')}</div>`);
+    }
     if(t==='agencia'){
       const chips=[];
+      if(s.reunioes) chips.push(`<div class="rt-chip"><div class="v">${s.reunioes}</div>reuniões realizadas</div>`);
       if(s.clientesTotal) chips.push(`<div class="rt-chip"><div class="v">${s.clientesTotal}</div>clientes atendidos</div>`);
       if(s.clientesNovos) chips.push(`<div class="rt-chip"><div class="v">${s.clientesNovos}</div>novos clientes em ${esc(ano)}</div>`);
       if(s.receitaMensal) chips.push(`<div class="rt-chip"><div class="v">${brl(s.receitaMensal)}</div>de receita mensal contratada</div>`);
@@ -10891,12 +10902,12 @@ window.aprovInternaCopiarLink = function(){
   };
   function retroEditor(){
     const e=editando; if(!e) return; const s=e.stats;
-    const resumo={'Demandas':s.demandasTotal,'Entregues':s.entregues,'Publicações':s.publicacoes.total};
-    if(e.tipo==='cliente') resumo['Métricas']=(s.metricas||[]).length;
+    const resumo={'Demandas':s.demandasTotal,'Entregues':s.entregues,'Reuniões':s.reunioes||0};
+    if(e.tipo==='cliente') resumo['Meses de parceria']=s.parceriaMeses||'—';
     if(e.tipo==='agencia'){ resumo['Clientes ativos']=s.clientesAtivos||0; resumo['Receita mensal']='R$ '+Number(s.receitaMensal||0).toLocaleString('pt-BR'); }
     $('rtEditor').innerHTML=`<div class="rt-card"><h3>2. Revise: ${esc(e.cliente)} · ${esc(e.ano)}</h3>
       <div class="rt-sum">${kv(resumo)}</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:8px">Tudo calculado com os dados que o portal já tem (demandas, publicações${e.tipo==='cliente'?', indicadores do cliente':''}${e.tipo==='agencia'?', carteira de clientes e valores contratados':''}). Demandas sem data (conclusão, prazo ou criação) ficam de fora.</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">Tudo calculado com os dados que o portal já tem (demandas, reuniões${e.tipo==='cliente'?', data de início do cliente':''}${e.tipo==='agencia'?', carteira de clientes e valores contratados':''}). Demandas sem data entram no total, mas não aparecem no gráfico por mês.</div>
       ${e.tipo==='equipe'||e.tipo==='agencia'?`<label class="rt-lab" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="rtPes" ${s.mostrarPessoas?'checked':''}> Mostrar entregas por pessoa</label>`:''}
       ${e.tipo!=='cliente'?`<label class="rt-lab">Destaques do ano (opcional, um por linha)</label><textarea class="rt-in" id="rtDest" rows="3" placeholder="Lançamos o novo site&#10;Primeiro Reels com 100 mil views">${esc((s.destaques||[]).join('\n'))}</textarea>`:''}
       <label class="rt-lab">Mensagem final de agradecimento (opcional: se vazio, usamos o texto padrão)</label><textarea class="rt-in" id="rtMsg" rows="3" placeholder="Deixe vazio para usar o texto de agradecimento padrão">${esc(e.mensagem)}</textarea>
