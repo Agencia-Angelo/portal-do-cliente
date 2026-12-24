@@ -6091,6 +6091,7 @@ async function abrirModalGerarAprovacao(demandaId) {
   document.getElementById('aprovListaArquivos').innerHTML = '';
   document.getElementById('aprovItensSelecionados').innerHTML = '';
   _aprovArquivos = []; _aprovItens = [];
+  try{ delete document.getElementById('aprovTipoPreview').dataset.fmtManual; }catch(_e){}
   renderAprovAddDemandaSelect(d.cliente, demandaId);
   renderAprovAgendamentos([d.prazo ? {dataHora:inputDateValue(d.prazo)+'T09:00'} : {}]);
   const tipo = (d.tipo || '').toLowerCase();
@@ -6126,8 +6127,42 @@ async function carregarArquivosParaAprovacao(d, append=false){
       renderListaArquivosAprov(_aprovArquivos);
     }
     renderAprovItensSelecionados();
+    try{ sugerirFormatoAprovacao(); }catch(_e){}
   }catch(e){ document.getElementById('aprovListaArquivos').innerHTML='<div style="font-size:12px;color:var(--red)">Erro ao buscar: '+escapeHtml(e.message)+'</div>'; }
   document.getElementById('aprovBuscandoArq').style.display = 'none';
+}
+/* Sugestão automática do formato (Feed/Story/Reels/Carrossel) pelas proporções dos arquivos + trilha da demanda.
+   Só pré-seleciona o campo; não altera o que é enviado. Se a pessoa trocar o formato manualmente, não sobrescreve. */
+function _aprovMedirProporcao(a){
+  return new Promise(res=>{
+    const url=(typeof driveThumbUrl==='function')?driveThumbUrl(a,'w400'):(a&&a.thumbUrl)||'';
+    if(!url){res(0);return;}
+    const im=new Image(); let done=false; const fim=v=>{ if(!done){done=true;res(v);} };
+    im.onload=()=>fim(im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:0);
+    im.onerror=()=>fim(0); setTimeout(()=>fim(0),7000); im.src=url;
+  });
+}
+async function sugerirFormatoAprovacao(){
+  const sel=document.getElementById('aprovTipoPreview'); if(!sel) return;
+  if(!sel.dataset.fmtBound){ sel.dataset.fmtBound='1'; sel.addEventListener('change',e=>{ if(e.isTrusted) sel.dataset.fmtManual='1'; }); }
+  const lista=(_aprovArquivos||[]).filter(a=>a&&a.tipo!=='pdf'&&a.tipo!=='documento');
+  if(!lista.length) return;
+  const gen=(window._aprovFmtGen=(window._aprovFmtGen||0)+1);
+  const rs=await Promise.all(lista.map(_aprovMedirProporcao));
+  if(gen!==window._aprovFmtGen || sel.dataset.fmtManual==='1') return;
+  const cls=r=> !r?'?' : (r<0.7?'v' : (r<1.15?'q' : 'h')); // v=9:16, q=4:5 ou 1:1, h=paisagem
+  const cs=rs.map(cls).filter(c=>c!=='?'); if(!cs.length) return;
+  if(!cs.every(c=>c===cs[0])) return; // mistura de proporções: não sugere
+  const trilha=String((lista[0].trilhaAnteriorAprovacao)||'').toLowerCase();
+  const temVideo=lista.some(a=>a.tipo==='video');
+  let v='';
+  if(cs[0]==='v'){ v=(trilha.includes('audiovisual')||temVideo)?'reels':'story'; }
+  else if(cs[0]==='q'){ v=(lista.length>=2 && !temVideo)?'carrossel':'feed'; }
+  else v='feed';
+  if(v && sel.value!==v && sel.querySelector('option[value="'+v+'"]')){
+    sel.value=v; sel.dispatchEvent(new Event('change',{bubbles:true}));
+    showToast('🔎 Formato sugerido: '+(sel.options[sel.selectedIndex]?.text||v));
+  }
 }
 function isAprovCarouselMode(){ const v=String(document.getElementById('aprovTipoPreview')?.value||'').toLowerCase(); return v==='carrossel'||v==='grid'; }
 function groupArquivosAprovacao(arquivos){
