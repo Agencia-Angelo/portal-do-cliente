@@ -2175,7 +2175,7 @@ function clienteOptionHtml(c){ const n=escapeHtml(c.nome||''); return `<option v
 function populateAllSelects(){
   const ativos = clientesAtivos();
   const ativosOpts = ativos.map(clienteOptionHtml).join('');
-  const todosClientesOpts = (DB.clients||[]).map(clienteOptionHtml).join('');
+  const todosClientesOpts = ativosOpts;
   const optsAll='<option value="Todos">Todos</option>'+ativosOpts;
   ['aDemCliente','relCliente','calEvClient','campCliente','metaCliente','mercCliente','estCliente','actCliente','indCliente','topCliente','platCliente'].forEach(id=>setOptionsPreserve(id,optsAll));
   const outrosAtivos=activeOtherClients();
@@ -4232,7 +4232,7 @@ function renderClientTable(){
     const renBadge=dRen<=30?`<span class="b ${dRen<=7?'bred':'bor'}">${dRen}d</span>`:`<span class="b bgr">${fmtDate(c.renovacao)}</span>`;
     const anivBadge=c.anivEmp?(()=>{const d=daysUntilAnnual(c.anivEmp);return d<=30?`<span class="b bye">🎂 ${d}d</span>`:`<span class="b bbl">${fmtDate(c.anivEmp)}</span>`;})():'—';
     return `<tr><td>${i+1}</td>
-    <td><strong>${c.nome}</strong><div style="font-size:10px;color:var(--muted)">${c.emp||'—'} · ${servicosResumoCliente(c)}</div></td>
+    <td style="${clienteAtivo(c)?'':'opacity:.55'}"><div style="display:flex;align-items:center;gap:10px"><label class="cli-sw" title="${clienteAtivo(c)?'Cliente ativo — arraste para desativar':'Cliente inativo — arraste para ativar'}"><input type="checkbox" ${clienteAtivo(c)?'checked':''} onchange="toggleClienteAtivo(${c.id},this)"><span></span></label><div><strong>${c.nome}</strong><div style="font-size:10px;color:var(--muted)">${c.emp||'—'} · ${servicosResumoCliente(c)}${clienteAtivo(c)?'':' · <b>Inativo</b>'}</div></div></div></td>
     <td>${c.user||'—'}</td>
     <td>${fmtDate(c.contratoFim)}</td>
     <td>${anivBadge}</td>
@@ -4240,6 +4240,18 @@ function renderClientTable(){
     <td>${c.drive?`<a href="https://drive.google.com/drive/folders/${c.drive}" target="_blank" style="color:var(--blue);font-size:11px">📂 Abrir</a>`:'<span style="color:var(--muted);font-size:11px">—</span>'}</td>
     <td><button class="btn-edit" onclick="editClientModal(${c.id})">Editar</button></td></tr>`;
   }).join('');
+}
+async function toggleClienteAtivo(id,el){
+  const c=DB.clients.find(x=>String(x.id)===String(id)); if(!c){return;}
+  const ativar=!!el.checked, novo=ativar?'Ativo':'Inativo';
+  if(!ativar && !confirm('Desativar '+c.nome+'? Ele deixa de aparecer nas listas de seleção. Dá para reativar quando quiser.')){ el.checked=true; return; }
+  const antes=c.status; c.status=novo;
+  try{
+    const r=await sheetsSave('Clientes',{...c,status:novo},'admin');
+    if(!r) throw new Error('falha');
+    showToast(ativar?'✅ '+c.nome+' ativado':'⏸️ '+c.nome+' desativado');
+  }catch(e){ c.status=antes; el.checked=(clienteAtivo(c)); showToast('⚠️ Não foi possível salvar. Tente de novo.','var(--red)'); }
+  renderClientTable(); renderDashAdmin&&renderDashAdmin(); populateAllSelects();
 }
 function isDemandaArquivada(d){
   return String(d?.arquivada || '').trim().toUpperCase() === 'SIM';
@@ -4685,8 +4697,7 @@ async function saveADemand(){
 
   if(!row.titulo){showToast('⚠️ Título obrigatório.','var(--red)');return;}
   if(!clienteIs360ByName(row.cliente)){
-    if(!servicosDoCliente(row.cliente).length){showToast('⚠️ Cadastre um serviço para este cliente antes de criar a demanda.','var(--red)');return;}
-    if(!servicoIds.length){showToast('⚠️ Vincule a demanda a um serviço.','var(--red)');return;}
+    /* vínculo com serviço não é mais obrigatório neste formulário */
   }
 
   showLoading(editId?'Atualizando demanda…':'Criando demanda…', { demand:true, progress:8, step:'Preparando briefing' });
@@ -5769,7 +5780,7 @@ async function reloadMetasAgencia(){
 function openAgenciaMetaModal(clienteId){
   document.getElementById('agenciaMetaEditId').value = '';
   const sel = document.getElementById('agenciaMetaCliente');
-  sel.innerHTML = DB.clients.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('');
+  sel.innerHTML = DB.clients.filter(clienteAtivo).map(c=>`<option value="${c.id}">${c.nome}</option>`).join('');
   const mesRef = document.getElementById('agenciaMesRef').value || (() => {
     const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;
   })();
@@ -6877,7 +6888,7 @@ body.loading-active .modal-bg.show{pointer-events:none}
   };
   function fillIAMercadoClientes(){
     const sel=document.getElementById('iaMercCliente'); if(!sel)return;
-    const current=sel.value; const clientes=(DB.clients||[]).slice().sort((a,b)=>String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR'));
+    const current=sel.value; const clientes=(DB.clients||[]).filter(clienteAtivo).slice().sort((a,b)=>String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR'));
     sel.innerHTML='<option value="">Selecione...</option>'+clientes.map(c=>`<option value="${safeHtml(c.nome||'')}">${safeHtml(c.nome||'')}</option>`).join('');
     if(current && clientes.some(c=>String(c.nome||'')===String(current))) sel.value=current;
   }
@@ -7395,7 +7406,7 @@ body.team-access [data-ai-only="admin"],body.team-access .ia-admin-only{display:
   }
   window.renderMetaModule=function(){ ensureMetaModule(); const canais=$('metaCanaisBox'), posts=$('metaPublicacoesBox'), cal=$('metaCalendarBox'); if(canais){ const arr=DB.metaCanais||[]; canais.innerHTML=arr.length?arr.map(c=>`<div class="meta-connection-card ${String(c.status||'').toLowerCase().includes('conect')?'connected':''}"><div class="meta-connection-title"><span>${esc2(c.cliente||'Cliente')}</span><span class="meta-status-pill ${String(c.status||'').toLowerCase().includes('conect')?'ok':''}">${esc2(c.status||'Pendente')}</span></div><div style="font-size:12px;color:var(--muted);line-height:1.55">Instagram: ${esc2(c.instagramPerfil||c.instagramBusinessId||'—')}<br>Facebook: ${esc2(c.facebookPageName||c.facebookPageId||'—')}</div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn-edit" onclick="openMetaCanalModal('${esc2(c.id)}')">Editar</button><button class="btn-edit" style="color:var(--red);border-color:rgba(231,76,60,.3)" onclick="desconectarCanalMeta('${esc2(c.id)}','${esc2(c.cliente)}')">Desconectar</button></div></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Nenhum canal conectado. Cadastre as contas por cliente.</div>'; } if(posts){ const arr=(DB.metaPublicacoes||[]).slice().sort((a,b)=>String(b.criadoEm||b.dataPublicacao||'').localeCompare(String(a.criadoEm||a.dataPublicacao||''))).slice(0,30); posts.innerHTML=arr.length?arr.map(p=>`<div class="meta-post-item"><div><strong>${esc2(p.titulo||'Publicação')}</strong><small>${esc2(p.cliente||'')} • ${esc2(p.formato||'')} • ${esc2(p.canais||'')}</small></div><div><span class="meta-status-pill">${esc2(p.status||'Rascunho')}</span></div><div><small>${esc2((p.dataPublicacao||'').replace('T',' '))}</small></div><button class="btn-edit" onclick="openMetaPublicacaoModal('${esc2(p.id)}')">Ver</button></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Nenhuma publicação Meta salva.</div>'; } if(cal){ const grouped={}; (DB.metaPublicacoes||[]).forEach(p=>{const d=String(p.dataPublicacao||p.criadoEm||'').slice(0,10)||'Sem data'; if(!grouped[d])grouped[d]=[]; grouped[d].push(p);}); const days=Object.keys(grouped).sort().slice(0,12); cal.innerHTML=days.length?days.map(d=>`<div class="dash-row-item"><div style="flex:1"><strong>${esc2(fmtDate?fmtDate(d):d)}</strong><div style="font-size:11px;color:var(--muted);margin-top:4px">${grouped[d].map(p=>esc2(p.cliente||'')+' · '+esc2(p.status||'')).join('<br>')}</div></div></div>`).join(''):'<div style="color:var(--muted);font-size:12px">Sem publicações agendadas.</div>'; }};
   function ensureMetaModals(){ if($('metaCanalModal'))return; document.body.insertAdjacentHTML('beforeend',`<div class="modal-bg" id="metaCanalModal"><div class="modal" style="max-width:640px"><h3>Canal Meta do cliente</h3><input type="hidden" id="metaCanalId"><div class="fg2"><label>Cliente</label><select id="metaCanalCliente" class="client-select"></select></div><div class="fr"><div class="fg2"><label>Instagram Business ID</label><input id="metaCanalIgId" placeholder="ID da conta profissional"></div><div class="fg2"><label>Perfil Instagram</label><input id="metaCanalIgPerfil" placeholder="@perfil"></div></div><div class="fr"><div class="fg2"><label>Facebook Page ID</label><input id="metaCanalFbId"></div><div class="fg2"><label>Nome da Página</label><input id="metaCanalFbNome"></div></div><div class="fg2"><label>Access token / observação segura</label><input id="metaCanalToken" placeholder="Opcional. Preferencialmente manter em propriedades/ambiente seguro."></div><div class="fg2"><label>Status</label><select id="metaCanalStatus"><option>Conectado</option><option>Pendente autorização</option><option>Token expirado</option><option>Desconectado</option></select></div><div class="modal-btns"><button class="btn-save" onclick="saveMetaCanal()">Salvar</button><button class="btn-cancel" onclick="closeModal('metaCanalModal')">Fechar</button></div></div></div><div class="modal-bg" id="metaPublicacaoModal"><div class="modal" style="max-width:720px"><h3>Publicação Meta</h3><input type="hidden" id="metaPubId"><div class="fr"><div class="fg2"><label>Cliente</label><select id="metaPubCliente" class="client-select"></select></div><div class="fg2"><label>Status</label><select id="metaPubStatus"><option>Rascunho</option><option>Aguardando aprovação</option><option>Aprovado pelo cliente</option><option>Na fila de publicação</option><option>Agendado</option><option>Publicado</option><option>Erro na publicação</option></select></div></div><div class="fr"><div class="fg2"><label>Canais</label><select id="metaPubCanais" multiple size="2"><option>Instagram</option><option>Facebook</option></select></div><div class="fg2"><label>Formato</label><select id="metaPubFormato"><option>Feed</option><option>Stories</option><option>Reels</option><option>Carrossel</option><option>Outro</option></select></div></div><div class="fr"><div class="fg2"><label>Data de publicação</label><input id="metaPubData" type="date"></div><div class="fg2"><label>Hora</label><input id="metaPubHora" placeholder="09:00" maxlength="5"></div></div><div class="fg2"><label>Título</label><input id="metaPubTitulo"></div><div class="fg2"><label>Legenda</label><textarea id="metaPubLegenda" style="min-height:90px"></textarea></div><div class="fg2"><label>URL/arquivo final</label><input id="metaPubArquivoUrl" placeholder="URL pública ou link do Drive"></div><div class="fg2"><label>Observações/log</label><textarea id="metaPubObs"></textarea></div><div class="modal-btns"><button class="btn-save" onclick="saveMetaPublicacaoManual()">Salvar</button><button class="btn-cancel" onclick="closeModal('metaPublicacaoModal')">Fechar</button></div></div></div>`); }
-  function setSelectOptions(id){ const el=$(id); if(!el)return; const val=el.value; el.innerHTML=(DB.clients||[]).map(c=>`<option value="${esc2(c.nome||'')}">${esc2(c.nome||'')}</option>`).join(''); if(val)el.value=val; }
+  function setSelectOptions(id){ const el=$(id); if(!el)return; const val=el.value; el.innerHTML=(DB.clients||[]).filter(clienteAtivo).map(c=>`<option value="${esc2(c.nome||'')}">${esc2(c.nome||'')}</option>`).join(''); if(val)el.value=val; }
   window.openMetaCanalModal=function(id){ ensureMetaModals(); setSelectOptions('metaCanalCliente'); const c=(DB.metaCanais||[]).find(x=>String(x.id)===String(id))||{}; ['Id','IgId','IgPerfil','FbId','FbNome','Token'].forEach(()=>{}); $('metaCanalId').value=c.id||''; $('metaCanalCliente').value=c.cliente||$('metaCanalCliente').value; $('metaCanalIgId').value=c.instagramBusinessId||''; $('metaCanalIgPerfil').value=c.instagramPerfil||''; $('metaCanalFbId').value=c.facebookPageId||''; $('metaCanalFbNome').value=c.facebookPageName||''; $('metaCanalToken').value=c.accessToken||''; $('metaCanalStatus').value=c.status||'Conectado'; $('metaCanalModal').classList.add('show'); };
   window.saveMetaCanal=async function(){ const row={id:$('metaCanalId').value||nid(),cliente:$('metaCanalCliente').value,instagramBusinessId:$('metaCanalIgId').value.trim(),instagramPerfil:$('metaCanalIgPerfil').value.trim(),facebookPageId:$('metaCanalFbId').value.trim(),facebookPageName:$('metaCanalFbNome').value.trim(),accessToken:$('metaCanalToken').value.trim(),status:$('metaCanalStatus').value,atualizadoEm:new Date().toISOString()}; showLoading('Salvando canal Meta…'); try{const r=await sheetsSave('Meta_Canais',row,'admin'); if(!r||r.ok===false)throw new Error(r?.msg||'Erro'); const ix=(DB.metaCanais||[]).findIndex(x=>String(x.id)===String(row.id)); if(ix>=0)DB.metaCanais[ix]=row; else DB.metaCanais.push(row); hideLoading(); closeModal('metaCanalModal'); renderMetaModule(); showToast('✅ Canal salvo.');}catch(e){hideLoading();showToast('❌ '+e.message,'var(--red)');}};
   function multiVals(id){ const el=$(id); return el?Array.from(el.selectedOptions).map(o=>o.value):[]; }
@@ -9470,7 +9481,7 @@ body.light-theme #gerarAprovacaoModal .modal{
     const grouped={};
     pubs.forEach(p=>{ const d=String(p.dataPublicacao||p.criadoEm||'').slice(0,10); if(!d)return; (grouped[d]=grouped[d]||[]).push(p); });
 
-    const clientes=[...new Set((DB.metaPublicacoes||[]).map(p=>p.cliente).filter(Boolean))].sort();
+    const clientes=[...new Set((DB.metaPublicacoes||[]).map(p=>p.cliente).filter(Boolean))].filter(n=>{const c=(DB.clients||[]).find(x=>x.nome===n);return !c||clienteAtivo(c);}).sort();
     const meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
     const first=new Date(mcYear,mcMonth,1), startDow=first.getDay(), daysInMonth=new Date(mcYear,mcMonth+1,0).getDate();
     const todayISO=new Date().toISOString().slice(0,10);
@@ -9552,7 +9563,7 @@ body.light-theme #gerarAprovacaoModal .modal{
       m.className = 'modal-bg';
       document.body.appendChild(m);
     }
-    const clientes = (window.DB?.clients||[]).map(c=>c.nome).filter(Boolean).sort();
+    const clientes = (window.DB?.clients||[]).filter(c=>typeof clienteAtivo==='function'?clienteAtivo(c):true).map(c=>c.nome).filter(Boolean).sort();
     m.innerHTML = `<div class="modal" style="max-width:460px">
       <h3 style="display:flex;align-items:center;gap:9px"><span style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);-webkit-background-clip:text;background-clip:text;color:transparent">🔗 Conectar rede social</span></h3>
       <div class="fg2">
@@ -10134,7 +10145,11 @@ window.aprovInternaCopiarLink = function(){
     // Rótulo do papel no rodapé
     const elRole = document.getElementById('sbRoleLabel');
     if(elRole){
-      if(ehEquipe) elRole.textContent = funcao ? (funcao.charAt(0).toUpperCase()+funcao.slice(1)) : 'Equipe';
+      if(ehEquipe){
+        let rot=''; try{ const L={gestao:'Estratégia/Planejamento',designer:'Design',audiovisual:'Audiovisual'}; const tr=(window.getTeamTrails?getTeamTrails():[]); rot=tr.map(x=>L[x]||String(x).replace(/_/g,' ')).join(' · '); }catch(_){}
+        if(!rot&&funcao) rot=funcao.charAt(0).toUpperCase()+funcao.slice(1);
+        elRole.textContent = rot || 'Equipe';
+      }
       else if(role==='admin') elRole.textContent = 'Admin';
     }
 
@@ -10169,8 +10184,21 @@ window.aprovInternaCopiarLink = function(){
   window.aplicarIdentidadeSidebar = aplicarIdentidadeSidebar;
   setTimeout(aplicarIdentidadeSidebar, 1500);
   setTimeout(aplicarIdentidadeSidebar, 3500);
+  setInterval(function(){ try{ if(window.currentUser && String(currentUser.role||'').toLowerCase()==='equipe') aplicarIdentidadeSidebar(); }catch(_){} }, 1500);
 })();
 </script>
+<style id="cli-sw-css">
+.cli-sw{position:relative;display:inline-block;width:38px;height:22px;flex:none;cursor:pointer}
+.cli-sw input{opacity:0;width:0;height:0;position:absolute}
+.cli-sw span{position:absolute;inset:0;background:var(--border,#555);border-radius:22px;transition:.2s}
+.cli-sw span:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.cli-sw input:checked+span{background:var(--green,#22c55e)}
+.cli-sw input:checked+span:before{transform:translateX(16px)}
+</style>
+<style id="dem-form-simples-css">
+/* Formulário "Nova Demanda" (equipe/admin): sem meta de posts, contar como publicação e serviços vinculados */
+#aDemandModal .fg2:has(#aDemPublicacao), #aDemServicosWrap{display:none!important}
+</style>
 <style id="team-kpi-width-fix-css">
 /* O grid da equipe fica DENTRO de #a-dash-kpis (que é 4 colunas).
    Sem isso, ele ocupa 1/4 da largura e os cards empilham. */
@@ -10867,7 +10895,7 @@ window.aprovInternaCopiarLink = function(){
   window.retroAdminRender=async function(){
     const host=$('a-retro'); if(!host) return;
     if(typeof currentUser!=='undefined'&&currentUser&&currentUser.role!=='admin'){host.innerHTML='<div class="rt-card">Apenas administradores.</div>';return;}
-    const clientes=(window.DB?.clients||[]).map(c=>`<option value="${esc(c.id)}">${esc(c.nome||c.empresa||c.id)}</option>`).join('');
+    const clientes=(window.DB?.clients||[]).filter(c=>typeof clienteAtivo==='function'?clienteAtivo(c):true).map(c=>`<option value="${esc(c.id)}">${esc(c.nome||c.empresa||c.id)}</option>`).join('');
     const ano=new Date().getFullYear();
     host.innerHTML=`<div style="font-size:14px;color:var(--muted);margin-bottom:14px">Crie a retrospectiva do ano para um cliente, para a equipe ou para a agência. Revise, pré-visualize e publique: o cliente recebe um link secreto e também vê na área dele.</div>
     <div class="rt-card"><h3>1. O que você quer criar?</h3>
