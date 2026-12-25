@@ -10909,7 +10909,12 @@ window.aprovInternaCopiarLink = function(){
     const msg=t=>{document.body.insertAdjacentHTML('beforeend',`<div id="retroMsg" style="position:fixed;inset:0;z-index:100060;background:#0b0b10;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-weight:800">${t}</div>`)};
     msg('Carregando sua retrospectiva…');
     try{
-      const r=await sheetsGet({action:'loadRetroPublica',rt:rt||''});
+      let r=null, lastErr='';
+      for(let t=0;t<2&&!r;t++){
+        try{ r=await sheetsGet({action:'loadRetroPublica',rt:rt||''}); }
+        catch(e){ lastErr=String((e&&e.message)||e); await new Promise(z=>setTimeout(z,1200)); }
+      }
+      if(!r){ throw new Error(lastErr||'sem resposta'); }
       document.getElementById('retroMsg')?.remove();
       if(!r.ok||!r.retro){ msg(esc(r.msg||'Esta retrospectiva não está disponível.')); return; }
       document.title='Retrospectiva '+r.retro.ano+' · Agência Ângelo';
@@ -10918,7 +10923,7 @@ window.aprovInternaCopiarLink = function(){
       ini.innerHTML=`<img src="${LOGO}" alt="" style="width:64px;height:64px;border-radius:16px;background:#fff;object-fit:contain;margin-bottom:22px"><div style="font-size:13px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;opacity:.9">Retrospectiva ${esc(r.retro.ano)}</div><div style="font-size:clamp(28px,8vw,44px);font-weight:900;line-height:1.1;margin:12px 0 26px;max-width:520px">${r.retro.dados&&r.retro.dados.tipo==='cliente'?esc(r.retro.cliente)+', preparamos algo para você':'Preparamos algo especial'}</div><div style="font-size:13px;opacity:.85;margin:-12px 0 24px">📅 ${esc((r.retro.dados&&r.retro.dados.stats&&r.retro.dados.stats.periodo)||('1 de janeiro a 31 de dezembro de '+r.retro.ano))}</div><button type="button" style="background:#fff;color:#e8541a;border:0;border-radius:999px;padding:14px 30px;font-size:16px;font-weight:900;cursor:pointer">Toque para começar</button>`;
       document.body.appendChild(ini);
       ini.onclick=()=>{ ini.remove(); retroAbrir(r.retro,{fechavel:false}); };
-    }catch(e){ document.getElementById('retroMsg')?.remove(); msg('Não foi possível carregar. Tente novamente.'); }
+    }catch(e){ document.getElementById('retroMsg')?.remove(); msg('Não foi possível carregar. Tente novamente.<div style="font-size:12px;font-weight:600;opacity:.7;margin-top:14px;max-width:320px;word-break:break-word">Detalhe: '+esc(String((e&&e.message)||e).slice(0,160))+'</div>'); }
   };
 
   /* ── 5) CLIENTE LOGADO: banner no início ── */
