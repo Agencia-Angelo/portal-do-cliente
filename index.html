@@ -10948,7 +10948,7 @@ window.aprovInternaCopiarLink = function(){
 
   /* ── 6) ADMIN: tela de criação ── */
   let lista=[], editando=null;
-  const linkDe=tok=>window.location.origin+window.location.pathname+'?page=retrospectiva&rt='+tok;
+  const linkDe=tok=>window.location.origin+'/retrospectiva.html?rt='+tok;
   const $=id=>document.getElementById(id);
   const kv=(o)=>Object.entries(o).map(([k,v])=>`<span>${k}<b>${v}</b></span>`).join('');
 
