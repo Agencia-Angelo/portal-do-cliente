@@ -11275,5 +11275,21 @@ window.aprovInternaCopiarLink = function(){
 })();
 </script>
 
+<style id="mobile-fit-cal-ia">
+/* Mobile: calendário de demandas (admin/cliente) rola na horizontal e IA do dashboard quebra texto */
+.dash-ai-grid>*,.dash-ai-analysis,.dash-ai-card,.dash-ai-head>*{min-width:0}
+.dash-ai-analysis,.dash-ai-summary,.dash-ai-list li,.dash-ai-history-item,.dash-ai-modal-meta span{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:900px){
+  .dash-ai-grid{grid-template-columns:minmax(0,1fr)!important}
+  .dash-ai-history-list{grid-template-columns:minmax(0,1fr)!important}
+  .dash-ai-card table,.dash-ai-analysis table,.dash-ai-analysis pre{display:block;max-width:100%;overflow-x:auto}
+  .dash-ai-analysis img,.dash-ai-analysis svg{max-width:100%;height:auto}
+}
+@media(max-width:760px){
+  #a-dem-cal-view>.card,#c-dem-cal-view>.card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #a-dem-cal-view .cal-header,#a-dem-cal-view .cal-grid,#c-dem-cal-view .cal-header,#c-dem-cal-view .cal-grid{min-width:640px;grid-template-columns:repeat(7,minmax(0,1fr))}
+  #a-dem-cal-view .cal-event,#c-dem-cal-view .cal-event{font-size:10px}
+}
+</style>
 </body>
 </html>
