@@ -916,6 +916,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
 <div class="ani" onclick="aNav('a-alertas',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>Alertas</span></div>
 <div class="ani" onclick="aNav('a-upload',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload</span></div>
 <div class="ani" id="retroNavItem" onclick="aNav('a-retro',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Retrospectiva</span></div>
+<div class="ani" id="calConteudoNavItem" onclick="aNav('a-calconteudo',this)"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Calendário de conteúdos</span></div>
 </nav>
 <div style="padding:14px 18px;border-top:1px solid var(--border)">
 <div style="font-size:12px;color:var(--muted)" id="sbRoleLabel">Admin</div>
@@ -989,6 +990,7 @@ body.theme-light .float-msg{background:#fff;border-color:#e5d9c8}.body.theme-lig
 </div>
 <div class="asec" id="a-servicos"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Serviços de clientes de outros serviços</div><button onclick="openServicoModal()" class="btn-add">+ Novo Serviço</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fSvcCliente" onchange="renderAServicos()"><option value="">Todos os clientes ativos</option></select></div><div id="a-servicos-list"></div></div>
 <div class="asec" id="a-retro"></div>
+<div class="asec" id="a-calconteudo"></div>
 <div class="asec" id="a-demands"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:14px;color:var(--muted)">Demandas — kanban com drag & drop, ou visualização em calendário</div><button onclick="openADemandModal()" class="btn-add">+ Nova Demanda</button></div><div class="filter-bar"><label>Cliente:</label><select class="filter-sel" id="fDemCliente" onchange="renderADemands()"><option value="">Todos</option></select><label style="margin-left:8px">De:</label><input type="date" class="filter-sel" id="fDemFrom" onchange="renderADemands()" style="min-width:150px"/><label>Até:</label><input type="date" class="filter-sel" id="fDemTo" onchange="renderADemands()" style="min-width:150px"/><button onclick="document.getElementById('fDemFrom').value='';document.getElementById('fDemTo').value='';renderADemands()" class="btn-cancel" style="padding:6px 10px">Limpar</button></div>
 <div id="avisosMount"></div>
 <div id="teamChatDemandMount"></div>
@@ -5207,6 +5209,10 @@ window.addEventListener('DOMContentLoaded', async ()=>{
   if (_uParams.get('page') === 'aprovacao') {
     applyApprovalTheme();
     await iniciarPaginaAprovacao(_uParams.get('token'));
+    return;
+  }
+  if (_uParams.get('page') === 'calendario') {
+    await calIniciarPublica(_uParams.get('tk'));
     return;
   }
   if (_uParams.get('page') === 'retrospectiva') {
@@ -11094,6 +11100,178 @@ window.aprovInternaCopiarLink = function(){
   if(typeof oANav==='function'&&!window.__retroANav){window.__retroANav=true;window.aNav=function(id){const r=oANav.apply(this,arguments);if(id==='a-retro')retroAdminRender();return r;};}
   const oTeam=window.applyTeamAccessUI;
   if(typeof oTeam==='function'&&!window.__retroTeam){window.__retroTeam=true;window.applyTeamAccessUI=function(){const r=oTeam.apply(this,arguments);const n=document.getElementById('retroNavItem');if(n&&typeof isTeamUser==='function'&&isTeamUser())n.style.display='none';return r;};}
+})();
+
+/* ═══════════════════════════════════════════════════════════════
+   CALENDÁRIO DE CONTEÚDOS POR CLIENTE — ferramenta nova e isolada
+   Admin cadastra (data, formato, título, campanha) → link secreto
+   por cliente, só leitura, sem login. Não toca aprovação nem Meta.
+   ═══════════════════════════════════════════════════════════════ */
+(function(){
+  const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const $=id=>document.getElementById(id);
+  const FORM=['Feed','Story','Reels','Carrossel','Outro'];
+  const ICON={Feed:'📸',Story:'📱',Reels:'🎬',Carrossel:'🎠',Outro:'📎'};
+  const COR={Feed:'#e8541a',Story:'#8e44ad',Reels:'#2980b9',Carrossel:'#16a085',Outro:'#7f8c8d'};
+  const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const DSEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const br=d=>{const p=String(d).split('-');return p.length===3?p[2]+'/'+p[1]:d;};
+  const brFull=d=>{const p=String(d).split('-');if(p.length!==3)return d;const dt=new Date(+p[0],+p[1]-1,+p[2]);return DSEM[dt.getDay()]+', '+p[2]+'/'+p[1];};
+  const linkDe=tk=>window.location.origin+'/calendario-conteudos.html?tk='+tk;
+  const C={cli:null,itens:[],token:'',edit:''};
+
+  /* ── ADMIN ── */
+  window.calAdminRender=function(){
+    const host=$('a-calconteudo'); if(!host)return;
+    const cls=(typeof clientesAtivos==='function'?clientesAtivos():(DB.clients||[])).slice().sort((a,b)=>String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR'));
+    const cur=C.cli?String(C.cli.id):'';
+    host.innerHTML=`<div style="font-size:14px;color:var(--muted);margin-bottom:14px">Cadastre os conteúdos previstos de cada cliente. Ele recebe um link secreto, sem login, e vê só data, formato, título e campanha.</div>
+    <div class="card" style="padding:18px;margin-bottom:14px"><label style="font-size:12px;font-weight:700;color:var(--muted)">Cliente</label>
+      <select id="calCli" onchange="calEscolherCliente(this.value)" style="width:100%;margin-top:6px"><option value="">Selecione…</option>${cls.map(c=>`<option value="${esc(c.id)}"${String(c.id)===cur?' selected':''}>${esc(c.nome)}</option>`).join('')}</select></div>
+    <div id="calCorpo"></div>`;
+    if(C.cli) calCorpo();
+  };
+  window.calEscolherCliente=async function(id){
+    C.edit=''; C.itens=[]; C.token='';
+    if(!id){C.cli=null;$('calCorpo').innerHTML='';return;}
+    C.cli=(DB.clients||[]).find(c=>String(c.id)===String(id))||null;
+    if(!C.cli)return;
+    $('calCorpo').innerHTML='<div style="color:var(--muted);font-size:13px">Carregando…</div>';
+    try{
+      const r=await sheetsGet({action:'loadCalAdmin',clienteId:String(C.cli.id)});
+      if(!r.ok){$('calCorpo').innerHTML='<div style="color:var(--red)">'+esc(r.msg||'Erro ao carregar')+'</div>';return;}
+      C.itens=r.itens||[]; C.token=r.token||'';
+      calCorpo();
+    }catch(e){$('calCorpo').innerHTML='<div style="color:var(--red)">Erro: '+esc(e.message)+'</div>';}
+  };
+  function campanhasDe(){
+    const nome=C.cli?C.cli.nome:'';
+    const s=new Set((DB.campanhas||[]).filter(c=>c.cliente===nome).map(c=>c.nome).filter(Boolean));
+    C.itens.forEach(i=>{if(i.campanha)s.add(i.campanha);});
+    return [...s];
+  }
+  function calCorpo(){
+    const it=C.itens.find(x=>x.id===C.edit)||{};
+    const hoje=new Date().toISOString().slice(0,10);
+    const linkBox=C.token
+      ?`<input readonly value="${esc(linkDe(C.token))}" style="width:100%;font-size:12px;font-family:monospace;margin-bottom:10px" onclick="this.select()">
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-save" onclick="calCopiarLink()">Copiar link</button><button class="btn-cancel" onclick="calAbrirLink()">Abrir</button><button class="btn-cancel" onclick="calGerarLink(true)">Gerar novo link</button></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Gerar um novo link faz o antigo parar de funcionar.</div>`
+      :`<div style="font-size:13px;color:var(--muted);margin-bottom:10px">Este cliente ainda não tem link.</div><button class="btn-save" onclick="calGerarLink(false)">Gerar link do cliente</button>`;
+    const linhas=C.itens.length?C.itens.map(x=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border);flex-wrap:wrap">
+        <div style="min-width:48px;font-weight:800">${esc(br(x.data))}</div>
+        <span style="background:${COR[x.formato]||'#7f8c8d'};color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800">${ICON[x.formato]||''} ${esc(x.formato)}</span>
+        <div style="flex:1;min-width:140px"><div style="font-weight:700;font-size:14px">${esc(x.titulo)}</div>${x.campanha?`<div style="font-size:12px;color:var(--muted)">Campanha: ${esc(x.campanha)}</div>`:''}</div>
+        <button class="btn-cancel" style="padding:6px 10px" onclick="calEditar('${esc(x.id)}')">Editar</button>
+        <button class="btn-cancel" style="padding:6px 10px" onclick="calExcluir('${esc(x.id)}')">Excluir</button></div>`).join(''):'<div style="font-size:13px;color:var(--muted)">Nenhum conteúdo cadastrado ainda.</div>';
+    $('calCorpo').innerHTML=`
+    <div class="card" style="padding:18px;margin-bottom:14px"><h3 style="margin:0 0 12px;font-size:15px">Link do cliente</h3>${linkBox}</div>
+    <div class="card" style="padding:18px;margin-bottom:14px"><h3 style="margin:0 0 12px;font-size:15px">${C.edit?'Editar conteúdo':'Novo conteúdo'}</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div><label style="font-size:12px;font-weight:700;color:var(--muted)">Data</label><input type="date" id="calData" value="${esc(it.data||hoje)}" style="width:100%"></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--muted)">Formato</label><select id="calFormato" style="width:100%">${FORM.map(f=>`<option${f===it.formato?' selected':''}>${f}</option>`).join('')}</select></div>
+      </div>
+      <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-top:10px">Título</label><input id="calTitulo" maxlength="140" value="${esc(it.titulo||'')}" style="width:100%" placeholder="Ex.: Dicas para cuidar da visão">
+      <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-top:10px">Campanha (opcional)</label><input id="calCampanha" list="calCampList" maxlength="80" value="${esc(it.campanha||'')}" style="width:100%" placeholder="Escolha ou digite"><datalist id="calCampList">${campanhasDe().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+      ${C.edit?'':`<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px"><input type="checkbox" id="calComoDemanda"> Também cadastrar como demanda (abre o formulário de demanda)</label>`}
+      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn-save" onclick="calSalvar()">${C.edit?'Salvar alterações':'Adicionar ao calendário'}</button>${C.edit?'<button class="btn-cancel" onclick="calCancelar()">Cancelar</button>':''}</div></div>
+    <div class="card" style="padding:18px"><h3 style="margin:0 0 6px;font-size:15px">Conteúdos cadastrados (${C.itens.length})</h3>${linhas}</div>`;
+  }
+  window.calEditar=function(id){C.edit=id;calCorpo();window.scrollTo({top:0,behavior:'smooth'});};
+  window.calCancelar=function(){C.edit='';calCorpo();};
+  window.calSalvar=async function(){
+    if(!C.cli)return;
+    const p={action:'calSalvarItem',id:C.edit||'',clienteId:String(C.cli.id),cliente:C.cli.nome,data:$('calData').value,formato:$('calFormato').value,titulo:$('calTitulo').value.trim(),campanha:$('calCampanha').value.trim()};
+    if(!p.data){showToast('⚠️ Informe a data.','var(--red)');return;}
+    if(!p.titulo){showToast('⚠️ Informe o título.','var(--red)');return;}
+    const comoDem=!!($('calComoDemanda')&&$('calComoDemanda').checked);
+    try{
+      const r=await sheetsPost(p);
+      if(!r||!r.ok){showToast('❌ '+((r&&r.msg)||'Erro ao salvar'),'var(--red)');return;}
+      showToast('✅ Conteúdo salvo!');
+      C.edit='';
+      await calEscolherCliente(String(C.cli.id));
+      if(comoDem&&typeof openADemandModal==='function'){
+        openADemandModal();
+        const s=$('aDemCliente'); if(s){s.value=C.cli.nome; s.dispatchEvent(new Event('change'));}
+        $('aDemTit').value=p.titulo; $('aDemPra').value=p.data;
+        $('aDemDesc').value='Formato: '+p.formato+(p.campanha?'\nCampanha: '+p.campanha:'')+'\nPrevisto no calendário de conteúdos.';
+      }
+    }catch(e){showToast('❌ '+e.message,'var(--red)');}
+  };
+  window.calExcluir=async function(id){
+    if(!confirm('Excluir este conteúdo do calendário?'))return;
+    try{const r=await sheetsPost({action:'calExcluirItem',id});if(!r||!r.ok){showToast('❌ '+((r&&r.msg)||'Erro'),'var(--red)');return;}showToast('Conteúdo excluído.');await calEscolherCliente(String(C.cli.id));}catch(e){showToast('❌ '+e.message,'var(--red)');}
+  };
+  window.calGerarLink=async function(renovar){
+    if(!C.cli)return;
+    if(renovar&&!confirm('Gerar um novo link? O link atual deixará de funcionar.'))return;
+    try{const r=await sheetsPost({action:'calGerarLink',clienteId:String(C.cli.id),cliente:C.cli.nome,renovar:!!renovar});if(!r||!r.ok){showToast('❌ '+((r&&r.msg)||'Erro'),'var(--red)');return;}C.token=r.token;calCorpo();showToast('✅ Link pronto!');}catch(e){showToast('❌ '+e.message,'var(--red)');}
+  };
+  window.calCopiarLink=function(){try{navigator.clipboard.writeText(linkDe(C.token));showToast('✅ Link copiado!');}catch(e){prompt('Copie o link:',linkDe(C.token));}};
+  window.calAbrirLink=function(){window.open(linkDe(C.token),'_blank');};
+
+  /* ── PÁGINA PÚBLICA (link secreto, só leitura) ── */
+  window.calIniciarPublica=async function(tk){
+    const login=$('loginScreen'); if(login) login.style.display='none';
+    document.body.style.background='#faf6f2';
+    const raiz=document.createElement('div'); raiz.id='calPub';
+    raiz.style.cssText='position:fixed;inset:0;z-index:100050;background:#faf6f2;overflow:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#2a2018';
+    document.body.appendChild(raiz);
+    const msg=t=>{raiz.innerHTML='<div style="min-height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-weight:800">'+t+'</div>';};
+    msg('Carregando seu calendário…');
+    let r=null,last='';
+    for(let t=0;t<2&&!r;t++){try{r=await sheetsGet({action:'loadCalPublica',tk:tk||''});}catch(e){last=String((e&&e.message)||e);await new Promise(z=>setTimeout(z,1200));}}
+    if(!r){msg('Não foi possível carregar. Tente novamente.<div style="font-size:12px;font-weight:600;opacity:.6;margin-top:12px">'+esc(last.slice(0,120))+'</div>');return;}
+    if(!r.ok){msg(esc(r.msg||'Este calendário não está disponível.'));return;}
+    document.title='Calendário de conteúdos · '+r.cliente;
+    const itens=r.itens||[];
+    const hoje=new Date(); const hojeS=hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0')+'-'+String(hoje.getDate()).padStart(2,'0');
+    let ano=hoje.getFullYear(), mes=hoje.getMonth(), sel='';
+    const porDia={}; itens.forEach(i=>{(porDia[i.data]=porDia[i.data]||[]).push(i);});
+    const chip=i=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid #eadfd5"><span style="flex:none;background:${COR[i.formato]||'#7f8c8d'};color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800">${ICON[i.formato]||''} ${esc(i.formato)}</span><div><div style="font-weight:700;font-size:15px;line-height:1.3">${esc(i.titulo)}</div>${i.campanha?`<div style="font-size:12px;color:#8a7767;margin-top:2px">Campanha: ${esc(i.campanha)}</div>`:''}</div></div>`;
+    function draw(){
+      const prim=new Date(ano,mes,1), dias=new Date(ano,mes+1,0).getDate(), ini=prim.getDay();
+      let cel=''; for(let k=0;k<ini;k++)cel+='<div></div>';
+      for(let d=1;d<=dias;d++){
+        const ds=ano+'-'+String(mes+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'); const lst=porDia[ds]||[];
+        const isHoje=ds===hojeS, isSel=ds===sel;
+        cel+=`<div data-d="${ds}" style="aspect-ratio:1/1.05;border-radius:10px;padding:4px 2px;text-align:center;cursor:${lst.length?'pointer':'default'};background:${isSel?'#e8541a':(isHoje?'#ffe9dc':'#fff')};color:${isSel?'#fff':'#2a2018'};border:1px solid ${isHoje?'#e8541a':'#eadfd5'};font-size:13px;font-weight:700"><div>${d}</div><div style="display:flex;gap:2px;justify-content:center;flex-wrap:wrap;margin-top:3px">${lst.slice(0,4).map(i=>`<span style="width:7px;height:7px;border-radius:50%;background:${isSel?'#fff':(COR[i.formato]||'#7f8c8d')}"></span>`).join('')}</div></div>`;
+      }
+      const prefixo=ano+'-'+String(mes+1).padStart(2,'0');
+      const doMes=Object.keys(porDia).filter(k=>k.startsWith(prefixo)).sort();
+      const prox=Object.keys(porDia).filter(k=>k>=hojeS).sort().slice(0,12);
+      const lista=(sel?[sel]:doMes);
+      const blocos=lista.length?lista.map(k=>`<div style="margin-top:14px"><div style="font-weight:800;font-size:13px;color:#e8541a">${esc(brFull(k))}</div>${(porDia[k]||[]).map(chip).join('')}</div>`).join(''):'<div style="color:#8a7767;font-size:14px;margin-top:14px">Nenhum conteúdo previsto neste mês.</div>';
+      const blocosProx=prox.length?prox.map(k=>`<div style="margin-top:14px"><div style="font-weight:800;font-size:13px;color:#e8541a">${esc(brFull(k))}</div>${(porDia[k]||[]).map(chip).join('')}</div>`).join(''):'<div style="color:#8a7767;font-size:14px;margin-top:14px">Nenhum conteúdo previsto por enquanto.</div>';
+      raiz.innerHTML=`<div style="max-width:560px;margin:0 auto;padding:22px 16px 40px">
+        <div style="font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#e8541a">Calendário de conteúdos</div>
+        <div style="font-size:26px;font-weight:900;line-height:1.15;margin:6px 0 4px">${esc(r.cliente)}</div>
+        <div style="font-size:13px;color:#8a7767;margin-bottom:18px">O que está previsto para publicar. Toque em um dia marcado para ver.</div>
+        <div style="background:#fff;border:1px solid #eadfd5;border-radius:16px;padding:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><button id="calPrev" style="border:0;background:#faf0e8;border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer">‹</button><div style="font-weight:900;font-size:16px">${MES[mes]} ${ano}</div><button id="calNext" style="border:0;background:#faf0e8;border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer">›</button></div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;font-weight:800;color:#8a7767;margin-bottom:4px">${DSEM.map(d=>`<div>${d}</div>`).join('')}</div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">${cel}</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:#8a7767">${FORM.map(f=>`<span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${COR[f]};margin-right:4px"></span>${f}</span>`).join('')}</div>
+        </div>
+        <div style="margin-top:22px"><div style="font-size:16px;font-weight:900">${sel?'Dia selecionado':'Neste mês'}</div>${sel?'<button id="calLimpa" style="border:0;background:none;color:#e8541a;font-weight:800;font-size:13px;padding:4px 0;cursor:pointer">Ver o mês todo</button>':''}${blocos}</div>
+        <div style="margin-top:26px"><div style="font-size:16px;font-weight:900">Próximos conteúdos</div>${blocosProx}</div>
+        <div style="text-align:center;font-size:12px;color:#b3a193;margin-top:30px">Agência Ângelo</div></div>`;
+      raiz.querySelector('#calPrev').onclick=()=>{mes--;if(mes<0){mes=11;ano--;}sel='';draw();};
+      raiz.querySelector('#calNext').onclick=()=>{mes++;if(mes>11){mes=0;ano++;}sel='';draw();};
+      const lp=raiz.querySelector('#calLimpa'); if(lp)lp.onclick=()=>{sel='';draw();};
+      raiz.querySelectorAll('[data-d]').forEach(el=>{el.onclick=()=>{const k=el.getAttribute('data-d');if(!porDia[k])return;sel=(sel===k?'':k);draw();};});
+    }
+    draw();
+  };
+
+  /* ── ligação com a navegação do admin ── */
+  if(window.aTitles) window.aTitles['a-calconteudo']='Calendário de conteúdos';
+  try{aTitles['a-calconteudo']='Calendário de conteúdos';}catch(e){}
+  const oANav=window.aNav;
+  if(typeof oANav==='function'&&!window.__calConteudoANav){window.__calConteudoANav=true;window.aNav=function(id){const r=oANav.apply(this,arguments);if(id==='a-calconteudo')calAdminRender();return r;};}
+  const oTeam=window.applyTeamAccessUI;
+  if(typeof oTeam==='function'&&!window.__calConteudoTeam){window.__calConteudoTeam=true;window.applyTeamAccessUI=function(){const r=oTeam.apply(this,arguments);const n=document.getElementById('calConteudoNavItem');if(n&&typeof isTeamUser==='function'&&isTeamUser())n.style.display='none';return r;};}
 })();
 </script>
 
