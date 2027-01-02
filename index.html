@@ -11404,5 +11404,110 @@ window.aprovInternaCopiarLink = function(){
 })();
 </script>
 <!-- ═══ FIM AJUSTES 02/01/2027 ═══ -->
+<!-- ═══ VISUAL NOVO 02/01/2027 (estilo app de banco): só aparência, sem mudar regras nem dados.
+     Vale quando o corpo da página tem a classe "novo-visual". Para desfazer, remova deste comentário até o "FIM VISUAL NOVO 02/01/2027". ═══ -->
+<style id="visual-novo-2027">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+body.novo-visual.theme-light{--bg:#f4f2ef;--sidebar:#ffffff;--card:#ffffff;--card2:#f7f5f2;--border:#ece8e3;--text:#1e1c2a;--muted:#5f5c6b;--orange:#cf4a10;--orange2:#e8591a;--nv-band:#cf4a10;--nv-chip:#fdede4;--nv-shadow:0 1px 2px rgba(30,28,42,.04),0 8px 24px rgba(30,28,42,.06)}
+body.novo-visual{--nv-band:#c9440f}
+body.novo-visual,body.novo-visual #aprovacaoPage{font-family:Inter,'Segoe UI',system-ui,sans-serif!important}
+body.novo-visual button,body.novo-visual input,body.novo-visual select,body.novo-visual textarea{font-family:inherit}
+/* Fundo liso, sem degradês */
+body.novo-visual.theme-light,body.novo-visual.theme-light .content,body.novo-visual.theme-light .admin-content,body.novo-visual.theme-light .main,body.novo-visual.theme-light .admin-main{background:var(--bg)!important}
+/* Menu lateral branco, item ativo em destaque laranja */
+body.novo-visual.theme-light .sidebar,body.novo-visual.theme-light .admin-sidebar{background:#fff!important;border-right:1px solid var(--border)!important}
+body.novo-visual .admin-logo{border-bottom-color:var(--border)}
+body.novo-visual .ani,body.novo-visual .ni,body.novo-visual .admin-nav .menu-mais{border-radius:14px;padding-top:12px;padding-bottom:12px;font-size:14px}
+body.novo-visual .ani.active,body.novo-visual .ni.active{background:var(--nv-chip)!important;box-shadow:none!important;border-left:0!important;color:var(--orange)!important;font-weight:700}
+body.novo-visual .ani.active svg,body.novo-visual .ni.active svg{stroke:var(--orange)!important}
+/* Faixa laranja no topo, título em branco */
+body.novo-visual .topbar,body.novo-visual .admin-topbar{background:var(--nv-band)!important;border:0!important;box-shadow:none!important;color:#fff}
+body.novo-visual .topbar .page-title,body.novo-visual .admin-topbar .page-title{color:#fff!important;font-weight:800;letter-spacing:-.3px}
+body.novo-visual .topbar .notif,body.novo-visual .admin-topbar .notif,body.novo-visual .topbar .theme-toggle-btn,body.novo-visual .admin-topbar .theme-toggle-btn,body.novo-visual .topbar .uchip,body.novo-visual .admin-topbar .uchip,body.novo-visual .topbar .mobile-menu-btn,body.novo-visual .admin-topbar .mobile-menu-btn{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}
+body.novo-visual .topbar .notif svg,body.novo-visual .admin-topbar .notif svg,body.novo-visual .topbar .theme-toggle-btn svg,body.novo-visual .admin-topbar .theme-toggle-btn svg{stroke:#fff!important}
+body.novo-visual .topbar .tbr,body.novo-visual .admin-topbar .tbr{color:#fff}
+body.novo-visual .admin-topbar .tbr>div:last-child:not(.notif){background:#fff!important;border-color:#fff!important;color:var(--orange)!important}
+/* No painel, a faixa continua atrás dos primeiros cartões */
+body.novo-visual .admin-content:has(#a-dash.active){background:linear-gradient(var(--nv-band) 0,var(--nv-band) 96px,var(--bg) 96px)!important}
+/* Cartões arredondados, com sombra leve */
+body.novo-visual .card,body.novo-visual .kcard,body.novo-visual .crm-card,body.novo-visual .crm-chart-wrap,body.novo-visual .dashboard-filter-card,body.novo-visual .service-card,body.novo-visual .meeting-card,body.novo-visual .history-item,body.novo-visual .history-card,body.novo-visual .client-form,body.novo-visual .modal-card{background:var(--card)!important;border:1px solid var(--border)!important;border-radius:22px!important;box-shadow:var(--nv-shadow)!important}
+body.novo-visual .dash-ai-card{border-radius:24px!important;box-shadow:var(--nv-shadow)!important}
+body.novo-visual .kcard{padding:20px}
+body.novo-visual .kv{font-weight:800;letter-spacing:-.5px}
+body.novo-visual .kl{letter-spacing:.4px}
+body.novo-visual .kico{border-radius:14px}
+body.novo-visual .ct{font-size:15px}
+body.novo-visual .tbl-wrap{border-radius:18px}
+/* Botões */
+body.novo-visual .btn-add,body.novo-visual .btn-primary,body.novo-visual .btn-orange,body.novo-visual .detail-action-btn.primary{background:var(--orange)!important;border-radius:14px!important;font-weight:700}
+body.novo-visual .btn-add{padding:11px 18px;font-size:13px}
+body.novo-visual .btn-edit{border-radius:12px;padding:7px 13px}
+body.novo-visual .tabs{border-radius:999px;padding:5px;background:var(--card);border:1px solid var(--border)}
+body.novo-visual .tab{border-radius:999px;padding:8px 15px}
+body.novo-visual .tab.active{background:var(--orange)!important;color:#fff!important}
+/* Campos e janelas */
+body.novo-visual.theme-light input,body.novo-visual.theme-light select,body.novo-visual.theme-light textarea{background:#fff;border-color:#dcd7d0}
+body.novo-visual input,body.novo-visual select,body.novo-visual textarea{border-radius:12px}
+body.novo-visual .modal{border-radius:24px}
+body.novo-visual .detail-panel{border-radius:24px 0 0 24px}
+body.novo-visual .kanban-card{border-radius:16px}
+/* Página de aprovação do cliente */
+body.novo-visual.theme-light #aprovacaoPage{background:var(--bg)!important}
+body.novo-visual #aprovacaoPage>div:first-child{background:#fff!important;border-bottom:1px solid var(--border)!important;backdrop-filter:none!important}
+body.novo-visual #aprovInfoBlock,body.novo-visual #aprovLegendaBlock,body.novo-visual #aprovBaixados,body.novo-visual #aprovConfComent{border-radius:20px!important;box-shadow:var(--nv-shadow)}
+body.novo-visual .approval-app-card,body.novo-visual .approval-item-card,body.novo-visual .approval-progress-shell,body.novo-visual .approval-send-card{border-radius:22px!important;box-shadow:var(--nv-shadow)!important}
+body.novo-visual #aprovBarAcoes,body.novo-visual #aprovBarForm{background:#fff!important;border-top:1px solid var(--border)!important}
+body.novo-visual.theme-dark #aprovBarAcoes,body.novo-visual.theme-dark #aprovBarForm,body.novo-visual.theme-dark #aprovacaoPage>div:first-child{background:var(--sidebar)!important}
+body.novo-visual #aprovBarForm button,body.novo-visual #aprovComentario{border-radius:14px!important}
+body.novo-visual .approval-progress-fill{background:var(--orange)!important}
+/* Celular: menu de baixo no admin */
+#nvBottomNav{display:none}
+@media(max-width:768px){
+  body.novo-visual #adminApp.show #nvBottomNav{display:grid}
+  body.novo-visual.role-equipe #nvBottomNav,body.novo-visual.mobile-menu-open #nvBottomNav{display:none!important}
+  #nvBottomNav{position:fixed;left:0;right:0;bottom:0;z-index:900;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--border);padding:6px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(30,28,42,.06)}
+  #nvBottomNav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:48px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer}
+  #nvBottomNav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  #nvBottomNav button.on{color:var(--orange)}
+  body.novo-visual #adminApp.show .admin-content{padding-bottom:96px!important}
+  body.novo-visual:has(#adminApp.show) #floatingTeamChat{bottom:86px}
+  body.novo-visual .admin-content:has(#a-dash.active){background:linear-gradient(var(--nv-band) 0,var(--nv-band) 72px,var(--bg) 72px)!important}
+}
+</style>
+<script id="visual-novo-2027-js">
+(function(){
+  /* A página de aprovação também ganha o visual novo (antes só o portal logado) */
+  const oAprov=window.applyApprovalTheme;
+  if(typeof oAprov==='function') window.applyApprovalTheme=function(){ const r=oAprov.apply(this,arguments); try{ aplicarVisualNovo(); }catch(e){} return r; };
+
+  /* Menu de baixo no celular (admin): só chama as mesmas abas do menu lateral */
+  const app=document.getElementById('adminApp'); if(!app) return;
+  const ic={
+    'a-demands':'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
+    'a-dash':'<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>',
+    'a-clients':'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>',
+    'a-meta':'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+    'mais':'<path d="M4 6h16M4 12h16M4 18h16"/>'
+  };
+  const itens=[['a-demands','Demandas'],['a-dash','Dashboard'],['a-clients','Clientes'],['a-meta','Publicações'],['mais','Mais']];
+  const nav=document.createElement('nav'); nav.id='nvBottomNav'; nav.setAttribute('aria-label','Menu principal');
+  nav.innerHTML=itens.map(([id,t])=>`<button type="button" data-nv="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[id]}</svg>${t}</button>`).join('');
+  app.appendChild(nav);
+  const marcar=id=>nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.nv===id));
+  marcar('a-dash');
+  nav.addEventListener('click',ev=>{
+    const b=ev.target.closest('button'); if(!b) return; const id=b.dataset.nv;
+    if(id==='mais'){
+      const an=document.querySelector('.admin-nav'); if(an){ an.classList.add('mais-aberto'); const bm=an.querySelector('.menu-mais'); if(bm) bm.setAttribute('aria-expanded','true'); }
+      if(typeof toggleMobileMenu==='function') toggleMobileMenu('admin');
+      return;
+    }
+    if(typeof aGoTo==='function') aGoTo(id);
+  });
+  const oNav=window.aNav;
+  if(typeof oNav==='function') window.aNav=function(id){ const r=oNav.apply(this,arguments); try{ marcar(['a-demands','a-dash','a-clients','a-meta'].includes(id)?id:'mais'); }catch(e){} return r; };
+})();
+</script>
+<!-- ═══ FIM VISUAL NOVO 02/01/2027 ═══ -->
 </body>
 </html>
