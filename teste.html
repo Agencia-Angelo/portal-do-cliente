@@ -11462,6 +11462,54 @@ body.novo-visual #aprovBarAcoes,body.novo-visual #aprovBarForm{background:#fff!i
 body.novo-visual.theme-dark #aprovBarAcoes,body.novo-visual.theme-dark #aprovBarForm,body.novo-visual.theme-dark #aprovacaoPage>div:first-child{background:var(--sidebar)!important}
 body.novo-visual #aprovBarForm button,body.novo-visual #aprovComentario{border-radius:14px!important}
 body.novo-visual .approval-progress-fill{background:var(--orange)!important}
+/* Ajustes de 02/01, depois do teste no celular */
+/* Upload: a aba fica fora da área de conteúdo no código, o que abria um vazio em cima */
+body.novo-visual .admin-content:not(:has(.asec.active)){flex:0 0 auto!important;padding-top:0!important;padding-bottom:0!important}
+body.novo-visual .admin-main>.asec.active{padding:26px 30px}
+/* Campos sem espaçamento (Calendário de conteúdos, Retrospectiva) */
+body.novo-visual :is(#a-calconteudo,#a-retro) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){padding:10px 12px!important;min-height:44px;border:1px solid var(--border)!important;border-radius:12px!important;background:var(--card)!important;color:var(--text);width:100%;max-width:100%;box-sizing:border-box;font-size:15px}
+body.novo-visual.theme-light :is(#a-calconteudo,#a-retro) :is(input,select,textarea){border-color:#dcd7d0!important}
+body.novo-visual :is(input,select,textarea):focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+/* Números grandes que saíam do cartão */
+body.novo-visual .crm-card{min-width:0;overflow:hidden}
+body.novo-visual .crm-card .value{font-size:clamp(20px,2.2vw,28px)!important;overflow-wrap:anywhere}
+body.novo-visual .kcard{min-width:0}
+/* Análise IA: título e período sem espremer */
+body.novo-visual .dash-ai-analysis h4{flex-wrap:wrap;align-items:flex-start}
+body.novo-visual .dash-ai-pill{white-space:normal;max-width:100%}
+/* Publicações Meta: cartões sem sobrepor */
+body.novo-visual .meta-module-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))!important}
+body.novo-visual .meta-connection-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))!important}
+body.novo-visual .meta-connection-card{overflow:hidden}
+body.novo-visual .meta-connection-title{flex-wrap:wrap}
+body.novo-visual .meta-post-item{grid-template-columns:auto 1fr auto!important;row-gap:8px}
+body.novo-visual .meta-post-item>div:first-child{grid-column:1/-1}
+body.novo-visual .meta-post-item strong,body.novo-visual .meta-post-item small{display:block}
+body.novo-visual .meta-post-item strong{font-size:13px;margin-bottom:2px}
+/* Clientes: nome em destaque */
+body.novo-visual #clientTable td strong{font-size:15px;font-weight:800}
+@media(max-width:768px){
+  body.novo-visual .admin-main>.asec.active{padding:16px 14px 100px}
+  body.novo-visual .admin-sidebar:not(.mobile-open),body.novo-visual .sidebar:not(.mobile-open){box-shadow:none!important}
+  body.novo-visual .kpi-grid,body.novo-visual #a-dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  body.novo-visual .kcard{padding:16px!important}
+  body.novo-visual .kl{font-size:10px;letter-spacing:.3px;line-height:1.3}
+  body.novo-visual .kv{font-size:28px}
+  body.novo-visual .crm-card .value{font-size:24px!important}
+  body.novo-visual #a-clients .card:has(#clientTable){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+  body.novo-visual #a-clients .tbl-wrap{border:0!important}
+  body.novo-visual #clientTable tr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;background:var(--card);border:1px solid var(--border)!important;border-radius:20px;padding:16px!important;margin-bottom:12px;box-shadow:var(--nv-shadow)}
+  body.novo-visual #clientTable td{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:4px!important;padding:0!important;text-align:left!important;font-size:14px;min-width:0}
+  body.novo-visual #clientTable td:before{min-width:0!important;font-size:10px!important;letter-spacing:.5px}
+  body.novo-visual #clientTable td:nth-child(1){display:none!important}
+  body.novo-visual #clientTable td:nth-child(2){grid-column:1/-1;padding-bottom:14px!important;border-bottom:1px solid var(--border)!important}
+  body.novo-visual #clientTable td:nth-child(2):before,body.novo-visual #clientTable td:nth-child(8):before{display:none}
+  body.novo-visual #clientTable td:nth-child(2)>div{width:100%;flex-direction:row-reverse;justify-content:space-between}
+  body.novo-visual #clientTable td:nth-child(2) strong{display:block;font-size:18px;margin-bottom:3px}
+  body.novo-visual #clientTable td:nth-child(2) strong+div{font-size:12px!important;line-height:1.4}
+  body.novo-visual #clientTable td:nth-child(8){grid-column:1/-1}
+  body.novo-visual #clientTable td:nth-child(8) .btn-edit{width:100%;padding:12px;font-size:14px;font-weight:700}
+}
 /* Celular: menu de baixo no admin */
 #nvBottomNav{display:none}
 @media(max-width:768px){
