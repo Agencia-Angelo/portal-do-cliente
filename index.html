@@ -11375,12 +11375,16 @@ window.aprovInternaCopiarLink = function(){
     gravar(todos);
     const tudoAprovado=String(aprov.status||'').toLowerCase()==='aprovado';
     const lista=Object.keys(reg.itens).filter(n=>!pendentes[n]&&!_aprovItensOcultosLocal[n]&&reg.itens[n].arqs.length&&(reg.dec[n]==='aprovado'||(tudoAprovado&&!reg.dec[n])));
-    if(!lista.length) return;
+    /* Respondidos que este aparelho não conhece: foram analisados em outro lugar */
+    const conhecidos=new Set([...lista,...Object.keys(reg.dec).filter(n=>!pendentes[n])]).size;
+    const emOutroLugar=Number(aprov.respondidos||0)>conhecidos&&!(Number(aprov.totalItens)===1&&String(aprov.status||'').toLowerCase()==='alteracao');
+    if(!lista.length&&!emOutroLugar) return;
+    const aviso=emOutroLugar?`<div id="aprovAvisoAparelho" style="font-size:13px;line-height:1.6;color:var(--muted);${lista.length?'border-top:1px solid var(--border);padding-top:12px':''}"><strong style="color:var(--text)">Quer baixar um material já aprovado?</strong><br>Abra este link no mesmo aparelho e navegador em que ele foi aprovado. Se o botão de baixar não aparecer, peça o arquivo à Agência Ângelo.</div>`:'';
     const box=document.createElement('div'); box.id='aprovBaixados';
-    box.innerHTML='<div style="font-size:15px;font-weight:900;margin-bottom:10px">Materiais aprovados</div>'+lista.map(n=>{
+    box.innerHTML=(lista.length?'<div style="font-size:15px;font-weight:900;margin-bottom:10px">Materiais aprovados</div>':'')+lista.map(n=>{
       const it=reg.itens[n], princ=it.arqs.filter(a=>!a.capa), t=(princ[0]||{}).thumbUrl;
       return `<div class="ab-item">${t?`<img src="${esc(t)}" alt="" onerror="this.remove()">`:''}<div style="min-width:0;flex:1"><div class="ab-nome">${esc(it.titulo)}</div><div class="ab-botoes">${it.arqs.map((a,k)=>`<button type="button" data-n="${esc(n)}" data-k="${k}">⬇ Baixar ${a.capa?'a capa':rotulo(a,k,princ.length)}</button>`).join('')}</div></div></div>`;
-    }).join('');
+    }).join('')+aviso;
     box.addEventListener('click',ev=>{
       const b=ev.target.closest('button'); if(!b) return;
       const a=reg.itens[b.dataset.n].arqs[+b.dataset.k], url=_driveDownloadUrl(a);
